@@ -1,0 +1,28 @@
+========================================================================
+OpenRSI Physics Commons Verification Suite -- Problem PC-7046
+========================================================================
+[Stage 1] Uniform coordinate scaling, UEG fixed point, and Lieb-Oxford bounds...
+  PASS: 10 functionals exact scaling rel_err=5.600e-16 (potential rel_err=8.465e-16); UEG fixed-point err=8.882e-16; Lieb-Oxford 1 <= F <= 1.804 verified.
+[Stage 2] Periodic slowly varying limit n_zeta(r) = zeta^2 n(zeta^(1/3) r)...
+  PASS: Periodic ratio R_X(zeta) for B: zeta=1 -> 0.999951, zeta=512 -> 1.000003 (Y -> 1.000003); max core switch g(zeta=512)=1.274e-08.
+[Stage 3] Analytical functional-derivative adjoint checks (molecular + periodic FFT)...
+  PASS: All 11 functional branches match central finite differences (molecular max_rel=1.531e-08, periodic FFT max_rel=1.842e-09).
+[Stage 4] Large-Z Coulomb-core asymptotics, Z ln Z ratio, and C_F quadrature...
+48 0.1181 D -0.28659639 
+48 0.1181 Y 1.27400477 59.029818697316486
+48 0.1181 M 0.49370419 118.65622991906952
+48 0.1181 B 0.87655122 79.36231031888865
+48 0.1875 D -0.78760813 
+48 0.1875 Y -0.7889137 78.21449230622473
+48 0.1875 M -0.78826091 157.44544964540881
+48 0.1875 B -0.78890238 105.27738170949323
+  PASS: Atomic logarithmic coefficient 4*eta_H/3 = 17/108 exact; Scott+TF quadrature reproduced to 0.000e+00 (C_Y=1.273989, C_B=0.876539); core ratio |a(1+k^2 r^2)-1|<=0.0000.
+[Stage 5] Derivative-free ball-moment XC functional and radial SCF audit...
+  PASS: Radial ball-moment XC on Ne (dE/dn err=2.288e-11, scaling err=0.000e+00, orbital-rot err=1.091e-11); 16 radial SCF runs up to Z=64000 verified (max charge_err=2.910e-11).
+[Stage 6] Non-identifiability theorem check and W4-11 / 20-solid benchmark audit...
+  PASS: Theorem 3 UEG invariant=8/3 exact; 140 W4-11 TAEs recomputed (max_diff=0.00e+00 kcal/mol; MAE B=6.4917, BA=6.4851 vs PBE=14.4717, PBEsol=29.4214); 20 solids EOS recomputed (102 curves, max_diff=8.88e-16 A; MAE B=0.03956, BA=0.03896 vs PBEsol=0.04662, PBE=0.07931 A); cross-cluster max |dE|=5.684e-13 Ha.
+[Stage 7] Fail-closed red-team tamper checks (10 negative assertions)...
+  PASS: 10/10 red-team tamper checks rejected corrupted inputs.
+========================================================================
+ALL 7 VERIFICATION STAGES PASSED DETERMINISTICALLY.
+========================================================================

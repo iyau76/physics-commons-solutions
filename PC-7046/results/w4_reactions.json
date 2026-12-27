@@ -1,0 +1,1576 @@
+{
+  "acetaldehyde": {
+    "has_3rd": 0,
+    "natom": 7,
+    "ref_kcal_mol": 677.86,
+    "spin": 0,
+    "stoichiometry": {
+      "acetaldehyde": -1.0,
+      "c": 2.0,
+      "h": 4.0,
+      "o": 1.0
+    }
+  },
+  "acetic": {
+    "has_3rd": 0,
+    "natom": 8,
+    "ref_kcal_mol": 804.02,
+    "spin": 0,
+    "stoichiometry": {
+      "acetic": -1.0,
+      "c": 2.0,
+      "h": 4.0,
+      "o": 2.0
+    }
+  },
+  "alcl": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 122.62,
+    "spin": 0,
+    "stoichiometry": {
+      "al": 1.0,
+      "alcl": -1.0,
+      "cl": 1.0
+    }
+  },
+  "alcl3": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 312.65,
+    "spin": 0,
+    "stoichiometry": {
+      "al": 1.0,
+      "alcl3": -1.0,
+      "cl": 3.0
+    }
+  },
+  "alf": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 163.78,
+    "spin": 0,
+    "stoichiometry": {
+      "al": 1.0,
+      "alf": -1.0,
+      "f": 1.0
+    }
+  },
+  "alf3": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 430.97,
+    "spin": 0,
+    "stoichiometry": {
+      "al": 1.0,
+      "alf3": -1.0,
+      "f": 3.0
+    }
+  },
+  "alh": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 73.57,
+    "spin": 0,
+    "stoichiometry": {
+      "al": 1.0,
+      "alh": -1.0,
+      "h": 1.0
+    }
+  },
+  "alh3": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 213.17,
+    "spin": 0,
+    "stoichiometry": {
+      "al": 1.0,
+      "alh3": -1.0,
+      "h": 3.0
+    }
+  },
+  "allene": {
+    "has_3rd": 0,
+    "natom": 7,
+    "ref_kcal_mol": 704.1,
+    "spin": 0,
+    "stoichiometry": {
+      "allene": -1.0,
+      "c": 3.0,
+      "h": 4.0
+    }
+  },
+  "b2": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 67.46,
+    "spin": 2,
+    "stoichiometry": {
+      "b": 2.0,
+      "b2": -1.0
+    }
+  },
+  "b2h6": {
+    "has_3rd": 0,
+    "natom": 8,
+    "ref_kcal_mol": 607.02,
+    "spin": 0,
+    "stoichiometry": {
+      "b": 2.0,
+      "b2h6": -1.0,
+      "h": 6.0
+    }
+  },
+  "be2": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 2.67,
+    "spin": 0,
+    "stoichiometry": {
+      "be": 2.0,
+      "be2": -1.0
+    }
+  },
+  "becl2": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 225.27,
+    "spin": 0,
+    "stoichiometry": {
+      "be": 1.0,
+      "becl2": -1.0,
+      "cl": 2.0
+    }
+  },
+  "bef2": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 309.1,
+    "spin": 0,
+    "stoichiometry": {
+      "be": 1.0,
+      "bef2": -1.0,
+      "f": 2.0
+    }
+  },
+  "bf": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 182.52,
+    "spin": 0,
+    "stoichiometry": {
+      "b": 1.0,
+      "bf": -1.0,
+      "f": 1.0
+    }
+  },
+  "bf3": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 470.97,
+    "spin": 0,
+    "stoichiometry": {
+      "b": 1.0,
+      "bf3": -1.0,
+      "f": 3.0
+    }
+  },
+  "bh": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 85.0,
+    "spin": 0,
+    "stoichiometry": {
+      "b": 1.0,
+      "bh": -1.0,
+      "h": 1.0
+    }
+  },
+  "bh3": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 281.29,
+    "spin": 0,
+    "stoichiometry": {
+      "b": 1.0,
+      "bh3": -1.0,
+      "h": 3.0
+    }
+  },
+  "bhf2": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 410.97,
+    "spin": 0,
+    "stoichiometry": {
+      "b": 1.0,
+      "bhf2": -1.0,
+      "f": 2.0,
+      "h": 1.0
+    }
+  },
+  "bn": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 105.24,
+    "spin": 0,
+    "stoichiometry": {
+      "b": 1.0,
+      "bn": -1.0,
+      "n": 1.0
+    }
+  },
+  "bn3pi": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 105.82,
+    "spin": 2,
+    "stoichiometry": {
+      "b": 1.0,
+      "bn3pi": -1.0,
+      "n": 1.0
+    }
+  },
+  "c-hcoh": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 317.65,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "c-hcoh": -1.0,
+      "h": 2.0,
+      "o": 1.0
+    }
+  },
+  "c-hono": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 312.22,
+    "spin": 0,
+    "stoichiometry": {
+      "c-hono": -1.0,
+      "h": 1.0,
+      "n": 1.0,
+      "o": 2.0
+    }
+  },
+  "c-hooo": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 233.09,
+    "spin": 1,
+    "stoichiometry": {
+      "c-hooo": -1.0,
+      "h": 1.0,
+      "o": 3.0
+    }
+  },
+  "c-n2h2": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 291.13,
+    "spin": 0,
+    "stoichiometry": {
+      "c-n2h2": -1.0,
+      "h": 2.0,
+      "n": 2.0
+    }
+  },
+  "c2": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 147.02,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "c2": -1.0
+    }
+  },
+  "c2h2": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 405.52,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "c2h2": -1.0,
+      "h": 2.0
+    }
+  },
+  "c2h3f": {
+    "has_3rd": 0,
+    "natom": 6,
+    "ref_kcal_mol": 573.89,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "c2h3f": -1.0,
+      "f": 1.0,
+      "h": 3.0
+    }
+  },
+  "c2h4": {
+    "has_3rd": 0,
+    "natom": 6,
+    "ref_kcal_mol": 564.09,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "c2h4": -1.0,
+      "h": 4.0
+    }
+  },
+  "c2h5f": {
+    "has_3rd": 0,
+    "natom": 8,
+    "ref_kcal_mol": 721.5,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "c2h5f": -1.0,
+      "f": 1.0,
+      "h": 5.0
+    }
+  },
+  "c2h6": {
+    "has_3rd": 0,
+    "natom": 8,
+    "ref_kcal_mol": 713.08,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "c2h6": -1.0,
+      "h": 6.0
+    }
+  },
+  "cch": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 266.16,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 2.0,
+      "cch": -1.0,
+      "h": 1.0
+    }
+  },
+  "ccl2": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 177.36,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "ccl2": -1.0,
+      "cl": 2.0
+    }
+  },
+  "cf": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 132.72,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "cf": -1.0,
+      "f": 1.0
+    }
+  },
+  "cf2": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 258.78,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "cf2": -1.0,
+      "f": 2.0
+    }
+  },
+  "cf4": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 478.76,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "cf4": -1.0,
+      "f": 4.0
+    }
+  },
+  "ch": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 84.22,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch": -1.0,
+      "h": 1.0
+    }
+  },
+  "ch2-sing": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 181.46,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch2-sing": -1.0,
+      "h": 2.0
+    }
+  },
+  "ch2-trip": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 190.75,
+    "spin": 2,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch2-trip": -1.0,
+      "h": 2.0
+    }
+  },
+  "ch2c": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 359.93,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "ch2c": -1.0,
+      "h": 2.0
+    }
+  },
+  "ch2ch": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 446.08,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 2.0,
+      "ch2ch": -1.0,
+      "h": 3.0
+    }
+  },
+  "ch2f2": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 437.67,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch2f2": -1.0,
+      "f": 2.0,
+      "h": 2.0
+    }
+  },
+  "ch2nh": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 439.44,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch2nh": -1.0,
+      "h": 3.0,
+      "n": 1.0
+    }
+  },
+  "ch2nh2": {
+    "has_3rd": 0,
+    "natom": 6,
+    "ref_kcal_mol": 482.28,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch2nh2": -1.0,
+      "h": 4.0,
+      "n": 1.0
+    }
+  },
+  "ch3": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 307.87,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch3": -1.0,
+      "h": 3.0
+    }
+  },
+  "ch3f": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 422.96,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch3f": -1.0,
+      "f": 1.0,
+      "h": 3.0
+    }
+  },
+  "ch3nh": {
+    "has_3rd": 0,
+    "natom": 6,
+    "ref_kcal_mol": 474.63,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch3nh": -1.0,
+      "h": 4.0,
+      "n": 1.0
+    }
+  },
+  "ch3nh2": {
+    "has_3rd": 0,
+    "natom": 7,
+    "ref_kcal_mol": 582.3,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch3nh2": -1.0,
+      "h": 5.0,
+      "n": 1.0
+    }
+  },
+  "ch4": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 420.42,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "ch4": -1.0,
+      "h": 4.0
+    }
+  },
+  "cl2": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 59.75,
+    "spin": 0,
+    "stoichiometry": {
+      "cl": 2.0,
+      "cl2": -1.0
+    }
+  },
+  "cl2o": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 101.46,
+    "spin": 0,
+    "stoichiometry": {
+      "cl": 2.0,
+      "cl2o": -1.0,
+      "o": 1.0
+    }
+  },
+  "clcn": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 285.45,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "cl": 1.0,
+      "clcn": -1.0,
+      "n": 1.0
+    }
+  },
+  "clf": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 62.8,
+    "spin": 0,
+    "stoichiometry": {
+      "cl": 1.0,
+      "clf": -1.0,
+      "f": 1.0
+    }
+  },
+  "clo": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 65.45,
+    "spin": 1,
+    "stoichiometry": {
+      "cl": 1.0,
+      "clo": -1.0,
+      "o": 1.0
+    }
+  },
+  "cloo": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 126.39,
+    "spin": 1,
+    "stoichiometry": {
+      "cl": 1.0,
+      "cloo": -1.0,
+      "o": 2.0
+    }
+  },
+  "cn": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 181.35,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "cn": -1.0,
+      "n": 1.0
+    }
+  },
+  "co": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 259.73,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "co": -1.0,
+      "o": 1.0
+    }
+  },
+  "co2": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 390.14,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "co2": -1.0,
+      "o": 2.0
+    }
+  },
+  "cs": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 172.22,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "cs": -1.0,
+      "s": 1.0
+    }
+  },
+  "cs2": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 280.78,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "cs2": -1.0,
+      "s": 2.0
+    }
+  },
+  "dioxirane": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 410.03,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "dioxirane": -1.0,
+      "h": 2.0,
+      "o": 2.0
+    }
+  },
+  "ethanol": {
+    "has_3rd": 0,
+    "natom": 9,
+    "ref_kcal_mol": 811.24,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "ethanol": -1.0,
+      "h": 6.0,
+      "o": 1.0
+    }
+  },
+  "f2": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 39.04,
+    "spin": 0,
+    "stoichiometry": {
+      "f": 2.0,
+      "f2": -1.0
+    }
+  },
+  "f2co": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 420.64,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "f": 2.0,
+      "f2co": -1.0,
+      "o": 1.0
+    }
+  },
+  "f2o": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 93.78,
+    "spin": 0,
+    "stoichiometry": {
+      "f": 2.0,
+      "f2o": -1.0,
+      "o": 1.0
+    }
+  },
+  "fccf": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 386.09,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "f": 2.0,
+      "fccf": -1.0
+    }
+  },
+  "fo2": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 134.72,
+    "spin": 1,
+    "stoichiometry": {
+      "f": 1.0,
+      "fo2": -1.0,
+      "o": 2.0
+    }
+  },
+  "foof": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 152.37,
+    "spin": 0,
+    "stoichiometry": {
+      "f": 2.0,
+      "foof": -1.0,
+      "o": 2.0
+    }
+  },
+  "formic": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 501.9,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "formic": -1.0,
+      "h": 2.0,
+      "o": 2.0
+    }
+  },
+  "glyoxal": {
+    "has_3rd": 0,
+    "natom": 6,
+    "ref_kcal_mol": 635.1,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "glyoxal": -1.0,
+      "h": 2.0,
+      "o": 2.0
+    }
+  },
+  "h2": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 109.49,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 2.0,
+      "h2": -1.0
+    }
+  },
+  "h2cn": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 343.75,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 2.0,
+      "h2cn": -1.0,
+      "n": 1.0
+    }
+  },
+  "h2co": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 374.66,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 2.0,
+      "h2co": -1.0,
+      "o": 1.0
+    }
+  },
+  "h2o": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 232.97,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 2.0,
+      "h2o": -1.0,
+      "o": 1.0
+    }
+  },
+  "h2s": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 183.91,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 2.0,
+      "h2s": -1.0,
+      "s": 1.0
+    }
+  },
+  "hccf": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 398.47,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "f": 1.0,
+      "h": 1.0,
+      "hccf": -1.0
+    }
+  },
+  "hcl": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 107.5,
+    "spin": 0,
+    "stoichiometry": {
+      "cl": 1.0,
+      "h": 1.0,
+      "hcl": -1.0
+    }
+  },
+  "hcn": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 313.42,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 1.0,
+      "hcn": -1.0,
+      "n": 1.0
+    }
+  },
+  "hcnh": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 336.25,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 2.0,
+      "hcnh": -1.0,
+      "n": 1.0
+    }
+  },
+  "hcno": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 364.97,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 1.0,
+      "hcno": -1.0,
+      "n": 1.0,
+      "o": 1.0
+    }
+  },
+  "hco": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 279.42,
+    "spin": 1,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 1.0,
+      "hco": -1.0,
+      "o": 1.0
+    }
+  },
+  "hcof": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 403.74,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "f": 1.0,
+      "h": 1.0,
+      "hcof": -1.0,
+      "o": 1.0
+    }
+  },
+  "hf": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 141.64,
+    "spin": 0,
+    "stoichiometry": {
+      "f": 1.0,
+      "h": 1.0,
+      "hf": -1.0
+    }
+  },
+  "hnc": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 298.2,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 1.0,
+      "hnc": -1.0,
+      "n": 1.0
+    }
+  },
+  "hnco": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 434.74,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 1.0,
+      "hnco": -1.0,
+      "n": 1.0,
+      "o": 1.0
+    }
+  },
+  "hnnn": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 331.78,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 1.0,
+      "hnnn": -1.0,
+      "n": 3.0
+    }
+  },
+  "hno": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 205.89,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 1.0,
+      "hno": -1.0,
+      "n": 1.0,
+      "o": 1.0
+    }
+  },
+  "hocl": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 166.23,
+    "spin": 0,
+    "stoichiometry": {
+      "cl": 1.0,
+      "h": 1.0,
+      "hocl": -1.0,
+      "o": 1.0
+    }
+  },
+  "hocn": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 410.07,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 1.0,
+      "hocn": -1.0,
+      "n": 1.0,
+      "o": 1.0
+    }
+  },
+  "hof": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 158.65,
+    "spin": 0,
+    "stoichiometry": {
+      "f": 1.0,
+      "h": 1.0,
+      "hof": -1.0,
+      "o": 1.0
+    }
+  },
+  "honc": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 350.15,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 1.0,
+      "honc": -1.0,
+      "n": 1.0,
+      "o": 1.0
+    }
+  },
+  "hoo": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 175.53,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 1.0,
+      "hoo": -1.0,
+      "o": 2.0
+    }
+  },
+  "hooh": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 269.09,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 2.0,
+      "hooh": -1.0,
+      "o": 2.0
+    }
+  },
+  "hs": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 87.73,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 1.0,
+      "hs": -1.0,
+      "s": 1.0
+    }
+  },
+  "ketene": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 533.46,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "h": 2.0,
+      "ketene": -1.0,
+      "o": 1.0
+    }
+  },
+  "methanol": {
+    "has_3rd": 0,
+    "natom": 6,
+    "ref_kcal_mol": 513.5,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 4.0,
+      "methanol": -1.0,
+      "o": 1.0
+    }
+  },
+  "n2": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 228.49,
+    "spin": 0,
+    "stoichiometry": {
+      "n": 2.0,
+      "n2": -1.0
+    }
+  },
+  "n2h": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 224.86,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 1.0,
+      "n": 2.0,
+      "n2h": -1.0
+    }
+  },
+  "n2h4": {
+    "has_3rd": 0,
+    "natom": 6,
+    "ref_kcal_mol": 438.28,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 4.0,
+      "n": 2.0,
+      "n2h4": -1.0
+    }
+  },
+  "n2o": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 270.85,
+    "spin": 0,
+    "stoichiometry": {
+      "n": 2.0,
+      "n2o": -1.0,
+      "o": 1.0
+    }
+  },
+  "nccn": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 502.04,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "n": 2.0,
+      "nccn": -1.0
+    }
+  },
+  "nh": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 83.1,
+    "spin": 2,
+    "stoichiometry": {
+      "h": 1.0,
+      "n": 1.0,
+      "nh": -1.0
+    }
+  },
+  "nh2": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 182.59,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 2.0,
+      "n": 1.0,
+      "nh2": -1.0
+    }
+  },
+  "nh2cl": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 248.06,
+    "spin": 0,
+    "stoichiometry": {
+      "cl": 1.0,
+      "h": 2.0,
+      "n": 1.0,
+      "nh2cl": -1.0
+    }
+  },
+  "nh3": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 298.02,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 3.0,
+      "n": 1.0,
+      "nh3": -1.0
+    }
+  },
+  "no": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 152.74,
+    "spin": 1,
+    "stoichiometry": {
+      "n": 1.0,
+      "no": -1.0,
+      "o": 1.0
+    }
+  },
+  "no2": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 227.88,
+    "spin": 1,
+    "stoichiometry": {
+      "n": 1.0,
+      "no2": -1.0,
+      "o": 2.0
+    }
+  },
+  "o2": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 120.82,
+    "spin": 2,
+    "stoichiometry": {
+      "o": 2.0,
+      "o2": -1.0
+    }
+  },
+  "o3": {
+    "has_3rd": 0,
+    "natom": 3,
+    "ref_kcal_mol": 147.43,
+    "spin": 0,
+    "stoichiometry": {
+      "o": 3.0,
+      "o3": -1.0
+    }
+  },
+  "oclo": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 128.12,
+    "spin": 1,
+    "stoichiometry": {
+      "cl": 1.0,
+      "o": 2.0,
+      "oclo": -1.0
+    }
+  },
+  "ocs": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 335.75,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "o": 1.0,
+      "ocs": -1.0,
+      "s": 1.0
+    }
+  },
+  "of": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 53.07,
+    "spin": 1,
+    "stoichiometry": {
+      "f": 1.0,
+      "o": 1.0,
+      "of": -1.0
+    }
+  },
+  "oh": {
+    "has_3rd": 0,
+    "natom": 2,
+    "ref_kcal_mol": 107.21,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 1.0,
+      "o": 1.0,
+      "oh": -1.0
+    }
+  },
+  "oxirane": {
+    "has_3rd": 0,
+    "natom": 7,
+    "ref_kcal_mol": 651.53,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "h": 4.0,
+      "o": 1.0,
+      "oxirane": -1.0
+    }
+  },
+  "oxirene": {
+    "has_3rd": 0,
+    "natom": 5,
+    "ref_kcal_mol": 456.07,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 2.0,
+      "h": 2.0,
+      "o": 1.0,
+      "oxirene": -1.0
+    }
+  },
+  "p2": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 117.59,
+    "spin": 0,
+    "stoichiometry": {
+      "p": 2.0,
+      "p2": -1.0
+    }
+  },
+  "p4": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 290.58,
+    "spin": 0,
+    "stoichiometry": {
+      "p": 4.0,
+      "p4": -1.0
+    }
+  },
+  "ph3": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 242.27,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 3.0,
+      "p": 1.0,
+      "ph3": -1.0
+    }
+  },
+  "propane": {
+    "has_3rd": 0,
+    "natom": 11,
+    "ref_kcal_mol": 1007.91,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 3.0,
+      "h": 8.0,
+      "propane": -1.0
+    }
+  },
+  "propene": {
+    "has_3rd": 0,
+    "natom": 9,
+    "ref_kcal_mol": 861.58,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 3.0,
+      "h": 6.0,
+      "propene": -1.0
+    }
+  },
+  "propyne": {
+    "has_3rd": 0,
+    "natom": 7,
+    "ref_kcal_mol": 705.61,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 3.0,
+      "h": 4.0,
+      "propyne": -1.0
+    }
+  },
+  "s2": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 104.25,
+    "spin": 2,
+    "stoichiometry": {
+      "s": 2.0,
+      "s2": -1.0
+    }
+  },
+  "s2o": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 208.78,
+    "spin": 0,
+    "stoichiometry": {
+      "o": 1.0,
+      "s": 2.0,
+      "s2o": -1.0
+    }
+  },
+  "s3": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 168.36,
+    "spin": 0,
+    "stoichiometry": {
+      "s": 3.0,
+      "s3": -1.0
+    }
+  },
+  "s4-c2v": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 234.35,
+    "spin": 0,
+    "stoichiometry": {
+      "s": 4.0,
+      "s4-c2v": -1.0
+    }
+  },
+  "si2h6": {
+    "has_3rd": 1,
+    "natom": 8,
+    "ref_kcal_mol": 535.89,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 6.0,
+      "si": 2.0,
+      "si2h6": -1.0
+    }
+  },
+  "sif": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 142.71,
+    "spin": 1,
+    "stoichiometry": {
+      "f": 1.0,
+      "si": 1.0,
+      "sif": -1.0
+    }
+  },
+  "sif4": {
+    "has_3rd": 1,
+    "natom": 5,
+    "ref_kcal_mol": 577.78,
+    "spin": 0,
+    "stoichiometry": {
+      "f": 4.0,
+      "si": 1.0,
+      "sif4": -1.0
+    }
+  },
+  "sih": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 73.92,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 1.0,
+      "si": 1.0,
+      "sih": -1.0
+    }
+  },
+  "sih3f": {
+    "has_3rd": 1,
+    "natom": 5,
+    "ref_kcal_mol": 382.75,
+    "spin": 0,
+    "stoichiometry": {
+      "f": 1.0,
+      "h": 3.0,
+      "si": 1.0,
+      "sih3f": -1.0
+    }
+  },
+  "sih4": {
+    "has_3rd": 1,
+    "natom": 5,
+    "ref_kcal_mol": 324.94,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 4.0,
+      "si": 1.0,
+      "sih4": -1.0
+    }
+  },
+  "sio": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 193.05,
+    "spin": 0,
+    "stoichiometry": {
+      "o": 1.0,
+      "si": 1.0,
+      "sio": -1.0
+    }
+  },
+  "so": {
+    "has_3rd": 1,
+    "natom": 2,
+    "ref_kcal_mol": 126.46,
+    "spin": 2,
+    "stoichiometry": {
+      "o": 1.0,
+      "s": 1.0,
+      "so": -1.0
+    }
+  },
+  "so2": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 260.62,
+    "spin": 0,
+    "stoichiometry": {
+      "o": 2.0,
+      "s": 1.0,
+      "so2": -1.0
+    }
+  },
+  "so3": {
+    "has_3rd": 1,
+    "natom": 4,
+    "ref_kcal_mol": 346.94,
+    "spin": 0,
+    "stoichiometry": {
+      "o": 3.0,
+      "s": 1.0,
+      "so3": -1.0
+    }
+  },
+  "ssh": {
+    "has_3rd": 1,
+    "natom": 3,
+    "ref_kcal_mol": 165.13,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 1.0,
+      "s": 2.0,
+      "ssh": -1.0
+    }
+  },
+  "t-hcoh": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 322.48,
+    "spin": 0,
+    "stoichiometry": {
+      "c": 1.0,
+      "h": 2.0,
+      "o": 1.0,
+      "t-hcoh": -1.0
+    }
+  },
+  "t-hono": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 312.65,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 1.0,
+      "n": 1.0,
+      "o": 2.0,
+      "t-hono": -1.0
+    }
+  },
+  "t-hooo": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 233.3,
+    "spin": 1,
+    "stoichiometry": {
+      "h": 1.0,
+      "o": 3.0,
+      "t-hooo": -1.0
+    }
+  },
+  "t-n2h2": {
+    "has_3rd": 0,
+    "natom": 4,
+    "ref_kcal_mol": 296.53,
+    "spin": 0,
+    "stoichiometry": {
+      "h": 2.0,
+      "n": 2.0,
+      "t-n2h2": -1.0
+    }
+  }
+}

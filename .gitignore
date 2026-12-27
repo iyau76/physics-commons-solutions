@@ -1,9 +1,3 @@
 __pycache__/
-*.pyc
-*.pyo
-*.aux
-*.log
-*.out
-*.toc
-.DS_Store
-Thumbs.db
+*.py[cod]
+*.nb[ci]

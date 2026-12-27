@@ -1,0 +1,711 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\title{A quantitative exchange limit at the interacting density\\for Coulomb molecules and ions}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+A local kinetic estimate in balls permits a coherent-state comparison
+uniform in both the positions and the number of nuclei. We use the
+first momentum moment of the error at the Fermi surface to control
+particle-number fluctuations in a many-body state. In the Lieb--Simon
+scaling, the error of Dirac exchange at the actual density is
+$O(\zeta^{5/3-1/60})$ for both exchange and exchange plus correlation.
+The estimate is absolute. It yields a relative limit for any fixed
+nonzero finite nuclear measure admitting the ground states under
+consideration. A direct box argument suffices for the uniform-gas
+correlation input. No atomic logarithmic expansion is used.
+\end{abstract}
+
+\section{The limit and the density at which to take it}
+
+Let $\mu$ be a finite positive measure on $\mathbb R^3$, $M=\int d\mu$,
+$N>0$, and $v=-\mu*|\cdot|^{-1}$. Put $N_\zeta=\zeta N\in\mathbb N$ and
+$v_\zeta(r)=\zeta^{4/3}v(\zeta^{1/3}r)$. The particles have two spin
+states and obey the Pauli principle. Use atomic units and assume the
+electronic Hamiltonian
+\begin{equation}
+ \sum_{j=1}^{N_\zeta}(-\Delta_j/2+v_\zeta(r_j))
+   +\sum_{i<j}|r_i-r_j|^{-1}
+\end{equation}
+has a ground state. Nuclear repulsion is omitted throughout. Let $n$
+be the density of any ground-state ensemble. In physical coordinates
+write $F_\lambda[n]$ for the infimum of kinetic energy plus $\lambda$
+times pair energy at fixed density and fixed particle number, allowing
+ensembles. With $J(g)=\tfrac12\iint g(x)g(y)/|x-y|\dd x\dd y$, set
+\[
+ E_x=F'_{0+}-J,\qquad E_{xc}=F_1-F_0-J,\qquad E_c=E_{xc}-E_x.
+\]
+Thus $E_c\le0$ by concavity. The constrained search does not prescribe
+the spin populations.
+
+\begin{theorem}\label{lim}
+For $\zeta\ge1$ let $C_{\rm D}=\tfrac34(3/\pi)^{1/3}$. Then
+\begin{equation}\label{rate}
+ \left|E_x[n]+C_{\rm D}\int n^{4/3}\right|
+ +|E_c[n]|+
+ \left|E_{xc}^{\rm LDA}[n]+C_{\rm D}\int n^{4/3}\right|
+ \le C\zeta^{5/3-1/60}.
+\end{equation}
+The constant depends only on upper bounds for $M,N$. Here the LDA term
+can use either thermodynamic envelope (liminf or limsup) of the
+unpolarized uniform gas in neutral Dirichlet boxes, in particular
+the usual limit whenever it exists, or any correlation per particle bounded by
+$C(1+\log_+ n)$, with the corresponding dependence on this constant.
+For fixed $\mu\ne0$ and fixed $N$, along the stated sequence,
+\begin{equation}\label{ratio}
+ \frac{E_{xc}^{\rm LDA}[n]}{E_{xc}[n]}=1+O_{\mu,N}(\zeta^{-1/60}).
+\end{equation}
+\end{theorem}
+
+The distinction between fitting the density and fitting the energy
+matters here. A small total-energy error on the Thomas--Fermi scale
+alone does not bound a quantity two powers of $\zeta^{1/3}$ smaller.
+We first recover a local Fermi sea from the larger scale. We then
+estimate the cost of the remaining freedom in its occupations directly
+in units of exchange.
+
+The qualitative neutral limit for the combined energy has a public
+argument by Nilsson \cite{nil}. We give estimates to keep track of
+the error, treat the exchange derivative separately, and allow even
+the Thomas--Fermi minimizer to lose mass. The ingredients include
+the Thomas--Fermi limit of Lieb and Simon \cite{ls}, the ball
+decomposition of the Coulomb kernel \cite{fdl}, and fermion
+correlation inequalities in the spirit of \cite{gs,bkm}. Our
+conclusions for the fixed-density problem use neither a one-body
+representing potential nor a determinant with the prescribed density.
+
+\section{Two inequalities for fermions}
+For a one-body matrix $B$ we denote its spin-summed density by $n_B$.
+Write $D=-\ii\nabla$ and $0<h\le1$. We will use
+\begin{equation}\label{LT}
+ \int(h^3n_B)^{1+\nu/3}\le C h^3\Tr |hD|^\nu B,
+ \qquad 0\le B\le1,\quad \nu=1,2.
+\end{equation}
+Indeed, split $B^{1/2}$ on its output side at
+$|hD|^\nu=t$. The low part has squared row norm, summed over spin,
+at most $Ct^{3/\nu}h^{-3}$ by the Fourier formula for the free
+projector. The squared high row norm is therefore at least
+$(\sqrt{n_B}-C t^{3/(2\nu)}h^{-3/2})_+^2$. Integrate in $t$ and
+position. This is the elementary momentum-layer proof of the
+kinetic inequality \cite{rum}.
+
+For a state with one-body matrix $\gamma$ set
+\[
+ I=\left\langle\sum_{i<j}|x_i-x_j|^{-1}\right\rangle-J(n_\gamma),
+ \qquad X(B)=\frac12\iint\frac{|B(x,y)|_{\HS}^2}{|x-y|}\dd x\dd y.
+\]
+The matrix norm in a kernel is over the spin indices. The estimate
+below measures the difference from the exchange of $\gamma$ even
+when a determinant description of the state is unavailable.
+
+\begin{lemma}\label{variance}
+Put $q=h^3 n_{\gamma(1-\gamma)}$ and $d=h^3 n_\gamma$. Then
+\begin{equation}\label{varbound}
+ h^4(I+X(\gamma))\ge
+ -C\int (\mathcal M d)(\mathcal M q)^{1/3}
+ \ge -C\|d\|_{4/3}\|q\|_{4/3}^{1/3},
+\end{equation}
+where $\mathcal M$ is the centered maximal operator.
+Also $h^4 I\ge-C\int d^{4/3}$.
+\end{lemma}
+
+\begin{proof}
+Let $g$ multiply by the indicator of a ball. Denote by $d\Gamma$
+second quantization of one-body operators, i.e.\ summation over all
+particles. For a mixed state all vector norms below can be taken in a
+purification $\Psi$. Write
+\[
+ u=\Tr\gamma g,\quad b=\Tr\gamma(1-\gamma)g,\quad
+ H=\Tr\gamma g(1-\gamma)g,\quad
+ A=d\Gamma(g)-u,\quad Y=d\Gamma(\gamma g(1-\gamma)).
+\]
+If the state is a determinant, $\|A\Psi\|^2=H$. In general, the
+annihilation part of $Y$ costs only the occupation defect. In fact
+\[
+ \|Y\Psi\|^2\le(\Tr g\gamma^2)(\Tr g\gamma(1-\gamma)^2)\le ub.
+\]
+To see this, sum $a^*(\gamma e_j)a((1-\gamma)e_j)$ over a basis
+of the range of $g$. Use the norm bound for a fermion creator
+and Cauchy--Schwarz. Finite sums converge on the fixed-particle
+space by strong convergence. The expectation of $[Y,Y^*]$ is at
+most $H$, as follows by taking the trace against $\gamma$ and
+dropping its negative term. Consequently
+$\|Y^*\Psi\|^2\le ub+H$. In a natural orbital basis with occupations
+$f_i$,
+\begin{equation}
+ \langle[Y,A]\rangle
+  =\sum_{ij}(f_i-f_j)f_i(1-f_j)|g_{ij}|^2\ge H-2b .
+\end{equation}
+In the error with $1-f_i+f_j$ drop $1-f_j$ from the first
+term and $f_i$ from the second. The row and column sums of
+$|g_{ij}|^2$ are $g_{ii}$ and $g_{jj}$, so each term costs
+at most $b$.
+Thus $H-2b\le\|A\Psi\|(\sqrt H+2\sqrt{ub})$.
+When $\|A\Psi\|\le\sqrt H$ we obtain
+$H-\|A\Psi\|^2\le4b+4u\sqrt b$. The same upper bound holds
+in the opposite case. Since $H\le u$ and
+$\|A\Psi\|^2\ge u-u^2$ by positivity of the pair count,
+\begin{equation}\label{three}
+ H-\|A\Psi\|^2\le C\min(u,u^2,b+u\sqrt b).
+\end{equation}
+
+For the ball of radius $a$ centered at $y$, integration of
+$g(x)g(x')$ against $d\omega=c\,d^3y\,da/a^5$ gives
+$|x-x'|^{-1}$ by scaling the overlap volume. The positive constant
+$c$ normalizes the integral at unit separation. It follows by
+expanding the variance that $2(I+X(\gamma))$ is the integral of
+$\|A\Psi\|^2-H$. This identity may first be used on truncated
+radii, before passing to the pair, direct and exchange integrals.
+At fixed $y$ let $w=(a/h)(\mathcal M d)^{1/3}$ and
+$\ell=(\mathcal M q)/(\mathcal M d)\le1$. Then $u\le Cw^3$ and
+$b\le C\ell w^3$. The remaining radial integral after extraction
+of $(\mathcal M d)^{4/3}$ is bounded by
+\[
+ C\int_0^\infty \min(w^6,w^3,\ell w^3+\sqrt\ell\,w^{9/2})
+                       \frac{dw}{w^5}\le C\ell^{1/3}.
+\]
+Split at $\ell^{1/3}$ and $\ell^{-1/3}$, taking zero directly
+if $\ell=0$. H\"older and the maximal theorem give
+\eqref{varbound}. Using $u-\|A\Psi\|^2\le\min(u,u^2)$ instead
+gives the last assertion.
+\end{proof}
+
+We record the corresponding upper bound. Every contraction $B$ of
+integer trace represents a fixed-particle ensemble with the same
+one-body matrix and
+\begin{equation}\label{round}
+ \langle W\rangle\le J(n_B)-X(B),\qquad W=\sum_{i<j}|x_i-x_j|^{-1}.
+\end{equation}
+To verify it, round two fractional occupations at a time to one of
+the endpoints of their fixed-sum interval, with probabilities
+preserving the means. Pair products do not increase in expectation
+since the affected product is concave. In a countable list choose
+the first two fractional entries at each step. Every entry converges
+by bounded martingale convergence and at most one limit can be
+fractional. The tail has uniformly small expected sum, so the
+limiting total equals the original integer almost surely. In the
+resulting mixture the coefficient of each pair product in the
+determinant energy is a nonnegative two-orbital Coulomb expectation.
+This proves \eqref{round} by monotone summation. The same energy
+upper bound can be used for trial matrices of trace below the
+required particle number. First use a finite-rank truncation in the
+natural basis, approximate the occupied orbitals by orthonormal
+compactly supported ones in $H^1$, and fill the remaining trace
+with disjoint diffuse packets far away, before rounding. At fixed
+$h$ all added kinetic and pair costs tend to zero. The external
+potential is nonpositive. Convergence of the original direct energy
+follows from monotone truncation and the Coulomb form bound.
+
+\section{A local estimate independent of separation}
+
+Put $h=\zeta^{-1/3}$, $x=r/h$ and $V=-v$. Dividing energy by
+$h^{-4}$ gives the Hamiltonian $\sum(T_h-V)+h^3 W$ with
+$T_h=|hD|^2/2$. We multiply its expectation by a further $h^3$
+for the Thomas--Fermi comparison. For $d_B=h^3 n_B$ put
+\[
+ \cH(B)=h^3\Tr T_hB-\int Vd_B+J(d_B),\qquad
+ \mathcal F(f)=c_{\rm K}\int f^{5/3}-\int Vf+J(f),
+ \qquad c_{\rm K}=\tfrac3{10}(3\pi^2)^{2/3}.
+\]
+In particular $n(hx)=h^{-6}d_\gamma(x)$ and $h^7 E_{\rm gs}
+=\cH(\gamma)+h^6 I$. The minimum of $\mathcal F$ over
+$f\ge0$, $\int f\le N$ is denoted by $e$ and the minimizer by
+$\rho$. For clarity, the singular part of $V$ obtained with a
+smooth cutoff at distance one belongs to $L^{5/2}$ with norm
+at most $CM$. Its complement is in $C_0$. This gives coercivity
+in $L^{5/3}$ and continuity of the linear term under weak
+$L^{5/3}$ convergence with bounded mass. The mass and $J$ are
+lower semicontinuous by positive truncated kernels and tightness
+on compact sets. Strict convexity gives uniqueness. The first
+variation with the mass inequality gives
+\begin{equation}\label{tf}
+ p^2/2=\phi_+,\quad \rho=p^3/(3\pi^2),\quad
+ \phi=V-|\cdot|^{-1}*\rho-\eta,\quad
+ \eta\ge0,\quad \eta\left(N-\int\rho\right)=0 .
+\end{equation}
+Indeed, mass transfers within the positive set give a constant
+first variation there, addition to the zero set gives the
+corresponding inequality, and removal from the positive set
+fixes the sign. For $M=0$ take $\rho=\eta=0$.
+
+Since both ground energies are at most zero, by positivity of pair
+repulsion and \eqref{LT} we have
+\[
+ h^3\Tr T_h\gamma+\int(d_\gamma^{5/3}+\rho^{5/3})\le C.
+\]
+The next observation provides a better error than a global
+$L^{5/3}$ bound at a point charge. For any center $z$,
+\begin{equation}\label{ball}
+ \int_{B(z,R)}\big(d_\gamma^{5/3}+\rho^{5/3}\big)\le C R^{1/2},
+ \qquad R\ge h^2.
+\end{equation}
+Indeed $\int_{B(z,R)} V^{5/2}\le C M^{5/2}R^{1/2}$ by
+convexity and radial rearrangement for one charge. This proves
+the bound for $\rho$ at all radii. To treat $\gamma$, choose a
+cutoff $0\le\chi\le1$ on the doubled ball equal to one on the
+ball, $|\nabla\chi|\le C/R$. The Hamiltonian of all particles
+other than $j$ has bottom at least the ground energy with $j$
+included, since the last particle can be sent to infinity.
+Testing the eigenvalue equation with $\chi(x_j)^2$ and dropping
+the repulsion involving $j$ gives, on summation,
+\[
+ h^3\Tr T_h\chi\gamma\chi\le
+ \int\chi^2 V d_\gamma+\tfrac{h^2}{2}\int|\nabla\chi|^2d_\gamma.
+\]
+This also holds after averaging. Apply \eqref{LT} to
+$\chi\gamma\chi$. Young's inequality bounds the first term by a
+small multiple of $\int(\chi^2d_\gamma)^{5/3}$ plus $CR^{1/2}$,
+and the second by $\delta\int_{B(z,2R)}d_\gamma^{5/3}
++C_\delta h^5 R^{-2}$. The latter error is at most
+$C_\delta R^{1/2}$ in the asserted range. Iteration with
+sufficiently small fixed $\delta$ proves \eqref{ball}.
+
+
+\section{Recovering the local Fermi ball with a rate}
+
+Let $u\in C^\infty_c(B(0,1))$ be real, radial, and normalized in
+$L^2$. Set $s=h^{4/5}$ and $u_s(x)=s^{-3/2}u(x/s)$.
+If $d=d_\gamma,\rho$ or $u_s^2*\rho$, Newton's theorem and
+\eqref{ball} give, for any finite measure $\nu$ of bounded variation,
+\begin{equation}\label{smooth}
+ \left|\int d(x)\big[(C-C*u_s^2)*\nu\big](x)\dd x\right|
+   \le C_1\|\nu\|_{\rm TV}s^{1/2},\qquad C(x)=|x|^{-1}.
+\end{equation}
+In this formula only, $C(x)$ denotes the kernel. Indeed the kernel
+difference is supported on $|x|<s$ and bounded by $|x|^{-1}$ there.
+The two factors in H\"older's inequality on the ball are at most
+$Cs^{3/10}$ and $Cs^{1/5}$. The bound for a convolution of $\rho$
+follows by averaging over the centers.
+
+For each spin separately let $U$ be the analysis isometry of the
+packets $u_{x,k}(y)=u_s(y-x)e^{\ii k\cdot y/h}$ with measure
+$(2\pi h)^{-3}\dd x\,d^3k$. Write $\int_* $ for summation over
+spin and integration with $(2\pi)^{-3}\dd x\,d^3k$, and set
+\[
+ F(x,k)=\Id_{|k|<p(x)},\qquad \Gamma=U^* F U,\qquad
+ m_B(x,k)=\langle u_{x,k},B u_{x,k}\rangle .
+\]
+The spin label in $m_B$ is understood. By Plancherel,
+$d_\Gamma=u_s^2*\rho$, and the scaled kinetic cost of the packets
+beyond $c_{\rm K}\int\rho^{5/3}$ is $O((h/s)^2)$.
+The convolution decreases $J$ by convexity. Put
+\[
+ \epsilon_h=s^{1/2}=(h/s)^2=h^{2/5}.
+\]
+It follows from \eqref{smooth} and \eqref{round} that
+$h^7E_{\rm gs}\le\cH(\Gamma)\le e+C\epsilon_h$. The last part of
+Lemma~\ref{variance} implies $\cH(\gamma)\le e+C\epsilon_h$.
+
+Let $\gamma_0$ be any kinetic minimizer at the same density among
+one-body contractions. Such a minimizer exists by weak compactness
+with the kinetic bound and the prescribed integrable density.
+More explicitly, localized compactness follows by truncating the
+Dirichlet spectrum on a ball after a smooth cutoff, and the density
+tail controls the missing trace, giving trace-norm compactness.
+Equation \eqref{round} ensures that this gives precisely $F_0$
+after undoing the scaling. In particular
+$\cH(\gamma_0)\le\cH(\gamma)$.
+
+For $B$ equal to any of $\gamma,\gamma_0,\Gamma$, we claim
+\begin{equation}\label{gapm}
+ \int_*\left||k|^2/2-\phi(x)\right|\,|m_B-F|
+       +J(d_B-\rho)\le C\epsilon_h.
+\end{equation}
+Indeed the sum on the left equals $\cH(B)-e+O(\epsilon_h)$.
+Expand the direct term at $\rho$. Because $0\le m_B\le1$, the
+product of absolute values equals $(|k|^2/2-\phi)(m_B-F)$.
+The chemical term integrates to zero by complementarity for all
+three traces. The packet kinetic integral differs from
+$h^3\Tr T_h B$ by $\tfrac12(h/s)^2\|\nabla u\|_2^2 h^3\Tr B$,
+and \eqref{smooth} handles the potential of $\mu-\rho$.
+
+Unweighted occupation errors can be large at very small momenta.
+We therefore estimate
+\begin{equation}\label{p1}
+ \int_* |k|\,|m_B-F|\le C\epsilon_h^{1/2}.
+\end{equation}
+To verify this put $t=\epsilon_h^{1/2}$. Momenta below $4t$ cost
+$O(t)$ by the mass bound. Where $\left||k|^2/2-\phi\right|
+>t|k|$, use \eqref{gapm}. The remaining momenta satisfy
+$\phi>0$, $\big||k|-p(x)\big|\le2t$ and $p(x)\ge2t$.
+Their weighted volume is at most $Ct\int p^3$. This proves
+\eqref{p1}. This estimate requires no assumption about the
+number of eigenvalues close to zero.
+
+\begin{lemma}\label{mix}
+For $B=\gamma,\gamma_0,\Gamma$ and $R=(B-\Gamma)^2$ or
+$R=B(1-B)$,
+\begin{equation}\label{deficit}
+ h^3\Tr |hD|R\le C\epsilon_h^{1/2},\qquad
+ \|d_R\|_{4/3}\le C\epsilon_h^{3/8}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The squared row norms of $U B-F U$ are at most $|m_B-F|$.
+The same holds for $U(B(1-B))^{1/2}$ because
+$m_B-m_B^2\le |m_B-F|$. These squared norms have scaled integral
+at most $2N$. Moreover, for every packet-space function $v$,
+\begin{equation}\label{traceback}
+ \| |hD|^{1/2}U^* v\|^2
+ \le 2\int \left(|k|+C h/s\right)|v(x,k)|^2
+                      \frac{\dd x\,d^3k}{(2\pi h)^3}.
+\end{equation}
+In the $h$-Fourier transform the synthesis at momentum $p'$ is an
+average of the Fourier transform in $x$ of $v$, at momentum $p'-k$,
+against the normalized Fourier transform of $u_s$. Use
+$|p'|^{1/2}\le |k|^{1/2}+|p'-k|^{1/2}$ in that integral. The triangle
+inequality and Cauchy--Schwarz give \eqref{traceback}. Indeed the first
+synthesis uses a kernel of squared norm one in $k$, the second
+a kernel of squared norm $C h/s$. Apply \eqref{traceback} column by column, using $B-\Gamma=U^*(UB-FU)$ and
+\eqref{p1}. Estimate \eqref{LT} gives the second assertion.
+\end{proof}
+
+Since $d_B=d_{B^2}+d_{B(1-B)}$, the inequality for squared row
+norms gives
+\[
+ |d_B-d_\Gamma|\le d_{B(1-B)}+d_{\Gamma(1-\Gamma)}
+   +(\sqrt{d_B}+\sqrt{d_\Gamma})\sqrt{d_{(B-\Gamma)^2}} .
+\]
+Hence $\|d_B-d_\Gamma\|_{4/3}\le C\epsilon_h^{3/16}$.
+For the remaining density comparison, translations through $a$
+change $\phi$ in $L^{5/2}$ by at most $C|a|^{1/5}$. This follows
+by scaling the difference of two Coulomb kernels, which is integrable
+to this power at infinity as well as at each pole. Equation \eqref{tf}
+then gives $\|d_\Gamma-\rho\|_{5/3}\le Cs^{1/5}$.
+Interpolating with the mass bound gives $Cs^{1/8}$ in $L^{4/3}$,
+so
+\begin{equation}\label{density}
+ \left|\int d_B^{4/3}-\int\rho^{4/3}\right|
+      \le C\epsilon_h^{3/16}.
+\end{equation}
+
+
+\section{Recovering the Coulomb exchange integral}
+
+For any kernel $K$, with $X$ defined by the squared-kernel integral,
+\begin{equation}\label{weight}
+ h^4 X(K)\le C h^3\Tr |hD|KK^*
+ \le C (h^{3/2}\|K\|_{\HS})(h^{3/2}\|h\nabla_xK\|_{\HS}).
+\end{equation}
+The first step is the translated form bound $|x|^{-1}\le C|D|$
+applied to each column. For instance, the Fourier kernel of
+$|D|^{-1/2}|x|^{-1}|D|^{-1/2}$ is a constant times
+$|p|^{-1/2}|p-p'|^{-2}|p'|^{-1/2}$. The Schur test with
+$|p|^{-3/2}$ applies by scaling and integrability at zero,
+$p=p'$ and infinity. The estimate is symmetric under interchange
+of the two kernel variables. From \eqref{deficit} and the triangle
+inequality for $\sqrt X$,
+\begin{equation}\label{X1}
+ h^4|X(B)-X(\Gamma)|\le C\epsilon_h^{1/4}.
+\end{equation}
+All scaled squared norms on the left are bounded by the uniform
+kinetic and mass bounds.
+
+Let $P_x(t)=(2\pi h)^{-3}\int_{|k|<p(x)}e^{\ii k\cdot t/h}d^3k$
+times the spin identity, and write $\Pi(x,y)=P_x(x-y)$. The
+subscript in $P_x$ freezes the local Fermi radius. Put
+$c_s(t)=\int u_s(z)u_s(z-t)\dd z$. Then
+\[
+ \Gamma(x,y)-c_s(x-y)\Pi(x,y)
+  =\int u_s(x-z)u_s(y-z)
+       \left[P_z(x-y)-P_x(x-y)\right]\dd z.
+\]
+Denote the difference by $K$. Its normalized Hilbert--Schmidt norm
+$h^{3/2}\|K\|_{\HS}$ is bounded by mass and Plancherel. Its derivative
+obeys
+\begin{align}
+ h^3\|h\nabla_y K\|_{\HS}^2
+ &\le C(h/s)^2+
+  C\iint u_s(x-z)^2|p(z)^5-p(x)^5|\dd x\dd z
+ \le C\epsilon_h .\label{p5}
+\end{align}
+For the first inequality take the $L^2_z$ norm of the factor at
+$y-z$, leaving a square with weight $u_s(x-z)^2$, then integrate
+in $y$. Differentiating the envelope gives the first error, and
+differentiating the free kernels integrates $|k|^2$ over the
+symmetric difference of nested balls. For the second inequality
+use
+\[
+ |p(z)^5-p(x)^5|\le C|\phi(z)-\phi(x)|
+                                  \big(\rho(z)+\rho(x)\big).
+\]
+Against $\rho$ the absolute translation of each Coulomb kernel by
+$|a|\le s$ costs $O(s^{1/2})$. Within $2s$ of either pole this is
+the local H\"older estimate used in \eqref{smooth}. On a doubled
+annulus of radius $R\ge2s$ use the pointwise difference $Cs/R^2$
+and the mass bound $CR^{3/2}$ from \eqref{ball} for $\rho$.
+Integration over the measure $\mu-\rho$ proves \eqref{p5}.
+
+Equations \eqref{weight} and \eqref{p5} give
+$h^4 X(K)\le C\epsilon_h^{1/2}$. Replacing $c_s\Pi$ by $\Pi$
+in the squared norm costs at most $Ch/s$ since
+$|1-c_s(t)^2|/|t|\le C/s$. Finally the free ball gives
+\begin{equation}
+ h^4X(\Pi)=\frac{1}{(2\pi)^6}\int\dd x
+   \int_{|k|,|k'|<p(x)}\frac{4\pi}{|k-k'|^2}\dd k\,d^3k'
+             = C_{\rm D}\int\rho^{4/3}.
+\end{equation}
+For the last integral the overlap of radius-$p$ balls at distance
+$t\le 2p$ is $\pi(4p+t)(2p-t)^2/12$.
+Consequently \eqref{X1} gives
+\begin{equation}\label{X2}
+ h^4 X(B)= C_{\rm D}\int\rho^{4/3}+O(\epsilon_h^{1/4}).
+\end{equation}
+
+We can now sandwich the two fixed-density functionals. At coupling
+one the ground state minimizes the search at its density. Its excess
+kinetic energy above the same-density minimum is nonnegative.
+At coupling zero we can insert the rounded ensemble of $\gamma_0$
+in the slope inequality. With the physical units restored this gives
+\begin{align}
+ -h^4X(\gamma)-C\epsilon_h^{1/8}
+ &\le h^4 I\le h^5 E_{xc}[n]\le h^5 E_x[n]
+ \le -h^4X(\gamma_0).\label{sandwich}
+\end{align}
+Here the leftmost estimate is Lemmas~\ref{variance} and \ref{mix}
+with $\|d_\gamma\|_{4/3}\le C$. Combining \eqref{density},
+\eqref{X2} and \eqref{sandwich}, using $\epsilon_h^{1/8}=h^{1/20}$,
+proves the first two estimates in \eqref{rate}.
+
+For a pure ground state one can also restrict both endpoint
+searches to pure states. At coupling one the value stays unchanged
+and at zero it can only rise. The lower bound by $h^4 I$ still holds,
+since the original pure state is admissible in the kinetic search.
+Thus
+$h^4 I\le h^5 E_{xc}^{\rm pure}\le h^5 E_{xc}[n]$.
+This argument gives no upper bound on the pure-state derivative.
+
+\section{A sufficient bound on the uniform-gas input}
+
+We include a box argument to make clear the limited information
+needed about the correlation of the uniform gas. The much more
+precise logarithm and constant studied in \cite{cmz} are not inputs
+to Theorem~\ref{lim}. In a cube $\Lambda$ of side $L$ take
+$L^3$ electrons, half of each spin, with a unit positive background.
+Use Dirichlet boundary conditions and coupling $\lambda>0$.
+Write $e_L(\lambda)$ for the energy per particle, including the
+background. We claim in the thermodynamic limit
+\begin{equation}\label{jellium}
+ c_{\rm K}-\lambda C_{\rm D}-C\lambda^{8/7}
+ \ \le\ \liminf e_L(\lambda)\le\limsup e_L(\lambda)
+ \ \le\ c_{\rm K}-\lambda C_{\rm D},\qquad 0<\lambda\le1 .
+\end{equation}
+For $\lambda\ge1$ a lower bound $c_{\rm K}-C(\lambda+\lambda^2)$
+would follow by dropping the background self-energy after completing
+the square and using \eqref{LT}. We will instead use a bound linear
+in $\lambda$.
+
+Here are the upper bound details. Use in one dimension an increasing
+coordinate $b:[0,L]\to[0,L]$ with $b'=1$ outside two strips of
+width one at the ends. Choose $b'$ a bounded smooth square vanishing
+at the ends, with integral one on each strip and with
+$|(\sqrt{b'})'|\le C$. The coordinate change in all three
+directions, with the square root of its Jacobian, maps the normalized
+periodic plane waves to an orthonormal family with zero boundary
+trace. Occupy a ball of modes, rounding only a layer of bounded
+width in reciprocal lattice units to have exactly $L^3/2$ modes
+per spin. The kinetic energy per unit volume tends to $c_{\rm K}$
+because the change affects a volume $O(L^2)$ and the momenta
+are bounded. The density is $\prod_i b'(x_i)$ in the cube.
+Its difference from unity is the divergence of a field bounded
+and supported in the strips. To obtain it, telescope the product
+and use $b(x_i)-x_i$ as a primitive of $b'(x_i)-1$, with zero
+normal trace. The Fourier formula for $J$ then bounds its direct
+energy by $CL^2$. In the interior the exchange integral restricted
+to any fixed separation ball tends per unit volume to the free
+exchange on that ball by a Riemann sum. Letting the radius increase
+gives the upper bound, since the omitted integrand has the favorable
+sign.
+
+For the low-density bound, smear each point electron with a
+normalized radial probability on the unit ball. Pair repulsion
+decreases by Newton's theorem. The error in the interaction of one
+particle with the background is at most
+$\int_{|x|<1}|x|^{-1}\dd x$, and the self-energy per particle of a
+fixed smooth smear is bounded. Positivity of the direct energy of
+the smeared charge difference thus gives $-C L^3$ for the unscaled
+electrostatic energy. The kinetic minimum is at least $c_{\rm K}L^3$
+by the Fourier occupation bound below.
+
+For the lower bound at small $\lambda$, extend the one-body matrix
+$\gamma$ by zero. Write $\chi=\Id_\Lambda$, $P=\Id_{|D|<p_0}$ with
+$p_0=(3\pi^2)^{1/3}$, and let
+\[
+ a=L^{-3}\Tr(-\Delta/2)\gamma-c_{\rm K}.
+\]
+The Fourier diagonal of $\gamma$ is bounded by that of $\chi$
+because $\gamma\le\chi$. After summing over spin and dividing by
+$L^3$, it is at most $2/(2\pi)^3$. Thus $a\ge0$ and, with
+$R_1=(1-P)\gamma(1-P)$, $R_2=P(\chi-\gamma)P$,
+\[
+ \sum_{i=1}^2\Tr\left|\,|D|^2-p_0^2\right| R_i=2L^3 a .
+\]
+The factor $P\chi P$ is trace class. For the unbounded weight the
+equality is meant as the trace of a quadratic form. Splitting at
+a momentum shell of thickness $\sqrt a$ gives for $0<a\le1$
+\begin{equation}\label{freeshell}
+ L^{-3}\sum_{i=1}^2\Tr(1+|D|)R_i\le C\sqrt a .
+\end{equation}
+This implies the same bound for $\gamma(1-\gamma)$:
+on the high side it is bounded in form by $\gamma$, on the low
+side by $\chi-\gamma$, and the weights commute with $P$.
+Furthermore for $K=\gamma-P\chi$ one has
+$KK^*=\gamma^2-\gamma P-P\gamma+P\chi P$.
+Its two diagonal momentum blocks are bounded by $R_1,R_2$.
+Thus \eqref{weight} at $h=1$ and $X(P\chi)=C_{\rm D}L^3$ give
+$X(\gamma)/L^3\le C_{\rm D}+Ca^{1/4}$, where for $P\chi$ the
+exchange norm integrates the first coordinate on all of space.
+By \eqref{LT} and Lemma~\ref{variance}, the negative error in
+$I/L^3$ beyond $-X(\gamma)/L^3$ is at most $Ca^{1/8}$.
+The direct energy of $n_\gamma-\chi$ is nonnegative. The cost
+$a-C\lambda a^{1/8}\ge-C'\lambda^{8/7}$ proves the desired
+estimate for $a\le1$. For $a>1$ the linear electrostatic bound
+suffices by taking $\lambda$ sufficiently small, and increasing
+the constant in \eqref{jellium} on the remaining compact interval.
+
+Restoring the uniform density $t$ multiplies energies by $t^{2/3}$
+and gives $\lambda=t^{-1/3}$. Thus the correlation input per
+particle is bounded by $C t^{2/7}$ for $t\ge1$, and by $Ct^{1/3}$
+below one. No existence theorem for the thermodynamic limit is
+required for the bounds on its possible values. The contribution
+of LDA correlation to $h^5 E_{xc}^{\rm LDA}$ is consequently at
+most
+\[
+ C h^{2-12/7}\int d_\gamma^{9/7}\le C h^{2/7}.
+\]
+The same estimate with a different constant works for the
+logarithmically bounded fits in Theorem~\ref{lim}, by adding a
+term $Ch^2\int d_\gamma$. This completes \eqref{rate}.
+
+For fixed nonzero $\mu$ and $N>0$, a sufficiently small amount
+of a smooth nonnegative trial density near any portion of the
+charge has negative Thomas--Fermi energy, hence $\int\rho^{4/3}>0$.
+Equation \eqref{density} now proves \eqref{ratio}. Even varying
+geometry is allowed in \eqref{ratio} if one nucleus has charge
+bounded below in scaled units and $N$ stays bounded below. In that
+case the preceding trial gives $e\le-c<0$ uniformly. The inequality
+$\int V\rho\ge c$ forces a uniform lower bound on $\int\rho^{4/3}$:
+remove within distance $\delta$ of each source its own potential
+contribution at cost $O(\sqrt\delta)$ by \eqref{ball}, and bound
+the remaining $L^4$ potential by $CM\delta^{-1/4}$. This last
+argument explains why an absolute estimate has wider scope than
+a relative estimate for increasingly diffuse nuclear measures.
+
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ls} E. H. Lieb and B. Simon, The Thomas--Fermi theory of
+atoms, molecules and solids, Adv. Math. \textbf{23}, 22--116 (1977).
+\bibitem{nil} W. Nilsson, community argument on PC-7044,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/643}
+{Physics Commons, issue 643}, with discussion in
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2037}
+{issue 2037}.
+\bibitem{fdl} C. Fefferman and R. de la Llave, Relativistic stability
+of matter I, Rev. Mat. Iberoamericana \textbf{2}, 119--213 (1986).
+\bibitem{gs} G. M. Graf and J. P. Solovej, A correlation estimate with
+applications to quantum systems with Coulomb interactions, Rev. Math.
+Phys. \textbf{6}, 977--997 (1994).
+\bibitem{bkm} V. Bach, H. K. Kn\"orr and E. Menge, Fermion correlation
+inequalities derived from G- and P-conditions,
+\href{https://arxiv.org/abs/1203.3086}{arXiv:1203.3086}.
+\bibitem{rum} M. Rumin, Balanced distribution-energy inequalities and
+related entropy bounds, \href{https://arxiv.org/abs/1008.1674}{arXiv:1008.1674}.
+\bibitem{cmz} Y. Chen, Y. Ma and Z. Zhao, The Gell-Mann--Brueckner
+formula through constant order for Coulomb jellium in the thermodynamic
+limit, \href{https://arxiv.org/abs/2612.34140}{arXiv:2612.34140}.
+\end{thebibliography}
+\end{document}
+
