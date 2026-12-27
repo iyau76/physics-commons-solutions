@@ -1,0 +1,103 @@
+﻿\section{Where a pair contributes its exchange energy}\label{sec:gauge}
+The conjecture for a screened neutral atom is three quarters of the
+one for the Bohr atom. It is tempting to identify the missing quarter
+with the contribution near the classical turning surface. Such an
+identification depends on how the energy of a pair is located in space.
+In fact the turning contribution alone has the opposite sign.
+
+Let $f$ be a smooth radial test on $[0,\infty)$, compactly supported
+or constant outside a compact set. Weight the local integral by $f(r)$.
+For the exchange integral in \eqref{eq:def} use the weight $f(R_\eta)$
+in scaled coordinates, where
+\[
+ R_\eta=\left|\frac{1+\eta}{2}\mathbf x+
+                    \frac{1-\eta}{2}\mathbf y\right|,\qquad -1\le\eta\le1 .
+\]
+Denote the weighted difference in the units of $\cD$ by
+$\cD_\eta(f)$. The midpoint $\eta=0$ gives the Wigner convention.
+Either end $\eta=\pm1$ gives the usual exchange-hole or Slater
+convention. Write $\cD_{\rm rad}(f)$ when the pair is assigned
+instead to the mean radius $r=(a+b)/2$.
+
+\begin{theorem}[Distribution of the logarithm]\label{thm:gauge}
+With $\ell=\log(1/h)$,
+\begin{align}
+ \lim_{h\downarrow0}\frac{\cD_{\rm rad}(f)}\ell
+ &=\int_0^2\frac{1+r^2}6 f(r)\dd r
+        +\frac5{12}f(0)-\frac7{36}f(2),\label{eq:rad}\\
+ \lim_{h\downarrow0}\frac{\cD_\eta(f)}\ell
+ &=\int_0^2\frac{r^2}6 f(r)\dd r+
+    \left(\frac34-\frac{\eta^2}6\right)f(0)
+    +\left(-\frac7{36}+\frac{\eta^2}6\right)f(2).\label{eq:eta}
+\end{align}
+The limits are distributional. The same total, one, is obtained for
+$f=1$ in all conventions.
+\end{theorem}
+\begin{proof}
+For \eqref{eq:rad} insert $f$ in the proof of
+Proposition~\ref{prop:constants}. The integrable logarithm has coefficient
+$Hf$, and each endpoint pole picks up the corresponding boundary value
+of $f$. Oscillating terms remain bounded after integration by parts.
+
+In changing the weight there is just one marginal moment. Conditional
+on $r,t$, the variable $u=a-b$ has measure proportional to
+$(r^2-u^2/4)\dd u$ on $[-t,t]$. The elementary identity
+\[
+ R_\eta^2=(r+\eta u/2)^2-(1-\eta^2)(t^2-u^2)/4
+\]
+gives, on averaging and for $t<z_0D$,
+\begin{equation}\label{eq:weight}
+ \langle f(R_\eta)\rangle-f(r)
+ =t^2\left(-\frac{1-\eta^2}{12r}f'(r)+
+               \frac{\eta^2}{24}f''(r)\right)+O_f(t^4/r^3).
+\end{equation}
+Indeed $\langle u^2\rangle=t^2/3+O(t^4/r^2)$, odd powers vanish,
+and the fourth derivatives of the composed function in the variables
+$t,u$ are bounded by $C_f/r^3$ for $0<r\le2$ in this cone.
+
+Let $\dd X_r(t)$ denote the integrand of \eqref{eq:exchange} at fixed
+$r$, including its prefactor and $\dd t$. On the middle interval in
+Section~\ref{sec:const} we have
+\begin{align}
+ \int_0^{z_0D}t^2\dd X_r(t)&=2r^2P^2\log(1/\eps)+O(r^2P^2),\\
+ \int_0^{z_0D}t^4\dd X_r(t)&=O(r^2P^2D^2).
+\end{align}
+For the first estimate scale by $D$. On $z\le\eps$ the second
+moment divided by $FD^2$ is bounded by Lemma~\ref{lem:local}.
+On $\eps<z<z_0$ the differentiated direct wave contributes
+$4\cos^2(\phi/\eps)\dd z/z$ up to an integrable error of bounded
+norm. Terms with the derivative of its amplitude cost
+$O(\eps\dd z/z^2)$, and the reflected wave has phase derivative
+$O(z)$. The oscillating part integrates to $O(1)$ since $\phi'$
+stays positive. The fourth moment follows with two further powers
+of $z$. The remainders in \eqref{eq:weight} are thus integrable in
+$r$ even at the nucleus.
+
+The two boundary layers with a fixed large matching parameter have
+bounded exchange mass by Section~\ref{sec:const}. In the separated
+region $z_0\le z\le 3$ near either end the difference of the weights
+is $O_f(D)$ by the triangle inequality, cancelling the possible pole
+of $F$ in Lemma~\ref{lem:outer}. Larger $z$ near the turning point is
+covered by Section~\ref{sec:forbidden}. On compact interior intervals
+the entire separated part has bounded mass. Thus the shift of the
+logarithmic coefficient is precisely
+\[
+ -(1-\eta^2)\int_0^2\frac{2-r}{6} f'(r)\dd r+
+       \eta^2\int_0^2\frac{r(2-r)}{12} f''(r)\dd r .
+\]
+Integration by parts gives \eqref{eq:eta}.
+\end{proof}
+
+In the units of Theorem~\ref{thm:main} the Wigner and Slater surface
+coefficients are $-7/(108\pi^2)$ and $-1/(108\pi^2)$, agreeing with
+the Airy-gas calculation in \cite{Huang2}. The bulk term in
+\eqref{eq:eta} has a different origin. In \eqref{eq:coeff} the
+$\kappa^2/24$ in $a$ contributes exactly $r^2/6$ to $H$. It comes
+from summing the discrete shells, through the expansion of the sine
+denominator in $A_-$. The other $1/6$ in $H$ is cancelled by the
+change of spatial convention. In the midpoint convention the nuclear
+part alone would give $1/(4\pi^2)$. The missing quarter is the sum
+$4/9-7/36$ of the bulk and surface terms. A derivation for a screened
+atom must account for the fate of both terms and for the change in
+the one-particle projection.
+

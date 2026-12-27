@@ -1,0 +1,169 @@
+\section{The form of the expansion at all orders}\label{sec:all}
+
+The coincidence of the two simple polynomials in \eqref{eq:H}
+and \eqref{eq:h2} with the first two logarithmic integrands has
+a useful explanation. Locally the Fock integral involves a square
+of waves. Retaining their two momenta as separate variables
+until after the multiplication gives a selection rule. It removes
+all the singular derivatives of the potential from the bulk
+logarithms, except for a single term involving $V''$.
+
+\begin{theorem}\label{allseries}
+In the sense of asymptotic expansions on $h=(K+1/2)^{-1}$,
+\begin{align}
+ \cX&\sim\frac8{3h^2}+\sum_{j\ge0}h^{2j}
+      \{a_{X,2j}\log(1/h)+c_{X,j}\},\\
+ \cL&\sim\frac8{3h^2}+\sum_{j\ge0}h^{2j}
+      \{a_{L,2j}\log(1/h)+c_{L,j}\}
+      +\sum_{\substack{k\ge1\\3\nmid k}} e_{L,k}h^{2k/3}.
+\end{align}
+The residue formula \eqref{eq:logrule} holds for every $j$.
+More precisely, set
+\begin{equation}\label{moments}
+ M_d(h)=\sum_{i\ge0} B_{2i}(1/2)
+       \binom{d+2i-1}{2i}h^{2i},\qquad d=2,4 ,
+\end{equation}
+where $B_n(x)$ denotes a Bernoulli polynomial. The entire
+\emph{bulk} logarithmic integrand in \eqref{eq:logrule} is
+\begin{equation}\label{hseries}
+ \sum_{j\ge0} h^{2j}H_{X,j}(r)
+ =\frac{M_2}{6}-\frac{r^2}{2h^2}(M_4-M_2^2).
+\end{equation}
+All operations on these series are formal. In particular
+there is no square of a logarithm at any finite order.
+\end{theorem}
+
+\begin{proof}
+The place where a logarithm could be counted twice is clear
+from \eqref{eq:annulus}. If the coefficient of the logarithm
+in separation had a simple pole in distance to a boundary, the
+second integration would produce a squared logarithm. We
+therefore compute the first coefficient before matching.
+
+\paragraph{Coefficients of a pair of direct waves.}
+Write $M_h$ for the linear functional on a smooth germ at $I=1$,
+\[
+ M_h F=\sum_{i\ge0}h^{2i}\frac{B_{2i}(1/2)}{(2i)!}
+                  (\partial_I^{2i}F)(1).
+\]
+Thus $M_h(1)=1$ and $M_h(I^{-d})=M_d$. By \eqref{eq:micro} and
+the heat construction of Section~\ref{sec:residues},
+the direct wave $\pi h B_{\rm dir}(r,hu)$ has the formal expansion
+\[
+ {\cal F}(u)=M_h\left[\sum_{m\ge0}h^{2m}
+ W_{2m}(\partial_\mu,u)\frac{\sin(P_Iu)}u\right],
+ \qquad W_0=1 .
+\]
+Here $\mu=-1/(2I^2)$, $P_I^2=2(\mu-V)$, and $\partial_\mu$
+is applied to the wave before $M_h$. For $m>0$ the monomials
+$b^l u^{2k}$ in $W_{2m}$ satisfy $l\ge1$, $l+k\ge m+1$.
+Indeed at order $m$ the heat recurrence has right hand side
+\[
+ \frac18(\partial_r-bV')^2 W_{2m-2}
+ -\sum_{a=1}^m\frac{u^{2a}V^{(2a)}}{2^{2a}(2a)!}W_{2m-2a}.
+\]
+Inverting $\partial_b+(u/b)\partial_u$ raises the $b$ degree
+by one. Accounting for $\partial_u^2/2$ on the right in
+descending $u$ degree raises the $b$ degree by one for every
+decrease of $k$ by one. This proves the assertions by induction.
+The same fixed-order testing with smooth energy cutoffs as for
+\eqref{eq:micro4} identifies the polynomials at every finite order.
+
+For a trigonometric Laurent polynomial at the final momentum
+$P=P_1$, use $[u^i]_0$ to select the coefficient in its
+nonoscillating part. The logarithmic integrand in \eqref{eq:exchange}
+is
+\[
+ 4r^2h^{-2}[u^0]_0({\cal F}'(u))^2
+       -\tfrac13 [u^{-2}]_0({\cal F}'(u))^2 .
+\]
+Primes here indicate $\partial_u$. The reflected terms give
+no such coefficient by Lemma~\ref{lem:annulus}.
+For two independent momenta $a,b$, put $c=2k-1$, $d=2l-1$.
+The part of
+$\partial_u(u^c\sin(au))\partial_u(u^d\sin(bu))$
+that becomes nonoscillating at equal momentum is
+\begin{equation}\label{pairs}
+ \tfrac12 u^{c+d-2}
+ \{(cd+ab u^2)\cos((a-b)u)+(cb-da)u\sin((a-b)u)\}.
+\end{equation}
+After any finite number of energy derivatives, the other
+frequency $a+b$ is still nonzero. The coefficients we need can
+therefore be read off by expanding just \eqref{pairs} at $u=0$
+\emph{before} taking the derivatives and setting $a=b=P$.
+Analytic dependence near $a=b=P>0$ justifies this exchange.
+The first entries are
+\[
+\begin{array}{c|cc}
+ (k,l)& [u^0]&[u^{-2}]\\\hline
+ (0,0)&-(a^2-b^2)^2/16 &(a^2+b^2)/4\\
+ (1,0)&(3a^2-b^2)/4&-1/2\\
+ (2,0)&-3/2&0\\
+ (1,1)&1/2&0 .
+\end{array}
+\]
+The omitted entries follow by symmetry or vanish for $k+l>2$.
+The ability to differentiate polynomials in \emph{squared}
+momenta is the reason this computation terminates.
+
+\paragraph{Cancellation of the nuclear pole.}
+In the first column the polynomial degree in the two energies
+together is at most $2-k-l$. In the second it is at most
+$1-k-l$. The degree bound on $W_{2m}$ eliminates all heat
+corrections except $W_2$ on exactly one leg in the first column.
+This term consumes the entire energy degree, so no derivative
+from $M_h$ acts on it. The terms $-b^2 V''/12$ and
+$-bu^2V''/24$ in $W_2$ give $V''/24$ and $-V''/16$
+respectively on each leg. The sum after multiplication by
+$4r^2$ is $-r^2V''/6$.
+
+For two free waves apply $M_h$ independently to each momentum,
+$a^2=-I_1^{-2}-2V$, $b^2=-I_2^{-2}-2V$. The first row then
+gives the full expression
+\[
+ -\frac{r^2}{2h^2}(M_4-M_2^2)
+       +\frac{M_2+2V}{6}-\frac{r^2 V''}{6}.
+\]
+Since $r^2 V''=2V$ for $V=-1/r$, we obtain \eqref{hseries}.
+For example $H_{X,2}=37r^2/48+7/288$. This expression still
+needs the two endpoint residues to give $a_{X,4}$.
+
+\paragraph{Matching through any prescribed order.}
+Fix a positive integer $m$. In Lemma~\ref{lem:layers} take the
+truncation degree to be $m$ at the nucleus and $3m$ at the
+turning point. The proof at the turning point used only
+finitely many polynomial bounds and applies verbatim with
+this change. At the nucleus Taylor expand the product of the
+two $U$'s through degree $m-1$ in $a=n^{-2}$. The integrated
+kernel error, including fixed spatial derivatives up to order
+two, is bounded by a polynomial in $1+R$ times
+$\sum_{n>K}n^{-3-2m}=O(h^{2m+2})$. Each retained sum
+$\sum_{n>K}n^{-3-2i}$ has a midpoint expansion with first power
+$h^{2+2i}$ and increments of two, by applying the rule to
+$x^{-3-2i}$ on $[1,\infty)$. The polynomial lower bound for
+the density used there suffices for every fixed power expansion
+of its $4/3$ power, by further decreasing $\delta$.
+
+Now keep $q_j=2b_*j$ in \eqref{eq:annularform}. Use $q_m$
+in place of $J_*$ for the truncation degree and for the
+Vandermonde argument. The annular expansion is available to
+every order and \eqref{hseries} gives
+$g_j(D)=O(D^{q_j+1})$ for every $j$. Thus resonant exponents
+$k=q_j$ give a simple logarithm only. The upper ends of
+primitives with $j>m$ cost $o(h^{2m})$. This proves
+\eqref{eq:logrule} to the prescribed order. Only the turning
+layer could still contribute powers $h^{2k/3}$ for $3\nmid k$.
+For the Fock square, \eqref{eq:degree} and the subsequent
+Parseval calculation give powers of the damping parameter
+congruent to $-k$ modulo three for every such $k$. No constant
+term is possible. The passage from damping to the cutoff
+finite part used only that $k-3j$ never vanishes, and still
+applies. This proves the asserted expansion.
+\end{proof}
+
+On reverting to $Z$, the variable $h$ is $\big(2/(3Z)\big)^{1/3}$
+times an analytic function of $Z^{-2/3}$ with value one at
+zero, by $Z=(2/3)h^{-3}(1-h^2/4)$. Thus among powers $Z^\alpha\log Z$ with
+$0<\alpha<1$ in the unscaled exchange difference, the only
+possibility is $\alpha=1/3$, and \eqref{eq:positive} shows
+that it occurs.

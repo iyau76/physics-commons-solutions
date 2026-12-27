@@ -1,0 +1,757 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\FP}{\operatorname{FP}}
+\title{Exchange oscillations in the Coulomb core of a large atom}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fill every negative level of the hydrogen Hamiltonian with two electrons.
+At distance $s$ from the nucleus the radial Dirac exchange density has a
+shell oscillation of the same order as its first smooth correction.
+We show that the exchange hole, assigned to its reference electron,
+has exactly the same oscillation. In units of $-\pi^{-2}$ the radial
+difference is $7/(24s)$ up to an absolutely integrable error at infinity.
+At the midpoint of an electron pair the cancellation is lost and even
+the smooth coefficient changes. The proof sums the shells before taking
+the large-distance limit. Two square-root singularities of a scalar
+integral then account for the direct and the returning waves.
+\end{abstract}
+
+\section{Where to place the exchange energy}
+
+Consider one spin copy $P=\Id_{(-\infty,0)}(-\Delta/2-1/|x|)$ on
+$L^2(\mathbb R^3)$, in atomic units. We count both spins in
+$n(x)=2P(x,x)$ and put $G(s)=\pi n(x)$ for $s=|x|$. This infinite system
+describes the inner shells on the length scale $1/Z$ in a large atom.
+We study the model itself. Transferring an asymptotic formula from
+the model to a screened atom requires estimates on the intervening scales.
+
+The hydrogenic density at large distance has a history of its own
+\cite{HL}. In the exchange problem the density determines only one of
+the terms to be subtracted. For the other we need the off-diagonal
+projector over a range of separations, including distances comparable
+with the radius of the observation point. A choice of position for
+each pair matters because pairs can cross a radial cutoff.
+
+We report positive exchange magnitudes multiplied by $\pi^2$, per unit
+radial length. The Dirac density in these units is
+\begin{equation}\label{eq:L}
+ L(s)=s^2(3\pi G(s))^{4/3}.
+\end{equation}
+For a location rule $R(x,y)$ define $X_R$ by testing against a compactly
+supported function $f$ of the assigned radius,
+\begin{equation}\label{eq:X}
+ \int_0^\infty f(s)X_R(s)\dd s
+ =\pi^2\iint f(R(x,y))\,\frac{|P(x,y)|^2}{|x-y|}\dd x\dd y.
+\end{equation}
+The spin multiplicity cancels the pair factor $1/2$.
+The conventional exchange hole uses $R=|x|$. To move the book-keeping
+point along the chord, write
+\[
+ R_\eta(x,y)=\left|\frac{1+\eta}2 x+\frac{1-\eta}2 y\right|,\qquad
+ -1\le\eta\le1.
+\]
+We also use the mean of the two radii, $R_{\rm av}=(|x|+|y|)/2$.
+We denote the resulting functions by $X_\eta$ and $X_{\rm av}$.
+
+\begin{theorem}\label{thm:hole}
+Set $t=\sqrt{8s}$ and define
+\[
+ J(\eta)=(1-\eta^2)\frac{\operatorname{arctanh}\eta}{\eta},
+ \qquad J(0)=1,\quad J(\pm1)=0 .
+\]
+For some $\delta>0$, as $s\to\infty$,
+\begin{align}
+ s(L(s)-4)&=-\frac1{12}-\frac32\sin(2t)+O(t^{-\delta}),\label{eq:lda}\\
+ s(X_{\rm av}(s)-L(s))&=\frac5{24}-\frac32\sin(2t)+O(t^{-\delta}),\label{eq:av}\\
+ s(X_\eta(s)-L(s))&=\frac38-\frac{\eta^2}{12}
+             -\frac32 J(\eta)\sin(2t)+O(t^{-\delta}).\label{eq:chord}
+\end{align}
+The last estimate is uniform in $\eta$. In particular,
+\begin{equation}\label{eq:point}
+ X_1(s)-L(s)=\frac7{24s}+O(s^{-1-\delta/2}).
+\end{equation}
+\end{theorem}
+
+For example, for $f$ supported away from zero and infinity,
+\[
+ \int f(\epsilon^2s)(X_1(s)-L(s))\dd s
+ =\frac7{24}\int f(r)\frac{\dd r}{r}
+   +O_f(\epsilon^\delta).
+\]
+This is the Coulomb coefficient on a fixed annulus for the Hamiltonian
+$-\epsilon^2\Delta/2-1/r$ after taking out its overall energy factor
+$\epsilon^{-2}$. The assignment in \eqref{eq:X} must be the same in
+the annulus calculation and in comparisons with other spatial regions.
+An extra boundary term would be needed to switch conventions there.
+
+\section{Summing the infinite projector}
+
+A useful simplification comes from the addition formula for the
+Coulomb eigenspace projector \cite[eqs.~(7)--(8)]{DLY}. With
+\[
+ u_j(x)=2xj^{-5/2}e^{-x/j}L_{j-1}^{1}(2x/j),\qquad j=1,2,\ldots,
+\]
+the normalized reduced radial $s$-orbitals, form the one-dimensional
+kernel
+\begin{equation}\label{eq:BT}
+ B_\lambda(s)=\sum_{j=1}^\infty u_j(s(1+a))u_j(s(1-a)),
+ \qquad T_\lambda(s)=\partial_\lambda B_\lambda(s),\qquad \lambda=a^2.
+\end{equation}
+Here $s=R_{\rm av}$ and $2sa=|x-y|$. The addition formula gives
+\begin{equation}\label{eq:PT}
+ P(x,y)=-\frac{T_\lambda(s)}{4\pi s^2},\qquad
+ G(s)=-\frac{T_0(s)}{2s^2}.
+\end{equation}
+Indeed the shell projector acts on the corresponding product by
+$-(2\pi v)^{-1}\partial_v$ with $v=2sa$ and $s$ held fixed.
+All derivatives on compact sets are legitimate. The Laguerre series
+bounds $j^{3/2}u_j$ uniformly on each complex disk, and the products
+are even in $a$.
+
+To see how this kernel enters the exchange integral, define
+$h=(|x|-|y|)/v$ and let $\langle\cdot\rangle$ be the uniform average
+over $-1\le h\le1$. The ratio $V=R_\eta/R_{\rm av}$ satisfies
+\begin{equation}\label{eq:v}
+ V^2=1+2\eta ah+a^2h^2-(1-\eta^2)a^2.
+\end{equation}
+For $R_{\rm av}$ put $V=1$. The angular volume element is
+$8\pi^2|x||y|v\dd |x|\dd|y|\dd v$. At fixed $v$, changing the two
+radii to $(R_{\rm av},h)$ has Jacobian $v$. Thus
+\begin{equation}\label{eq:XX}
+ X_R(s)=4\pi^2\int_0^1 a\dd a\,
+ \left\langle (1-a^2h^2)\frac{|T_\lambda(s/V)|^2}{V}\right\rangle .
+\end{equation}
+The zero set of $V$ has measure zero. Our bounds below apply all the
+way to $V\downarrow0$.
+
+\subsection{An integral with two moving endpoints}
+
+In a single shell both the polynomial degree and the spatial scale
+depend on $j$. A Laplace transform in the radius removes the second
+dependence. This allows us to carry out the shell sum exactly before
+estimating any oscillatory terms.
+
+Use $b=\sqrt{1-\lambda}$, and for $y\ge0$ put
+\begin{align}
+ A(y)&=4\sqrt y\coth\sqrt y,\quad D(y)=4\sqrt y/\sinh\sqrt y,
+ \qquad c(y)=D(y)^2/16,\nonumber\\
+ U_\pm(y)&=A(y)\pm bD(y),\qquad u_\pm=4(1\pm b).\label{eq:U}
+\end{align}
+The removable values are understood. Both functions $U_\pm$ are
+increasing, since $A\pm D$ reduce to $4\sqrt y$ times
+$\coth(\sqrt y/2)$ and $\tanh(\sqrt y/2)$ respectively. In particular
+$u_\pm=U_\pm(0)$.
+
+\begin{lemma}\label{lem:W}
+For $0<b\le1$,
+\begin{align}
+ T_\lambda(s)&=\sqrt{s}\int_0^\infty W_\lambda(u)
+               \frac{J_3(2\sqrt{su})}{u^{3/2}}\dd u,\label{eq:TW}\\
+ W_\lambda(u)&=-\frac8\pi\int_{U_-(y)<u<U_+(y)}
+ \frac{c(y)\dd y}{\sqrt{(U_+(y)-u)(u-U_-(y))}}.\label{eq:W}
+\end{align}
+Equivalently the integral of $W_\lambda$ against a test function $g$
+is $-8/\pi$ times
+$\int_0^\infty c(y)\int_0^\pi g(A(y)+bD(y)\cos\theta)\dd\theta\dd y$.
+This last formula also applies at $b=0$.
+\end{lemma}
+
+\begin{proof}
+Apply the Laplace transform to $sB_\lambda(s)$ and make the change
+$s=jq$ in the $j$th integral. The product of Laguerre polynomials has
+arguments $2q(1\pm a)$ and weight $e^{-pjq}/j$. The Hille--Hardy
+identity \cite[18.18.27]{DLMF} with $z=e^{-pq}$, followed by
+$\tau=pq/2$, gives, for $p>0$,
+\begin{equation}\label{eq:HH}
+ \int_0^\infty sB_\lambda(s)e^{-ps}\dd s
+ =\frac{8b}{p^3}\int_0^\infty
+ \frac{\tau^2}{\sinh\tau}e^{-4\tau\coth\tau/p}
+ I_1\left(\frac{4\tau b}{p\sinh\tau}\right)\dd\tau .
+\end{equation}
+On the diagonal the positive sum is integrable by the right hand side.
+Cauchy--Schwarz with the two dilated diagonal integrals justifies the
+general interchange for $a<1$.
+
+Use $I_1(z)=z\pi^{-1}\int_0^\pi e^{z\cos\theta}\sin^2\theta\dd\theta$.
+The variables $y=\tau^2$ and $u=A(y)-bD(y)\cos\theta$ turn
+\eqref{eq:HH} into
+\[
+ p^{-4}\int_0^\infty e^{-u/p} F_\lambda(u)\dd u,\quad
+ F_\lambda(u)=\frac1\pi\int_0^\infty
+ \big[(U_+(y)-u)(u-U_-(y))\big]_+^{1/2}\dd y.
+\]
+The Laplace transform of $s^{3/2}J_3(2\sqrt{su})/u^{3/2}$ is
+$p^{-4}e^{-u/p}$ by the Bessel series for each fixed $u$.
+For the subsequent interchange of the two integrals it suffices to
+use $|J_3(z)|\le C z^3$ on $z\ge0$. The weight $F_\lambda$
+decays exponentially at infinity, since the interval in $u$ has width
+$2bD(y)$ at $u\sim4\sqrt y$. Uniqueness therefore gives the first
+formula of the lemma for $B_\lambda$ with $F_\lambda$ in place of $W_\lambda$.
+Differentiating the positive square root produces \eqref{eq:W}.
+One can first integrate this derivative in $\lambda$ on a compact interval.
+For fixed $y$ the square root is an absolutely continuous function of
+$\lambda$, and the $u$-integral of the absolute derivative is $8c(y)$.
+The angular formula then gives continuity up to both endpoints and
+justifies the derivative in \eqref{eq:TW}.
+\end{proof}
+
+\section{Resolving the two waves}
+
+The lower endpoint in \eqref{eq:W} approaches zero when $x$ and $y$
+come together. An ordinary large-argument expansion of $J_3$ there
+would lose the entire local term. At the other extreme $b\downarrow0$
+the two endpoints collide with one another away from zero. We handle
+the first event with an exact Bessel integral and the second by keeping
+the angle in Lemma~\ref{lem:W}.
+
+Write
+\[
+ r_\pm=\sqrt{2(1\pm b)},\quad r=r_-,\qquad
+ d_\pm=U_\pm'(0)=2-r_\pm^2/3,\qquad
+ C_\pm=\frac{\sqrt2}{\pi\sqrt b\,d_\pm}.
+\]
+Thus $u_\pm=2r_\pm^2$ and $r_+^2=4-r^2$. Below,
+$H(q)=\sin(q)/q-\cos q$ with $H(0)=0$.
+
+\begin{lemma}\label{lem:T}
+Uniformly for $b\ge1/2$ and $s\ge1$, there is an expansion
+\begin{equation}\label{eq:direct}
+ T_\lambda(s)=
+ -\frac{C_-}{\sqrt s\,r^2}
+  \left[H(tr)+6c_1(\lambda)\frac r t\sin(tr)\right]
+ +\frac{C_+}{\sqrt s\,r_+^2}\sin(t r_+)+O(s^{-1}),
+\end{equation}
+where $c_1$ is smooth in this range, $c_1(0)=-1/144$, and the first
+quotient has its continuous value at $r=0$. For $0\le b\le1/2$,
+\begin{equation}\label{eq:smallb}
+ |T_\lambda(s)|\le C s^{-1/4}(1+\sqrt s\, b)^{-1/2}.
+\end{equation}
+For $s^{-1/2}\le b\le1/2$, the two terms of \eqref{eq:direct} with
+$c_1$ set to zero give $T_\lambda(s)$ up to
+$O(s^{-1}b^{-3/2}+s^{-3/4})$.
+\end{lemma}
+
+\begin{proof}
+\emph{Separated endpoints.}
+For $b\ge1/2$ the two endpoint values are separated by at least four.
+The singular parts of $W_\lambda$ arise at the lower limit $y=0$.
+Set $v=u-u_-$. Near $u_-$ the whole function is
+\begin{equation}\label{eq:lower}
+ -\frac{16}{\pi\sqrt{8b}\,d_-}\,
+ v_+^{1/2}\big(1+c_1(\lambda)v+v^2 e_-(v,\lambda)\big).
+\end{equation}
+Near $u_+$, up to a smooth function, it is
+\begin{equation}\label{eq:upper}
+ \frac{16}{\pi\sqrt{8b}\,d_+}
+ (u_+-u)_+^{1/2}\big(1+(u_+-u)e_+(u,\lambda)\big).
+\end{equation}
+The errors $e_\pm$ are smooth with all fixed derivatives bounded.
+For \eqref{eq:lower}, change variables from $y$ to $U_-(y)-u_-$
+and rescale the resulting interval to $[0,1]$. For \eqref{eq:upper},
+extend the smooth integrand in the variable $U_+(y)$ slightly past
+$y=0$. When $u<u_+$ the portion from $u$ to $u_+$ is missing,
+which reverses the sign. Away from $y=0$ the inverse of
+$A(y)+bD(y)\cos\theta$ is regular. Its derivatives grow at most
+polynomially at infinity and the weight $c(y)$ supplies exponential
+decay in $u$. These observations justify uniform smooth cutoffs in
+both expansions.
+
+The next lower coefficient will survive the radial integration.
+For $\lambda=0$ the radicand is
+\[
+ 8u-u^2-(16-8u/3)y+O(uy^2),\qquad c(y)=1-y/3+O(y^2).
+\]
+Using the linear part to set the integration scale, the three first-order
+relative corrections are $-u/16$ from the numerator of the turning
+value, $u/6$ from the slope and $-u/9$ from the mean of $-y/3$.
+Indeed the mean of $y$ to first order under the inverse square-root
+weight is $(2/3)(u/2)$. Changing to the true zero of the radicand
+and factoring out its linear vanishing only alters the relative
+remainder by $O(u^2)$. Thus $c_1(0)=-1/144$.
+
+To integrate \eqref{eq:lower}, use, for $D_0\ge0$,
+\begin{multline}\label{eq:Sonine}
+ \int_{D_0}^\infty (u-D_0)^{\mu-1}u^{-3/2}
+                      J_3(2\sqrt{su})\dd u\\
+ =\Gamma(\mu)s^{-\mu/2}D_0^{(\mu-3)/2}
+                   J_{3-\mu}(2\sqrt{sD_0}).
+\end{multline}
+We use $\mu=3/2,5/2$ and the continuous value at zero. For
+$\mu=5/2$ the left side denotes the smooth-cutoff continuation
+below. The ordinary improper integral at infinity would diverge.
+For $0<\Re\mu<7/4$ this is an absolutely convergent integral.
+Multiply both sides by $s^{3/2}$ and take their Laplace transforms.
+Both give $\Gamma(\mu)p^{\mu-4}e^{-D_0/p}$.
+For larger $\Re\mu$ take a smooth dyadic partition at infinity.
+On a dyadic interval of size $D$ well above $1+D_0$ with $sD\ge1$,
+the Bessel expansion and integration by parts give a bound
+$C_N s^{-1/4}D^{\Re\mu-7/4}(sD)^{-N/2}$.
+This gives analytic continuation in $\Re\mu>0$, locally uniformly
+in $s>0$ and bounded $D_0$. It also shows that replacing a smooth
+cutoff equal to one near $D_0$ by this full integral costs $O_N(s^{-N})$
+for every $N$. The Bessel orders $3/2$ and $1/2$ in \eqref{eq:Sonine}
+give $H$ and $\sin$ respectively. Their relative multiplier is
+$\tfrac32\sqrt{u_-/s}=6r/t$.
+
+For clarity, the omitted lower term in \eqref{eq:TW} is uniformly
+$O(s^{-3/2})$. On $v\asymp D$ put $U=u_-+D$. If $sU\ge1$, the
+bound on this part is
+\[
+ C_N s^{1/4} D^{7/2} U^{-7/4}
+ (1+\sqrt s D/\sqrt U)^{-N}.
+\]
+Here the Bessel amplitudes are symbols and differentiation of the
+rescaled amplitude costs a bounded factor. For $D\ge u_-$ one sums
+about $D=1/s$, and for $D\le u_-$ about $D=\sqrt{u_-/s}$, with
+the same bound. Where $sU<1$, $J_3(z)=O(z^3)$ gives the claim.
+
+At the upper end replace $u^{-3/2}$ by $u^{3/2}/u_+^3$ in the leading
+singularity. The error has an extra factor $u_+-u$ and gives
+$O(s^{-1})$ by the same dyadic estimate with exponent $5/2$ in
+place of $7/2$ on $D$, now with $U\asymp1$.
+The remaining integral follows by the Bessel series,
+\[
+ \int_0^{u_+}(u_+-u)^{1/2}u^{3/2} J_3(2\sqrt{su})\dd u
+ =\Gamma(3/2)s^{-3/4} u_+^{9/4}J_{9/2}(2\sqrt{su_+}).
+\]
+Extending the cutoff to zero adds a smooth compactly supported
+multiple of $u^{3/2}J_3$. Its integral decays faster than any power
+by repeated use of
+$\partial_u(u^{(\nu+1)/2}J_{\nu+1}(2\sqrt{su}))
+=\sqrt s\,u^{\nu/2}J_\nu(2\sqrt{su})$.
+The leading phase of $J_{9/2}$ gives the sine in \eqref{eq:direct}.
+
+\emph{Coalescing endpoints.}
+For $b\le1/2$, retain $U=A(y)+bD(y)\cos\theta$ in Lemma~\ref{lem:W}.
+It is bounded away from zero. Use
+$\partial_U(U^{-1}J_2(2\sqrt{sU}))=-\sqrt s\,U^{-3/2}J_3(2\sqrt{sU})$
+to integrate in $y$ first. A further integration with $J_1$ bounds
+the remaining term by $O(s^{-3/4})$, because inverse slopes cost
+only polynomial growth against $c$. Hence
+\[
+ T_\lambda(s)=-\frac8\pi\int_0^\pi
+ \frac{J_2(2\sqrt{s U(0,\theta)})}
+ {U(0,\theta)\partial_y U(0,\theta)}\dd\theta+O(s^{-3/4}).
+\]
+In the phase, $(\sqrt{1+b\cos\theta}-1)/b$ has uniform nondegenerate
+stationary points at the two endpoints and none inside. This proves
+\eqref{eq:smallb}. For $\sqrt{s}\, b\ge1$ use one term of stationary
+phase at each end. At the minimum the shift $+\pi/4$ changes the
+Bessel phase $-\tfrac54\pi$ to $-\pi$, and at the maximum the shift
+$-\pi/4$ gives $-3\pi/2$. The absolute phase curvatures are
+$4b\sqrt{s/u_\pm}$. Including the common negative sign gives
+$C_-\cos(tr)/(\sqrt s\,r^2)$ and
+$C_+\sin(t r_+)/(\sqrt s\,r_+^2)$, with error
+$O(s^{-1/4}(\sqrt s\,b)^{-3/2}+s^{-3/4})$.
+Replacing $\cos(tr)$ by $-H(tr)$ is within this error.
+\end{proof}
+
+At $r=0$, \eqref{eq:PT} and $H(q)=q^2/3+O(q^4)$ now give the density
+directly,
+\begin{equation}\label{eq:G}
+ G(s)=\frac{2\sqrt2}{3\pi}s^{-3/2}
+ \left[1-\frac{1+18\sin(2t)}{64s}+O(s^{-3/2})\right].
+\end{equation}
+Raising this to the Dirac power gives \eqref{eq:lda}.
+
+
+\section{The exchange integral}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hole}]
+We calculate $sX_R(s)$ in \eqref{eq:XX}, so the relevant field is
+$\sqrt{s/V}\,T_\lambda(s/V)$. We can use \eqref{eq:direct} throughout,
+keeping the $c_1$ term only with a smooth cutoff near $r=0$.
+Here and below discarding a term costs $O(t^{-\delta})$ for some
+positive $\delta$, except when a different error is displayed.
+To check this replacement, notice that $V\le2$, with $V$ bounded
+away from zero near $r=0$. In the separated region the leading field
+is bounded by $C(1+\min(t^2,r^{-2}))$, so an $O(t^{-1})$ field error
+costs $O(t^{-1}\log(2t))$ in the square integral. In the coalescing
+region both fields are bounded by $Cb^{-1/2}$. With $a\dd a=-b\dd b$,
+the interval $0<b<s^{-1/4}$ therefore costs $O(s^{-1/4})$.
+On the rest the error is bounded after integration by
+\[
+ C\int_{s^{-1/4}}^{1/2}
+ b^{1/2}(s^{-1/2}b^{-3/2}+s^{-1/4})\dd b=O(s^{-1/4}).
+\]
+These bounds supply an integrable majorant for continuity in $s>0$.
+For completeness, as $s\downarrow0$ we have $sX_\eta=O(s)$.
+Only $b\le1/2$ needs attention, since $V$ is bounded away from
+zero otherwise. There $V^2=(ah+\eta)^2+b^2(1-\eta^2)$. In the
+strip $|ah+\eta|\le s$ the squared field is $O(1/b)$ by
+\eqref{eq:smallb} and boundedness for $s/V<1$. The strip has width
+$O(s)$. Outside it the small-argument bound on $J_3$ gives squared
+field $O((s/|ah+\eta|)^5)$, with $h$-integral $O(s)$.
+
+\subsection*{The two squares}
+
+Use $r$ successively for $r_-$ and $r_+$. The variables obey
+\[
+ a^2=r^2-r^4/4,\qquad a|\dd a|=rb|\dd r|,
+ \qquad d(r)=2-r^2/3.
+\]
+Thus the two leading squares combine into the integral from $0$ to $2$
+of
+\begin{equation}\label{eq:square}
+ \left\langle \frac{8(1-a^2 h^2)}{r^3d(r)^2}
+  \begin{cases}
+  H(tr/\sqrt V)^2,&0<r<\sqrt2,\\
+  \sin^2(tr/\sqrt V),&\sqrt2<r<2
+  \end{cases}\right\rangle\dd r .
+\end{equation}
+First take $V=1$. The averaged weight is exactly
+\begin{equation}\label{eq:weight}
+ \frac{2}{r^3}+\frac{r}{9(1-r^2/6)^2}.
+\end{equation}
+In particular there is no $1/r$ term. Extending $2H(tr)^2/r^3$ to
+infinity gives $4s$, since
+$\int_0^\infty H(q)^2\dd q/q^3=1/4$. This identity follows by
+differentiating $j_0^2+j_1^2$ with $j_0(q)=\sinc q=\sin(q)/q$ and
+$j_1=-j_0'=H/q$. Its derivative is $-4j_1^2/q$.
+In what remains the squared waves can be averaged to $1/2$. Indeed
+$H(q)^2=\cos^2 q+O(1/q)$ for $q\ge1$ and the remaining weight is
+$O(r)$ at zero. One integration by parts handles the cosine with
+twice the frequency elsewhere, including the tail. The finite term is
+\begin{equation}\label{eq:finite}
+ -\int_2^\infty\frac{\dd r}{r^3}
+       +\int_0^2\frac{r\dd r}{18(1-r^2/6)^2}
+ =-\frac18+\frac13=\frac5{24}.
+\end{equation}
+
+Now allow $V$ from \eqref{eq:v}. On any closed subinterval away from
+$r=0$ one can again average. To include $r=2$ and later the mixed
+term, we record a uniform angle estimate. For any smooth amplitude
+with bounded value and first derivative in $h$, the integral in $h$
+with phase $t\psi V^{-1/2}$ is
+\begin{equation}\label{eq:ang}
+ O\big((1+t|\psi|a^2)^{-1/2}\big).
+\end{equation}
+In fact $\partial_h V^{-1/2}=-a^2(h+\eta/a)V^{-5/2}/2$.
+Omit an interval of length $O((t|\psi|a^2)^{-1/2})$ about the
+critical point if this quantity is small. Outside it the derivative
+test applies on a bounded number of monotonicity intervals, by the
+quadratic formula for $V^2$. The inverse phase derivative vanishes
+at a zero of $V$ away from the omitted interval. This also justifies
+the estimate by a limit when an assigned radius can vanish.
+With $\psi=2r$ its bound is integrable at $r=2$.
+
+The origin needs more care because of the first term in
+\eqref{eq:weight}. Insert a smooth cutoff $\chi$ equal to one at small
+$r$ and supported so close to zero that $z=r/\sqrt V$ is increasing
+for each $h$. Change variables to $z$ only in this part of
+\eqref{eq:square}. The averaged transformed weight minus the original
+averaged weight in variable $z$ extends smoothly to zero. Indeed the
+unaveraged weight is $2/r^3+2(1/3-h^2)/r+O(r)$. The differential
+$2\dd r/r^3=-\dd(r^{-2})$ acquires no residue, and its new
+$z^{-2}$ coefficient is odd in $h$. Thus the difference also averages
+against $H(tz)^2$ to half its integral, with error $O(t^{-1}\log(2t))$.
+
+That integral can be found just by changing the lower limit.
+Write $r_\epsilon$ for the inverse image of $z=\epsilon$.
+Since $a=r+O(r^3)$,
+\[
+ V=1+\eta h r-\tfrac12(1-\eta^2)(1-h^2)r^2+O(r^3).
+\]
+Solving $r_\epsilon=\epsilon\sqrt{V(r_\epsilon)}$ gives
+\[
+ r_\epsilon^{-2}=\epsilon^{-2}-\eta h\epsilon^{-1}
+  +\tfrac12\big[\eta^2 h^2+(1-\eta^2)(1-h^2)\big]+O(\epsilon).
+\]
+The extra contribution to the two squares is
+\begin{align}
+ \frac12\lim_{\epsilon\downarrow0}
+ \left\langle r_\epsilon^{-2}-\epsilon^{-2}\right\rangle
+ &=\frac12\left\langle
+ \frac{\eta^2 h^2}{2}+\frac{(1-\eta^2)(1-h^2)}2\right\rangle
+ =\frac16-\frac{\eta^2}{12}.\label{eq:shift}
+\end{align}
+The $1/r$ term contributes a vanishing $\log(r_\epsilon/\epsilon)$
+on this short interval. This change in the smooth part is present
+even when the upper wave is considered far from its turning point.
+
+\subsection*{The correction to the direct wave}
+
+The interference of $6c_1 r\sin(tr/\sqrt V)/(t/\sqrt V)$ with $H$
+contributes in the limit
+\[
+ 24c_1(0)\int_0^\infty H(q)\sin q\,\frac{\dd q}{q^2}
+ =-\frac1{12}.
+\]
+The integral is $1/2$ by $j_0'=-H/q$. To justify the limit set $q=tr$.
+On $q\le t^{1/3}$ the phase changes by $O(q^2/t)$ and the smooth
+amplitudes change by $O(q/t)$. Above $t^{1/3}$ the integrable
+$q^{-2}$ bound suffices. The square of the correction is
+$O(t^{-2}\log(2t))$, and its product with the upper wave is $O(t^{-1})$.
+
+\subsection*{Interference of outgoing and returning waves}
+
+Use $r=r_-$ again, and put $r_+=\sqrt{4-r^2}$. The mixed term is
+\begin{equation}\label{eq:mix}
+ -\int_0^{\sqrt2}\!
+ \left\langle
+ \frac{16(1-a^2h^2)}{r\,r_+^2d_-d_+}
+ H(tr/\sqrt V)\sin(t r_+/\sqrt V)\right\rangle\dd r .
+\end{equation}
+For $r$ bounded away from zero, the phases are
+$t(r_+\pm r)/\sqrt V$. For $R_\eta$ use \eqref{eq:ang} and the simple
+zero of $r_+-r$ at $\sqrt2$. For $V=1$ the minus phase has nonzero
+derivative and the plus phase has nonzero second derivative.
+
+On $t^{-2/3}\le r\le r_0$ with $r_0$ small, split $H$ into its two
+trigonometric terms. For $|\eta|\ge1/2$ the derivative in $h$ of
+each combined phase has magnitude at least $ctr$. Integration in
+$h$ gains $1/(tr)$. In the remaining cases, including $V=1$, the
+derivative in $r$ is bounded below in magnitude by $ct$, since its
+value at zero divided by $t$ is $\pm1-\eta h$ for the chord.
+Integration by parts in $r$ costs at most $C t^{-1}t^{2/3}$ including
+the weight. Hence the intermediate region vanishes with a power.
+
+Finally on $r\le t^{-2/3}$ put $q=tr$. The weight in \eqref{eq:mix}
+is $3/r+O(r)$, while
+\[
+ tr/\sqrt V=q+O(q^2/t),\qquad
+ t r_+/\sqrt V=2t-\eta h q+O(q^2/t).
+\]
+In the case $V=1$ put $\eta=0$ just in these phase formulas. The
+error from both replacements is $O(t^{-1/3})$ after integration.
+Averaging in $h$ now gives
+\begin{equation}\label{eq:cross}
+ -3\sin(2t)\int_0^\infty H(q)\sinc(\eta q)\,\frac{\dd q}{q}
+ =-\frac32(1+J(\eta))\sin(2t).
+\end{equation}
+For the extension to infinity, the oscillatory tail is uniformly
+$O(1/Q)$ beyond $Q$. This follows by absolute integration for
+$|\eta|\ge1/2$ and by using $\sinc(\eta q)=\int_0^1\cos(\eta xq)\dd x$
+otherwise. For the value, insert an exponential damping factor and
+integrate $-j_0'$ by parts. On $0\le y<1$ the resulting cosine transform
+is $1-y\operatorname{arctanh}y$, using the difference of cosines
+integral for $\sin q\sin(yq)/q$. The damped expression is dominated
+by $C(1+|\log(1-y)|)$ up to $y=1$.
+Averaging $y=|\eta|x$ gives \eqref{eq:cross}, since
+$\int_0^a y\operatorname{arctanh}y\dd y
+=(a+(a^2-1)\operatorname{arctanh}a)/2$.
+
+Summing \eqref{eq:finite}, the direct correction and \eqref{eq:cross}
+gives $s(X_{\rm av}-4)=1/8-3\sin(2t)+O(t^{-\delta})$.
+For a point on the chord we must include \eqref{eq:shift} and keep
+$\eta$ in \eqref{eq:cross}. Subtraction of \eqref{eq:lda} proves the
+remaining assertions. For example one may take $\delta=1/4$.
+\end{proof}
+
+\section{A finite part and its scope}
+
+In the mean-radius convention the two oscillations differ. Their
+integrals still converge after removal of the smooth logarithm, since
+$\dd s/s=2\dd t/t$. At the reference electron the same conclusion
+holds with absolute convergence. In particular the limit
+\begin{equation}\label{eq:fp}
+ \lim_{S\to\infty}\left\{\int_0^S (X_1-L)\dd s-\frac7{24}\log S\right\}
+\end{equation}
+exists, with a tail of order $S^{-\delta/2}$. Local integrability at
+zero follows from bounded density on compact sets and
+$\int |P(x,y)|^2\dd y=P(x,x)$. Use the diagonal bound on the kernel
+for $|x-y|\le1$ and the projection identity outside.
+
+There are two physically distinct effects in \eqref{eq:chord}.
+Moving the reference point changes the number of close pairs cut
+by the boundary, giving \eqref{eq:shift}. It also changes the phase
+of the returning wave over the width of the exchange hole.
+At the electron the angular average reduces its interference by
+precisely a factor of two. This explains why one can miss the
+cancellation by working with the mean radius, even when that choice
+makes the exact Coulomb kernel particularly simple.
+For a whole atom, a logarithmic coefficient also depends on how far
+the core profile extends and on exchange in the rest of the cloud.
+
+\section{Exact conversion of the two core constants}\label{sec:shift}
+
+Changing the position also changes the constant that accompanies
+the logarithm. This is needed when an integral over the inner shells
+is matched to a calculation in the outer atom. Let $C_{\rm av}$ be
+\eqref{eq:fp} with $X_1$ replaced by $X_{\rm av}$ and $7/24$ by
+$5/24$. Write $C_1$ for \eqref{eq:fp} itself. We use the Clausen
+function $\Cl_2(\theta)=\sum_{j\ge1}\sin(j\theta)/j^2$.
+
+\begin{theorem}\label{thm:convert}
+The difference of the two finite parts is
+\begin{equation}\label{eq:convert}
+ C_1-C_{\rm av}=
+ \frac{\log(8\sqrt2)+\gamma}{6}
+ -\frac{2}{27}+\frac{\log3}{3}
+ -\frac{4}{9\sqrt3}\left(\Cl_2(\pi/3)+\Cl_2(2\pi/3)\right),
+\end{equation}
+where $\gamma$ is Euler's constant. Its value is about $0.35861159224$.
+\end{theorem}
+
+\begin{proof}
+We evaluate the same exchange integral with two smooth weights.
+Choose a nonincreasing smooth $f$ equal to one near zero and zero for
+large argument. Put $j_f=-\int_0^\infty f'(u)\log u\dd u$.
+By integrating the sharp limits against $-f'$,
+\begin{equation}\label{eq:compare}
+ \int (X_1-X_{\rm av})(s)f(s/S)\dd s
+ =(\log S+j_f)/12+C_1-C_{\rm av}+o(1).
+\end{equation}
+In \eqref{eq:XX} revert to the common mean radius $s=Su$ before the
+angle integral. The resulting weight multiplying the squared field
+$\sqrt s\,T_\lambda(s)$ under $4\pi^2 a\dd a\dd u/u$ is
+\[
+ E(u,a)=\left\langle(1-a^2 h^2)
+             [f(u(1+ah))-f(u)]\right\rangle.
+\]
+It vanishes for small $u$ and is $O(u^{-1})$ for large $u$ since
+$1+ah$ must then be small. At $a\downarrow0$ it is supported on a
+fixed compact subinterval of $(0,\infty)$ and equals
+$a^2 u^2 f''(u)/6+O(a^4)$.
+
+We can now square the two main waves in Lemma~\ref{lem:T}.
+The integrated errors from that lemma remain $o(1)$ by the same
+bounds as for \eqref{eq:XX}, using the decay of the weight in $u$.
+The direct correction vanishes because of the extra $a^2$.
+The mixed term has integrable weight even at $a=0$, so its two
+phases average to zero. In \eqref{eq:square} replace the angular
+weight $1-a^2h^2$ by $E(u,a)$ and use $V=1$. The integrand before
+multiplication by the square at $r=0$ is
+$2B(u)/r+O(r)$, where $B(u)=u^2 f''(u)/6$.
+Subtract $2B(u)\Id_{r<1}/r$ there. The remaining integrable
+weight averages to half its integral. Since
+$\int E(u,a)\dd u/u=\langle-(1-a^2h^2)\log(1+ah)\rangle=:g(a)$
+and $\int B(u)\dd u/u=1/6$, the result is
+\begin{equation}\label{eq:F}
+ F=\lim_{\rho\downarrow0}\left[
+ \int_\rho^2\frac{g(a(r))}{r^3(1-r^2/6)^2}\dd r
+                   +\frac{\log\rho}{6}\right].
+\end{equation}
+Here $a(r)=r\sqrt{1-r^2/4}$. For each fixed $u$ the oscillatory terms tend to zero
+by integration in $r$ on compact intervals of the two branches,
+where the phases are $\sqrt{8Su}\,r$. The subtracted weight is
+$O(r)$ at zero uniformly on the compact support of $B$ and is
+$O(u^{-1})$ for large $u$, then supported away from $r=0$.
+This gives dominated convergence with measure $\dd u/u$.
+
+For the removed term we need
+\[
+ 2\int_0^Q H(q)^2\frac{\dd q}{q}=\log(2Q)+\gamma-1+o(1).
+\]
+Indeed $H(q)^2/q$ is $\sin^2(q)/q$ plus the derivative of
+$\sin q\cos q/q-\sin^2q/(2q^2)$. With $Q=\sqrt{8Su}$,
+$\int B(u)\log u\dd u/u=(1+j_f)/6$ gives
+\begin{equation}\label{eq:C1}
+ C_1-C_{\rm av}=F+\frac{\log(4\sqrt2)+\gamma-1/2}{6}.
+\end{equation}
+
+\emph{Evaluation of the convergent subtraction.}
+Set $b=|1-r^2/2|$ on the two branches. Up to an $o(1)$ endpoint
+piece at $r=2$, \eqref{eq:F} uses the integral up to
+$B_0=1-\rho^2/2$ of $W(b)g(\sqrt{1-b^2})$, where
+\begin{align*}
+ W(b)&=\frac94\left(\frac{1}{(1-b)^2(2+b)^2}
+              +\frac{1}{(1+b)^2(2-b)^2}\right)\\
+ &=\sum_{c=1,2}\left(\frac{c}{3(c^2-b^2)}
+                +\frac{c^2+b^2}{2(c^2-b^2)^2}\right),\\
+ g(a)&=-\frac{2+b^2}3\log b+\frac{5+b^2}9
+           -\frac{2}{3a}\operatorname{arctanh}a .
+\end{align*}
+The expression for $g$ follows by integrating in $h$.
+For transparency write $L_\rho=\log(2/\rho)$. The first two terms
+of $g$ give, in order,
+\begin{align*}
+ &\frac{1+2L_\rho}{4}+\frac{\log3}{4}+o(1),\\
+ &\frac{1}{3\rho^2}+\frac{2L_\rho+\log3}{18}
+                  -\frac1{12}+\frac16+o(1).
+\end{align*}
+For example $W(2+b^2)/3$ is the sum of
+$(c\pm b)^{-2}$ with coefficients $1/4$ at $c=1$ and $1/2$ at
+$c=2$. The primitive for each pair against $-\log b$ starting at
+zero is $-2b\log b/(c^2-b^2)+c^{-1}\log((c+b)/(c-b))$.
+
+For the third term put $b=\operatorname{sech}w$,
+$w_0=\operatorname{arcosh}(1/B_0)$. Before the multiplier $-2/3$
+the integral is $\int_{w_0}^\infty w b W(b)\dd w$.
+The part $c=1$ is the integral of
+$w\cosh w(5/(6\sinh^2 w)+1/\sinh^4 w)$, hence
+\[
+ \frac{1}{2w_0^2}+\frac{25}{36}+\frac23\log(2/w_0)+o(1)
+ =\frac1{2\rho^2}+\frac{35}{72}+\frac23 L_\rho+o(1).
+\]
+For $c>1$ define $I_c=\int_0^\infty wb/(c^2-b^2)\dd w$.
+With $\theta=\arccos(1/c)$, partial fractions in $e^{-w}$ give
+\[
+ cI_c=\frac{\Cl_2(\theta)+\Cl_2(\pi-\theta)}
+               {\sqrt{c^2-1}} .
+\]
+Indeed $\int_0^1(-\log x)/(1-2x\cos\theta+x^2)\dd x=
+\Cl_2(\theta)/\sin\theta$ by expanding the denominator's reciprocal.
+The derivative of the sum in the numerator with respect to $\theta$
+is $\log\cot(\theta/2)$. Thus at $c=2$ the contribution is
+\[
+ cI_c/3-\tfrac12\partial_c(cI_c)
+ =\frac{2}{3\sqrt3}(\Cl_2(\pi/3)+\Cl_2(2\pi/3))-\frac{\log3}{24}.
+\]
+The poles cancel. Inserting the logarithmic subtraction in
+\eqref{eq:F} leaves
+\begin{equation}\label{eq:Fval}
+ F=\frac{\log2}6+\frac1{108}+\frac{\log3}3
+   -\frac4{9\sqrt3}(\Cl_2(\pi/3)+\Cl_2(2\pi/3)).
+\end{equation}
+Equation \eqref{eq:C1} finishes the calculation.
+\end{proof}
+
+\subsection*{Comparison with classical zero-energy orbits}
+
+An independent calculation with classical flights gives the integral
+\[
+ H_*=\int_0^\infty
+ \frac{\langle K(v,z)\log m\rangle_z-(v^2/6)\Id_{v<1}}{v^3}\dd v,
+ \quad m=1+zv+v^2/2,\quad
+ K=\frac{2m-1}{(m-v^2/6)^2\sqrt{m-v^2/4}},
+\]
+where $z$ is uniform on $[-1,1]$. Its exact relation to \eqref{eq:F} is
+\begin{equation}\label{eq:Hval}
+ H_*=F+\frac16 .
+\end{equation}
+The additional $1/6$ comes from the short-distance cutoff.
+In fact, put $r=v/\sqrt m$, $V=1/m=1+a(r)h$.
+The open strip $v>0$, $|z|<1$ maps to $0<r<2$, $|h|<1$,
+with inverse $v=r/\sqrt V$, $z=(-ah-r^2/2)/(r\sqrt V)$.
+For example $1-z^2=(1-r^2/4)(1-h^2)/V$, and the absolute Jacobian
+$|\partial(v,z)/\partial(r,h)|$ is $a/(rV^2)$. Thus $K\dd v\dd z/v^3=(1-a^2h^2)
+\dd r\dd h/(r^3(1-r^2/6)^2)$.
+The cutoff $v>\rho$ replaces $r>\rho$ by
+$r>\rho+h\rho^2/2+O(\rho^3)$. Before averaging, the leading
+integrand is $-h/r^2$. The moved endpoint therefore adds
+$\langle h^2/2\rangle=1/6$. This calculation checks the conversion
+without any semiclassical approximation to the projector.
+
+\input{core_cert}
+\begin{thebibliography}{9}
+\bibitem{HL} O. J. Heilmann and E. H. Lieb,
+\emph{Phys. Rev. A} \textbf{52}, 3628 (1995),
+\href{https://doi.org/10.1103/PhysRevA.52.3628}{doi:10.1103/PhysRevA.52.3628}.
+\bibitem{DLY} O. M. Deryuzhkova, S. B. Levin and S. L. Yakovlev,
+Closed form representation for a projection onto infinitely dimensional
+subspace spanned by Coulomb bound states,
+\href{https://arxiv.org/abs/physics/0608245}{arXiv:physics/0608245} (2006).
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.18.E27}{18.18.27}, Hille--Hardy formula.
+\end{thebibliography}
+\end{document}
+

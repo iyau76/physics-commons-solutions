@@ -1,0 +1,685 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\AiG}{\mathcal F}
+\newcommand{\laur}{\mathcal B}
+\newcommand{\Airy}{\mathsf A}
+\newcommand{\Euler}{\gamma_{\rm E}}
+\newcommand{\Xs}{X_{\rm S}}
+\newcommand{\Xw}{X_{\rm W}}
+\title{The small-gradient limit of exchange in the Airy gas}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deep inside a linear edge the conventional exchange enhancement
+factor approaches one through a negative correction. We obtain
+$F_x(s)=1-s^2/27+o(s^2)$ for the three-dimensional Airy gas,
+where $s$ is the reduced density gradient. The coefficient
+exists even though the extension to $s=0$ has no classical
+second derivative. We compute the next term, an oscillation
+of order $s^3\log(1/s)$, including its phase. The proof
+integrates the Coulomb interaction in the bilateral Laplace
+transform of the occupied kernel squared. The low frequencies
+give the smooth term, and a stationary point gives the
+oscillation that cancels at leading order against Dirac
+exchange evaluated on the same density. Assigning each pair
+to its midpoint prevents this cancellation. The two conventions
+give different edge logarithms.
+\end{abstract}
+
+\section{An edge with no adjustable length}
+Consider the spin-balanced Fermi gas in three space dimensions
+in a linear potential. The Airy gas of Kohn and Mattsson
+\cite{km} describes a plane turning surface. Unlike a homogeneous
+gas perturbed by a single weak wave, it contains a reflecting
+edge even when the density is examined many wavelengths inside
+the occupied region. The reflection matters for a pointwise
+question about exchange.
+
+Vitos and coauthors \cite{vitos} described the analytical
+small-gradient behavior as undetermined and used an overall
+fit to the Airy exchange density. Perdew, Constantin and
+Ruzsinszky \cite{pcr} reported a mainly negative small correction
+and discussed the absence of a second-order density gradient
+expansion for conventional exchange density. Here we distinguish
+three properties: a limiting quadratic coefficient along the
+Airy profile, differentiability of the resulting graph, and
+a gradient expansion applicable to general slowly varying
+densities. Even on this single profile the first two properties
+differ. The result makes no identification with the gradient
+coefficient $10/81$ of the integrated exchange energy.
+
+In related work Huang \cite{huang} evaluated the smooth Airy
+contributions to the Bohr atom logarithm, distinguishing the
+midpoint and endpoint through a boundary flux. Our calculation
+gives these smooth coefficients directly in either convention.
+Keeping the oscillations is essential to determine whether a
+pointwise limit exists. No semiclassical estimates for atoms
+are assumed here.
+
+Work in atomic units with force one. For a force of magnitude
+$G>0$ one measures energy in units $G^{2/3}$ and length in
+units $G^{-1/3}$. Define
+\[
+ H=-\Delta/2+x_3,\qquad P_E=\one_{H<E},\qquad n(E)=2P_E(0,0).
+\]
+The kernel $P_E$ is for one spin. By translation the local
+density at height $x_3$ and chemical potential $\mu$ is
+$n(\mu-x_3)$. Thus large $E>0$ means large depth into the gas.
+Use the positive magnitudes of exchange densities. For
+$0\le\eta\le1$ let
+\begin{align}
+ X_\eta(E)&=\int_{\RR^3}
+   \left|P_E\left(\frac{1+\eta}2 y,-\frac{1-\eta}2 y\right)\right|^2
+                  \frac{\dd y}{|y|},\label{row}\\
+ J(E)&=\tfrac34(3/\pi)^{1/3}n(E)^{4/3},\qquad
+ s(E)=\frac{n'(E)}{2(3\pi^2n(E))^{1/3}n(E)} .
+\end{align}
+The two-spin factor cancels the pair factor $1/2$ in
+\eqref{row}. The endpoint $\Xs=X_1$ is the exchange-hole
+convention. The midpoint is $\Xw=X_0$.
+We use
+\[
+ T=(2\sqrt{2E})^3,\qquad
+ \phi=T/12,\qquad
+ C_\eta=\int_0^1\sqrt{1-\eta^2+\eta^2 v^2}\dd v .
+\]
+
+\begin{theorem}\label{main}
+For each fixed $\eta$ as $E\to+\infty$,
+\begin{equation}\label{all}
+ \pi^3 E(X_\eta-J)=
+ -\frac{7-6\eta^2}{96}
+       -\frac{2C_\eta-1}{8}\sin\phi+o(1).
+\end{equation}
+At the endpoint $C_1=1/2$ and the next term is
+\begin{equation}\label{sone}
+ \pi^3 E(\Xs-J)=-\frac1{96}
+ +\frac{\log(T/2)+\Euler-5/2}{T}\cos\phi
+       +O(T^{-2}\log T),
+\end{equation}
+where $\Euler$ is Euler's constant.
+\end{theorem}
+
+\begin{corollary}\label{fx}
+The reduced gradient is strictly decreasing at sufficiently
+large $E$. Put $F_x(s(E))=\Xs(E)/J(E)$ and define $\Phi$
+by $\Phi+\tfrac13\cos\Phi=1/s$. Then
+\begin{equation}\label{Fx}
+ F_x(s)=1-\frac{s^2}{27}
+ +\frac{8s^3}{27}
+  \left[\log(6/s)+\Euler-\frac{31}{12}\right]\cos\Phi
+ +O\big(s^4\log(1/s)\big).
+\end{equation}
+With $F_x(0)=1$ the right derivative at zero is zero.
+Its classical right second derivative does not exist.
+\end{corollary}
+
+\section{Integrating the pair in transform space}
+
+For $\Re z>0$ the Laplace transform in the \emph{energy}
+variable of the occupied kernel is
+\begin{equation}\label{airyk}
+ \int_\RR e^{-zE}P_E(x,x')\dd E
+ =\frac{1}{z(2\pi z)^{3/2}}\exp\left(
+ -\frac{|x-x'|^2}{2z}-z\frac{x_3+x'_3}2+\frac{z^3}{24}
+                              \right).
+\end{equation}
+Since the potential is unbounded below, it is useful to give
+a kernel verification. In one dimension, with $\kappa=2^{1/3}$,
+the normalized generalized eigenfunctions are
+$\kappa\Ai(\kappa(x-E))$. Their spectral transform is unitary
+by the Fourier representation of $\Ai$, a phase times a
+reflection or translation of the Fourier variable according
+to convention. In particular the map in the spatial variable
+has Fourier multiplier $\exp(\ii k^3/6)$. For real $z>0$
+use Plancherel on the two eigenfunctions multiplied by
+$e^{-zE/2}$. The transform of $e^{zu/2}\kappa\Ai(\kappa u)$
+is $\exp(\ii(k+\ii z/2)^3/6)$, by the Airy integral with
+a shifted contour. Its squared modulus is
+$\exp(-zk^2/2+z^3/24)$. The shifts in the two spatial
+arguments supply the mean height and the spatial Fourier
+phase. The two transverse Fourier integrals are Gaussian.
+Finally integration of the spectral density gives the factor
+$1/z$. Absolute convergence on compact subsets of $\Re z>0$
+and analytic continuation prove \eqref{airyk}.
+
+Write $\widehat X_\eta(b)=\int_{\RR}e^{-bE}X_\eta(E)\dd E$
+for real $b>0$. Put
+\[
+ \beta(v)=1-\eta^2+\eta^2v^2,\qquad
+ \AiG(z)=\int_0^1\exp\left(-\frac{z}{1-u^2}\right)\dd u
+            \quad(\Re z>0).
+\]
+\begin{lemma}\label{trans}
+The exact bilateral transforms are
+\begin{align}
+ \widehat n(b)&=\frac{2e^{b^3/24}}{(2\pi)^{3/2} b^{5/2}},
+ \label{dens}\\
+ \widehat X_\eta(b)&=\frac{2 e^{b^3/24}}{\pi^3 b^3}
+     \int_0^1\AiG\left(\frac{\beta(v)b^3}{32}\right)\dd v .
+ \label{exactX}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first identity is \eqref{airyk} on the diagonal.
+For the second take Plancherel in $E$ with weight $e^{-bE/2}$
+and put $z=b/2+\ii t$. The squared Gaussian contains
+\[
+ \exp\left(-\frac{b|y|^2}{2|z|^2}
+        -\frac{b\eta y_3}2+\frac{b^3}{24}
+        -\frac{b|z|^2}{8}\right).
+\]
+For $a>0$ the integral of $e^{-a|y|^2-cy_3}/|y|$ is
+$(2\pi/a)\int_0^1e^{c^2(1-v^2)/(4a)}\dd v$, by polar
+integration or a Gaussian representation of $1/|y|$.
+The integrands after Plancherel are nonnegative. This gives
+\[
+ \frac{e^{b^3/24}}{2\pi^2 b}\int_0^1\int_\RR
+  |z|^{-3}e^{-b\beta(v)|z|^2/8}\frac{\dd t}{2\pi}\dd v .
+\]
+The change $u=t/|z|$ on $t\ge0$ gives \eqref{exactX}.
+\end{proof}
+
+\section{Which branch reaches the imaginary axis}
+
+For each $b$ in the right half plane the transforms are
+analytic by Lemma~\ref{trans} and positivity. Continuing
+the right side of \eqref{exactX} requires tracking $b^3$.
+At $b=\ii t+0$, $t>0$, its argument approaches $3\pi/2$.
+Using the principal value at $-\ii t^3$ would omit the
+wave reflected from the edge.
+
+Differentiating the integral for $\AiG$ and using
+$u=\tanh a$ gives
+\begin{equation}\label{bess}
+ \AiG'(z)=-\tfrac12e^{-z/2}K_0(z/2).
+\end{equation}
+Thus $\AiG$ is the sum of a function analytic at zero and
+$\log z$ times another such function vanishing at zero.
+In particular
+\begin{equation}\label{low}
+ \AiG(z)=1+\tfrac z2[\log(z/4)+\Euler-1]
+                    +O(z^2(1+|\log z|)).
+\end{equation}
+Use the convergent series of the modified Bessel functions
+\cite{dlmf}. On continuing once counterclockwise the change
+in $K_0$ is $-2\pi\ii I_0$. Integrate \eqref{bess} using the
+angular integral for $I_0$. At $z=-\ii y$, $y>0$, the result
+on the continued branch is
+\begin{align}
+ \AiG_+(-\ii y)
+  &=B(y)+D(y),\label{cut}\\
+ B(y)&=\int_1^\infty
+       \frac{e^{\ii y u}}{2 u^{3/2}\sqrt{u-1}}\dd u,\qquad
+ D(y)=2y\int_0^1 e^{\ii y u}\sqrt{\frac{1-u}{u}}\dd u .
+ \label{two}
+\end{align}
+Indeed $B$ is the original integral after changing variables,
+and the change of branch is
+$\ii\pi z e^{-z/2}(I_0(z/2)+I_1(z/2))$.
+The continuation under the $v$ integral in \eqref{exactX}
+is valid even for $\eta=1$ by \eqref{low}, since
+$\beta\log\beta$ is integrable.
+
+The two ends of \eqref{two} have different roles. The phase
+at $u=0$ leaves the cubic phase $-t^3/24$ of
+\eqref{exactX} unchanged. The phase at $u=1$ shifts it by
+$\beta t^3/32$. Write $A_*=2\sqrt\pi e^{\ii\pi/4}$.
+The endpoint expansions give, for $y\ge1$,
+\begin{equation}\label{expand}
+ \AiG_+(-\ii y)=
+ A_*\sqrt{y}-\frac{\ii A_*}{4\sqrt y}
+       +O_{\rm sym}(y^{-3/2})+e^{\ii y}O_{\rm sym}(y^{-1/2}).
+\end{equation}
+Here $O_{\rm sym}(y^\ell)$ denotes a function whose $j$th
+derivative is bounded by $C_j y^{\ell-j}$ through any fixed
+order needed. For example the first two powers at zero come
+from $2yu^{-1/2}(1-u/2)$ in $D$. With endpoint cutoffs the
+integral of $e^{\ii yu}u^{a-1}$ has leading term
+$\Gamma(a)e^{\ii\pi a/2}y^{-a}$. This follows by exponential
+regularization followed by integration by parts on the
+removed tail. A remainder $u^{a-1}$ times a smooth factor
+has the same order, by splitting at $u=1/y$ and integrating
+by parts on dyadic intervals beyond that point. Differentiation
+inserts the corresponding powers of $u$. At the other end
+remove $e^{\ii y}$ first and use $|u-1|$. For the unbounded
+tail in $B$ one can differentiate after integrating by parts
+enough times in $u$. These arguments give complete symbol
+expansions in decreasing integer powers at both ends.
+
+\subsection{The endpoint assignment}
+Put $Y=t^3/32$. For $\eta=1$ the angular average is
+\[
+ Q(Y)=\frac1{2\sqrt Y}\int_0^Y \AiG_+(-\ii y)\frac{\dd y}{\sqrt y}.
+\]
+The second term of \eqref{expand} now gives a logarithm.
+The constant beside it matters for the next oscillation.
+We obtain
+\begin{equation}\label{upper}
+ Q(Y)=\frac{A_*\sqrt Y}{2}
+   \left[1-\frac{\ii}{4Y}(\log Y+\Euler+4\log 2-1)\right]
+       +O_{\rm sym}(Y^{-3/2})+e^{\ii Y}O_{\rm sym}(Y^{-3/2}).
+\end{equation}
+
+Here is a calculation of the constant. Take the Mellin
+transforms $\int_0^\infty y^{s-1}(\cdot)\dd y$ of the two
+parts in \eqref{two} separately:
+\begin{align*}
+ \widehat B_{\rm M}(s)
+  &=e^{\ii\pi s/2}\Gamma(s)
+          \frac{\sqrt\pi\,\Gamma(1+s)}{2\Gamma(s+3/2)},\\
+ \widehat D_{\rm M}(s)
+  &=2e^{\ii\pi(s+1)/2}\Gamma(1+s)
+                 \mathrm B(-s-1/2,3/2).
+\end{align*}
+Use $0<\Re s<1/2$ for $B$, $-1<\Re s<-1/2$ for $D$,
+and a factor $e^{-\delta y}$ before interchanging integrals.
+The powers of $u$ in the resulting beta integrals dominate
+uniformly as $\delta\downarrow0$ on these strips.
+At $s=1/2$ the first transform has value $\pi A_*/8$.
+The second has Laurent expansion
+\[
+ \frac{\ii A_*}{4}
+ \left[\frac1{s-1/2}+1-\Euler-4\log2+\frac{\ii\pi}{2}\right]
+       +O(s-1/2).
+\]
+To identify the finite part, subtract the first two
+nonoscillatory terms in \eqref{expand} for $y\ge1$.
+The oscillatory remainder at $s=1/2$ converges by integration
+by parts. Adding back the two elementary integrals continues the
+Mellin transforms and gives
+\[
+ \lim_{Y\to\infty}\left[
+   \int_0^Y\AiG_+(-\ii y)\frac{\dd y}{\sqrt y}
+              -A_*Y+\frac{\ii A_*}{4}\log Y\right]
+     =\frac{\ii A_*}4(1-\Euler-4\log2).
+\]
+The two terms $\pi A_*/8$ of opposite signs have canceled.
+The integrated remainder beyond $Y$ is a symbol of order
+$-1$ plus $e^{\ii Y}$ times a symbol of order $-1$. This
+follows from \eqref{expand}, using integration by parts
+on the oscillatory tail. Division by $2\sqrt Y$ proves
+\eqref{upper}.
+
+
+\section{Inverting at large depth}
+
+We use the inverse Fourier transform with phase $e^{\ii tE}$
+and measure $\dd t/(2\pi)$, taking boundary values of the
+bilateral transforms at $b=\ii t+0$. These are distributional
+identities. Indeed positivity and the bounds at $b\downarrow0$
+in \eqref{dens}--\eqref{exactX} imply polynomial growth of
+the total masses on $[0,R]$ by taking $b=1/R$. Both tails at
+negative energy have all exponential moments. This proves
+distributional convergence. On compact subsets of $t\ne0$
+we have the ordinary analytic boundary values just computed.
+Near zero we use \eqref{low} with the continued logarithm.
+Finally \eqref{expand} and \eqref{upper} give integrable
+tails in $t$. The inversion thus gives continuous functions,
+which agree everywhere with the continuous kernels in
+\eqref{row}. A direct continuity bound from Airy functions
+is given in Section~\ref{direct}.
+
+\paragraph{The low frequencies.}
+Insert a smooth cutoff equal to one near zero. For positive
+$E$, $b^{-a}$ inverts to $E^{a-1}/\Gamma(a)$, by continuation
+from $a>0$, and $\log b$ inverts to $-1/E$ there.
+The cutoff changes these asymptotics only by rapidly decreasing
+terms, as seen by repeated differentiation of the removed
+symbol. Analytic powers of $b$ give no terms at positive $E$.
+In \eqref{low} use
+$\int_0^1\beta(v)\dd v=1-2\eta^2/3$ and $\log b^3=3\log b$
+on the specified branch. Including the prefactor in
+\eqref{exactX} gives
+\begin{align}
+ \pi^3 X_{\eta,\rm low}(E)
+   &= E^2-\frac{3-2\eta^2}{32E}+O(E^{-4}),\label{smooth}\\
+ n_{\rm low}(E)&=\frac{(2E)^{3/2}}{3\pi^2}
+                [1-8/T^2+O(T^{-4})].\label{smn}
+\end{align}
+The next exchange singularity is a multiple of
+$b^3\log b$. The remainders follow by taking one extra term
+in the convergent series, then integrating by parts on the
+cutoff remainder. The density correction follows from
+$\Gamma(5/2)/[24\Gamma(-1/2)]=-1/64$ in units of $E^{-3}$.
+
+\paragraph{The high frequencies.}
+For $t>0$ use the cubic phase $Et-t^3/24$.
+Its stationary time is $t_0=2\sqrt{2E}$, so $T=t_0^3$.
+For a high-frequency cutoff $\chi$ equal to one at infinity
+and zero near zero,
+\begin{align}
+ \int_0^\infty e^{\ii(Et-t^3/24)}\chi(t)t^{-a}\dd t
+ &= e^{\ii(\phi-\pi/4)}
+       \sqrt{8\pi}\,t_0^{-a-1/2}
+       \left[1-\frac{\ii d_a}{T}+O(T^{-2})\right],
+       \label{saddle}\\
+ d_a&=2a^2+4a+5/6 .\notag
+\end{align}
+Indeed $t=t_0 u$ gives phase $T(3u-u^3)/24$. At $u=1$ both
+the second and third derivatives of the reduced phase are
+$-1/4$. Expanding $u^{-a}$ and the cubic exponential about
+one, the amplitude curvature, mixed term and squared cubic give
+$2a(a+1),2a,5/6$, respectively. Ordinary one-dimensional
+stationary phase on a neighborhood of one supplies the stated
+remainder. Outside this neighborhood split into dyadic
+intervals $t\asymp b_0$ and integrate by parts: the gain
+per step is $C/[b_0(E+b_0^2)]$. This also bounds a symbol
+of order $-a$ by $O(t_0^{-a-1/2})$ after integration over
+all high frequencies. A logarithmic factor costs at most
+$O(\log T)$ more. For a shifted phase
+$Et-c t^3$, $1/96\le c\le1/24$, the analogous bounds hold
+uniformly. These estimates can be differentiated in $E$
+a fixed number of times. For the expansion itself one scales
+first, factors out $e^{\ii\phi}$, and differentiates the
+stationary phase expansion in $T$. Each differentiation of
+the remaining phase inserts a second-order zero at its
+stationary point, with the usual gain of one power of $T^{-1}$.
+
+For $\eta<1$, $\beta$ stays positive. The leading term in
+\eqref{expand} averaged over $v$ is $A_* C_\eta\sqrt Y$.
+The other amplitudes in \eqref{expand}, including the
+prefactor $t^{-3}$ in \eqref{exactX}, are of order $-9/2$.
+The shifted cubic has $c=1/24-\beta/32$. Thus
+\begin{equation}\label{wosc}
+ \pi^3 E X_{\eta,\rm high}
+          =-\tfrac14 C_\eta\sin\phi+O(T^{-1}).
+\end{equation}
+For $\eta=1$, \eqref{upper} gives more. For $t>0$ the
+leading boundary value of $\pi^3\widehat X_1$ is
+$\ii\sqrt{\pi/8}\,e^{\ii\pi/4} t^{-3/2}e^{-\ii t^3/24}$.
+It is multiplied by
+\[
+ 1-\frac{8\ii}{t^3}\big[\log(t^3/2)+\Euler-1\big],
+\]
+up to two amplitudes of absolute order $-15/2$, with the
+original and shifted phases. Taking the real part of
+\eqref{saddle} divided by $\pi$ includes both frequency signs.
+Using $d_{3/2}=34/3$ yields
+\begin{equation}\label{xosc}
+ \pi^3 E X_{1,\rm high}=-\frac{\sin\phi}{8}
+     +\frac{34/3+8[\log(T/2)+\Euler-1]}{8T}\cos\phi
+     +O(T^{-2}\log T).
+\end{equation}
+Apply the same calculation to \eqref{dens} with
+$d_{5/2}=70/3$. Including \eqref{smn}, one obtains
+\begin{equation}\label{nfinal}
+ n(E)=\frac{(2E)^{3/2}}{3\pi^2}
+ \left[1-\frac{8+48\sin\phi}{T^2}
+              +\frac{1120\cos\phi}{T^3}+O(T^{-4})\right].
+\end{equation}
+For the relative error inside brackets its first two
+$T$ derivatives are $O(T^{-4})$ as well, by the differentiated
+stationary phase estimates.
+In consequence
+\[
+ \pi^3 E J= E^3-\frac1{48}-\frac{\sin\phi}8+
+          \frac{70/3}{8T}\cos\phi+O(T^{-2}).
+\]
+Subtracting this expression from \eqref{smooth} plus
+\eqref{wosc} or \eqref{xosc} proves Theorem~\ref{main}.
+For the endpoint the surviving oscillation is smaller by
+a factor of order $(\log T)/T$ than either of the two
+oscillations entering the subtraction.
+
+
+\section{The reduced gradient is a second change of variable}
+A small relative oscillation in the gradient shifts the phase
+by an amount of order one. From \eqref{nfinal},
+\begin{equation}\label{sn}
+ s=\frac{12}{T}\left[1-\frac{4\cos\phi}{T}+O(T^{-2})\right],
+ \qquad \frac1s=\phi+\tfrac13\cos\phi+O(T^{-1}).
+\end{equation}
+Indeed $(2E/3)\partial_E=T\partial_T$, so differentiating
+the sine in the density lowers the relative power of $T$
+by one. Differentiating the second formula in $\phi$ gives
+$1-\tfrac13\sin\phi+O(T^{-1})>0$ for large $T$.
+In particular $\phi=\Phi+O(s)$ by the mean value theorem.
+Use $T^2=512E^3$ in \eqref{sone} and divide by
+$\pi^3 E J s^2$ to obtain
+\[
+ \frac{F_x-1}{s^2}=
+ -\frac1{27}+\frac{32}{9T}
+   \left[\log(T/2)+\Euler-\frac{31}{12}\right]\cos\phi
+       +O(T^{-2}\log T).
+\]
+Substitution from \eqref{sn} proves \eqref{Fx}.
+
+The extension is differentiable at zero. If its classical
+right second derivative were finite, $F_x'(s)=O(s)$.
+The function is smooth for every sufficiently small positive
+$s$ by the oscillatory inversion and \eqref{sn}. Use two
+successive phases $\Phi=2j\pi$ and $\Phi=(2j+1)\pi$ in
+\eqref{Fx}. The corresponding gradients are separated by
+$O(s^2)$, so the derivative bound would limit the difference
+in $F_x$ to $O(s^3)$. In fact the two cosine terms have opposite
+signs and give a difference of order $s^3\log(1/s)$. This
+proves the last assertion of Corollary~\ref{fx}.
+For $\eta<1$, $C_\eta>1/2$ and even the quotient by $s^2$
+after subtracting one has no limit.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/airy.pdf}
+\caption{Exchange from the Airy projector. Left, direct
+integration at the endpoint and the midpoint, with the leading
+terms of \eqref{all} dashed. Right, the surviving oscillation
+after subtraction of the endpoint limit. The circles and
+triangles are computed at successive extrema of the cosine
+factor. The straight line includes the constant of
+\eqref{sone}, with no fitted parameters.}
+\label{plot}
+\end{figure}
+
+\section{Direct evaluation from orbitals}\label{direct}
+A direct check avoids analytic continuation of the exchange
+transform. For $a,b$ dimensionless Airy arguments put
+\begin{align*}
+ B(a,b)&=\int_0^\infty\Ai(a+v)\Ai(b+v)\dd v\\
+ &=\frac{\Ai(a)\Ai'(b)-\Ai'(a)\Ai(b)}{a-b},\qquad
+ G(a,b)=-\frac{(\partial_a-\partial_b)B(a,b)}{2(a-b)} .
+\end{align*}
+The equality follows by the Airy equation. Its apparent
+singularity at coincidence is removable, as is that of $G$ by
+symmetry. For separation $r=|y|$ and local energy at the
+pair midpoint $E_m=E-\eta y_3/2$ the three-dimensional
+projector in \eqref{row} equals
+\[
+  \frac{\kappa^3}{2\pi}
+ G\big(\kappa(-E_m+r/2),\kappa(-E_m-r/2)\big).
+\]
+To see this, apply $-(2\pi r)^{-1}\partial_r$ at fixed
+midpoint to the one-dimensional occupied kernel
+$\kappa B$. In \eqref{airyk} this operation multiplies the
+one-dimensional Gaussian by $(2\pi z)^{-1}$ as required.
+For separation parallel to the field there is also a direct
+orbital derivation. At longitudinal energy $E-v/\kappa$ the
+occupied disk has transverse kinetic energy at most $v/\kappa$.
+Its measure with the factor $(2\pi)^{-2}$ is $v/(2\pi\kappa)$.
+Multiplying by the two longitudinal eigenfunctions and using
+$\kappa^3=2$ gives the same kernel, since
+\[
+ G(a,b)=\tfrac12\int_0^\infty
+                    v\Ai(a+v)\Ai(b+v)\dd v.
+\]
+Indeed multiplying this identity by $2(a-b)$ and using the
+Airy equation leaves the integral of a Wronskian derivative
+against $v$. Integration by parts gives
+$-(\partial_a-\partial_b)B$.
+The Airy bounds on the real axis give $G=O_E(r^{-5/4})$
+as $r\to\infty$, locally uniformly in $E$. Indeed the first
+argument is bounded below, the second bounded above, and
+the numerator after differentiating is bounded by
+$C_E(1+r)^{3/4}$ over a denominator of order $r^2$.
+This also proves continuity of \eqref{row}.
+
+At $a_0=-\kappa E$ one now has
+\begin{align}
+ \Xs(E)&=\frac{\kappa^4}{\pi}
+       \int_{a>a_0>b}G(a,b)^2\dd a\dd b,\label{Snum}\\
+ \Xw(E)&=\frac{\kappa^4}{\pi}\int_0^\infty
+ G(a_0+d/2,a_0-d/2)^2 d\,\dd d,\label{Wnum}\\
+ n(E)&=\frac{\kappa^3}{\pi}G(a_0,a_0),\quad
+ G(a,a)=-\tfrac16\left[2a B(a,a)+\Ai(a)\Ai'(a)\right].
+\end{align}
+For \eqref{Snum} change from $r,y_3/r$ to the two Airy
+arguments. Their domain is exactly the displayed quadrant.
+
+The scripts \texttt{code/airy\_rows.py} and
+\texttt{code/airy\_plot.py} implement these formulas.
+Near coincidence they expand the numerator about the midpoint.
+For $b=-v$ far below $a_0$, replace $\Ai(-v)$ and its argument
+derivative in $G$ by the corresponding quantities for
+$\Ai(-v)-\ii\operatorname{Bi}(-v)$ and call the result $G_c$.
+Then $G^2=(|G_c|^2+\Re G_c^2)/2$. The first part has no rapid
+oscillations. For the second, the contour $v\ge v_0>-a_0$
+can be turned up to $v_0+\ii[0,\infty)$ by
+\[
+ \Ai(-v)-\ii\operatorname{Bi}(-v)=
+    2e^{-\ii\pi/3}\Ai(e^{-\ii\pi/3}v).
+\]
+The Airy exponential decays in this sector and the power
+bound on the integrand suffices also on the real ray.
+Figure~\ref{plot} uses this independent quadrature.
+The archived two-resolution comparison is a numerical check,
+not an interval bound.
+
+\section{Surface logarithm}
+Take a plane field of slope $G>0$, with kinetic operator
+$-h^2\Delta/2$. At distance $d$ inside the turning point the
+dimensionless depth is $E=G^{1/3}d/h^{2/3}$. The unit of
+length is $\ell=(h^2/G)^{1/3}$ and the exchange density
+scales as $\ell^{-4}$. For fixed $D>0$, Theorem~\ref{main}
+therefore gives the residual per unit area
+\begin{equation}\label{sheet}
+ \pi^2h^2\int_0^D
+     \ell^{-4}\big[X_\eta(d/\ell)-J(d/\ell)\big]\dd d
+   =-\frac{(7-6\eta^2)G}{144\pi}\log(1/h)+O(1).
+\end{equation}
+The sine divided by depth has a convergent integral at
+infinity and the remainders in the proof are integrable.
+For a sphere of radius $R$ with $R^2G=1$, multiplying this
+plane coefficient by the area gives
+$-7/36+\eta^2/6$. This is the edge coefficient independently
+obtained by radial matching for the closed-shell Bohr atom
+(see the theorem \emph{Distribution of the logarithm} in
+\texttt{gauge.tex}, included in the companion \texttt{main.pdf}).
+A replacement of a curved interface by planes would itself
+require an error estimate. Equation \eqref{sheet} supplies a
+check on the coefficient without making that replacement in
+the atomic proof.
+
+\begin{thebibliography}{9}
+\bibitem{km} W. Kohn and A. E. Mattsson, Edge electron gas,
+\href{https://doi.org/10.1103/PhysRevLett.81.3487}{Phys. Rev.
+Lett. \textbf{81}, 3487 (1998)}.
+\bibitem{vitos} L. Vitos, B. Johansson, J. Koll\'ar and
+H. L. Skriver, Exchange energy in the local Airy gas
+approximation, \href{https://doi.org/10.1103/PhysRevB.62.10046}
+{Phys. Rev. B \textbf{62}, 10046 (2000)}, discussion after Eq.~(11).
+\bibitem{pcr} J. P. Perdew, L. A. Constantin and A. Ruzsinszky,
+Energy densities of exchange and correlation in the slowly
+varying region of the Airy gas, \href{https://doi.org/10.1007/978-90-481-2596-8_14}
+{Advances in the Theory of Atomic and Molecular Systems},
+pp.~297--310 (2009).
+\bibitem{huang} X. Huang, partial results for PC-7045,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5632}
+{Physics Commons 5632}, Theorems 2--3.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.31}{Sec.~10.31} and
+\href{https://dlmf.nist.gov/10.34}{Sec.~10.34}.
+\end{thebibliography}
+\end{document}
+

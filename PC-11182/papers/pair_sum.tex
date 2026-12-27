@@ -1,0 +1,773 @@
+\section{A correction that can be summed over the shells}\label{sumsect}
+There are two distinct obstacles to summation. For ratios $m/n$
+bounded away from zero and one there are order $n$ terms per
+row, so a pointwise error of order $n^{-2}$ can change the
+logarithmic coefficient. For fixed $n-m$ even an error of
+order $n^{-1}$ can do so. We will keep the exact fixed-distance
+function of Theorem~\ref{fixed} and find the first correction
+to it as the ratio changes.
+
+\begin{theorem}\label{abssum}
+With $D_j$ as in \eqref{Dj}, for $n>m$ one has
+\begin{equation}\label{summable}
+ X_{nm}=\mathcal F(d)+D_j+\frac{1}{9\pi^2N^2}+R_{nm},
+ \qquad \sum_{n>m\ge1}|R_{nm}|<\infty .
+\end{equation}
+For some $\delta>0$,
+\begin{equation}\label{longD}
+ D_j=-\frac{1}{9\pi^2j^2}+O(j^{-2-\delta}) .
+\end{equation}
+\end{theorem}
+The positive term $1/(9\pi^2N^2)$ and the negative large-$j$
+tail together give $-d/(9\pi^2j^2)$. It is important to keep
+both. We prove the theorem in stages.
+
+\subsection{One wave and a conserved integral}
+For the rest of the proof set
+\[
+ b=j^2/N^2=1-d,\qquad A=uv,\quad R=u(d-u),\quad
+ k=\frac{2\pi}{N}A J,\quad k_0=\sqrt{R_+}.
+\]
+The following relations are exact:
+\begin{align}
+ \int_0^1\frac{k(u)}{u}\dd u
+   &=\frac{\pi d}{2}=\int_0^1\frac{k_0(u)}{u}\dd u,\label{karea}\\
+ (A k'')'+N^2 Lk&=0,\qquad
+ Lk=\frac{R k'-R'k/2}{A}.\label{ktransport}
+\end{align}
+For \eqref{karea} the mean of $v$ in the $l$th normalized
+Jacobi state is $1/2+j^2/[2(2l+j)(2l+j+2)]$ by the
+three-term recurrence. Its sum is $Nd/4$.
+
+For \eqref{ktransport} introduce $s=\log(v/b)$ and the real wave
+\begin{align}
+ Y(s)&=(-1)^{m-1}\frac{\sqrt{nm}}{N}(f_{m-1}-f_m)
+ =(-1)^{m-1}\sqrt{\frac nm}\,u v^{j/2}
+                       P_{m-1}^{(1,j)}(1-2u),\label{wave}\\
+ Y_{ss}+j^2p_b^2Y&=0,\qquad p_b^2=\frac{e^s-1}{4(1-be^s)},\label{Yeq}\\
+ k&=\frac{2\pi u}{N}(Y_s^2+j^2p_b^2Y^2).\label{energyY}
+\end{align}
+Indeed $\partial_s=-v\partial_u$ and
+$\partial_s(f_{m-1}-f_m)=-N(f_{m-1}+f_m)/2$.
+Both contiguous relations follow by comparing coefficients in
+the Jacobi polynomials. Subtract the two equations
+\eqref{sturm} and use the last relation to get \eqref{Yeq}.
+Inserting the sum and difference of the two waves into the
+diagonal Christoffel--Darboux identity gives \eqref{energyY}.
+In particular $(k/u)'=-\pi N d\,Y^2/(2u^2)$.
+Differentiating this identity twice and using
+\eqref{Yeq}--\eqref{energyY} gives \eqref{ktransport}.
+
+\subsection{An adjoint test at the turning point}\label{adjoint}
+In the variables just defined \eqref{pairformula} becomes
+\begin{equation}\label{kexchange}
+ \frac{3\pi^2d^2}{2}X_{nm}
+ =\int_0^d\left[\frac{4R^{3/2}k}{v^3}
+      +\frac{h_1}{N^2}(k/v)'\right]\dd u,\qquad
+ h_1=\frac{u^2}{\sqrt R}
+     \left[d-(6-2u)\frac{d-u}{v}\right].
+\end{equation}
+Substitution of $k_0$ in the first term gives the continuum
+answer. Direct substitution in the derivative term would give a
+logarithmic divergence. Instead we move two derivatives from
+the equation for $k$ onto a test function. Its singularity will
+cancel that of $h_1$.
+
+Choose the multiple $c$ of the known integral \eqref{karea}
+that makes the primitive $F$ below zero at both ends:
+\[
+ c=\frac{2}{\pi d}\int_0^d\frac{4R^2}{v^3}\dd u,\qquad
+ F(u)=\int_0^u\left(\frac{4R^2}{v^3}
+                   -c\frac{\sqrt R}{u}\right)\dd u .
+\]
+Inside $(0,d)$ take $g=A F/R^{3/2}$. Near $u=d$ write
+$g=g_{\rm a}+g_{\rm s}$ as the sum of a smooth term and a
+one-sided term. With $y=u/d$ these are
+\begin{align}
+ g_{\rm a}
+ &=\frac{c v}{d\sqrt y}\int_0^1
+       \frac{\sqrt z}{\sqrt{1-z+yz}}\dd z,\label{ga}\\
+ g_{\rm s}
+ &=-\frac{4A}{R^{3/2}}\int_u^d
+       \frac{R(x)^2}{(1-x)^3}\dd x\quad(u<d),\qquad
+ g_{\rm s}=0\quad(u\ge d).\label{gs}
+\end{align}
+This gives the extension to $u=1$. The negative formal adjoint
+of $L$ satisfies
+\begin{equation}\label{Tg}
+ Tg=(R g/A)'+R'g/(2A)=4R_+^{3/2}/v^3-c/u.
+\end{equation}
+On the left this follows from the primitive. Across $d$ the
+smooth term continues the equation $Tg_{\rm a}=-c/u$ by
+analyticity. Near zero, $F(u)=-2c\sqrt{du}+O(u^{3/2})$, so $g$ is
+a smooth function with value $-2c/d$ plus $u^{5/2}$ times
+a smooth function. At one it vanishes
+linearly.
+
+Integrate \eqref{ktransport} against $g$, using \eqref{karea}
+and \eqref{Tg}. Since $g$ is $C^1$ through the turning point,
+the result is
+\begin{align}
+ \frac{3\pi^2d^2 N^2}{2}(X_{nm}-\mathcal F(d))
+  &=\int_0^1 [(Ag')' k'+\one_{u<d}h_1(k/v)']\dd u\label{adj}\\
+  &=\int_0^1 W k\dd u,\qquad
+ W=-(Ag')''-\one_{u<d}\frac{h_1'}{v}.\label{Wadj}
+\end{align}
+Here $W$ uses ordinary derivatives on the two open intervals.
+Indeed for $x=d-u\downarrow0$,
+\[
+ g_{\rm s}=-\frac{4d^{3/2}}{3b^2}x^{3/2}(1+O(x)),\qquad
+ (A g_{\rm s}')'=-\frac{d^{5/2}}{b\sqrt x}+O(\sqrt x).
+\]
+The opposite leading term comes from $h_1/v$ in the coefficient
+of $k'$. Their sum goes continuously to zero and has an integrable
+derivative. At $u=0$ the terms $gAk''$, $Ag'k'$, $gRk/A$ and
+$[(Ag')'+h_1/v]k$ are all $O(u)$ because $k=O(u)$ and
+$g,g'$ are bounded. At one the boundary terms vanish by the
+orders of $g$ and the polynomial $k$. Thus the last step is a genuine
+integration by parts without any assigned value for a divergent
+integral.
+
+
+\subsection{The finite boundary contribution}
+We now compute the value of the absolutely convergent integral
+in \eqref{Wadj} with $k_0$ in place of $k$. On $(0,d)$ put
+\[
+ k_2=\frac{d^2 A^2}{8R^{5/2}} .
+\]
+Then $Lk_2=-(A k_0'')'$ by direct differentiation. We use this
+identity only on a truncated interval. Integrating \eqref{Wadj}
+back to \eqref{adj} with $k_0$ is legitimate by the cancellation
+just proved. On that truncated interval we have
+\[
+ \int (Ag')' k_0'\dd u
+ =\int k_2 Tg\dd u+
+ \left[Ag' k_0'-gA k_0''-\frac{gR k_2}{A}\right].
+\]
+Take the constant term as the two truncation distances go to
+zero. The integral of $k_2/u$ has zero constant term. In fact the
+three terms from $v^2$ give beta integrals with arguments
+$(-1/2+l,-3/2)$ for $l=0,1,2$, all zero by continuation.
+This use of continuation follows by subtracting finitely many
+Taylor terms at either endpoint and integrating those powers
+explicitly. No subtracted power is $-1$.
+
+The remaining two interior terms combine to an ordinary integral:
+\begin{align*}
+ \frac{4R^{3/2}k_2}{v^3}+h_1(k_0/v)'
+   &=2-d+\frac{4b}{v^3}+\frac{5d-6}{v^2},\\
+ \int_0^d\left(2-d+\frac{4b}{v^3}+\frac{5d-6}{v^2}\right)\dd u
+   &=\frac{d^3}{b}.
+\end{align*}
+At zero the smooth term of $g$ gives only half-integer
+powers and its $u^{5/2}$ term gives strictly positive powers.
+Thus there is no constant in the boundary expression. At $d$
+the smooth part of $g$ gives only half-integer powers. The
+three terms from $g_{\rm s}$ give, respectively,
+$-d^3/b,-d^3/(3b),d^3/(6b)$ by \eqref{gs}. In particular the
+boundary changes the sign of the answer:
+\begin{equation}\label{Wzero}
+ \int_0^1 W k_0\dd u=-\frac{d^3}{6b}.
+\end{equation}
+It follows without any approximation to the actual wave that
+\begin{align}
+ X_{nm}&=\mathcal F(d)-\frac{d}{9\pi^2 j^2}+E_{nm},\label{Epair}\\
+ j^2 E_{nm}&=\frac{2 b}{3\pi^2 d^2}\int_0^1 W(k-k_0)\dd u .
+ \label{Epair2}
+\end{align}
+
+\subsection{Uniform error away from a fixed shell separation}
+We first show that for $\delta=1/4$,
+\begin{equation}\label{power}
+ |j^2 E_{nm}|\le C j^{-\delta}.
+\end{equation}
+Return to $y=u/d$, $v=1-dy$, $Q=(1-y)/v$, $M=Nd$ in
+\eqref{Kcoarse}--\eqref{Kfine}. With $\Delta=k-k_0$ these
+bounds give, on $0<y<1$,
+\begin{equation}\label{smallD}
+ |\Delta|/d\le C\min\{\sqrt{yv},\, M^{-1} Q^{-3/2}\},\qquad
+ \int_0^1|\Delta(u)|\frac{\dd u}{u}\le C d M^{-\delta}.
+\end{equation}
+For the integral take the geometric interpolation with exponent
+$\delta$ on the second term and integrate first over $u<d$.
+The part $u>d$ is no larger by positivity of $k$ and
+\eqref{karea}. This controls also the forbidden interval without
+a uniform asymptotic expansion there.
+
+If $d\le3/4$ then $c=O(d^4)$ and
+\begin{equation}\label{dsmallW}
+ |W(dy)|\le C d
+ \begin{cases}
+ (1-y)^{-1/2},&0<y<1,\\
+ y^{-3},&1<y<1/d .
+ \end{cases}
+\end{equation}
+To check these powers, $g/d^3$ on $y\le1/2$ is a uniformly smooth
+function with value $-2c/d^4$ at zero plus a uniformly smooth
+multiple of $y^{5/2}$ by its primitive. On $1/2<y<1$, $g_{\rm s}/d^3$ is $(1-y)^{3/2}$
+times a uniformly smooth function by \eqref{gs}. The leading
+singularity cancels as in \eqref{Wadj}, and the prefactor from
+two derivatives on $Ag'$ is $d$. On $y\ge1$ each of the first
+three derivatives of $g_{\rm a}/d^3$ of order $l$ is bounded
+by $C_l y^{-1-l}$ from \eqref{ga}, since $d\le1/y$.
+The same interpolation now gives $|j^2 E_{nm}|\le C d M^{-\delta}$
+because $1/2+3\delta/2<1$. This implies \eqref{power} as
+$M=Nd$ and $j\le N$.
+
+Suppose $b\le1/4$. In this case $c=O(1+|\log b|)$.
+On $u\le1/2$ the primitive gives $|W|\le C(1+|\log b|)$.
+On $u\ge1/2$ the same bound holds for the part from $g_{\rm a}$
+by \eqref{ga}. Together these terms in \eqref{Epair2} cost
+$O(b(1+|\log b|)M^{-\delta})$. To study the remaining part use
+$s=\log(v/b)$ on $0<s<S=\log(1/(2b))$. Write
+\begin{gather*}
+ u=1-be^s,\quad Q_1=1-e^{-s},\quad
+ G=-4u^{-1/2}Q_1^{-3/2}
+     \int_0^s (1-be^w)^2(1-e^{-w})^2\dd w,\\
+ C_1=(\partial_s-1/2)[u(\partial_s-1/2)G],\qquad
+ H_1=u^{3/2}Q_1^{-1/2}[d-(6-2u)Q_1],\\
+ W_{\rm s}=v^{-5/2}D(b,s),\qquad
+ D(b,s)=(\partial_s-3/2)(C_1+H_1)+H_1 .
+\end{gather*}
+Indeed $g_{\rm s}=v^{-1/2}G$ and $h_1=v^{-1/2}H_1$.
+The expression $D(0,s)$ obtained by setting $b=0$ is defined on
+all $s>0$. Uniformly in the indicated range, with
+$B(s)=(1+s)(1+s^{-1/2})$,
+\begin{align}
+ |D(b,s)|+\min(1,s)|\partial_s D(b,s)|&\le C B(s),\label{Db}\\
+ |D(b,s)-D(0,s)|&\le C b e^s B(s).\label{Db2}
+\end{align}
+For $s\le1$ factor $s^{3/2}$ out of $G$ and use the cancellation
+of $s^{-1/2}$ in $C_1+H_1$. The resulting smooth factors and
+their $b$ derivatives are uniformly bounded. For $s\ge1$ each
+derivative of $u$ of positive order is $-be^s$. The integral
+in $G$ is $O(1+s)$ and its change from $b=0$ is $O(be^s)$.
+These observations prove both estimates.
+
+The remaining contribution to $j^2 E_{nm}$ is
+\begin{equation}\label{Eosc}
+ \frac{2}{3\pi^2d^2}\int_0^S e^{-s}D(b,s)
+      \left[\frac{k}{\sqrt v}-\sqrt{u Q_1}\right]\dd s .
+\end{equation}
+On this interval \eqref{smallD} bounds the bracket by
+$C\min(1,j^{-1}e^{-s/2} Q_1^{-3/2})$, since $dQ=Q_1$.
+Interpolation as above proves \eqref{power}. Passing to the
+limit with $j$ fixed by Theorem~\ref{fixed} proves
+\eqref{longD} as well.
+
+
+\subsection{Uniformity up to the diagonal}
+The bound \eqref{power} alone allows a fixed error in every
+near-diagonal entry. For $b\le1/4$ we prove the complementary
+bound
+\begin{equation}\label{closepair}
+ j^2\left|E_{nm}-D_j-\frac1{9\pi^2j^2}\right|
+     \le C b(1+|\log b|)^2 .
+\end{equation}
+The weight in \eqref{Eosc} is concentrated where $v$ is of
+order $b$. Comparing the waves at the same $v/b$ would
+accumulate a phase error proportional to $j$. We change the
+variable of integration to match the phases first.
+
+Use $p_b=\sqrt{|e^s-1|/(4(1-be^s))}$ on either side of zero,
+with the absolute value here denoting the magnitude of the
+wave number. Let $t=t(s)$ have the same sign as $s$ and satisfy
+\begin{equation}\label{matchphase}
+ \int_0^t p_0(w)\dd w=\int_0^s p_b(w)\dd w,\qquad -\infty<s\le S .
+\end{equation}
+For $\alpha=t'$ one has $\alpha\asymp1$ and
+\begin{align}
+ |t-s|&\le C b e^{s_+}\min(1,|s|),\label{pherr}\\
+ |\alpha-1|+|\alpha'|+|\alpha''|&\le C b e^s.\label{pherr2}
+\end{align}
+Here and below constants are uniform in $b,j$. For $|s|\le1$,
+divide the two integrals by their signed $3/2$ powers. The
+remaining factors are smooth and positive with uniformly
+bounded derivatives, and $t=s$ for $b=0$. For $s\ge1$ the
+difference of the two integrals at $s$ is at most
+$Cbe^{3s/2}$ and $p_0(s)\asymp e^{s/2}$. For $s\le-1$ the
+difference is $O(b)$ and $p_0(s)\asymp1$. Differentiating
+$\alpha=p_b(s)/p_0(t)$ gives \eqref{pherr2}, using
+$p_0^{(l)}(s)=O_l(e^s)$ for $s\le-1$ and $l\ge1$.
+
+Write $Y(s)=\alpha^{-1/2}z(t)$. Its equation becomes
+\begin{equation}\label{compode}
+ z''+\left[\frac{j^2}{4}(e^t-1)+V(t)\right] z=0,\qquad
+ V=\frac{3(\alpha')^2}{4\alpha^4}-\frac{\alpha''}{2\alpha^3},
+ \quad |V(t)|\le Cbe^t .
+\end{equation}
+The comparison solution for $V=0$ is
+$z_0(t)=\mathrm J_j(j e^{t/2})$. We need the following bounds
+for $t\ge0$ up to $T=t(S)$, where $P=j^{-1/3}+p_0(t)$:
+\begin{align}
+ \sqrt{jP}|z_0|+\frac{|z_0'|}{\sqrt{jP}}&\le C,\label{waveb}\\
+ \sqrt{jP}|z-z_0|+\frac{|z'-z_0'|}{\sqrt{jP}}&
+                         \le C b e^{t/2}/j.\label{wavec}
+\end{align}
+We give a proof including the normalization at the singular
+end, since an error of order $\sqrt b$ there would be too large.
+
+Put $x=j/N=\sqrt b$ and let $L_-=\lim_{s\to-\infty}(t-s)$.
+Equation~\eqref{matchphase} gives
+\[
+ L_-=-\int_0^1
+   \left(\frac1{\sqrt{1-bw}}-1\right)\sqrt{1-w}\,\frac{\dd w}{w}
+    =\frac1x\int_{-x}^x \log(1+y)\dd y .
+\]
+For the second equality both sides have series
+$-\sum_{l\ge1} b^l/[l(2l+1)]$. Evaluating \eqref{wave} at
+the endpoint and using the leading Bessel power gives
+\begin{align*}
+ \log\lim_{t\to-\infty}\frac{z}{z_0}
+ &=\frac12\log\frac{1+x}{1-x}
+  +\log\left[\binom{n-1}{j} j!\left(\frac2N\right)^j\right]
+   -\frac j2 L_-\\
+ &=\frac12\log\frac{1+x}{1-x}
+   +\sum_{l=1}^j\log(1+x-2l/N)-\frac j2 L_-=O(b/j).
+\end{align*}
+The last expression is exactly the error of the trapezoidal
+rule divided by its mesh length $2x/j$, with second derivative
+bounded on $[-1/2,1/2]$.
+
+On $t\le0$ the solution $z_0$ is positive and increasing by its
+positive leading power and the sign of its second derivative.
+Moreover $z_0'/z_0\ge j p_0(t)$ there. For fixed $t\le0$ compare
+on $(-\infty,t]$ with the exponential of rate $j p_0(t)$ by
+differentiating the Wronskian. The ratio $r=z/z_0$ satisfies
+\[
+  (z_0^2 r')'=-V z_0^2 r,\qquad
+  |r'(t)|\le Cbe^t\sup_{a\le t}|r(a)|
+          \int_{-\infty}^t
+             \exp\left[-2j\int_w^t p_0(a)\dd a\right]\dd w .
+\]
+The boundary flux is zero by the leading powers at $-\infty$.
+The last integral is bounded by $1/(2j p_0(t))$ for $t<0$
+and by $Cj^{-2/3}$ at $t=0$, using
+$p_0(a)\asymp\min(1,\sqrt{-a})$. Integration and Gronwall's
+inequality prove $r(0)=1+O(b/j)$ and $r'(0)=O(b j^{-2/3})$.
+
+For the initial sizes of $z_0,z_0'$ use
+\[
+ z_0(t)=\pi^{-1}\int_0^\pi
+           \cos(j(\theta-e^{t/2}\sin\theta))\dd\theta .
+\]
+At $t=0$, split at $\theta=j^{-1/3}$. On the upper interval
+integrate once by parts with phase derivative $j(1-\cos\theta)$,
+including the factor $(j/2)\sin\theta$ for the derivative.
+This gives $|z_0(0)|\le Cj^{-1/3}$ and
+$|z_0'(0)|\le Cj^{1/3}$. The ratio estimates thus give
+\eqref{waveb}--\eqref{wavec} at zero. On $0\le t\le\min(T,j^{-2/3})$
+use $j^{2/3} t$ as variable. The scaled coefficient is bounded,
+and the perturbation is $O(b j^{-4/3})$. The elementary
+first-order system estimate gives both bounds on this interval.
+
+If $T>t_*=j^{-2/3}$, above $t_*$ set $p=p_0(t)$, $\xi=j\int_{t_*}^t p\dd w$
+and $w_1=\sqrt{jp}\,z$. The equation for $w_1$ in $\xi$ is the
+unit frequency oscillator with an extra coefficient of magnitude
+at most
+\[
+ Cj^{-2}\left(\frac{|p''|}{p^3}+\frac{|p'|^2}{p^4}
+                         +\frac{|V|}{p^2}\right).
+\]
+In $\dd\xi$ the first two terms have bounded integral since
+$j^{-1}\int_{t_*}^1 t^{-5/2}\dd t\le C$ and $p\asymp e^{t/2}$
+thereafter. The last term has integral at most $Cbe^{t/2}/j$,
+bounded since $be^T\le C$. The norm of $(w_1,\partial_\xi w_1)$
+is equivalent to the norm on the left of \eqref{waveb} since
+$|p'|/(jp^2)$ is bounded. Variation of constants for $w_1$
+and for the difference from the unperturbed solution now proves
+\eqref{waveb}--\eqref{wavec} throughout.
+
+Finally compare \eqref{Eosc} in the $t$ coordinate with the
+integral over $0<t<\infty$ obtained by replacing $d,u$ by one,
+$D(b,s)$ by $D(0,t)$ and $k/\sqrt v$ by
+\[
+ K_j(t)=\frac{2\pi}{je^{t/2}}
+              (z_0'(t)^2+j^2p_0(t)^2 z_0(t)^2).
+\]
+The latter is bounded by \eqref{waveb}. In \eqref{energyY}
+use $Y_s=\alpha^{1/2}z'-\alpha' z/(2\alpha^{3/2})$ and
+$p_b(s)=\alpha p_0(t)$. Bounds \eqref{pherr}--\eqref{pherr2}
+and \eqref{waveb}--\eqref{wavec} then give
+\[
+ \left| k/\sqrt v-K_j(t)\right|
+       +|\sqrt{uQ_1}-\sqrt{1-e^{-t}}|\le Cbe^t .
+\]
+For the weight, \eqref{Db}--\eqref{Db2} and
+\eqref{pherr}--\eqref{pherr2} give
+$|e^{-s}D(b,s)/(d^2\alpha)-e^{-t}D(0,t)|\le C b B(t)$.
+Hence the cost through $T$ is $O(b(1+T)^2)$, and the omitted
+tail is $O((1+T)e^{-T})=O(b(1+T))$. The regular terms estimated
+before \eqref{Eosc} are smaller. This proves a bound of the
+form \eqref{closepair} with the limiting integral on its left.
+For each fixed $j$ that integral must be
+$j^2D_j+1/(9\pi^2)$ by \eqref{Epair} and Theorem~\ref{fixed}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{abssum}]
+The left side of \eqref{closepair} is $j^2|R_{nm}|$. The
+same bound holds for $b\ge1/4$ by \eqref{power} and
+\eqref{longD}, which also give $j^2 |R_{nm}|\le C j^{-\delta}$
+everywhere. Interpolate the latter bound with exponent $1/4$
+and \eqref{closepair} with exponent $3/4$. For each $j$ we have
+\[
+ \sum_{m\ge1} |R_{m+j,m}|
+ \le C j^{-2-\delta/4}\sum_{N>j}
+       (j/N)^{3/2}(1+\log(N/j))^{3/2}
+ \le C' j^{-1-\delta/4}.
+\]
+This is summable as claimed.
+\end{proof}
+
+
+\section{A Bessel sum rule from smoothly occupied shells}
+There is an apparent term proportional to the number of shells.
+Its coefficient is a sum of the diagonal constant, a discrete
+sampling correction, and all the $D_j$. We determine the sum by
+using a smooth occupancy in place of the last filled shell.
+For such occupancies there is no term of this size. We include
+a proof that needs no expansion of a sharp Coulomb projector.
+
+\begin{lemma}\label{smooth}
+For any $w\in C_c^\infty((0,\infty))$, $0\le w\le1$, as $h\downarrow0$,
+\begin{equation}\label{smoothlaw}
+ \sum_{m,n\ge1} w(hn)w(hm)X_{nm}=A_w h^{-2}+o(h^{-1})
+\end{equation}
+with a finite $A_w$ independent of $h$.
+\end{lemma}
+\begin{proof}
+Set $F(-1/(2I^2))=w(I)$, $F(E)=0$ for $E\ge0$.
+Thus $F$ is smooth with support in a compact negative interval.
+Let $\Gamma=F(-h^2\Delta/2-1/|x|)$, with integral kernel
+$\Gamma(x,y)$. Dilation gives the left side of \eqref{smoothlaw}
+as
+\[
+ h^2\iint |\Gamma(x,y)|^2\,|x-y|^{-1}\dd x\dd y.
+\]
+The only difficulty for smooth $F$ is the nucleus. We give
+details, including a separation estimate which will let us
+keep both radial arguments in the same regular interval.
+
+\paragraph{Discarding long chords.}
+For $\rho=\sqrt h$ and any fixed $0<c<1/4$, the part with
+$t=|x-y|\ge c\rho$ is $O(h/\rho^3)$.
+Indeed, for each Cartesian coordinate $\ell$,
+\[
+ \|[x_\ell,\Gamma]\|_{\HS}^2
+ \le2\|F'\|_\infty^2\!
+  \sum_{a:\,E_a\in\supp F}\|[-h^2\Delta/2-1/|x|,x_\ell]u_a\|^2
+ \le C h^{-1}.
+\]
+Here $u_a$ are the normalized states with eigenvalues $E_a$,
+including degeneracies. The first inequality follows by inserting
+the spectral resolution on the other leg of $x_\ell u_a$ and
+using the Lipschitz bound. The commutator is $-h^2\partial_\ell$,
+the virial theorem gives $\|h\nabla u_a\|^2=-2E_a$, and the
+rank in this interval is $O(h^{-3})$. Multiplying the squared
+commutator kernels by $h^2/(c\rho)^3$ proves the assertion.
+
+\paragraph{Radial formula and inner bounds.}
+Write $r=(|x|+|y|)/2$. For the Dirichlet operator
+$-h^2\partial_X^2/2-1/X$ on $X>0$ let $B$ be the kernel of $F$
+evaluated at $X_\pm=r\pm t/2$. By the same radial addition
+formula as in \eqref{lag},
+\begin{align}
+ B(r,t)&=\sum_n w(hn)\,v_I(X_+)v_I(X_-),\quad I=hn,
+ \qquad \Gamma(x,y)=-\frac{\partial_t B(r,t)}{2\pi t},\label{radB}\\
+ v_I(X)&=h^{-1}\,2(X/h^2)n^{-5/2}
+       e^{-X/(nh^2)}L_{n-1}^1(2X/(nh^2)).
+\end{align}
+For regions specified by $r,t$ the integral to be evaluated is
+\begin{equation}\label{radcost}
+ h^2\int_0^\infty\int_0^{2r}
+     (4r^2/t-t/3)|\partial_t B(r,t)|^2\dd t\dd r .
+\end{equation}
+This follows by integrating $|x|-|y|$ between $-t,t$.
+
+For $0<X<r_0$, with $r_0>0$ small depending only on the support
+of $w$, we use
+\begin{equation}\label{smallrad}
+ |v_I(X)|\le C X^{1/4},\qquad |h v_I'(X)|\le C X^{-1/4}.
+\end{equation}
+Below $h^2$ use $v_I'(0)=2I^{-3/2}h^{-3/2}$ and the
+scaled equation at $X=h^2 y$. Integrate twice from zero, bounding
+$|v_I(h^2 y)|/y$ by the supremum of its scaled derivative and
+applying Gronwall's inequality on $0\le y\le1$.
+
+For larger $X$ we detail the slightly stronger wave estimate
+needed below. Write $X=r x$, $1/2\le x\le3/2$,
+$\epsilon=h/\sqrt r$, $E=-1/(2I^2)$ and
+\[
+ p_E(x)=\sqrt{2/x+2rE},\qquad S_E(x)=\int_0^x p_E(y)\dd y .
+\]
+Choose $r_0$ so these momenta are uniformly positive throughout
+the patch and the energy interval. Then
+\begin{equation}\label{regwave}
+ v_I(rx)=-I^{-3/2}\sqrt{2/\pi}\,r^{1/4}
+ \Re\left[e^{\ii(S_E(x)/\epsilon+\pi/4)}
+       \sum_{l=0}^{L-1}(\ii\epsilon)^l a_l(x,r,E)\right]
+       +O_L(r^{1/4}\epsilon^L),
+\end{equation}
+where $a_0=p_E(x)^{-1/2}$, the $a_l$ are real and uniformly
+smooth and the bound holds also with two $\epsilon\partial_x$
+derivatives. To verify this, the Laplace transform of the
+Laguerre expression gives
+\[
+ I^{3/2}v_I(X)=-\frac1{\pi\sqrt h}\int_{\RR}
+ \frac{e^{\ii X\xi/h}}{\xi^2+I^{-2}}
+ \left(\frac{\ii\xi-I^{-1}}{\ii\xi+I^{-1}}\right)^n\dd\xi .
+\]
+Set $\xi=k/\sqrt r$. The phase derivative in units
+$\epsilon^{-1}$ is $x-2/(k^2+r I^{-2})$. At its positive
+stationary point $p_E(x)$ the phase is $S_E(x)$, by integration
+from the nucleus. Its second derivative is
+$4k/(k^2+r I^{-2})^2$ there. The negative point gives the
+complex conjugate. This proves \eqref{regwave} by stationary
+phase: near $k=0$ let $q=k^2+r I^{-2}$. Dividing the amplitude
+by the phase derivative gives $1/(xq-2)$, smooth on a fixed
+neighborhood of zero. Further integrations differentiate smooth
+coefficients and multiply by $q/(xq-2)$. The two determinations
+of the phase have matching exponentials because $n$ is integral.
+At infinity the quotient is $O(k^{-2})$ before differentiation
+and $O(k^{-1})$ with one $\epsilon\partial_x$ derivative. In
+either case its derivative in $k$ is integrable. The equation
+gives the second derivative, with the same stationary expansion
+by the transport equations for the coefficients. This also proves \eqref{smallrad} up to
+the scale $X=h^2$.
+
+At the diagonal the contribution of one shell to $\Gamma$ is
+$(v_I'^2-v_I v_I'')/(4\pi)$ before its weight. By the equation
+and \eqref{smallrad},
+\[
+ \Gamma(x,x)\le C h^{-3}|x|^{-1/2}\qquad (|x|\le 2\rho).
+\]
+The contribution with $r\le\rho$ is
+$O(h^{-2}\rho^{7/3}+h^{-1}\rho^{3/2})$. In fact fix $x$,
+$a=|x|\le2\rho$. At $t\ge a/2$ use
+$\int|\Gamma(x,y)|^2\dd y\le\Gamma(x,x)$ and $1/t\le2/a$.
+At $t<a/2$ use the same mass bound and
+$|\Gamma(x,y)|^2\le C h^{-6}/a$. Splitting at
+$t=h a^{1/6}$ gives the first stated order on integration in
+$x$. Both errors are $o(h^{-1})$.
+
+\paragraph{Fixed positive radii.}
+On $r_0\le r\le R_0$ with $t<c\rho$ the ordinary smooth Weyl
+functional calculus gives
+\[
+ B(r,t)=\frac1{2\pi h}\int e^{\ii t\xi/h}
+           F(\xi^2/2-1/r)\dd\xi+O_M(h(1+t/h)^{-M}).
+\]
+The error has this bound with any fixed number of $h\partial_t$
+derivatives. In particular its first scaled derivative vanishes
+at $t=0$ by evenness and is $O(t)$ there. For this interior
+formula replace the potential outside a larger compact interval
+by a smooth bounded extension. The localized resolvent identity
+used in the proof of \eqref{Kfine} makes the difference rapidly
+small. For the extension, inversion of $z-\xi^2/2+1/r$ in the
+Weyl product has no order-$h$ term since the Poisson bracket
+of a function with its reciprocal vanishes. Integrating a
+smooth compact spectral cutoff gives the expansion with symbol
+remainders rapidly decreasing in momentum. Fourier integration
+by parts yields the displayed estimate. Consequently
+\eqref{radcost} on these radii is a constant times $h^{-2}$
+plus $O(1)$ by $t=h s$. For $R_0$ sufficiently large the
+remaining tail is exponentially small. Indeed the absolute sum
+of the Laguerre terms at $2X/(nh^2)$ is bounded by
+$n\sum_{l\ge0}(2X/h^2)^l/(l!)^2\le n\exp(2\sqrt{2X}/h)$,
+overcome by $\exp(-X/(Ih))$. Derivatives of order at most two
+cost only polynomial factors. Use evenness at zero separation
+for the integrable bound in \eqref{radcost}.
+
+
+\paragraph{The shrinking inner annulus.}
+It remains to show that $\rho\le r\le r_0$ contributes no
+order $h^{-1}$ term. Put $z=t/r=\epsilon y$, $\epsilon=h/\sqrt r$,
+and $b_h(r,y)=\epsilon B(r,t)$. The leading function independent
+of $h$ is
+\[
+ b_0(r,y)=\frac1\pi\int F(E)
+          \frac{\cos(y p_E(1))}{p_E(1)}\dd E .
+\]
+On $0\le t\le c\rho$ the estimates we need are
+\begin{align}
+ |\partial_y^k b_0|+|\partial_y^k b_h|&\le C_M (1+ry)^{-M},\label{ann1}\\
+ |\partial_y^k(b_h-b_0)|&\le C_M\epsilon^2(1+y)^3
+                      (1+ry)^{-M},\qquad k=0,1,2.\label{ann2}
+\end{align}
+To verify them insert \eqref{regwave} at $1\pm z/2$. After
+multiplication by $\epsilon$, the leading products carry the
+weight $h w(I) I^{-3}/\pi$. Use Poisson summation with mesh $h$
+on each smooth product, and sum the errors in \eqref{regwave}
+directly. After multiplication by $\epsilon$ the summed product
+errors are $O(\epsilon^L)$ because $\epsilon\sqrt r=h$.
+On this annulus $\epsilon\le h^{3/4}$ and $1+ry\le C h^{-1/2}$,
+so $3(L-2)/4>M/2$ suffices for that error in \eqref{ann2}.
+Every nonzero Fourier mode is negligible to arbitrary
+order: after writing the exponent in units $1/h$ the phase
+derivatives in $I$ of the two waves are $O(r^{3/2})$, whereas
+the added derivative is $2\pi l$, $l\ne0$. This is uniform
+under the indicated $y$ derivatives. For the zero mode the sum
+of the two actions has energy derivative comparable to $r$
+before division by $\epsilon$. Its contributions are negligible
+as well, since $\epsilon/r\le h^{1/4}$. All integrations by parts
+are on a fixed smooth compact energy interval, with
+$\dd I/I^3=\dd E$.
+
+For the remaining difference of the two actions, the phase is
+\[
+ y\phi(E,z),\qquad
+ \phi(E,z)=\int_{-1/2}^{1/2}p_E(1+z x)\dd x
+                =p_E(1)+O(z^2).
+\]
+Its derivative $\partial_E\phi$ is comparable to $r$, and all
+higher energy derivatives are $O(r)$. The product amplitude is
+$p_E(1)^{-1}+O(z^2+\epsilon |z|+\epsilon^2)$.
+The coefficient of $\ii\epsilon$ is antisymmetric in the two
+points and vanishes at equality, which gives the mixed term.
+These estimates hold with energy derivatives, and each
+$y$ derivative of a smooth factor in $z$ brings $\epsilon$.
+Integration by parts in energy thus gives \eqref{ann1}.
+For \eqref{ann2} interpolate linearly between $\phi(E,z)$
+and $p_E(1)$ in the exponent. Its derivative in the interpolation
+parameter supplies $O(yz^2)$ and the interpolated energy
+derivative still has the same lower bound. The other amplitude
+errors are bounded by $C\epsilon^2(1+y)^2$. This proves
+\eqref{ann2}, taking the expansion order $L$ as large as needed
+for the given $M$.
+
+Now \eqref{radcost} has integrand in $\dd r$ equal to
+\[
+ \frac{4r^2}{h^2}
+ \int_0^{c\rho/(r\epsilon)}
+       (1-\epsilon^2 y^2/12)|\partial_y b_h|^2\frac{\dd y}{y}.
+\]
+Replace $b_h$ by $b_0$ and the factor in parentheses by one.
+For $y\le1$ both first derivatives vanish at zero, so the
+second derivative estimates remove the singular weight.
+For $y\ge1$ the cost inside the integral is bounded by
+$C\epsilon^2 r^{-3}$ by \eqref{ann1}--\eqref{ann2}.
+The total cost is $O(\int_\rho^{r_0}r^{-2}\dd r)=O(1/\rho)$.
+The upper limit can now be taken to infinity at negligible
+cost because $r y_{\max}=c\rho\sqrt r/h\ge c h^{-1/4}$.
+Finally $\int_0^\infty |\partial_y b_0|^2\dd y/y
+\le C(1+|\log r|)$, so extension down to $r=0$ costs at most
+$C h^{-2}\rho^3(1+|\log\rho|)=o(h^{-1})$. All parts of the
+leading integral are now independent of $h$ apart from the
+factor $h^{-2}$. This proves \eqref{smoothlaw}.
+\end{proof}
+
+\begin{theorem}[Sum rule]\label{sumrule}
+With the normalization of \eqref{Dj},
+\begin{equation}
+ \sum_{j=1}^\infty D_j=
+ -\frac{8}{3\pi^2}
+       \left(\log\frac4\pi+\gamma-\frac34\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $a=16/(3\pi^2)$ and fix a nonzero $w$ as in
+Lemma~\ref{smooth}. For $x=hn$ in its support the function
+$w(y)\mathcal F(4xy/(x+y)^2)$ at $y=x$ has the expansion
+\[
+ -a w(x)\log|y-x| + a w(x)(\log(2x)-3/2)
+                    +O(|y-x|(1+|\log|y-x||)).
+\]
+In summing over the lattice $y=hm$ with the center omitted,
+the correction to $h^{-1}$ times the integral is
+\[
+ -a w(x)\big[\log(2\pi/h)+\log(2x)-3/2\big]+o(1)
+\]
+uniformly in $x$. For example, subtract the logarithm times an
+even smooth cutoff equal to one near zero. Its correction on
+each side is $-\frac12\log(2\pi/h)$ for $-\log|y-x|$ by
+Stirling's formula up to a fixed interior distance and the
+trapezoidal rule thereafter. The continuous remainder has
+integrable first derivative, with at worst a logarithmic
+singularity. Its full trapezoidal discrepancy is $o(1)$ in
+sum units by integration against the oscillating mean-zero
+first Bernoulli function. The derivatives form a compact
+family in $L^1$ by translation and uniform integrability.
+Omitting the center then subtracts its finite value. The
+leading integral is smooth in $x$ on this compact set, as is
+seen by substituting $y=x z$.
+
+Multiplying by $w(x)$ and summing in $n$ gives a leading
+constant times $h^{-2}$. The diagonal \eqref{expdiag} cancels
+the $\log n$ terms. The $D_j$ in \eqref{summable} contribute
+$2h^{-1}\int w^2\sum_{j\ge1} D_j+o(h^{-1})$ by absolute
+summability. Both $N^{-2}$ on the support and the total
+remainder cost only $O(1)$. Altogether the coefficient of
+$h^{-1}\int w^2$ is
+\[
+ a\left(\log(4/\pi)+\gamma-3/4\right)+2\sum_{j\ge1}D_j .
+\]
+It must vanish by \eqref{smoothlaw}, which proves the claim.
+\end{proof}
+
+
+\section{The sharp sum and its constant}\label{lastrow}
+Define the increment when shell $n$ is filled and its residual
+by
+\[
+ T_n=X_{nn}+2\sum_{m=1}^{n-1}X_{nm},\qquad
+ c_n=T_n-\frac{16 n}{3\pi^2}-\frac{7}{9\pi^2 n}.
+\]
+\begin{theorem}\label{sumfull}
+The series $\sum_{n\ge1}|c_n|$ converges. For $H=K+1/2$,
+\begin{equation}\label{sharpresult}
+ \pi^2\sum_{n,m\le K} X_{nm}
+   =\frac83 H^2+\frac79\log H+c_X+o(1),\qquad
+ c_X=-\frac23+\frac79\gamma+\pi^2\sum_{n\ge1}c_n .
+\end{equation}
+In particular for $Z=K(K+1)(2K+1)/3$ the coefficient of
+$Z\log Z$ in the exchange energy is $-7/(27\pi^2)$.
+\end{theorem}
+\begin{proof}
+Put $a=16/(3\pi^2)$ as before and write
+\[
+ f(t)=\mathcal F(1-(t/(2-t))^2),\qquad
+ g_*(t)=f(t)+a\log t,\quad 0<t\le1.
+\]
+Then $f(1)=f'(1)=0$,
+$g_*(0)=a(\log2-3/2)$ and $g_*'(0)=-a/2$. Also
+$\int_0^1 f(t)\dd t=a/2$. To evaluate it change variables to
+$z=t/(2-t)$. An antiderivative of $2 f(t)\dd t/a$ is
+\[
+ \frac{4z(z^2+z+1)}{(z-1)(z+1)^3}\log z
+                      -\frac{2z}{(z+1)^2}.
+\]
+Its limits are $0$ and $1$. Stirling's formula for the
+logarithmic part and Euler--Maclaurin for $g_*$ give
+\[
+ 2\sum_{j=1}^{n-1} f(j/n)
+ =a n-a\log(2\pi n)-g_*(0)+\frac{a}{12n}
+                                   +O(n^{-2}\log(2n)).
+\]
+Indeed $g_*''=O(1+|\log t|)$ and $g_*'''=O(1/t)$ at zero,
+so the first cell costs $O(n^{-2}\log(2n))$ after the affine
+terms and a third derivative bound suffices on the other
+cells. At order $1/n$ the endpoint derivative $g_*'(1)=a$
+cancels the Stirling correction.
+
+Now combine this with \eqref{expdiag}, \eqref{summable}
+and Theorem~\ref{sumrule}. All terms of orders $\log n$
+and one cancel. The remaining corrections are
+\begin{align*}
+ -2\sum_{j\ge n}D_j
+    &=\frac{2}{9\pi^2 n}+O(n^{-1-\delta}),\\
+ \frac{2}{9\pi^2}\sum_{j=1}^{n-1}\frac1{(2n-j)^2}
+    &=\frac{1}{9\pi^2 n}+O(n^{-2}).
+\end{align*}
+The coefficient from the classical row, the missing tail and
+the finite ratio correction thus adds up to
+$(4+2+1)/(9\pi^2)$. All other errors, including the row sums
+of $R_{nm}$, are absolutely summable. Summing $T_n$ proves
+\eqref{sharpresult}, using $K(K+1)=H^2-1/4$.
+\end{proof}
+The three integers in the numerator have distinct origins.
+In particular a calculation that treats a bounded number of
+neighboring shells exactly and uses only the continuum answer
+elsewhere misses two of the three corrections. The series for
+$c_X$ uses just the rational numbers from Theorem~\ref{pair}
+and elementary subtractions. Its convergence alone does not
+supply a sharp decimal error bar for a short truncation.
+

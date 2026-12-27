@@ -1,0 +1,677 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\cf}[1]{\left[#1\right]_{N,j}}
+\newcommand{\Jp}{\mathcal J}
+\title{Coulomb exchange between two hydrogenic shells\\as a Jacobi spectral integral}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a pair of principal shells we integrate out the two radii
+and identify a Jacobi spectral projector in the exchange energy.
+The integration endpoint coincides with a turning point of the
+Jacobi equation. On the diagonal the answer reduces to two
+coefficients of the square of a complete elliptic integral.
+For unequal shells we remove a turning-point singularity by an
+adjoint identity and compare the nearly equal shells in a
+common action coordinate. The pairwise remainder is absolutely
+summable. A Bessel sum rule then gives the coefficient
+$-7/(27\pi^2)$ of $Z\log Z$ in the exchange energy of the
+closed-shell Bohr atom and a convergent series for the linear
+term.
+\end{abstract}
+
+\section{Shell labels and the finite identity}
+Let $\Pi_n$ be the one-spin orthogonal projector at principal
+quantum number $n$ for $-\Delta/2-1/|x|$ in three dimensions.
+Define the positive, ordered shell contribution by
+\[
+ X_{nm}=\iint\frac{\Pi_n(x,y)\Pi_m(y,x)}{|x-y|}\dd x\dd y .
+\]
+Thus for two spin species filling the first $K$ shells at nuclear
+charge $Z$ the exchange energy is $-Z\sum_{n,m\le K} X_{nm}$.
+For instance $X_{11}=5/8$. We take $n\ge m\ge1$ and write
+\begin{equation}
+ N=n+m,\qquad j=n-m,\qquad d=1-j^2/N^2=4nm/N^2 .
+\end{equation}
+Here $N$ counts principal indices, not electrons. On $0<u<1$ put
+$v=1-u$, $q=(d-u)/v$, and
+\begin{equation}\label{J}
+ f_l(u)=v^{j/2} P_l^{(0,j)}(1-2u),\qquad
+ J(u)=\sum_{l=0}^{m-1}(2l+j+1) f_l(u)^2 .
+\end{equation}
+The $P_l^{(0,j)}$ are the Jacobi polynomials taking value one at
+one. Thus $J$ is the diagonal of a rank-$m$ orthogonal projector
+in $\dd u$. Write
+\[
+ \avg{F}_d=\frac1\pi\int_0^d\frac{F(u)}{\sqrt{u(d-u)}}\dd u .
+\]
+\begin{theorem}\label{pair}
+The pair exchange equals
+\begin{equation}\label{pairformula}
+ X_{nm}=\frac4{3d^2N^3}
+ \avg{u^2\left\{4uN^2q^2 J+
+       [d-(6-2u)q](uJ)'\right\}}_d .
+\end{equation}
+The prime means a derivative in $u$. For $n=m$ set $q=1$ even
+at the right endpoint. The integrand in angle brackets is always
+a polynomial. Each monomial $u^k$ contributes $d^k\binom{2k}k/4^k$
+to its average.
+\end{theorem}
+The endpoint $d$ is fixed by the ratio of the principal quantum
+numbers. In the differential equation for $f_l$ the allowed
+interval at energy $N^2/4$ ends at $u=d$ to leading order.
+Consequently nearly equal shells require control close to the
+singular endpoint $u=1$. Treating the ratio as fixed can lose
+the diagonal logarithm.
+
+\section{Eliminating the two radii}
+For position vectors $x,y$, let $t=|x-y|$ and
+$X,Y=(|x|+|y|\pm t)/2$, with $X\ge Y\ge0$.
+The Coulomb addition formula \cite[eqs.~(7)--(8)]{dly}
+and the Laguerre Christoffel--Darboux identity give
+\begin{align}
+ \Pi_n(x,y)&=\frac{K_n(X,Y)}{\pi n^4},\\
+ K_n(X,Y)&=e^{-(X+Y)/n}\sum_{l=0}^{n-1}
+                      L_l(2X/n)L_l(2Y/n).
+\end{align}
+Indeed the radial Wronskian in the addition formula is that of
+$2Xn^{-5/2}e^{-X/n} L_{n-1}^{1}(2X/n)$ at $X,Y$, divided by
+$4\pi(X-Y)$. Use $z L_{n-1}^1(z)=n(L_{n-1}(z)-L_n(z))$ and
+$\partial_z(z L_{n-1}^1(z))=n L_{n-1}(z)$.
+The angular integral gives the measure
+$8\pi^2|x|\,|y|\,t\dd|x|\dd|y|\dd t$. Integrating the difference
+$|x|-|y|$ from $-t$ to $t$ leaves
+\begin{equation}\label{lag}
+ X_{nm}=\frac{8}{3(nm)^4}
+ \int_{X>Y>0}(X^2+4XY+Y^2)(X-Y)K_n K_m\dd X\dd Y .
+\end{equation}
+
+The lengths $a=1/n$, $b=1/m$ in the Laguerre arguments will
+be held fixed during coefficient extraction. The sum of the
+first $n$ products times the exponential in $K_n$ is the
+coefficient of $z^{n-1}$ in
+\[
+ \frac{1}{(1-z)^2}
+ \exp\left(-a\frac{1+z}{1-z}(X+Y)\right)
+ I_0\left(\frac{4a\sqrt{zXY}}{1-z}\right).
+\]
+This is the Laguerre Poisson kernel multiplied by the geometric
+series. It follows as well by expanding the exponential and the
+series $I_0(2r)=\sum_{k\ge0} r^{2k}/(k!)^2$ and using the
+binomial convolution. Use $w,b$ in the second factor.
+Define
+\begin{gather*}
+ A=a\frac{1+z}{1-z}+b\frac{1+w}{1-w},\quad
+ B_1=\frac{2a\sqrt z}{1-z},\quad B_2=\frac{2b\sqrt w}{1-w},\\
+ B^2=B_1^2+B_2^2+2B_1B_2\cos\theta,\qquad D=A^2-B^2 .
+\end{gather*}
+Set $s_1=X+Y$, $s_2=2\sqrt{XY}$. Then
+$(X-Y)\dd X\dd Y=s_2\dd s_1\dd s_2/2$,
+$X^2+4XY+Y^2=s_1^2+s_2^2/2$.
+Averaging two planar unit vectors at fixed relative angle gives
+$I_0(B_1s_2)I_0(B_2s_2)=\avg{I_0(Bs_2)}_\theta$, where this
+average is uniform on a period. Finally
+\[
+ \int_0^\infty\dd s_2\int_{s_2}^\infty\dd s_1\,
+ s_2 e^{-A s_1} I_0(Bs_2)=D^{-3/2}.
+\]
+Apply $\partial_A^2+(\partial_B^2+B^{-1}\partial_B)/2$ to
+include the quadratic weight. The result is
+$15(A^2+B^2/2)D^{-7/2}$. All integrals converge absolutely
+for sufficiently small $|z|,|w|$ by exponential domination.
+Thus
+\begin{equation}\label{coeff}
+ X_{nm}=\frac{20}{(nm)^4}[z^{n-1}w^{m-1}]
+ \avg{\frac{A^2+B^2/2}{(1-z)^2(1-w)^2 D^{7/2}}}_\theta .
+\end{equation}
+
+\section{From a Fourier coefficient to the occupied Jacobi space}
+Set $p=e^{-s}$, $z=p e^{\ii\psi}$ and $w=p e^{-\ii\psi}$.
+Denote extraction of $p^N e^{\ii j\psi}$ after angular averaging in
+$\theta$ by $\cf{\cdot}$. Introduce
+\begin{align*}
+ c&=\cos\psi,\quad C=\cosh s,\quad r=-j/N,\quad
+ k=2(C-c),\quad T=2(\sinh s+\ii r\sin\psi),\\
+ Q&=2(C-v c-u\cos\theta),\qquad P=Q|_{u=d}.
+\end{align*}
+We have $(1-z)(1-w)=p k$, $A=(a+b)T/k$ and
+$D=(a+b)^2 P/k$. Multiplication by $zw$ shifts the required
+coefficient to the stated one. Equation~\eqref{coeff} becomes
+\begin{equation}\label{four}
+ X_{nm}=\frac{10nm}{N^5}
+  \cf{3T^2 k^{-1/2}P^{-7/2}-k^{1/2}P^{-5/2}} .
+\end{equation}
+Both products in brackets are ordinary integer series in $p$
+near zero. The beta integral for inverse powers, with
+$Q=(1-u/d)k+(u/d)P$, turns the bracket into
+\begin{equation}\label{beta}
+ \frac{8}{3\pi d^2}\int_0^d
+ \frac{u^{3/2}}{\sqrt{d-u}}
+ \cf{\frac{18u}{5d}T^2 Q^{-4}-k Q^{-3}}\dd u .
+\end{equation}
+This is the step at which integer powers of the same denominator
+appear, permitting an orthogonality argument.
+
+\paragraph{The basic coefficient.}
+We claim
+\begin{equation}\label{basic}
+ \cf{Q^{-2}}=J,\qquad
+ \cf{2C Q^{-3}}=R=\frac{(uvJ')'}{6}
+                      +\left(\frac{N^2q}6+\frac13\right)J .
+\end{equation}
+For the first identity let $U_l$ be the Chebyshev polynomial of
+the second kind. Differentiating its generating function gives
+\[
+ Q^{-2}=\frac{p^2}{1-p^2}
+        \sum_{l\ge0}(l+1)p^l U_l(v\cos\psi+u\cos\theta).
+\]
+The Fourier coefficient at $(j,0)$ in $U_l$ vanishes unless
+$l=2a_0+j$ for some integer $a_0\ge0$, when it is $f_{a_0}^2$.
+Here is a proof. Write
+\[
+ D_\alpha=\diag(e^{\ii\alpha},e^{-\ii\alpha}),\quad
+ B=\begin{pmatrix}\sqrt v&\sqrt u\\-\sqrt u&\sqrt v\end{pmatrix},
+ \quad \alpha=(\psi+\theta)/2,\quad \beta=(\psi-\theta)/2 .
+\]
+The two eigenvalues of $D_\alpha B D_\beta B^*$ have product
+one and half-trace $v\cos\psi+u\cos\theta$. The trace of its
+$l$th symmetric power is therefore $U_l$ of this half-trace.
+Expand the trace in the normalized monomial basis. The Fourier
+coefficient selects weight $j$ on both sides of $B$, giving
+the square of its diagonal entry at that weight. The monomials are the
+orthonormal basis of symmetric tensors, so the matrix used here
+is unitary and every diagonal entry has modulus at most one. Expanding
+the two monomials gives the entry
+\[
+ v^{j/2}\sum_{k=0}^{a_0}\binom{a_0}k\binom{a_0+j}k
+                       (-u)^k v^{a_0-k}= f_{a_0} .
+\]
+This proves the first identity with the upper limit in \eqref{J}.
+
+\paragraph{The second energy moment.}
+The relation $p\partial_p Q^{-2}=2(p^{-1}-p)Q^{-3}$ implies
+\[
+ R=\frac N2 J+\sum_{b_0=N-2,N-4,\ldots>0}
+               b_0 [Q^{-2}]_{b_0,j}
+  =\sum_{l=0}^{m-1}(2l+j+1)
+     \left(\frac{N^2}{4}-\lambda_l\right) f_l^2 ,
+ \qquad \lambda_l=\frac{(2l+j+1)^2-1}{4}.
+\]
+The Jacobi equation is
+\begin{equation}\label{sturm}
+ -(a_1 f_l')'+V f_l=\lambda_l f_l,\qquad
+       a_1=uv,\quad V=\frac{j^2}{4v}.
+\end{equation}
+To eliminate the energy moment, put $B_1=\sum(2l+j+1)a_1(f_l')^2$
+over the same range. The Christoffel--Darboux identity gives
+\begin{equation}\label{stress}
+ B_1=\frac{(a_1J')'}3+\left(\frac{N^2/4-V}3-\frac13\right)J.
+\end{equation}
+For details, put $f=f_m$, $g=f_{m-1}$. The two-point kernel is
+$a_2(f(x)g(y)-g(x)f(y))/(x-y)$ with $a_2=-nm/N$.
+Its second derivative in $b$ at $x=u+b/2,y=u-b/2,b=0$
+is $J''/4-B_1/a_1$ by direct summation. From the quotient it is
+\[
+ \frac{a_2}{12}\big(f'''g-3f''g'+3f'g''-fg'''\big)
+ =-\frac{a_1 J''+4a_1'J'+(2a_1''+N^2-4V)J}{12a_1}.
+\]
+For the equality use \eqref{sturm} twice,
+$\lambda_m-\lambda_{m-1}=N$, $\lambda_m+\lambda_{m-1}=N^2/2$,
+and $(a_1J)'=-a_2 Nfg$. This proves \eqref{stress}.
+Applying \eqref{sturm} once to $(a_1 J')'/2$ gives
+$B_1+VJ-\sum (2l+j+1)\lambda_l f_l^2$.
+Substitution proves the second identity in \eqref{basic}.
+
+\paragraph{Final contraction.}
+Let $D_1=\partial_s+(\ii r/v)\partial_\psi$.
+Then $D_1 Q=T$, $D_1T=2(C-r^2 c/v)=(1-q)k+2qC$.
+The extracted coefficient of $D_1$ times a series equals
+$-Nq$ times that coefficient. Also $k=Q-u\partial_u Q$.
+Hence
+\[
+ \cf{k Q^{-3}}=J+uJ'/2,\quad
+ 6\cf{T^2 Q^{-4}}=N^2q^2J+2(1-q)(J+uJ'/2)+2qR .
+\]
+Inserting these identities and \eqref{basic} into \eqref{beta}
+gives the integrand inside the coefficient brackets there as
+\[
+ \frac{1}{5d}
+ \left\{4uN^2q^2J+u q[(uvJ')'+2J]+(d-6q)(J+uJ'/2)\right\}.
+\]
+For $w_0=u^{3/2}/\sqrt{d-u}$ integrate the term containing
+$(uvJ')'$ once by parts. The boundary term vanishes, including
+when $d=1$ since $v$ then vanishes. In fact at fixed $n,m$
+the two ends give $O(u^{7/2})$ and $O(\sqrt{d-u})$.
+The identity
+$uv(w_0u q)'/w_0=u(5d/2-3u+u q)$ yields \eqref{pairformula}.
+When $j=1$, the potentially singular part at $u=1$ cancels
+between the two terms in braces in \eqref{pairformula}:
+writing $J=vP_1$ its pole coefficient is proportional to
+$N^2(d-1)^2+(d-1)=0$. When $j\ge2$ divisibility is immediate.
+This completes the proof of Theorem~\ref{pair}.
+
+
+\section{Equal shells}
+Write $b_s=16^{-s}\binom{2s}{s}^2$,
+$a_s=\sum_{k=0}^s b_k b_{s-k}$ and
+$L_n=\log(16n)+\gamma_{\rm E}$, with Euler's constant $\gamma_{\rm E}$.
+\begin{theorem}\label{diagonal}
+For every integer $n\ge1$ one has
+\begin{align}
+ 12X_{nn}&=(72n^2-20n+3)a_{n-1}-(72n^2+20n+3)a_n,\label{ell}\\
+ \pi^2 X_{nn}
+  &=\frac{16}{3}L_n-12+\frac{11}{36n^2}
+        -\frac{163}{11520n^4}
+        +\frac{1}{n^6}\left(\frac{15L_n}{1024}
+                      -\frac{22999}{774144}\right)
+        +O(n^{-7}\log n).\label{expdiag}
+\end{align}
+The expansion can be continued to any fixed inverse power.
+\end{theorem}
+This yields a direct comparison to the earlier single-shell
+analysis \cite{single}, independently of uniform matching at
+a turning surface. This result by itself does not sum the
+off-diagonal pairs.
+
+\begin{proof}
+Here $d=1$, $x=1-2u$ and $P_l$ is the Legendre polynomial.
+Introduce the two polynomials
+\[
+ A=\frac{P_{n-1}(x)+P_n(x)}{1+x},\qquad
+ B=\frac{P_{n-1}(x)-P_n(x)}{1-x}.
+\]
+Under $u\mapsto1-u$ they interchange up to the common sign
+$(-1)^{n-1}$. With $\mathcal D=(1-x^2)\partial_x=-2uv\partial_u$,
+the Legendre relations imply
+\[
+ \mathcal D A=2u(nB-A),\qquad
+ \mathcal D B=2v(B-nA),\qquad
+ J=n^2(vA^2+uB^2),\qquad (uJ)'=n^2 A^2.
+\]
+The third identity is the diagonal Christoffel--Darboux formula.
+Equation~\eqref{pairformula} and reflection about $u=1/2$ give
+\[
+ 12 X_{nn}=\frac2n\avg{\big[16n^2 v(u^3+v^3)-(5-2u)u^2\big]A^2}_1.
+\]
+The generating function for $P_l(\cos\theta)$ is
+$(1-z e^{\ii\theta})^{-1/2}(1-z e^{-\ii\theta})^{-1/2}$.
+Squaring the finite Fourier series at degree $l$ and averaging
+shows that $\avg{P_l^2}_1=a_l$.
+Consequently $a_{n-1}-a_n=4\avg{uv AB}_1$ and
+$a_{n-1}+a_n=4\avg{v^2 A^2}_1$.
+To check \eqref{ell}, subtract its right side from the last
+display for $12X_{nn}$. The difference equals
+\[
+ \avg{(\mathcal D-x)\big[
+   (-48n v(2-u)+2u^2/n)A^2-4xAB\big]}_1=0 .
+\]
+For the equality expand the two derivatives and replace a
+coefficient of $B^2$ by its reflection multiplying $A^2$, and
+a coefficient of $AB$ by its symmetric part. The vanishing
+follows by integration by parts with weight $(1-x^2)^{-1/2}$.
+
+For the asymptotics recall the zero-balanced hypergeometric
+continuation \cite[\S15.8(ii)]{dlmf}. Writing $y=1-z$ and
+$H_k=\sum_{l=1}^k l^{-1}$, $H_0=0$, it gives
+\[
+ F(z)=\sum_{s\ge0} b_s z^s
+ ={}_2F_1(1/2,1/2;1;z)
+ =\frac1\pi\sum_{s\ge0} b_s y^s
+   [\log(16/y)-4(H_{2s}-H_s)] .
+\]
+The last series holds on the slit disk $0<|y|<1$, $|\arg y|<\pi$.
+The square $F^2$ has coefficients $a_k$. Put
+$E_s=\sum_{l=0}^s b_l b_{s-l}(H_{2l}-H_l)$.
+For $k>M$ we obtain
+\begin{equation}\label{trunc}
+ \pi^2 a_k=
+ \sum_{s=0}^M
+ \frac{(-1)^s s!(k-s-1)!}{k!}
+ \big[2a_s(\log16+H_{k-1-s}-H_s)-8E_s\big]
+ +O_M(k^{-M-2}\log k).
+\end{equation}
+Indeed, differentiate $[z^k](1-z)^{-t}=(t)_k/k!$ once and
+twice at $t=-s$. For a direct remainder bound deform the
+coefficient contour to $|z|=1+c$ with a slit along $[1,1+c]$
+for fixed $0<c<1$. Analyticity off the slit follows also from
+Euler's integral for $F$. The jump of the omitted terms at
+$1+t$ is $O_M(t^{M+1}(1+|\log t|))$, as the jump of a squared
+logarithm loses one logarithm. Integration against
+$(1+t)^{-k-1}$ gives the displayed bound.
+Inserting \eqref{trunc} at $k=n-1,n$ with $M=7$ into
+\eqref{ell} and using the Euler--Maclaurin expansion of the
+harmonic numbers gives \eqref{expdiag}. The stated remainder
+uses the two individual bounds, without a difference estimate.
+\end{proof}
+
+
+\section{Unequal shells and a uniform comparison}
+A first use of the exact formula is to measure how far the shell
+indices must be separated for a continuum approximation to apply.
+For $0<d<1$ define
+\begin{align}
+ \mathcal F(d)&=\frac{8}{3\pi^2 d^2}
+  \int_0^d\frac{u^2(d-u)^2}{(1-u)^3}\dd u \label{Ffield}\\
+ &=\frac{8}{3\pi^2 d^2}
+    \left[(d^2-6d+6)\log\frac1{1-d}-3d(2-d)\right].\nonumber
+\end{align}
+\begin{theorem}\label{unequal}
+For $n>m\ge1$ put $M=Nd$, $r_0=j/N=\sqrt{1-d}$. Then
+\begin{equation}\label{off}
+ |X_{nm}-\mathcal F(d)|\le C d^3/(M r_0)
+\end{equation}
+with a numerical constant. Thus the formula is asymptotically
+exact at fixed ratio. It also gives the constant following the
+logarithm for $j\to\infty$, $j/N\to0$, namely
+\[
+ X_{nm}=\frac{16}{3\pi^2}\left(\log\frac{N}{j}-\frac32\right)+o(1).
+\]
+\end{theorem}
+\begin{proof}
+Write $u=dy$, $v=1-dy$, $A=yv$, $Q=(1-y)/v$ and
+$\mathcal K(y)=d J(dy)$. In $L^2((0,1/d),\dd y)$ this is the
+spectral diagonal below $1/4$ of the nonnegative operator
+\[
+ H=-M^{-2}\partial_y A\partial_y+\frac{(1-d)y}{4v}.
+\]
+Indeed shift \eqref{sturm} by $-j^2/4$ and divide by $N^2d$,
+using the Jacobi realization. Its eigenbasis is complete by
+polynomial density, with the cutoff between $\lambda_{m-1}$
+and $\lambda_m$ in the original units. The threshold minus
+potential is $Q/4$.
+
+Here are the local bounds needed for the calculation on $0<y<1$:
+\begin{align}
+ \mathcal K&\le C M/\sqrt A,\qquad
+ |\mathcal K'|\le C M^2/A,\label{Kcoarse}\\
+ \left|\mathcal K-\frac{M}{2\pi}\frac{\sqrt{1-y}}{\sqrt y\,v}\right|
+         &\le C/(A Q^{3/2}).\label{Kfine}
+\end{align}
+We give the rescaling details because the constants must also
+work when $m/N$ tends to zero. On an interval of radius $c A(y)$
+the kinetic coefficient is comparable with $A(y)$ and its ratio
+has bounded derivatives in the new coordinate. The potential
+and all its rescaled derivatives are bounded since $1-d\le v$.
+Let $e=1/(M\sqrt A)$ at the center of this interval. If $e\le1$,
+a concentric interval of relative radius comparable with $e$
+has order-one kinetic coefficient in its own units.
+Every unit vector in the range of the projector has bounded
+$L^2$ norm under application of $H$. Interior $H^2$ estimates
+on that smaller interval and one-dimensional Sobolev embedding
+give squared evaluation and squared derivative norms
+$C/(A e)$ and $C/(A e)^3$. Applying Cauchy--Schwarz to the
+derivative of the diagonal proves \eqref{Kcoarse}. If $e>1$
+use $|f_l|\le1$ from the unitary representation above.
+The equation for each $f_l$ on the first interval, divided by
+$e^2$, gives $|\partial_y f_l(dy)|\le C/A$ there at the center.
+The sum of coefficients in $dJ$ is $dnm=M^2/4$, sufficient
+for both bounds.
+
+For \eqref{Kfine} shrink the first interval by the factor
+$Q(y)$ and divide $H-1/4$ by the same factor. The potential
+at the center is $-1/4$ in these units and stays below a fixed
+negative constant for $c$ small. All rescaled derivatives
+of positive order are bounded. The kinetic parameter is now
+$e_1=e/Q^{3/2}$. For $e_1$ larger than a fixed small number,
+\eqref{Kcoarse} suffices for \eqref{Kfine}. Otherwise the local
+one-dimensional Weyl formula has diagonal remainder $O(1)$
+in the new coordinate. Restoring the length $A Q$ gives
+$O(1/(A Q))$, stronger than needed.
+
+For clarity, the version of the local Weyl estimate used here
+requires no boundary control at the two singular endpoints.
+On a fixed interval, an operator $-e_1^2\partial b\partial+V$
+has $b$ uniformly positive and smooth, and $-V$ bounded above
+and away from zero with bounded derivatives. At an interior
+point the diagonal below zero equals
+$\sqrt{-V/b}/(\pi e_1)+O(1)$. One proof uses a smooth spectral
+step at width $e_1$ with derivative of short Fourier support.
+At energy near zero the short-time propagator has the usual
+local mixed phase parametrix \cite{weyl}. On the diagonal its
+time and momentum variables are stationary only at time zero
+and momenta $\pm\sqrt{(E-V)/b}$. The Hessian determinant is
+$-4b(E-V)$ there. Stationary phase gives the phase volume
+density with error $O(1)$, uniformly in that energy interval
+for the step derivative. Integrate in energy, using a smooth
+lower cutoff handled by interior functional calculus. A
+nonnegative short-time majorant on a unit interval in
+$E/e_1$ gives diagonal mass $O(1)$ in each such window.
+This removes the smoothing at cost $O(1)$ by summation.
+The estimates are local: let $P$ denote the rescaled operator and $P_0$ its uniformly
+smooth elliptic extension from this interval to the line.
+Choose $\chi$ supported where both agree and equal to one on an
+interior interval. For $R_P=(P-z)^{-1}$ one has
+\[
+ R_P\chi-\chi R_{P_0}=-R_P[P,\chi]R_{P_0}.
+\]
+Restrict the source and target to a smaller interval at a fixed
+positive distance from $\supp\chi'$. On the extension side
+successive commutations through nested cutoffs each give a factor
+$e_1$ at a polynomial cost in $|\Im z|^{-1}$. On the original
+side use only the self-adjoint resolvent estimate and the
+interior bounds on the smaller interval. Upgrading to kernels
+costs a fixed power of $e_1^{-1}$ by interior Sobolev estimates
+on each side. Integration of an almost analytic extension gives
+localized kernel difference $O_k(e_1^k)$ for any fixed smooth
+compact energy cutoff and every $k$, without a common global
+spectral lower bound. The propagator
+parametrix from a smaller interval stays inside it for
+sufficiently short time after allowing a fixed enlargement.
+Duhamel and unitarity control its error. For deep negative
+energies $[-2R,-R]$ below the local potential, divide by $R$
+and use the same cutoff argument at parameter $e_1/\sqrt R$.
+On a bounded smooth extension of the interval the spectral
+multiplier then vanishes. Thus the localized remainder, even
+after point evaluation by an interior $H^2$ bound, is
+$O_k((e_1/\sqrt R)^k)$ for every fixed $k$. On high positive
+bands the interior estimate at scale $e_1/\sqrt R$ gives
+polynomial growth, enough for the rapidly decaying spectral
+tail. This proves the claimed uniform version.
+
+In these variables \eqref{pairformula} reads
+\begin{equation}\label{Kscale}
+ \frac{X_{nm}}{d^3}=
+ \frac{4}{3M^3}\avg{y^2\left\{4M^2 y Q^2\mathcal K+
+    [1-(6-2dy)Q](y\mathcal K)'\right\}}_1 .
+\end{equation}
+The prime in this formula acts on $y$. Insert the leading
+term from \eqref{Kfine} into the first summand. This gives
+exactly $\mathcal F(d)/d^3$. Both the remainder there and
+the derivative term are bounded by
+\[
+ \frac C M\int_0^1\frac{\dd y}{v\sqrt{1-y}}\le\frac C{M r_0}.
+\]
+Here $0\le Q\le1$ and \eqref{Kcoarse} handles the full second
+term. This proves \eqref{off}.
+\end{proof}
+
+
+\section{A fixed distance from the diagonal}
+At fixed $j$ the error allowed by \eqref{off} does not vanish.
+The density responsible for this difference has a direct
+Bessel representation. Denote cylindrical Bessel functions
+of the first kind by $\mathrm J_j$, and put
+\begin{equation}\label{hard}
+ B_j(w)=\frac12\int_0^1 t\,\mathrm J_j(t\sqrt w)^2\dd t,
+ \quad B_j^0(w)=\frac{\sqrt{w-j^2}}{2\pi w},
+ \quad q_j(w)=1-\frac{j^2}{w}\qquad (w\ge j^2).
+\end{equation}
+\begin{theorem}\label{fixed}
+For $j\ge1$ fixed and $n-m=j$,
+\begin{align}
+ X_{nm}&=\frac{16}{3\pi^2}
+             \left(\log\frac N j-\frac32\right)+D_j+o(1),\\
+ D_j&=\frac4{3\pi}\int_{j^2}^\infty
+   \left[4q_j^2(B_j-B_j^0)-(1-4q_j)B_j'\right]
+                \frac{\dd w}{\sqrt{w-j^2}} .\label{Dj}
+\end{align}
+The integral converges absolutely, and $|D_j|\le C/j$.
+\end{theorem}
+\begin{proof}
+Use $w=N^2(1-u)$ in \eqref{pairformula}. Locally uniformly for
+$w\ge0$,
+\begin{equation}\label{bessellimit}
+ N^{-2}J(1-w/N^2)\longrightarrow B_j(w)
+\end{equation}
+also after one derivative in $w$. Indeed, by reflection the
+corresponding eigenfunction, up to sign, is
+\[
+ \left(\frac w{N^2}\right)^{j/2}
+   \binom{l+j}j
+ \sum_{s=0}^l\frac{(-l)_s(l+j+1)_s}{(1+j)_s\,s!}
+           \left(\frac w{N^2}\right)^s .
+\]
+If $2l/N\to t$ this converges to $\mathrm J_j(t\sqrt w)$.
+For fixed $j$ the absolute coefficients after the initial power
+are bounded by $C_j^{s+1}/(s!)^2$ for $0\le l\le m$.
+Thus the squares converge including derivatives on bounded
+intervals, even at zero. Summing is the Riemann integral in
+\eqref{hard}. The classical diagonal divided by $N^2$ has limit
+$B_j^0$. The factor $uJ$ differentiated in $u$ contributes
+$-B_j'$ in units $N^4$. The measure
+$\dd u/\sqrt{u(d-u)}$ contributes one further $N^{-1}$.
+These facts give \eqref{Dj} on truncated intervals, including
+the integrable square root at the lower limit.
+
+For $w\ge W\ge 2j^2$, the proof of \eqref{off} bounds the
+contribution to the difference by $C/\sqrt W$, uniformly for
+$N$ large: restrict the last integral in that proof to
+$v\ge W/N^2$. A nonempty interval requires $N^2\ge W\ge 2j^2$,
+so $d\ge1/2$ and $1-y\ge W/(2dN^2)$. Its proof bounds the integral of the absolute
+difference as well. Apply this also on each finite interval
+above $W$ and pass to the limit. Finally \eqref{off} gives
+the bound on $D_j$ with a constant independent of $j$.
+\end{proof}
+The three regimes admit a common leading approximation in
+absolute error. For $j\ge1$ one may add $D_j$ to
+$\mathcal F(d)$, with an error tending uniformly to zero as
+$m\to\infty$: first separate any finite set of $j$, then use
+$Mr_0=4nmj/N^2\ge\tfrac12\min(m,j)$.
+To compute the logarithm in the sum over all pairs we next need
+a sharper estimate whose remainder stays bounded after summation.
+
+
+\input{pair_sum}
+\section*{Finite checks}
+In the accompanying directory \texttt{code/jacobi\_exchange.py}
+compares the polynomial formula with direct radial moments
+\eqref{lag} computed by a Wronskian expansion. All $820$
+pairs $1\le m\le n\le40$ agree as rational numbers.
+The separate coefficient identity \eqref{ell} agrees with
+the radial calculation on $1\le n\le104$. No extrapolated
+value enters the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{dly}
+O. M. Deryuzhkova, S. B. Levin and S. L. Yakovlev,
+\emph{Closed form representation for a projection onto infinitely
+dimensional subspace spanned by Coulomb bound states},
+\href{https://arxiv.org/abs/physics/0608245}{arXiv:physics/0608245}.
+\bibitem{single}
+X. Huang, partial results on shell exchange, Physics Commons
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5260}{issue 5260}.
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/15.8.E10}{15.8.10}
+and \href{https://dlmf.nist.gov/18.18.E27}{18.18.27}.
+\bibitem{weyl}
+A. Deleporte and G. Lambert, \emph{Universality for free fermions
+and the local Weyl law for semiclassical Schr\"odinger operators},
+\href{https://arxiv.org/abs/2109.02121}{arXiv:2109.02121},
+Propositions 2.9 and 2.11--2.12 for the local propagator.
+\end{thebibliography}
+\end{document}
+
