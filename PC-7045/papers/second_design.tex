@@ -1,0 +1,309 @@
+
+For a crystal, charge can remain appreciable over many local Fermi
+wavelengths. A second average can distinguish that environment from
+a localized cloud. Write $W_2^\alpha$ for the same kernel with
+$k(x)$ replaced by $\alpha(x)$, including in its prefactor. Put
+\begin{align}
+ q&=\frac{W_2^{k/(4\pi)}n}{W_2^{k/(2\pi)}n},&
+ \lambda&=\frac{(1-q)_+^4}{(1-q)_+^4+q^4},&
+ \omega_b&=\tfrac13g+\tfrac23\omega,\\
+ L_\nu&=\frac{\nu s^2}{1+\nu s^2/\kappa},&
+ T_\eta&=\frac{\eta a}{1-a+\eta a/\kappa} .\nonumber
+\end{align}
+We test the enhancement
+\begin{equation}\label{dual}
+ F_{\rm D}=1+\lambda\big[(1-\omega)L_{\mu_v}+\omega T_\eta\big]
+       +(1-\lambda)\big[(1-\omega_b)L_\mu+\omega_b T_\eta\big].
+\end{equation}
+For a source of small diameter compared to both averaging lengths,
+observed within one such diameter, the ratio approaches $1/8$.
+For a uniform gas it is one. Pointwise comparison gives $1/8\le q\le2$.
+The change in the relative weights of the two gradient terms does
+not affect the second-order limit since $L_{\mu_v}-L_\mu=O(s^{10})$
+at small $s$. Both nonlocal weights are $O(\delta^4)$ in that test.
+The arguments for scaling, bounds and separation apply unchanged.
+The fractions in $\omega_b$ are a design choice, selected with the
+help of the pilot calculations.
+
+\section{The linear term in the atomic limit}
+
+The logarithm measures the total length of a radial range on a log
+scale. The next coefficient can distinguish two enhancements having
+the same behavior throughout this range. To compute it, we separate
+the two ends of the range. At a fixed number of Bohr radii in Scott
+coordinates all bound states of the hydrogen atom enter. At a fixed
+Thomas--Fermi radius only the screened potential is needed.
+
+Write $H_{\rm C}=-\Delta/2-1/|z|$ and let $m_{\rm C}$ be the diagonal
+of $\Id_{H_{\rm C}<0}$ summed over two spins. Use $k_m=(3\pi^2m)^{1/3}$
+for any density $m$. Define the radial integrand
+\[
+ I_F[m](r)=r^2 k_m(r)^4\big(F[m](r)-1\big).
+\]
+\begin{theorem}\label{two}
+For $F$ given by \eqref{functional}, \eqref{res} or \eqref{dual},
+the exchange correction on the densities of Theorem~\ref{atomic} is
+\begin{equation}\label{twolim}
+ E_{\ex,F}[n_Z]-E_{\ex,\mathrm{Dirac}}[n_Z]
+ =-\frac{Z}{\pi^2}\left(\frac{4\eta}{3}\log Z+C_F+o(1)\right),
+\end{equation}
+with two absolutely convergent integrals
+\begin{align}\label{twoC}
+ C_F={}&\int_0^\infty\left(I_F[m_{\rm C}](r)-
+              \frac{2\eta\Id_{r>1}}{r}\right)\dd r \notag\\
+ &\quad + 2\eta\int_0^\infty
+                 \left(U(u)-\frac{\Id_{u<1}}u\right)\dd u .
+\end{align}
+\end{theorem}
+In particular, at fixed $\eta$ the difference in linear coefficients
+between two of these constructions can be computed from hydrogenic
+orbitals alone. The symbols $r$ and $u$ refer to radial variables in
+the Scott and Thomas--Fermi coordinates respectively.
+
+\subsection{The inner end of the interval}
+\begin{lemma}\label{scottstrong}
+In Scott coordinates $m_Z\to m_{\rm C}$ in $W^{1,1}$ on every fixed ball.
+For a bounded interval of radii, $I_F[m_Z]\to I_F[m_{\rm C}]$ in $L^1$.
+\end{lemma}
+\begin{proof}
+Keep the Scott correction in both expansions in Lemma~\ref{budget}.
+In the normalization there, both remainders after subtracting the
+Thomas--Fermi term are $\frac12 h^{-2}+o(h^{-2})$
+\cite[Theorems 1 and 16]{ss}. Hence $h^2G=o(1)$.
+In the $z$ coordinate, $A_{\rm c}=h^2A$ is $H_{\rm C}$ plus a potential
+bounded by $Ch^2$. In particular $P\to P_{\rm C}=\Id_{H_{\rm C}<0}$
+strongly. Zero is not a hydrogen eigenvalue, as is also immediate
+from the virial identity.
+
+Here and below local Hilbert--Schmidt convergence with one derivative
+means convergence of $\chi T$ as an operator from $L^2$ to $H^1$
+in Hilbert--Schmidt norm for each smooth compactly supported $\chi$.
+This holds for the spectral projections of $A_{\rm c}$ onto every
+fixed bounded interval whose endpoints are not hydrogen eigenvalues.
+Indeed these projections $Q_h$ map $L^2$ uniformly into $H^2$ by
+Hardy's inequality, and converge strongly. On a box containing
+$\supp\chi$ the embedding for the localized $H^2$ functions into
+$L^2$ has square-summable singular values. Truncating the output
+Fourier modes and using strong convergence on the adjoint side
+gives local Hilbert--Schmidt convergence in $L^2$.
+For a uniform localized bound in Hilbert--Schmidt norm into $H^2$,
+use $\chi A_{\rm c}Q_h=\chi Q_h(A_{\rm c}Q_h)$ and
+\[
+ \|\chi |z|^{-1}Q_h\|_{\HS}^2
+ \le C\int |\chi(z)|^2 |z|^{-2}\dd z .
+\]
+Here $Q_h(z,z)$ is bounded by the heat estimate at $\eps=1$.
+Interior elliptic estimates summed over an orthonormal input basis
+now give the bound. Interpolation yields the assertion for one
+derivative. A common lower spectral bound lets us apply it to $P$.
+
+To pass to the true density matrix use
+\[
+ (\sqrt\Gamma-P)^2\le 2D,\qquad \Tr |A_{\rm c}|D=h^2G=o(1).
+\]
+The first inequality follows by splitting the input into $P$ and
+$1-P$ parts and using $(1-\sqrt t)^2\le 1-t$ on $[0,1]$.
+On the output of $\sqrt\Gamma-P$ insert the spectral projections
+onto $|A_{\rm c}|>\xi$ and $|A_{\rm c}|\le\xi$. The high part tends
+to zero in Hilbert--Schmidt norm into $H^1$ for fixed $\xi>0$. Indeed, write $Y=\sqrt\Gamma-P$ and
+$Q_>=\Id_{|A_{\rm c}|>\xi}$. By $1-\Delta\le C(1+|A_{\rm c}|)$
+as forms,
+\[
+ \|Q_>Y\|_{\HS(L^2,H^1)}^2\le C\Tr(1+|A_{\rm c}|)Q_>Y^2Q_>
+ \le C(1+\xi^{-1})h^2G.
+\]
+ The localized low part is
+bounded by twice the corresponding localized projection norm, which
+tends to zero on sending first $h$ and then $\xi$ to zero along
+continuity endpoints. Thus the rows of $\sqrt\Gamma$ and their
+first derivatives converge locally in $L^2$ to those of $P_{\rm C}$.
+Taking row norms squared, and differentiating once, proves the density
+claim by Cauchy--Schwarz.
+
+On bounded balls $m_{\rm C}$ has a positive lower bound from the
+$1s$ state. A diagonal subsequence gives almost everywhere convergence
+of densities and gradients on the whole space. At each such positive observation point,
+the kernels with the local wave number have tails bounded by
+$C_z(1+|y|)^{-4}$. Thus $M$, $b$, $S$ and then $a,B,q$ converge
+by \eqref{mass} and dominated convergence. The same holds for
+$\mathcal N$, since its limiting wave number is positive. Boundedness
+of the enhancement finishes the proof on compact sets, for the
+entire sequence by the subsequence criterion.
+\end{proof}
+
+
+\subsection{An error summable across scales}
+
+A qualitative density limit on each moving shell suffices for the
+logarithm. It could leave a diverging sum of small errors when the
+leading term is subtracted. We give a power estimate to preclude this.
+
+\begin{lemma}\label{dyad}
+For $1\le R\le h^{-2}$,
+\begin{equation}
+ \int_R^{2R}|k_{m_Z}(r)^2-2h^2U(h^2r)|\dd r\le C R^{-1/8}.
+\end{equation}
+The same bound holds for $m_{\rm C}$ with $2/r$ in place of $2h^2U(h^2r)$,
+for every $R\ge1$.
+\end{lemma}
+\begin{proof}
+Keep the coordinates $d,\eps,A_d$ in Lemma~\ref{ann}.
+On an enlarged fixed annulus containing $1\le |z|\le 2$ the potential
+$V_d(z)=dU(dz)$ has bounded derivatives of each fixed order and a
+positive lower bound, uniformly for $0<d\le1$. This follows from the
+neutral Thomas--Fermi equation $\Delta V_d=C d^{3/2}V_d^{3/2}$
+there, the positive continuous extension to $d=0$ and interior
+regularity. It suffices to work at small $\eps$.
+
+Use normalized smooth packets
+\[
+ g_{x,p}(z)=\eps^{-3/4}g_0((z-x)/\sqrt\eps)e^{\ii p\cdot z/\eps}
+\]
+with $g_0$ supported on the unit ball. The packet transform $J_0$
+is an isometry for measure $(2\pi\eps)^{-3}\dd x\dd p$, separately
+for each spin. Set $e=|p|^2/2-V_d(x)$ and $f=\Id_{e<0}$.
+For centers in the smaller annulus, also allowing a fixed margin,
+\[
+ \|(A_d-e)^j g_{x,p}\|_2
+     \le C_j\eps^{j/2}(1+|p|)^j,\qquad j=1,2.
+\]
+Indeed, after removing the phase and changing to the packet variable,
+the first-order term is $-\ii\sqrt\eps\,p\cdot\nabla$, the Laplacian
+has coefficient $-\eps/2$, and the potential difference and its
+first two derivatives in this variable are $O(\sqrt\eps)$.
+By the spectral theorem, with $\xi=\sqrt\eps$,
+\begin{equation}\label{packeterr}
+ \int_{\RR^3}\left(\|(P-f(x,p))g_{x,p}\|^2+
+     \|\Id_{|A_d|\le\xi}g_{x,p}\|^2\right)\dd p\le C\sqrt\eps .
+\end{equation}
+The shell $|e|\le2\xi$ has momentum volume $O(\xi)$, the remaining
+bounded momenta cost the integral of $C\eps/e^2$, and the large ones
+cost the integral of $C\eps^2/|p|^4$.
+
+Let $T=J_0^* f J_0$ and use a smooth cutoff $\chi$ on this annulus,
+one on the shell of interest. Since only centers within $\sqrt\eps$
+of its support contribute to $\chi J_0^*$,
+\[
+ \eps^3\|\chi(P-T)\|_{\HS}^2
+ =\eps^3\|\chi J_0^*(J_0P-fJ_0)\|_{\HS}^2\le C\sqrt\eps .
+\]
+Here the center restriction is inserted after $J_0^*$ before
+bounding its operator norm. Similarly, writing $P^2=P$ and using
+the local trace bounds of Lemma~\ref{ann} for $P$ and the explicit
+packet integral for $T$, factor
+$P-T^2=P(P-T)+(P-T)T$. It follows that
+$\eps^3\|\chi(P-T^2)\chi\|_1\le C\eps^{1/4}$.
+To replace $T^2$ by $T$, use $T-T^2\ge0$ and
+\[
+ \eps^3|\Tr\chi(P-T)\chi|\le C\sqrt\eps .
+\]
+For this last estimate integrate the first squared norm of
+\eqref{packeterr} with weight $\chi(x)^2$. Since $f$ is zero or one
+it bounds the absolute difference of the two packet occupation
+numbers $\langle g_{x,p},Pg_{x,p}\rangle$ and $f(x,p)$.
+Moving the weight from the packet center to its output point costs
+$O(\sqrt\eps)$ after normalization, by the local trace bound and
+the compact packet support. More precisely, integrating the
+packet occupation against $\chi(x)^2$ replaces the weight on the
+spectral diagonal by its convolution with the rescaled $|g_0|^2$,
+with a possible reflection. For $f$ use the same formula for the
+packet diagonal of $T$. Thus the trace norm of the positive
+localized $T-T^2$ is controlled by subtracting the two trace
+identities. The same integration of the second
+squared norm gives a normalized local trace bound $C\sqrt\eps$
+for the band $|A_d|\le\xi$.
+
+The spin-summed diagonal of $\eps^3 T$ is the convolution of
+$(2V_d)^{3/2}/(3\pi^2)$ with the rescaled $|g_0|^2$. It differs
+from that function by $O(\sqrt\eps)$ on the shell. The spectral
+split for $D$ in Lemma~\ref{ann} now costs $O(\sqrt\eps)$ on the
+diagonal blocks and $O(\eps^{1/4})$ on the cross terms. We have proved
+\[
+ \int_{1\le|z|\le2}
+ \left| R^{3/2} m_Z(Rz)-\frac{(2V_d(z))^{3/2}}{3\pi^2}\right|
+ \dd z\le C\eps^{1/4}.
+\]
+For $b$ bounded below by a positive constant and $t\ge0$ one has
+$|t^{2/3}-b^{2/3}|\le b^{-1/3}|t-b|$. Taking this power and
+returning to $r$ proves the first assertion. Letting $h\to0$ for
+fixed $R$ proves the second by Lemma~\ref{scottstrong}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+For $m=m_Z$ or $m_{\rm C}$, write $k=k_m$.
+The fixed-radius limits extend \eqref{mass} and \eqref{acore}
+to $m_{\rm C}$. For all three enhancements at large $r$,
+\[
+ F-1=\eta a+O(a^2+r^{-17/4}),\qquad
+ \big|I_F[m](r)-\eta k^2\big|\le Cr^{-2}.
+\]
+For the first statement use $1-g=O(r^{-17/4})$ and
+$g-\omega=O(a^2)$, even when $a$ is not small.
+For the second use $k^2\le C/r$, $k^2a\le C/r^2$ and
+\eqref{acore}. This removes all dependence on density gradients
+from the error at large radii.
+
+Subtract $2\eta h^2U(h^2r)\Id_{r>1}$ under the integral for $m_Z$.
+Lemma~\ref{scottstrong} gives the limit on fixed balls.
+Lemma~\ref{dyad} makes the absolute errors uniformly summable on
+dyadic shells up to $h^{-2}$. Beyond that radius, on compact
+Thomas--Fermi annuli the difference $k^2-2h^2U(h^2r)$ tends to zero
+in radial $L^1$ by Lemma~\ref{ann}. Its tail from $Ah^{-2}$ to
+infinity is at most $C/A$ for $A\ge1$ by H\"older and the total
+mass of each density. This proves convergence to the first integral
+in \eqref{twoC}. The subtracted integral is $2\eta\int_{h^2}^\infty U$.
+Splitting off $1/u$ below one yields $4\eta\log(1/h)$ and the second
+integral with an $O(h^2)$ error. The same estimates prove absolute
+convergence as asserted.
+\end{proof}
+
+
+\subsection{The freedom left by finite systems}
+\begin{corollary}\label{bothfree}
+For every $N_0<\infty$, every finite list of smooth positive periodic
+densities, every $\eta>0$ and every $C_0\in\RR$, there is a bounded
+enhancement with the properties of Proposition~\ref{bounds} and
+\eqref{twolim} with $C_F=C_0$. It agrees with PBEsol exchange on
+all densities of mass at most $N_0$ and in a neighborhood of each of
+the periodic examples. PBEsol can be replaced by any bounded continuous
+enhancement of $s$ with the same bounds and second-order expansion.
+\end{corollary}
+\begin{proof}
+Start with the switch in Theorem~\ref{separate}. Choose $L$ with
+strict slack, using uniform upper and positive lower bounds in a
+neighborhood of each periodic example. Such neighborhoods can be
+taken in the uniform norm on positive smooth densities. On compact
+sets in the Scott limit the new enhancement converges by the proof of
+Lemma~\ref{scottstrong}. It equals $1+T_\eta$ outside a fixed radius
+for all sufficiently large $Z$. Thus \eqref{twoC} applies.
+
+It remains to vary the integral at the inner end without changing
+the ultimate tail. Let $\theta$ be a smooth nondecreasing function
+on the positive axis which is zero up to one and one from two onwards.
+For $A\ge 3L$ and $\sigma=\pm1$ replace $\eta$ in $T_\eta$ by
+\[
+ \eta_A(x)=\eta\,2^{\sigma\theta(\mathcal N(x)/(3L))\theta(A/\mathcal N(x))}.
+\]
+For each finite $A$ this preserves the tail, since $\mathcal N$
+eventually exceeds $A$ by the mass argument in Theorem~\ref{separate}.
+At $A=3L$ there is no change. In \eqref{twoC} only the first integral
+varies, continuously in $A$ by domination on a common ball for $A$
+in compact intervals. The change has sign $\sigma$ because $T_\eta$
+is increasing in $\eta$. For $m_{\rm C}$, $\mathcal N$ is finite at
+each finite radius and tends to infinity as $r\to\infty$. The latter
+follows directly from \eqref{acore} and
+$\mathcal N(z)\ge9^{-2}\int_{|y|\le r}m_{\rm C}(y)\dd y$ for large
+$r$. Each principal shell contributes $2n^2$ states, so the Coulomb
+sea has infinite mass by Tonelli's theorem. As $A\to\infty$ the change in the
+integrand at large fixed $r$ tends to
+$(2^\sigma-1)\eta k_{m_{\rm C}}^2+O(r^{-2})$.
+Its absolute integral diverges by Lemma~\ref{dyad}.
+Monotone convergence and continuity therefore give every prescribed
+linear coefficient, with a finite $A$.
+\end{proof}
+The order of quantifiers matters. The construction preserves an
+entire finite-mass class, yet the threshold needed to prescribe a
+particular coefficient can be very large. It gives no bound on how
+soon the asymptotic formula is accurate.
+
+

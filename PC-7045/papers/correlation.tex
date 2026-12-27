@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\title{A particle--hole variance estimate for the\\correlation energy of neutral atoms}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare a many-electron Coulomb ground state with the negative
+spectral subspace of a self-consistent Hartree operator. The argument
+uses local spectral upper bounds, including at the neutral chemical
+potential. We obtain a candidate $O(Z^{4/3}\log Z)$ upper bound on
+both the energy missed by unrestricted Hartree--Fock theory and the
+magnitude of fixed-density ensemble correlation. A central estimate
+controls the particle--hole annihilation field by putting the narrower
+of two spectral bands in the pointwise anticommutator bound. At short
+distances one must also recover the particle self term; neglecting it
+would give a divergent estimate. The proof is organized to separate
+the one-particle hypotheses from the many-particle inequality. The
+order remains above the predicted $Z\log Z$ and does not determine its
+coefficient.
+\end{abstract}
+
+\section{Reference state and scales}
+In atomic units take $N=Z$, two spin states, kinetic energy $-\Delta/2$,
+and pair interaction $1/|x-y|$. Set $h=Z^{-1/3}$, use the coordinate
+$Z^{1/3}x$ and divide energies by $Z^{4/3}$. In these units the
+Hamiltonian is
+\[
+ \sum_i T_i+h^3\sum_{i<j}|x_i-x_j|^{-1},\qquad
+ T=-h^2\Delta/2-|x|^{-1}.
+\]
+All densities in this paper integrate to the corresponding particle
+number, with no extra factor $h^3$. Write
+\begin{align*}
+ J(n)&=\tfrac12\iint |x-y|^{-1}n(x)n(y)\dd x\dd y,\quad
+ X(D)=\tfrac12\iint |x-y|^{-1}|D(x,y)|_{\HS}^2\dd x\dd y,\\
+ \mathcal E(D)&=\Tr TD+h^3 J(n_D),\qquad n_D(x)=\mathrm{tr}_{\rm spin}D(x,x).
+\end{align*}
+Let $F$ minimize $\mathcal E$ subject to $0\le F\le1$ and
+$\Tr F=Z$. In particular, with the chemical potential denoted by
+$-\lambda$, write
+\[
+ A=T+h^3 n_F*|\cdot|^{-1}+\lambda,\qquad
+ P=\Id_{A<0},\quad Q=1-P,\qquad F=P+S,\quad 0\le S\le\Id_{A=0}.
+\]
+Only the strictly negative sea will be changed into holes. This choice
+avoids a tail-count assumption on unoccupied zero modes.
+
+Let $\Psi$ denote a state with one-body matrix $\gamma$; a mixed state
+is understood as a purification, with fermion operators acting on the
+physical factor. Define the particle and hole matrices and their cost by
+\begin{equation}
+ D_p=Q\gamma Q,\qquad D_h=P(1-\gamma)P,\qquad
+ G=\Tr |A|(D_p+D_h)=\Tr A(\gamma-F).
+\end{equation}
+In particular
+\begin{equation}\label{excess}
+ \mathcal E(\gamma)-\mathcal E(F)=G+h^3 J(n_\gamma-n_F).
+\end{equation}
+We denote by $I(\Psi)$ the expectation of the unscaled pair sum minus
+$J(n_\gamma)$ and put $L=1+|\log h|$.
+
+\begin{theorem}\label{goal}
+Under the local spectral, exterior and ground-density estimates
+\eqref{band}, \eqref{exterior} and \eqref{dens} below, a neutral
+ground state averaged over rotations and spin satisfies
+\begin{align}
+ &G+h^3 J(n_\gamma-n_F)\le C L, \label{cost}\\
+ &0\le \mathcal E(F)-h^3X(F)-E_{\rm gs}\le C L. \label{hf}
+\end{align}
+In physical units the unrestricted Hartree--Fock ground energy and
+the fixed-density ensemble exchange-only energy at the true ground
+density each exceed the exact ground energy by at most
+$C Z^{4/3}(1+\log Z)$.
+\end{theorem}
+Here the exchange-only energy uses the right derivative of the
+fixed-density universal functional at coupling zero. The estimates do
+not assert that a pure determinant realizes the specified density.
+The proof uses the local estimates of the companion paper
+\cite{hr}, independently of its exchange-logarithm calculation.
+
+\subsection{One-particle estimates used in the proof}
+Throughout, constants may change on fixed enlargements of annuli.
+Let $R$ be a dyadic radius in $[h^2,c/h]$ for a fixed sufficiently
+small $c>0$. Put
+\[
+ p=p(R)=
+ \begin{cases}R^{-1/2}&R\le1,\\ R^{-2}&R\ge1,\end{cases}
+ \quad l=h/p,\quad \eps=l/R,\quad M=(Rp/h)^3.
+\]
+Here $p$ is a local momentum scale and $l$ a wavelength up to a
+constant. We use the following bounds on $|x|\asymp R$:
+\begin{align}
+ n_F(x)&\le C(p/h)^3,\qquad
+ n_{\Id_{|A|\le p^2 u}}(x)\le C(p/h)^3 u
+                   \quad(\eps\le u\le1),\label{band}\\
+ \int_{|x|>r}n_F(x)\dd x&\le C(h^{-3}r^{-3}+1),\qquad r\ge1.
+ \label{exterior}
+\end{align}
+The factor converting the unit-annulus diagonal is $R^{-3}$,
+so $R^{-3}\eps^{-3}=(p/h)^3$. The first inequality bounds $P$ as well. For the innermost ball
+$|x|\le C h^2$ the same bounds hold at $R=h^2$, with $\eps=1$.
+On $|x|\ge c/h$ we need only $n_F\le C_c h^3$ and the exterior
+mass bound. On an annulus the multiplication part of $A$ is bounded
+by $Cp^2$ in absolute value. The spectral estimates are local, with
+both spin states included.
+
+For specificity, \eqref{exterior} is the exterior charge lemma of
+\cite{hr}. There the chemical parameter obeys $\lambda=O(h^4)$.
+The allowed annuli are precisely the ones identified in its
+exterior and nuclear analysis. The local diagonal lemma and its
+resolvent comparison give \eqref{band} as follows. In annular
+units extend the smooth comparison field through a neighborhood
+of the annulus. For the comparison operator the usual short-time
+local bound on a regular energy interval of width $u\ge\eps$ is
+$C\eps^{-3}u$. The difference of the fields is
+$O(\eps^{1+\kappa})$ there for some $\kappa>0$.
+At spectral parameter $\ii u$ the resolvent vector of a point
+source has squared norm at most $C\eps^{-3}/u$ by summing those
+windows. Multiplication by the potential difference and the actual
+resolvent costs $O(\eps^\kappa)$. Inserting a nested spatial cutoff
+in this resolvent identity costs at most $C\eps/u$ by the interior
+gradient bound away from the source. This suffices even at $u=\eps$.
+The spectral theorem gives \eqref{band}. On the innermost ball use
+the Hardy graph bound instead. Thus no long-time propagation
+estimate or trace asymptotic for exchange is used here.
+
+On the many-electron side we use
+\begin{equation}\label{dens}
+ n_\gamma(x)\le C h^{-3}(|x|+h^2)^{-3/2},\qquad G\le C h^{-1}.
+\end{equation}
+The density bound is the moving-annulus lemma of \cite{dens}.
+For the energy bound use the Lieb--Oxford inequality~\cite{lo}
+and $\int n_\gamma^{4/3}\le C h^{-4}$ by the virial theorem and
+the fermionic kinetic inequality. For an upper bound, round the
+occupation numbers of $F$ at fixed total number, with unchanged means
+and nonpositive pair covariances. This gives a determinant mixture
+of average energy at most $\mathcal E(F)-h^3X(F)$, since each direct
+minus exchange pair coefficient is nonnegative. To do the rounding
+choose two fractional entries, keeping their sum fixed, and randomize
+to the endpoints with the original expectation. Their expected product
+decreases; the other products are unchanged in conditional expectation.
+Iterate until no fractional entries remain. For countably many
+occupations use the same algorithm on successive pairs in index order
+and pass to the bounded martingale limits. Fatou gives a limiting total at most $Z$. The expected total remains
+the same by Tonelli, so the limiting total equals the given integer
+almost surely. Each initial segment eventually contains at most one
+fractional entry, which excludes any surviving fraction in the limit.
+The lower bound, upper bound and \eqref{excess} give \eqref{dens}.
+
+
+\section{Variance in local probes}
+Fix a smooth nonnegative nonzero radial $g_0\le1$ supported in the unit
+ball, and set $g(x)=g_0((x-y)/a)$, $a>0$. There is a positive measure
+\[
+ d\mu=C_{g_0}\,\frac{\dd y}{a^3}\frac{\dd a}{a^2},\qquad
+ \int g(x)g(x')\dd\mu=|x-x'|^{-1}.
+\]
+Indeed the autocorrelation is radial, compactly supported and positive
+at zero, and scaling fixes the normalization. This is the smooth
+ball decomposition of the Coulomb kernel~\cite{fdll}. With
+$Z_g=\dG(g)-\Tr\gamma g$ centered in the actual state, put
+\begin{equation}
+ R_g=\|Z_g\Psi\|^2-\Tr\gamma g^2+\Tr PgPg,\qquad
+ \int R_g\dd\mu=2(I(\Psi)+X(P)).
+\end{equation}
+Cancel the particle self term before removing cutoffs. For this
+identity first integrate with the pair and mean terms
+separated and nonnegative. The displayed integral is understood
+via cutoffs. The bounds below control its negative part without an
+ultraviolet cutoff.
+
+Let $Y=Y_g=\dG(PgQ)$, which annihilates a particle and a hole,
+$H_g=\|QgP\|_{\HS}^2$, $b_g=\|Y\Psi\|^2$, and let $C_g$ be the
+diagonal part of $Z_g$ in the two blocks $P,Q$:
+\[
+ C_g=\dG(QgQ)+\dG(PgP)-\Tr\gamma g,\qquad Z_g=Y+Y^*+C_g .
+\]
+The following identity is useful at short distances:
+\begin{align}
+ R_g={}&\Tr D_h gPg-\Tr D_p gPg-\Tr D_p g^2
+       -4\Re\Tr\gamma PgPgQ \nonumber\\
+     &+2b_g+\|C_g\Psi\|^2+
+       2\Re\langle Y^*\Psi,Y\Psi\rangle+
+       4\Re\langle C_g\Psi,Y\Psi\rangle .\label{car}
+\end{align}
+To verify it, commute $Y$ through $C_g$. Their commutator is
+$\dG(Pg^2Q-2PgPgQ)$, which cancels the off-diagonal part of
+$\Tr\gamma g^2$. In the remaining terms use
+\[
+ \|Y^*\Psi\|^2=b_g+H_g-\Tr D_h gQg-\Tr D_p gPg .
+\]
+Both identities are exact on the fixed particle sector. We retain the
+hole and particle distinction because only one of the two diagonal
+self terms remains after the subtraction.
+
+At the longer lengths it is enough to use
+\begin{align}
+ R_g\ge -C\big(&\sqrt{H_g b_g}+\Tr D_p g^2+
+ |\Tr\gamma Pg^2Q|+|\Tr\gamma PgPgQ|\big).\label{long}
+\end{align}
+When $b_g\le H_g$, complete the square in $C_g\Psi$ in \eqref{car}
+and bound $b_g\le\sqrt{H_g b_g}$. Otherwise just use
+$\|Z_g\Psi\|^2\ge0$ and $H_g\le\sqrt{H_g b_g}$. This alternative
+avoids a term proportional to $b_g$ at long wavelengths.
+
+At shorter lengths we keep most of the positive diagonal square.
+Writing $N_p(g)=\dG(QgQ)$, one has
+$C_g^2\ge N_p(g)^2-2(\Tr\gamma g)N_p(g)$ because the two diagonal
+operators commute and are positive before centering.
+Moreover $N_p(g)^2\ge\dG(QgQgQ)$ by positivity on distinct particles.
+Consequently for $0<\delta\le1$,
+\begin{align}
+ R_g\ge -C\big(&\sqrt{H_g b_g}+\delta^{-1}b_g+
+ |\Tr\gamma PgPgQ|+\Tr D_p gPg \nonumber\\
+ &+\delta\Tr D_p g^2+(\Tr\gamma g)\Tr D_p g\big).\label{short}
+\end{align}
+Indeed the term $4\Re\langle C_g\Psi,Y\Psi\rangle$ costs at most
+$\delta\|C_g\Psi\|^2+4 b_g/\delta$. The retained square restores
+$(1-\delta)\Tr D_p g^2$ up to the two stated errors. Dropping it
+without this step would cost $\int \Tr D_p g^2\dd\mu=\infty$
+when particles are present.
+
+\section{One-body errors}
+We give the summation details because the density of low levels at
+large radii precludes a uniform positive Fermi velocity. On each
+annulus let $\chi_R$ denote its indicator, allowing fixed enlargements,
+and include the central ball in the first scale.
+Writing $\N=\Tr D_p=\Tr D_h+\Tr S$, one has
+\begin{equation}\label{count}
+ \N\le C(h^{-2}+h^{-4/3}G),\qquad
+ \Tr S\le C h^{-2}.
+\end{equation}
+Indeed \eqref{band} with $u=\eps$ gives at most $CM\eps$ local
+zero modes in trace. Sum the geometric bounds $h^{-2}R$ inside
+and $h^{-2}R^{-2}$ outside, using \eqref{exterior} for $S$ at large
+radii. To count holes, split at $|A|=h^{4/3}$.
+Above this energy the cost controls their number. Below it, for
+$R\le h^{-1/3}$ the additional masses to sum are
+$CM h^{4/3}/p^2$, bounded by $C h^{-5/3}R^{5/2}$ inside and
+$C h^{-5/3}R$ outside. Use \eqref{exterior} beyond $h^{-1/3}$.
+On the inner annuli we also have
+\begin{equation}\label{localparticles}
+ \Tr \chi_R(D_p+D_h)\chi_R
+ \le C(M\eps+G/(p^2\eps))\le C h^{-2} R .
+\end{equation}
+Split each square root against the band $|A|\le p^2\eps$, use
+\eqref{band} and the energy bound on its complement.
+
+For any operator $K_R$ localized on both sides to this annulus
+with norm $\le w_R$, we use the general estimate
+\begin{equation}\label{off}
+ |\Tr\gamma P K_R Q|
+ \le C w_R\left(\sqrt{M\eps\,\N}+\sqrt{L M G}/p\right).
+\end{equation}
+Split the $P$ leg into the lowest band at zero, dyadic bands at
+distance $p^2 u$ from zero for $\eps\le u\le1$, and one deep band.
+In each band $P_j$ use the product
+$\|\chi_R P_j\|_{\HS}\|Q\gamma P_j\|_{\HS}$.
+The second factor squared is at most $\Tr D_h P_j$ because
+$\gamma^2\le\gamma$. In the lowest band use $\N$ for this last
+trace. On the others use $G_j/(p^2u)$, where $G_j$ is that band's
+part of $G$, and apply Cauchy--Schwarz in the $O(L)$ bands. The
+deep band uses $u=1$ and the full local diagonal bound.
+On the far exterior $R\gtrsim h^{-1}$, treated as one region, the
+same reasoning without bands gives $Cw_R\sqrt{\N}$.
+
+
+\section{Summation of the diagonal and mixed one-body terms}
+All integrated error bounds from now on include the factor $h^3$.
+For $a\ge1$ one may discard the variance at cost
+$C h^3\int n_\gamma=O(1)$, using the normalization of $g$ at each
+scale. For $a<1$ organize centers as follows:
+\begin{itemize}
+\item For $|y|>8a$ use dyadic annuli $|y|\asymp R$, with the
+inner ball grouped at $h^2$. Use one last region for $R\gtrsim c/h$.
+The supports of $g$ stay on comparable annuli or their fixed
+enlargements. On these groups put $b=\min(l,h)$, so $b=h$ for
+$R\ge1$, and use \eqref{short} for $a<b$, \eqref{long} otherwise.
+For the last region take $b=h$ as well.
+\item For $|y|\le8a$ and $h^2\le a<1$ group by $a\asymp R$
+and use \eqref{long}. The remaining centers at $a<h^2$ are
+included in the inner ball with $b=h^2$ and \eqref{short}.
+\end{itemize}
+In \eqref{short} take $\delta=(a/b)^{3/2}$. Define
+$w_R=1/b$ on annuli, including $w_R=h^{-1}$ in the exterior.
+On any short-distance group, $gPg\le C(a/b)^3 g$ as quadratic
+forms, since $\|\sqrt g P\sqrt g\|\le\Tr Pg\le C(a/b)^3$.
+The same trace bound holds for $\gamma$ by \eqref{dens}.
+Using $\int g\dd y/a^3\le C$ and
+\[
+ \int_0^b (\delta+(a/b)^3)\,\frac{\dd a}{a^2}\le C/b
+\]
+bounds the pure particle errors of \eqref{short} by
+$C h^3 w_R\int_{\mathrm{enlarged}} n_{D_p}$.
+The same bound works for the particle error in \eqref{long}. For
+centers with $|y|\le8a$ and $a\ge h^2$, integrate first in $a$
+at fixed $x$. The effective weight is at most
+$C/\max(h^2,|x|)$, also bounded by $Cw_R$ on each inner annulus.
+Using \eqref{localparticles} inside and \eqref{count} outside, the
+total pure particle cost is at most $C(1+h^{2/3}G)$.
+
+To integrate the mixed traces take a measurable phase of modulus
+one before integration. On an ordinary annulus the resulting operators
+$K_R$ formed from $gPg$ or from $g^2$ in the long case have norm
+at most $Cw_R$. This follows from the preceding positive quadratic
+form bounds by Cauchy--Schwarz. At $|y|\le8a$ and $a\asymp R\ge h^2$
+the norm is at most $C/R$ with support on the ball $|x|\le C R$.
+For \eqref{off} with this ball, the lowest band can still be bounded
+by $CM\eps$, and the other bands by $CMu$. Indeed for each smaller
+annulus $r$ the diagonal estimate gives
+$C(h^{-2}r+h^{-3}r^{5/2}p(R)^2u)$ in trace, a geometric sum.
+The term $C/R$ is at most $Cw_R$.
+
+After multiplication by $h^3$, the first term of \eqref{off} is
+bounded by $C h\sqrt{\N}$ on each inner scale and by
+$C h R^{-1}\sqrt{\N}$ on outer scales. The second is bounded by
+$C\sqrt{h L G}\,R^{3/4}$ inside and $C\sqrt{h L G}\,R^{1/2}$
+outside. The exterior beyond $c/h$ costs at most $C h^2\sqrt\N$.
+Together with \eqref{count} this gives, for any fixed $\theta>0$,
+\begin{equation}\label{onebound}
+ C(1+h^{2/3}G+L h\sqrt\N+\sqrt{L G})
+ \le C_\theta L+\theta G
+\end{equation}
+for $h$ sufficiently small. In particular the same estimate applies
+to the mixed trace with the whole exchange kernel
+$K_P(x,x')=P(x,x')/|x-x'|$, since the $a\ge1$ part has norm bounded
+by a constant and the trace norm of $\gamma$ is $h^{-3}$.
+
+\section{Particle--hole pairs at fixed resolution}
+Define the Hilbert-space-valued annihilation density $b(x)$ through
+$Y_g\Psi=\int g(x)b(x)\dd x$. It is the spin sum of one hole and one
+particle annihilator at $x$ applied to $\Psi$. This usage of $b(x)$
+is distinct from the cutoff length $b$. For example, the elementary
+bound
+\begin{equation}\label{trivial}
+ \|b(x)\|^2\le C n_P(x)n_{D_p}(x)
+\end{equation}
+follows by applying the operator norm of the hole annihilator.
+In particular $x\mapsto a(Q\delta_x)\Psi$ is understood as an
+$L^2_x$ column with values in the many-particle space. This field
+is well defined almost everywhere, even
+though the unrestricted point annihilator is a distribution. One
+can first smear in the one-body variables, or evaluate the finitely
+many occupied modes and the square-integrable particle columns.
+For arbitrary bounded spectral bands the same estimate can be
+taken in either order since the two annihilators anticommute.
+
+\begin{lemma}\label{pair}
+On each annulus, with the innermost ball included,
+\[
+ \int_{|x|\asymp R}\|b(x)\|^2\dd x
+ \le C\big(h^{-4}R p^4+h^{-3}p L G\big)
+ \le C h^{-4}D_R(1+h L G),\qquad
+ D_R=\begin{cases}R^{-1},&R\le1,\\R^{-2},&R\ge1.\end{cases}
+\]
+On the far exterior the integral is $O(1)$.
+\end{lemma}
+\begin{proof}
+In both legs split into a central band of width $p^2\eps$, dyadic
+bands indexed by $\eps\le u\le1$, and the rest beyond $p^2$.
+If both indices are central, the product of the two anticommutator
+bounds gives $C R^3((p/h)^3\eps)^2=C h^{-4}R p^4$.
+For any other pair below the upper cutoff, let $u$ be the index
+of the more energetic leg, $v\le u$ that of the other, including
+$v=\eps$ for the central band. Use the $v$-band pointwise bound and
+the total excitation count of the $u$-band. The squared norm in
+$L^2$ is bounded by
+\[
+ C(p/h)^3 v\,G_u/(p^2u)=C h^{-3}p(v/u)G_u .
+\]
+Sum the norms first in $v$ and then by Cauchy--Schwarz in $u$,
+incurring $C L$ in the squared estimate. When the particle is
+above the cutoff, use the entire negative sea in \eqref{trivial}
+and at most $G/p^2$ such particles. If instead the hole is deep and
+the particle is below the cutoff, use the entire low particle band
+in the pointwise bound and $G/p^2$ holes. The arguments include
+the zero eigenspace on the particle side. On the far exterior use
+\eqref{trivial}, $n_P\le C h^3$ and $\Tr D_p\le Z$.
+\end{proof}
+
+
+For each group of centers at fixed $a$, denote the integrals of
+$H_g,b_g$ against $\dd y/a^3$ by $\HH,\bb$ respectively.
+Write $D_*=1+h L G$.
+
+\begin{lemma}\label{probes}
+On ordinary annular groups, including the innermost ball,
+\begin{equation}
+ \HH\le C M\min(1,l/a),\qquad
+ \bb\le C a^3 h^{-4}D_R D_* .
+\end{equation}
+On $|y|\le 8a$, $h^2\le a\le1$, one has
+$\HH\le C h^{-2}a$ and $\bb\le C h^{-4}a^2 D_*$.
+On the far exterior $\HH\le C$ and $\bb\le C a^3$.
+\end{lemma}
+\begin{proof}
+For $\bb$ use Cauchy--Schwarz on the support of $g$, then integrate
+in $y$ and use Lemma~\ref{pair}. At the center, sum the norms
+$\int_{|x|\asymp r}\|b(x)\|\dd x\le C h^{-2}r\sqrt{D_*}$
+for $r\lesssim a$, with the first ball counted once.
+All asserted coarse bounds for $\HH$ follow from $\Tr P g^2$
+and the local or exterior mass.
+
+For $l\le a$ on a regular annulus, put $u_0=l/a$.
+The occupied energies between $-p^2 u_0$ and zero have trace
+at most $C M u_0$ locally. For deeper energies, let $P_u$ denote
+one negative band at distance comparable to $p^2 u$ for
+$u_0\le u\le1$, putting the remaining deep subspace in the last
+band. Between $Q$ and $P_u$ the energy difference is at least
+$c p^2u$, so
+\[
+ \int\|QgP_u\|_{\HS}^2\,\frac{\dd y}{a^3}
+ \le \frac{C}{p^4u^2}\int\|[A,g]P_u\|_{\HS}^2\,\frac{\dd y}{a^3}
+ \le C M u_0^2/u .
+\]
+For the last estimate use $[A,g]=-h^2(\nabla g\cdot\nabla+
+\Delta g/2)$ and the local integrated kinetic bound $C p^2 M u$
+on the band. This follows by multiplying each negative eigenfunction
+equation by a squared spatial cutoff and integrating, using the
+negative energy sign and \eqref{band} on a fixed enlargement.
+Derivatives of the probe cost $a^{-1}$ each. The dyadic sum is
+$C M u_0$. The same proof works for one cutoff supported on an
+annulus of radius $r$ with derivative bounds $C_j r^{-j}$, by
+taking $a=r$ and omitting the center integral. Thus for a central
+probe partition its support into such annuli. The sum of the
+Hilbert--Schmidt norms is at most
+$C\sum_{r\lesssim a} h^{-1}\sqrt r\le C h^{-1}\sqrt a$,
+using the coarse bound on the innermost ball. This gives the
+central estimate after squaring and integrating.
+\end{proof}
+
+\section{Closing the estimate}
+By Cauchy--Schwarz the contribution of $\sqrt{H_g b_g}$ per
+logarithmic scale in $a$ is at most $h^3\sqrt{\HH\bb}/a$.
+On an ordinary group its maximum, using Lemma~\ref{probes}, is
+bounded by
+\begin{equation}
+ C R^{3/2}p\sqrt{D_R D_*}
+ \le C\sqrt{D_*}\begin{cases}R^{1/2},&R\le1,\\R^{-3/2},&R\ge1.\end{cases}
+\end{equation}
+For $a<l$ there is the additional factor $\sqrt{a/l}$. The dyadic
+sums in $R$ are geometric, leaving a bound $C L\sqrt{D_*}$. On
+central groups the bound is $C\sqrt{aD_*}$ per logarithmic scale;
+the exterior is even smaller.
+
+For $\delta^{-1} b_g$ we only need $a<b$. The integrated cost on
+an ordinary group is at most
+\[
+ C h^{-1}D_R D_* \int_0^b (b/a)^{3/2} a\dd a
+ \le C h^{-1}D_R D_* b^2 .
+\]
+This is bounded by $C h D_*$ for $R\le1$ and by $C h R^{-2}D_*$
+for $R\ge1$. The inner ball obeys the same estimate and the far
+exterior contributes $O(h^5)$. We conclude from \eqref{onebound}
+that, for any fixed small $\theta>0$ and sufficiently small $h$,
+\begin{align}
+ -h^3(I(\Psi)+X(P))
+ &\le C_\theta L+\theta G+C L\sqrt{1+h L G}
+                              +C h L(1+h L G)\nonumber\\
+ &\le C'_\theta L+2\theta G . \label{finalvariance}
+\end{align}
+In particular no gain in the initial assumption $G\le Ch^{-1}$
+was needed to estimate the variance. Choose $\theta<1/4$ and use
+$X(F)\ge X(P)$. The latter inequality follows from $F\ge P\ge0$
+and the positive probe representation. The determinant upper bound
+and \eqref{excess} imply
+\[
+ G+h^3J(n_\gamma-n_F)\le
+ -h^3(I(\Psi)+X(F))\le C'_\theta L+2\theta G .
+\]
+This proves \eqref{cost} and \eqref{hf}, including the bound on
+unrestricted Hartree--Fock.
+
+\paragraph{The fixed-density conclusion.}
+Let $\gamma_0$ be a spinful kinetic minimizer at $n_\gamma$ over
+$0\le\gamma_0\le1$. Equivalently take its fixed-number ensemble
+realization at zero coupling. Existence follows from the usual
+compactness at fixed integrable density and bounded kinetic energy,
+and the occupation rounding above realizes any such matrix.
+Equation \eqref{excess} gives $G_0\le G$, since both matrices have
+the same density. We claim
+\[
+ h^3 X(\gamma_0)\ge h^3X(P)-C L.
+\]
+Indeed, expanding the positive Coulomb square at $P$, retain the
+linear term $\Tr K_P(\gamma_0-P)$. The particle diagonal is
+nonnegative. The mixed term has the bound \eqref{onebound} for
+$\gamma_0$, using only $G_0$ in the one-body estimates. For the
+hole trace the norm bound $Cw_R$ on $K_P$ and the local count
+\eqref{localparticles} give the same diagonal estimate as for
+particles. For central groups at $a\asymp R$ take the mass on the
+ball by summing the inner counts. Equivalently integrate the positive
+quadratic forms against the resulting weight
+$C/\max(h^2,|x|)$. This proves the claim.
+
+The right derivative at zero coupling is no larger than the pair
+expectation of any kinetic minimizer at the given density. Round
+$\gamma_0$ as above, so the direct-minus-exchange expression for
+$\gamma_0$ bounds this pair expectation from above. Thus, in scaled
+units, the exchange-only total energy at $n_\gamma$ is at most
+\[
+ \mathcal E(\gamma_0)-h^3X(\gamma_0)
+ \le \mathcal E(F)-h^3 X(P)+C L .
+\]
+The exact ground energy is at least
+$\mathcal E(F)-h^3 X(P)-C L$ by \eqref{finalvariance}. Concavity
+of the constrained energy in the coupling gives the opposite
+one-sided sign. This completes the proof of Theorem~\ref{goal}.
+
+\paragraph{What still separates the bound from an asymptotic.}
+The comparison discards information about which two particle--hole
+energies can occur together in a pair scattering event. At wavelengths
+between a local Fermi wavelength and the cloud radius, the estimated
+error is essentially constant per logarithmic interval. The desired
+correlation energy in these units is of order $hL$ instead of $L$.
+Recovering this factor, and retaining the signed leading term, require
+more than the Cauchy--Schwarz bound on creation versus annihilation.
+
+\begin{thebibliography}{9}
+\bibitem{hr} Z. Wen, \emph{The exchange logarithm at the self-consistent
+density of a neutral Hartree atom}, companion draft \texttt{hartree.pdf}.
+\bibitem{dens} Z. Wen, \emph{Two moment ratios for separating the
+atomic exchange logarithm from the gradient expansion}, companion draft
+\texttt{design.pdf}.
+\bibitem{lo} E. H. Lieb and S. Oxford, Improved lower bound on the
+indirect Coulomb energy, Int. J. Quantum Chem. \textbf{19}, 427--439 (1981).
+\bibitem{fdll} C. Fefferman and R. de la Llave, Relativistic stability
+of matter. I, Rev. Mat. Iberoamericana \textbf{2}, 119--213 (1986).
+\end{thebibliography}
+\end{document}
+

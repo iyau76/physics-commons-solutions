@@ -1,0 +1,399 @@
+
+\section{The kinetic energy available at fixed density}\label{sec:damp}
+The expression \eqref{free} gives a bound with $G$ on applying
+Cauchy--Schwarz. To obtain $\money$, the same estimate must be
+made with fields which can be removed locally while paying only
+the fixed-density kinetic excess. The construction below uses a
+local multiplier. No global self-adjoint realization representing
+the kinetic minimizer is assumed.
+
+\subsection{A support inequality}
+Write $\HHs$ for the first Sobolev space with gradient measured
+as $h\nabla$, and $\Hneg$ for its dual. Fix a compact annulus
+away from zero with room for fixed enlargements. There is a real
+radial local form $\Hs=-h^2\Delta/2+V_s$ such that
+\begin{align}
+ \money&\ge \Tr \Hs(\gamma-B), \label{support}\\
+ \Re\langle\gamma_0 v,\Hs v\rangle&\le0,\quad
+ \Re\langle(1-\gamma_0)v,\Hs v\rangle\ge0,\label{signs}\\
+ \|\Hs-A\|_{\HHs\to\Hneg,\rm loc}&\le C h .\label{difference}
+\end{align}
+In \eqref{support}, $B$ is a contraction obtained from $\gamma$
+by a local change of the type below. More generally it suffices
+that $0\le B\le1$ have finite kinetic energy, with density change
+supported in the annulus and radial average in $H^1$ there.
+The trace on the right means the difference of kinetic energies
+plus the local potential integrated against the density difference.
+In \eqref{signs} $v$ is any compactly supported $\HHs$ vector in
+the annulus. All estimates are for a fixed annulus.
+
+To prove this, start with the stress definition of $V_s$ in
+\cite{front} for $\gamma_0$. For $B$ of the same trace use the
+path $(1-s)\gamma_0+sB$ for $s\downarrow0$ after rotation
+averaging. Its radial density change before correction is
+$s(n_B-n)$, with spherical averages understood. Restore it by
+the cumulative radial transport of \cite{front}. The kinetic
+derivative of that correction is $\int V_s(n_B-n)$.
+Thus \eqref{support} holds at equal traces. To include unequal
+traces, consider the pairs
+\[
+ \big(\Tr B-Z,\ \Tr T(B-\gamma_0)+\int V_s(n_B-n)\big)
+\]
+where in this display $T$ means the kinetic part alone. They
+form a convex set containing the origin with nonnegative second
+coordinate above zero in the first coordinate. Both signs of
+the first coordinate occur by the damping paths
+\[
+ B=(1-sK)^{1/2}\gamma_0(1-sK)^{1/2}+j sK,
+ \quad K=|v\rangle\langle v|,\quad j=0,1
+\]
+with normalized smooth compact tests of nonzero occupied and
+unoccupied mass. Such tests exist by the local positive density
+and the trace bound. The supporting slopes from the two sides
+are ordered by convexity and finite choices are possible.
+Absorb one such slope into the constant of $V_s$.
+The inequality then holds for every $B$ in the class, with
+$\gamma_0$ as reference. Since it has the same density as
+$\gamma$, this is \eqref{support}. Differentiating the damping
+paths at zero gives \eqref{signs}. The origin of the supporting
+slope need not be a fractional orbital. The changes used below
+are products with finite-rank compactly supported $\HHs$ vectors.
+Their radial densities are in $H^1$ by the one-dimensional
+Sobolev algebra estimate for angular Hilbert-space-valued
+functions.
+
+Here are details for \eqref{difference}. On fixed annuli the
+stress comparison of \cite{front} uses the normalized densities
+$\varrho=h^3 n$, $\varrho_P=h^3 n_P$, and stresses normalized
+by the same $h^3$. Use central width $h$, the upper estimate
+$C h^{-2}$ on its local trace, and the improved budget
+$G_0\le ChL$. The normalized differences of density and of
+its scaled first derivative are sums of a term bounded by
+$C h$ and one of $L^2$ norm $C h^2 L^{3/2}$.
+The stress differences have in addition an $L^1$ term of
+size at most $C h^4 L^3$. Indeed the central--central estimate
+uses the spectral diagonal, and on a bounded noncentral band
+of distance $u$ a differentiated triangular block costs
+$C\sqrt{G_0 h^3 u/u}$ in $L^2$. Sum the $O(L)$ bands and use
+the high-energy gradient estimate and the positive--positive
+square argument of \cite{front}. In particular $\varrho$
+is bounded above and below. In the stress identity use
+\[
+ q=\tfrac{h^2}{2}\Delta\sqrt\varrho/\sqrt\varrho,\qquad
+ s_r=h^3\tau_r-\tfrac{h^2}{4}\varrho((\log\varrho)')^2,
+ \qquad
+ \varrho(V_s-q)'=-s_r'-2(s_r-h^3\tau_t)/r .
+\]
+The identical reference equation holds with the multiplication
+part of $A$. Subtract them and integrate by parts as in
+\cite{front}. Up to a constant the potential difference is
+a sum of terms of the sizes just given and a scaled first
+derivative of terms of the first two sizes, with a primitive
+bounded by $C h$. Here $h\varrho'$ is bounded by the density
+subsolution and $\varrho_P$ has bounded ordinary first derivative
+by the local diagonal estimate of \cite{front}. More explicitly,
+write $a=C h$, $b=C h^2L^{3/2}$, $e=C h^4L^3$ for the
+respective $L^\infty,L^2,L^1$ estimates. Integration of the
+stress derivative against $1/\varrho$ first produces the
+endpoint quotient, then a primitive involving $(1/\varrho)'$.
+In the latter put
+$\varrho'=\varrho_P'+(\varrho'-\varrho_P')$ in products with
+the first two types of errors. When the error is of the last
+type use $|h\varrho'|\le C$. The bound for the primitive is
+$C(a+b+e+(a^2+ab+b^2+e)/h)=O(h)$.
+For the derivative term in $q$ first write it as
+$h^2(\log\varrho)''/4+h^2((\log\varrho)')^2/8$.
+In form norms
+the $L^2$ term costs $C h^{-1/2}$ times its norm, also after
+one scaled derivative, and the $L^1$ term costs $C h^{-1}$
+times its norm by radial Sobolev. Thus
+$\Hs=A+c+O_{\HHs\to\Hneg}(h)$.
+
+To locate $c$, take a real spatial cutoff $\chi$ in the annulus
+and test the two inequalities \eqref{signs} in trace on the columns
+of $\chi\one_{[D h,2D h]}(\pm A)$, with large fixed $D$.
+The squared column norm is between $c_1 D h^{-2}$ and
+$C_1 D h^{-2}$ by the two-sided band test of \cite{hr}.
+The local smooth approximation and the scaled velocity satisfy
+its hypotheses uniformly here.
+The total squared scaled gradient on these columns is bounded
+by $C_2 D h^{-2}$. The commutator $[A,\chi]$ costs at most
+$Ch$ times the root of that trace in Hilbert--Schmidt norm.
+Consequently projection to the wrong half of the spectrum or
+to $|A|\le D h/2$ costs at most $C/D$ times the root trace,
+by spectral separation. In the remaining positive part
+$\gamma_0$ has trace at most $2G_0/(Dh)$, and the analogous
+negative estimate holds for $1-\gamma_0$. In particular the
+positive columns have at least half their mass in $1-\gamma_0$,
+and the negative columns in $\gamma_0$. The operator
+$\gamma_0$ maps $L^2$ to local $\HHs$ with bounded norm:
+the bounded-above spectral part gives this by localizing the
+energy equation on each bounded band (sum the deep negative
+forbidden tail), and the high positive part by the gradient
+estimate with $G_0$ in \cite{front}. Hence in the two tests
+the $O(h)$ form error has total size at most $Ch$ times the
+trace. The terms with $A$ cost at most $C D h$ times that trace.
+The two opposite signs now give $|c|\le C D h$, as required.
+
+
+\subsection{Localized spectral filters}
+Realize $\Hs$ by its Dirichlet form on the enlarged annulus,
+and embed its test vectors by zero extension. We only use
+the signs on compact subsets of its interior. By \eqref{difference}
+the form after a fixed positive shift is comparable to the
+$\HHs$ norm squared. Its rank below any fixed energy is $O(h^{-3})$
+by comparison with the Dirichlet Laplacian on a box.
+We use $O(h^\infty)$ for an error bounded by $C_N h^N$
+for any prescribed $N$, with the fixed cutoffs and $d$ allowed
+in the constants.
+
+Let $b$ be smooth and supported in a fixed compact subinterval
+of $(0,\infty)$, $h^{1-d}/C\le u\le C$.
+For separated spatial cutoffs $\chi_1,\chi_2$ on either side
+of an annular gap and $D=\pm\Hs$ or $\pm A$,
+\begin{equation}\label{locality}
+ \chi_1 b(D/u)\chi_2=O(h^\infty).
+\end{equation}
+This holds in $L^2$ and with local scaled gradients. In the
+Dirichlet case the same holds from $\Hneg$ to $\HHs$.
+The cutoffs need only be separated by a fixed positive
+distance in the annulus. To check this, write a smooth function
+of the operator by the almost analytic resolvent formula.
+At $|\Re z|\le C$, $0<|\Im z|\le1$, its resolvent has norm
+at most $C/|\Im z|$, also from $\Hneg$ to $\HHs$ in the
+Dirichlet case by the shifted form bound. For $A$, localized
+gradient bounds of that order follow by testing the resolvent
+equation after a spatial cutoff. Insert a succession of $N$
+nested cutoffs across the gap. Each commutator costs $C_N h$
+from local $\HHs$ to $L^2$ and each additional resolvent
+costs $C/|\Im z|$. Integration, with $z/u$ as variable, gives
+$C_N(h/u)^N$. Cutoffs spaced by $1/m$ instead cost at most
+a fixed polynomial in $m$ for each prescribed $N$ if
+$m\lesssim|\log h|$. The same calculation with a single
+cutoff gives, for compactly supported smooth $\chi$,
+\begin{equation}\label{twocalc}
+ \|b(\pm\Hs/u)\chi-\chi b(\pm A/u)\|\le C_b h/u ,
+\end{equation}
+since the single form difference
+$\Hs\chi-\chi A$ has local norm $O(h)$ by \eqref{difference}.
+Here the smooth formula follows by integrating the scalar
+Cauchy formula for a cut-off Taylor extension in the imaginary
+direction, then applying the spectral theorem. These estimates
+require only finitely many derivatives for each target power.
+
+Let real $0\le f_*\le1$ be a smooth spectral cutoff from
+$c_*h^{1-d}$ to $C_* h^d$, one on all the free energies in
+\eqref{free}, with uniformly bounded derivatives in dyadic
+units. Fix $0\le\chi\le1$ smooth and compact in the interior,
+equal to one near $\supp w$, and set
+\begin{equation}\label{legs}
+ L_\pm=|\Hs|^{1/2} f_*(\pm\Hs)\chi .
+\end{equation}
+We may multiply the output by any further compact cutoff equal
+to one on a fixed enlargement of $\supp\chi$ at cost
+$O(h^\infty)$ in scaled first Sobolev norm and Hilbert--Schmidt
+norm. The finite rank bound justifies the second assertion.
+One has
+\begin{align}
+ \|\gamma_0^{1/2} L_+\|_{\HS}
+       +\|(1-\gamma_0)^{1/2}L_-\|_{\HS}&=O(h^\infty),\label{wrong}\\
+ \|L_\pm-\chi |A|^{1/2} f_*(\pm A)\|&\le C h/h^{(1-d)/2}.\label{compL}
+\end{align}
+For \eqref{wrong} apply \eqref{signs} to the columns of
+$\zeta \exp(\mp s\Hs)L_\pm$ with a further interior cutoff $\zeta$
+as above. For the positive case, the derivative of their
+$\gamma_0$-mass is nonnegative up to the commutator of
+$\Hs$ with $\zeta$. This error, integrated from zero to infinity,
+is $O(h^\infty)$ by \eqref{locality}. Indeed on each dyadic
+piece the derivative bounds for the multiplier acquire at most
+$C_N (1+su)^N\exp(-csu)$, and the commutator is supported
+away from $\chi$. At infinity the columns vanish. Use the other
+sign and $1-\gamma_0$ for the negative case. Finally
+\eqref{compL} is the dyadic sum of \eqref{twocalc} times $\sqrt u$.
+
+\subsection{A contraction that releases a prescribed kinetic cost}
+For any fixed $0<\alpha<1$ we claim
+\begin{equation}\label{release}
+ (1-\alpha)\big(\|\gamma^{1/2}L_+\|_{\HS}^2+
+    \|(1-\gamma)^{1/2}L_-\|_{\HS}^2\big)\le\money+O(h^\infty).
+\end{equation}
+\paragraph{Direct verification by the fixed-density spectral identity.}
+For a radial density with positive, locally $C^2$ square root
+off the nucleus, the form construction in \cite{rep} provides
+a short proof. Let $H$ be its whole-space realization, shifted
+to put the highest occupied level at zero. It may be used for
+the local form above because its columns give the identical
+stress equation and satisfy both sign inequalities. For
+$H_\pm=\max(\pm H,0)$ the common density gives exactly
+\[
+ \money=\|\gamma^{1/2}H_+^{1/2}\|_{\HS}^2+
+             \|(1-\gamma)^{1/2}H_-^{1/2}\|_{\HS}^2 .
+\]
+Multiply on the right by $f_*(\pm H)\chi$, of norm at most
+one. The resulting maps satisfy \eqref{wrong} with zero error
+and \eqref{release} with coefficient one. They agree with the
+Dirichlet maps after the indicated occupation factors up to
+$O(h^\infty)$ in Hilbert--Schmidt norm. In fact for each
+dyadic multiplier $g$ of the legs insert a cutoff $\eta=1$
+near $\supp\chi$ in the common annulus. Compare
+$g(H)\eta\chi$ and $\eta g(\Hs)\chi$ by the resolvent formula
+for \eqref{compL}. Only $[H,\eta]$ enters. Between its support
+and $\chi$, \eqref{locality} gives arbitrary powers of $h/u$
+on the Dirichlet side. The whole-space resolvent on the left
+costs just the inverse imaginary part. The same localization
+removes $\eta$ from the Dirichlet output. For the positive
+leg multiply this operator error by $\sqrt{\Tr\gamma}$.
+For the negative leg the sum of the ranks is $O(h^{-3})$
+by spectral filling for $H$ and Dirichlet counting for $\Hs$.
+
+\paragraph{Verification by compactly supported variations.}
+The following matrix calculation avoids paying a commutator
+times the large number of electrons. In each sign subspace in
+the filter support let $D=|\Hs|$ and
+$W=(1-\alpha)f_*(\pm\Hs)\chi^2 f_*(\pm\Hs)$. Define
+\[
+ B_\pm=D^{-1/2}\sqrt{D(1-W)D}\,D^{-1/2}.
+\]
+Extend by identity off this finite-dimensional space. Operator
+monotonicity of the square root gives
+$\sqrt\alpha\le B_\pm\le1$, and on the subspace
+\begin{equation}\label{squareid}
+ D-B_\pm D B_\pm=\sqrt D\,W\sqrt D=(1-\alpha)L_\pm L_\pm^* .
+\end{equation}
+Set $K_\pm=1-B_\pm^2$, $B_*=B_+B_-$. The contraction
+$B_*\gamma B_*+K_-$ is positive and bounded by one since
+$B_*^2+K_++K_-=1$. On compactly supported columns its
+$\Hs$-energy release is the left side of \eqref{release}:
+the negative block is computed on $1-\gamma$. This identity
+uses that the two signs are orthogonal and $\Hs$ is diagonal
+between them. We next justify the localization to compact support.
+
+Write $X_\pm=1-B_\pm$. Its range is localized in any fixed
+enlargement of $\supp\chi$ modulo $O(h^\infty)$ in $\HHs$.
+For details the positive resolvent formula for the square root
+gives
+\[
+ X_\pm=\frac1\pi\int_0^\infty s^{1/2} D^{-1/2}
+ \left((D^2-DWD+s)^{-1}-(D^2+s)^{-1}\right)
+ D^{-1/2}\dd s .
+\]
+Expand the difference in powers of $W$. The $m$th product has
+outer multipliers $D^{1/2}/(D^2+s)$, $m$ factors $W$ and
+$m-1$ inner multipliers $D^2/(D^2+s)$. To localize its
+output it suffices to apply \eqref{locality} to the first
+outer multiplier times $f_*$ before the first $\chi^2$.
+The remaining product has a geometric factor $(1-\alpha)^m$.
+The smooth bounds on the outer multipliers are polynomial in
+$h^{-1}$ times $(1+s)^{-1}$, also for derivatives in dyadic
+units. Thus the integral and series preserve the arbitrary power
+gain. The same result holds for $K_\pm=2X_\pm-X_\pm^2$.
+
+Let $\zeta$ be as above, $K_\pm^c=\zeta K_\pm\zeta$ and
+$B^c=(1-K_+^c-K_-^c)^{1/2}$. Then $B^c\gamma B^c+K_-^c$
+is admissible in \eqref{support}. Its column changes are compactly
+supported and differ from the formal changes by $O(h^\infty)$
+in scaled form norm, also in trace estimates. Indeed
+$K_\pm^c-K_\pm$ has this smallness on either side with one
+scaled derivative. The square root has a convergent series
+in $K_+^c+K_-^c$ of norm at most $1-\alpha$. In differences
+of powers, telescope, using the uniform scaled derivative bound
+on one end factor and the geometric bound on the others.
+All differences have rank $O(h^{-3})$. To take form traces
+choose a cutoff $\eta$ supported in the Dirichlet annulus
+and equal to one on a neighborhood of $\supp\zeta$.
+The release for $B^c,K_-^c$ on the original matrix is
+\emph{exactly} the Dirichlet form release on
+$\Gamma=\eta\gamma\eta$. In each changed term one column is
+supported on $\supp\zeta$, so the local gradient and multiplication
+pairings ignore the extra cutoffs on the other column.
+Now $0\le\Gamma\le1$ and its scaled kinetic trace is bounded
+by a polynomial in $h^{-1}$. The finite-rank form estimates just
+proved change this release by $O(h^\infty)$ when passing to
+$B_*,K_-$. Apply \eqref{squareid} on $\Gamma$ and use
+$\|(1-\eta)L_\pm\|_{\HS}=O(h^\infty)$ to restore $\gamma$
+in the two squared norms. This proves \eqref{release}.
+
+
+\subsection{Replacing the free leg}
+Map a positive free leg $v$ to the physical annihilator $a(L_+v)$
+and a hole leg $\bar v$ to the physical creator $a^*(L_- v)$.
+Denote these fields by $C(e_i)$ on a basis respecting both signs.
+Then \eqref{release} says that
+$\sum_i\|C(e_i)\Psi\|^2\le\money/(1-\alpha)+O(h^\infty)$.
+We show
+\begin{equation}\label{replace}
+ \sum_i\langle\Xi_i,[C(e_i)-c(\sqrt{\ee}\,e_i)]\Psi\rangle
+       =o(hL).
+\end{equation}
+We use $\Vs=O(hL)$, proved independently in the next section.
+
+First, the spatial cutoff $\chi$ after the free multiplier
+$|A|^{1/2} f_*(\pm A)$ can be inserted in \eqref{free} with
+$O(h^\infty)$ error. The free column of $\Theta$ has a smooth
+band filter acting on a spatial vector supported in
+$\{x:\operatorname{dist}(x,\supp w)\le 2h^d\}$. The inverse
+$\tauF_4^{-1}$ is an integral of products of exponentials
+as in the proof of \eqref{free}. Thus \eqref{locality} applies
+to the free column, also after multiplication by $q_j$.
+In Hilbert--Schmidt norm this follows already by using
+\eqref{locality} in operator norm on the free leg and the
+polynomial local trace bound on its partner across the same
+$g$. The other two legs and the probe integrations cost only
+fixed polynomial factors. For an electron free leg the map from
+the one-body space into Fock space given by electron annihilation
+on $\Psi$ has squared Hilbert--Schmidt norm $Z$ before any
+spectral cut. For a hole free leg the input space has dimension
+$\Tr P\le Z$, so its superpolynomial Hilbert--Schmidt error
+in the three-vector pairing also suffices, by the operator
+norm bound on a creation field. Projections on the output
+to a particular sign or to $J_j$ do not increase these bounds.
+
+It remains to estimate the replacement in \eqref{compL}.
+Work at a fixed $j$, $u=u_j$, restricting the input to the
+band of $q_j$; no derivative of a sharp cutoff is needed here.
+Write $E$ for the error map in \eqref{compL} on this input.
+Then
+\[
+ \|E\|\le C h^{d}\sqrt u,\qquad
+ \|\one_{\rm opp,J_j} L_\pm\one_{\supp q_j}\|_{\HS}
+       \le C\sqrt{G_0}+O(h^\infty).
+\]
+The first follows since $h/\sqrt{u h^{1-d}}\le C h^d$.
+The second bound follows from \eqref{wrong} by inserting
+$\gamma_0$ or $1-\gamma_0$. For instance on a negative band
+$J_-$, $\|J_-(1-\gamma_0)\|_{\HS}\le C\sqrt{G_0/u}$.
+Also $\|L_\pm\one_{\supp q_j}\|\le C\sqrt u$ by \eqref{compL}.
+For the opposite sign part of $E$, the term with $\chi$ may
+be omitted in the pairing at cost $O(h^\infty)$ by the free
+column localization just proved. The full uncut multiplier
+has no opposite sign part.
+
+To see how these estimates enter the trace, write $J=J_j$ and
+$\Psi_{m,J}$ for the component with $m$ excitations there.
+Project the result of the field onto
+$\bigwedge^3 J\otimes\Psi_{0,J}$ by partial inner product with
+the environment vector. There are three contributions.
+\begin{enumerate}
+\item On the same sign in $J$ it annihilates in $\Psi_{4,J}$.
+The Hilbert--Schmidt norm of the resulting column map is at most
+$2\|E\|\|\Psi_{4,J}\|\le C h^d\sqrt G$.
+\item Outside $J$ it acts on the environment of $\Psi_{3,J}$.
+For each coefficient vector $\xi$ in its environment,
+$\sum_i|\langle\Psi_{0,J},a^{(*)}(E_{\rm out}e_i)\xi\rangle|^2
+\le\|E\|^2\|\xi\|^2$ by the operator norm bound from CAR and
+Parseval. Summing the coefficients again gives $C h^d\sqrt G$
+in norm.
+\item On the opposite sign in $J$ it creates an excitation
+in $\Psi_{2,J}$. Use the Hilbert--Schmidt estimate for $L_\pm$,
+giving a norm at most
+$C\sqrt{G_0}\sqrt{G/u}+O(h^\infty)$.
+\end{enumerate}
+Multiplication by the three-vector norm in the free leg
+costs at most $\sqrt{\Vs}$ for each $j$. All losses after
+the $O(L)$ groups are $o(hL)$ by \eqref{budget}.
+This proves \eqref{replace}. Cauchy--Schwarz with \eqref{xis}
+and \eqref{release}, then $\alpha\downarrow0$, proves
+\eqref{maptwo}. The use of the band vacuum is what prevents
+multiplication by the dimension of the complement in the
+second case.
+

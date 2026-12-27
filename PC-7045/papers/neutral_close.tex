@@ -1,0 +1,258 @@
+\section{Application to the self-consistent field}\label{sec:apply}
+
+\paragraph{Fixed annuli.}
+Here $V=-W$ converges in $C^1$ to $-U_{\rm TF}$ and
+Lemma~\ref{lem:boot} gives smooth comparisons converging in any
+prescribed finite number of derivatives by taking $M$ large.
+Indeed, interpolate $C^1$ convergence with a uniform $C^M$
+bound on a slightly larger tube, choosing $M$ strictly larger
+than the last derivative order needed.
+For each fixed time window in the regular bulk proof of
+Section~\ref{sec:remove}, choose the compact good rays for the limiting
+potential. Their trajectories remain in a fixed annulus bounded
+away from zero and infinity. The comparison can be made on this
+larger annulus, with cutoffs depending on the time window and
+the exceptional measure. At fixed time and fixed exceptional
+measure, separation from the initial position has a strictly
+positive minimum on the compact retained trajectories away
+from time zero. Finite-order convergence of the smooth fields
+on the tube preserves this separation and the estimates of
+the phase construction, and the local Weyl principal measure
+converges by convergence of the energy shells.
+Only finite accuracy is needed in the short-time parametrix
+and the off-return bounds. For instance one may require an
+$O(h^6)$ local kernel error and the same order in the one-sided
+Hilbert--Schmidt bounds. The transport, Duhamel and source
+factorization estimates of Section~\ref{sec:qsep} on the fixed
+tube give these orders with finitely many derivatives.
+Here the constants may depend on the tube and the positive
+separation. The derivative count is fixed before the smooth
+comparison is chosen. To make the order of limits precise,
+fix a time $T$ and exceptional measure $\delta$. Use just this
+comparison for the estimate of the step at resolution $h/T$
+and the propagation up to time $T$ in Section~\ref{sec:remove}. The
+corresponding limsup of \eqref{eq:mass} is at most
+$C/T+C_T\sqrt\delta$. The constant of the first term is local
+at the test and the second is the discarded angular mass estimate.
+In \eqref{eq:comparison} the constant in front of $\sqrt m+m$
+likewise depends only on short-time data on a fixed enlargement
+of the test, because the constants of Lemma~\ref{lem:far} multiply
+positive powers of $h$. Letting $\delta\to0$ and then $T\to\infty$
+gives, with $\ell_h=\log(1/h)$,
+\begin{equation}\label{eq:fixed}
+ \frac{\cD_h(P,f)}{\ell_h}
+       \longrightarrow -\frac19\int f\,n_{\rm TF}\dd x,\qquad
+ \frac{\cX_h(\Id_{H=0},|f|)}{\ell_h}\longrightarrow0 .
+\end{equation}
+We used $\Delta(-U_{\rm TF})=-4\pi n_{\rm TF}$ away from the
+nucleus. There is no assumption of nonreturn for each quantum
+field separately.
+
+\paragraph{Exterior annuli.}
+In units of length $d\ge1$ and energy $d^{-4}$ the potential
+$-d^4W(dr)$ is uniformly negative and bounded in $C^1$ on a
+fixed annulus for $hd\le c$ sufficiently small. This follows
+from Lemma~\ref{lem:tail}, by considering bounded and diverging
+$d$ separately. Lemma~\ref{lem:boot} and Proposition~\ref{prop:transfer}
+apply with $\epsilon=hd$ and $m=O(1)$. In the original
+normalization the weight multiplying the residual and exchange
+is $d^{-3}$, since $h^2/d=d^{-3}\epsilon^2$. The bound
+$C d^{-3}(1+|\log(hd)|)$ on each annulus is summable.
+
+Stop at $d\asymp h^{-1/2}$: the full exterior part of the
+strict sea is $O(1)$ in the normalization of \eqref{eq:def}
+by the end bound of Section~\ref{loc}, restricted to $P$
+using the negative spectral subspace alone.
+\paragraph{Shrinking nuclear annuli.}
+The inner potential is $V(r)=-d W(dr)$ with $\epsilon=h/\sqrt d$.
+Near zero $U(r)=1/r+O(1)$ and
+\begin{equation}\label{eq:nuc}
+ 1-q(r)\le C(r^{3/2}+h^3)\qquad (r\le1).
+\end{equation}
+Indeed \eqref{eq:coarse} at scale $d\ge h^2$ bounds $n$ by
+$C d^{-3/2}$ on each such annulus. At scale $h^2$ the rescaled
+potential is $-1/r$ plus a uniformly bounded function. Hardy's
+inequality gives a uniform lower bound and a uniform graph norm
+bound into $H^2$ on the entire nonpositive spectral subspace.
+This yields bounded diagonal in these units. Summation proves
+\eqref{eq:nuc}. The same argument gives $O(1)$ for the scaled
+residual and zero-space exchange in a core of radius $C_0 h^2$
+for any fixed $C_0$.
+
+On a unit annulus $V+1/r=O(d)$ with first derivative
+$O(d^{3/2})$ by \eqref{eq:nuc}. In \eqref{eq:localP} the factor
+$b=d^{3/2}$ shows that all fixed positive-order derivatives
+through $M$ of the smooth comparison $V_0+1/r$ can also be
+bounded by $C_M d^{3/2}$. For patching at a fixed scale this
+follows by subtracting a common constant and applying the
+radial equation and the construction of Lemma~\ref{lem:boot}.
+
+For completeness consider the larger region visited by the flow
+up to $D_*=\min(d^{-\alpha},\epsilon^{-\alpha})$ in the nuclear
+comparison of Section~\ref{sec:core}. The time exponent $\alpha$ can be
+made arbitrarily small after all finite derivative orders have
+been fixed. Use the construction on dyadic annuli in the local
+coordinate $r$ ranging from $cD_*^{-2}$ to $C D_*^{2/3}$, with
+a fixed extra enlargement at both ends. At radius $s$ in these
+coordinates the construction uses inner scale $ds$ and parameter
+$\epsilon/\sqrt s$. Both stay small. In particular the contribution
+$h^3 r^{-2}$ in the bound on $|(V+1/r)'|$ from
+\eqref{eq:nuc} is at most $C(\epsilon D_*)^3$ times
+$d^{3/2}r^{-1/2}$ on this tube. After returning to the unit
+coordinates, \eqref{eq:Rsize} holds up to a fixed polynomial in
+$D_*$, including the derivatives of the end cutoffs. Furthermore
+\[
+ V_0(r)=-1/r+O(d),\qquad
+ |(V_0+1/r)^{(j)}|\le C_j d^{3/2}r^{1/2-j},
+                    \qquad 1\le j\le M .
+\]
+The same bounds hold for the patching errors, by differentiating
+the difference of two approximations on an overlap against the
+partition. Take the auxiliary operator identical to the original
+outside the enlarged region. Place the transition beyond the entire propagation tube
+with a fixed relative margin. More explicitly, write
+$R_s(\rho)=sR(s\rho)$, $\epsilon_s=\epsilon/\sqrt s$. Returning
+from the local bound for $R_s$ to the unit coordinates costs
+\[
+ \|R\|_\infty+\|\nabla R\|_\infty+\epsilon\|\Delta R\|_\infty
+ \le C d^{3/2}\epsilon^{1+\nu_0}
+ (s^{-\nu_0/2}+s^{-1-\nu_0/2}+s^{-3/2-\nu_0/2})
+\]
+on that annulus. For $\epsilon\le v\le1$ use width
+$\max(sv,\epsilon_s)$ in \eqref{eq:bands} if $sv\le1$.
+The local pointwise estimate converted back is bounded by
+$C\epsilon^{-3}v\max(s^{-1/2},s^{-2})$. For $sv>1$, \eqref{eq:coarse} gives
+$C\epsilon^{-3}v^{3/2}$ instead. The scaled first derivative
+then costs $C s^{-1/2}(1+sv)^{1/2}$ in norm, which is
+$O(s^{-1/2})$ for $sv\le1$. The volume factors, the
+$O(1+\log D_*)$ annuli and all losses above are bounded by
+fixed powers of $D_*$. These powers enter the far-block error.
+The constants of the near-block comparisons use the fixed
+test annulus alone. Choose $\alpha$ after $M$ and $\nu_0$
+so that $\|R\|_\infty=o(u)$ as well.
+
+These are the estimates used in the nuclear propagation argument
+of Section~\ref{sec:core}. In particular the dilation observable
+$x\cdot\xi$ increases at rate comparable to $1/r$, and the
+variation of the Runge--Lenz vector over the time window is
+$O(L d^{3/2}D_*^2)$ for angular momentum $L\ge D_*^{-1}$.
+The trajectories separate in position by at least $cL$ after
+the short-time interval. The derivative bounds for the flow
+are polynomial in $D_*$ by integrating $r^{-3/2}$ along these
+trajectories. Only finitely many derivatives are needed for
+the polynomial smallness and the summable bounds. For any
+fixed-time limits the same $M$ can be used, since the spatial
+dimension and order of the needed norm estimates are fixed.
+Thus \eqref{eq:massD} and the common annular comparison both
+apply to $B$. Choose $\alpha$ so small that
+$D_*^2\epsilon^{\nu_0}\le D_*^{-1}$ and all polynomial losses
+above are absorbed. For any fixed smooth test $f$ supported on a compact annulus,
+the proof of Proposition~\ref{prop:transfer} uses only a fixed
+number of derivatives of the test. As in the direct-wave and
+parabolic orbit calculations one may enlarge the fixed annulus
+once for the whole test space. Thus the powers below can be
+chosen independently of $f$ on that support. We obtain
+\begin{align}
+ \cD_\epsilon(P,f)&=c(f)+o(1)
+       +O\big((d^\beta+\epsilon^\beta)(1+|\log\epsilon|)\big),
+       \label{eq:ann}\\
+ \cX_\epsilon(\Id_{A=0},f)&=
+       O\big((d^\beta+\epsilon^\beta)(1+|\log\epsilon|)\big)
+\end{align}
+for some $\beta>0$. The $o(1)$ in \eqref{eq:ann} is joint as
+$d,\epsilon\to0$.
+
+\paragraph{The trace of the narrow window.}
+We verify \eqref{m} for the original field. Choose $\alpha$
+in \eqref{eq:W} as above, less than $\sigma$ and much smaller
+than the smoothing exponent $\nu_0$. The same upper estimate
+as in the proof of Lemma~\ref{lem:W} holds for the trace of
+a majorant of $\one_{|B|\le C\epsilon/D_*}$ for the smooth
+comparison. It is $C\epsilon^{-2}/D_*$, and the argument
+works with every $1\le T\le D_*$ in place of $D_*$ on the
+same tube. In fact the angular cap $L\le C/D_*$ may be
+kept throughout. The short-time weight costs $C/T$,
+and the errors bounded by $C/D_*$ suffice for all $T\le D_*$.
+For $v=\epsilon/D_*$ sum the dyadic majorants at
+widths $2^j v$ through $\epsilon$ with weights $O(2^{-2j})$.
+Explicitly, use the positive operator inequality
+\[
+ \frac{v^2}{B^2+v^2}\le
+ C\sum_{j\ge0}2^{-2j}\one_{|B|\le 2^jv}.
+\]
+For $2^jv\le\epsilon$, take $T=D_*/2^j$. The scaled trace costs
+$C2^j/D_*$ before the weight, so the sum costs $C/D_*$.
+Above $\epsilon$ use \eqref{eq:bands} and the global-in-energy
+growth in \eqref{eq:coarse}. This tail costs $O(D_*^{-2})$.
+This gives
+\[
+ \epsilon^2\|\,(B-\ii v)^{-1}v\chi\|_{\HS}^2\le C/D_*.
+\]
+The resolvent identity transfers the bound to the actual
+operator because $\|A-B\|=o(v)$. Since
+$d_R/v=\kappa\max(R,\epsilon)^{\sigma-\alpha}$ with $R=d$
+for $d<1$, this proves the first inequality in \eqref{m}
+with a positive power. Any fixed multiple is covered for
+sufficiently large $D_*$. At bounded $D_*$ the ordinary band
+estimate suffices.
+On a fixed annulus take $v=\kappa\epsilon$ instead. For any
+fixed $s>0$ the local trace at width $s\epsilon$ is bounded
+in scaled limsup by $Cs$ for $s\le1$, by the proof of
+\eqref{eq:far} applied to a positive majorant. For finitely
+many widths up to $\epsilon$ use the same fixed comparison
+tube and send the exceptional measure to zero. The same
+weighted sum gives a limsup at most $C_R\kappa$, with
+$O_R(\kappa^2)$ from widths above $\epsilon$. Comparison of
+the two resolvents as above includes the zero-energy subspace.
+This proves the remaining estimate of Section~\ref{loc}.
+Only local bounds were used in Part~\ref{part:many}. In
+particular the band count required for a fixed annulus does
+not assume a computable rate of approach to its limit.
+For the sums with weights $w_R$ one may center the dyadic
+grid at $R=1$. Beyond $R=S>1$ the ordinary local band bound
+suffices since $\sum_{R>S}R^{-3}\le C S^{-3}$. This applies
+even when the window meets the continuous spectrum.
+At the inner end the summable factors in \eqref{m} are used
+with a separate Scott cutoff. On the finitely many intervening
+annuli first take $h\downarrow0$, then $\kappa\downarrow0$.
+
+\paragraph{Summation and units.}
+Take $f(r)=\zeta(r)-\zeta(2r)$ as in \eqref{cdyad}. For
+$d_j=2^{-j}\delta$ sum $f(r/d_j)$ until $h/\sqrt{d_j}$
+reaches a fixed small constant. The missing piece lies
+in a ball of radius $C_0h^2$, where the residual in
+\eqref{eq:def} is bounded. The inner weight in the global
+normalization is one. There are
+$2\ell_h/\log 2+O_\delta(1)$ annuli, so the joint $o(1)$
+in \eqref{eq:ann} has vanishing average as the two cutoffs
+are removed. Explicitly, choose $\delta$ and a fixed $\epsilon_0$
+so that the joint remainder is below the desired tolerance for
+$d<\delta$ and $\epsilon<\epsilon_0$. The remaining inner
+scales are in a ball of radius $O_{\epsilon_0}(h^2)$.
+The sum of the power errors is bounded by
+$C\delta^\beta(1+\ell_h)+O(1)$. Thus the contribution to
+\eqref{goal:field} as $\delta\downarrow0$ is $7/12$.
+For the remaining annuli take a fixed outer cutoff first,
+apply \eqref{eq:fixed}, then increase the outer cutoff
+using the summable exterior bound. Since the neutral
+Thomas--Fermi density has integral one, these annuli give
+$-1/9$. Altogether
+\[
+ \lim_{h\to0}\frac{\pi^2h^2[X(P)-\Jx(n_P)]}{\log(1/h)}
+       =\frac7{12}-\frac19=\frac{17}{36},
+\]
+where $P$ again includes both spin blocks. This proves
+\eqref{goal:field}. Combining it with \eqref{reduction},
+$h^{-3}=Z$ and $\log(1/h)=\frac13\log Z$ proves
+Theorem~\ref{atomic}.
+
+The core and the negative screening contribution have
+different origins. The bounded correction per logarithmic
+radial interval near a nucleus comes from parabolic Coulomb
+motion, whereas the logarithm in the regular cloud tests
+the Laplacian of the screened field. Neutrality fixes its
+integral. The comparison neither gives the constant at order
+$Z$ nor implies that physical atoms of moderate charge
+should have a small finite-difference error when fitted by
+the leading logarithm alone.
+

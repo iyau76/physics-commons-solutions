@@ -1,0 +1,886 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\diff}{\mathfrak d}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\ddm}{\dd\mu}
+\newcommand{\sR}{\mathscr R}
+\newcommand{\LLL}{\mathfrak L}
+\newcommand{\Sfun}{\mathfrak S}
+\newcommand{\classical}{\mathcal R}
+\newcommand{\slope}{\mathfrak c}
+\newcommand{\wide}{\Lambda}
+\newcommand{\Sphere}{\mathbb S}
+\newcommand{\Jc}{\mathsf J}
+\title{A finite screening correction on the neutral\\ Thomas--Fermi energy shell}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a wavelength comparable to an atom the zero-energy classical
+trajectories can bend through a finite angle during a density
+fluctuation. We compare the response along the actual Thomas--Fermi
+flow to the response along straight lines at the local Fermi speed.
+The difference of their frequency-integrated ring traces is
+absolutely convergent after grouping at equal frequency. This
+gives a candidate correction to the local prediction for the
+linear term of atomic correlation. A second calculation with a
+cut on the four individual excitation energies gives the same
+constant. We prove the matching and convergence statements for
+these limiting integrals. Passing from the many-body atomic
+Hamiltonian to them at linear precision is a separate problem.
+\end{abstract}
+
+\section{The two responses}
+In atomic units scale length by $Z^{-1/3}$ and energy by
+$Z^{4/3}$. Put $h=Z^{-1/3}$. Let $V<0$ be the attractive
+unit-charge neutral Thomas--Fermi potential and set
+\[
+ p(x)=\sqrt{-2V(x)},\qquad n(x)=p(x)^3/(3\pi^2),\qquad
+ \int n=1 .
+\]
+We use the standard bounds $p\asymp r^{-1/2}$ for $r=|x|\le1$,
+$p\asymp r^{-2}$ for $r\ge1$ and
+$|\nabla V|\le C p^2/r$, which follow from the radial equation
+and the Sommerfeld asymptotics~\cite{tf,sol}. All derivatives
+on annuli with radii in $[R^{-1},R]$, $R>2$, have polynomial
+bounds in $R$ for each fixed order.
+
+The classical shell at chemical potential zero carries the measure
+\begin{equation}\label{measure}
+ \ddm=\frac{2}{(2\pi)^3}
+ \delta(|v|^2/2+V(x))\,\dd x\,\dd v
+ =\frac{p(x)}{4\pi^3}\dd x\,\dd\omega,\qquad v=p(x)\omega .
+\end{equation}
+The factor two counts spin. Write $z=(x,v)$ and let
+$z_s=(x_s,v_s)$ be its image under the Hamiltonian flow.
+Except for the null set of zero angular momentum each trajectory
+stays in a compact annulus, since $r p(r)$ tends to zero
+at both ends. The flow preserves \eqref{measure} by Liouville's
+theorem. Its action on $L^2(\ddm)$ is the strongly continuous
+unitary group $e^{\ii s D}$ defined by
+$e^{\ii sD}u(z)=u(z_s)$. Strong continuity follows first on
+compact sets away from collision, then by density.
+Use the positive Coulomb operator $\VV$ on this same space,
+with kernel $|x-y|^{-1}$ with respect to $\ddm(z')$, $z'=(y,v')$.
+Equivalently, $\VV=\Jc\Jc^*$, where $\Jc$ is restriction
+$u\mapsto u(x)$ from the homogeneous Dirichlet space
+with squared norm $\|\nabla u\|_2^2/(4\pi)$. This is a bounded
+map by $p\le C r^{-2}$ and Hardy's inequality. This description
+fixes the operator even though the kernel need not be globally
+square integrable.
+
+For imaginary frequency $t>0$ let
+\[
+ f_{t,\wide}(\nu)=\frac{\nu^2}{t^2+\nu^2}\,w(|\nu|/\wide),
+ \qquad
+ \TT_{t,\wide}=f_{t,\wide}(D)^{1/2}\VV f_{t,\wide}(D)^{1/2}.
+\]
+Here $\wide$ is a transfer-frequency cutoff, possibly infinite.
+Initially use the triangular weight
+\begin{equation}\label{triangle}
+ w(d)=\begin{cases}1&0\le d\le1,\\
+                2/d-1&1<d\le2,\\0&d>2.\end{cases}
+\end{equation}
+A transition of frequency $\nu>0$ may start anywhere in a filled
+interval of length $\nu$ below the Fermi surface. If the initial
+and final distances to that surface are both limited by $\wide$,
+the surviving fraction is exactly $w(\nu/\wide)$.
+The response in the straight-line approximation at momentum $k$
+is the scalar
+\begin{equation}\label{symbol}
+ \sigma_{t,\wide}(x,k)=
+ \frac{4p(x)}{\pi |k|^2}
+       \int_0^1 f_{t,\wide}(p(x)|k|u)\dd u .
+\end{equation}
+It uses the angular average on the velocity sphere and the
+Coulomb Fourier multiplier $4\pi/|k|^2$.
+Omit the subscript $\wide$ for infinite cutoff. Define
+\[
+ \LLL(s)=\log(1+s)-s,\qquad
+ \tr_{\rm loc}\,b(\sigma)=\int b(\sigma(x,k))
+                         \frac{\dd x\,\dd k}{(2\pi)^3}.
+\]
+The logarithm and the linear term are always grouped before
+taking a trace.
+
+\begin{theorem}\label{difference}
+For $t>0$ the operator $\TT_t$ is Hilbert--Schmidt. The integral
+\begin{equation}\label{flowcor}
+ \diff=\frac{1}{2\pi}\int_0^\infty
+      [\Tr\LLL(\TT_t)-\tr_{\rm loc}\LLL(\sigma_t)]\,\dd t
+\end{equation}
+is absolutely convergent in frequency. The two integrals
+\begin{equation}\label{soft}
+ \classical(\wide)=\frac{1}{2\pi}\int_0^\infty
+           \Tr\LLL(\TT_{t,\wide})\dd t,\qquad
+ \classical_{\rm loc}(\wide)=\frac{1}{2\pi}\int_0^\infty
+           \tr_{\rm loc}\LLL(\sigma_{t,\wide})\dd t
+\end{equation}
+are separately finite for $0<\wide<\infty$, and
+$\classical(\wide)-\classical_{\rm loc}(\wide)\to\diff$.
+\end{theorem}
+
+A useful distinction is that $\diff$ is a difference of responses
+of the same shell. No measured atomic energy or fitted gradient
+coefficient enters it. In Section~\ref{sec:match} we connect the
+choice \eqref{triangle} to a cutoff on the four legs of a
+second-order diagram.
+
+
+\section{Coulomb differences along trajectories}\label{sec:diff}
+Put $C(x,y)=|x-y|^{-1}$. For real $a,b$ define
+\begin{align*}
+ \Delta_{a,b} C(z,z')={}&C(x_a,y_b)-C(x_a,y)
+                                      -C(x,y_b)+C(x,y),\\
+ H(a,b)={}&\iint|\Delta_{a,b} C(z,z')|^2\ddm(z)\ddm(z').
+\end{align*}
+We first estimate this ordinary integral. Keeping both differences
+is useful at large radii, where the measure of the shell is infinite.
+
+\begin{lemma}\label{diffbounds}
+For $0<\theta\le1$,
+\[
+ H(a,b)\le C_\theta\min(|a|^\theta,|b|^\theta).
+\]
+For $R\ge2$, the part with $|x|\notin[R^{-1},R]$ or
+$|y|\notin[R^{-1},R]$ is bounded by
+$C R^{-\delta}(|a|+|b|)$ for some $\delta>0$.
+\end{lemma}
+\begin{proof}
+For any $x'\ne x$ let $d=|x'-x|$. We have
+\begin{equation}\label{onediff}
+ \int p(y)|C(x',y)-C(x,y)|^2\dd y
+        \le C_1 |x|^{-1/2}d .
+\end{equation}
+Indeed the same integral without $p$ is a finite constant
+times $d$ by translation and dilation. If $d<|x|/4$, apply this
+on $|y|\ge |x|/2$. On the remaining ball the difference is
+bounded by $C d/|x|^2$, giving the desired estimate by integration.
+If $d\ge |x|/4$, scale by $d$ and use $p(y)\le C|y|^{-1/2}$.
+The scaled centers stay bounded. The two local singularities
+are integrable uniformly even at the origin, since
+$2+1/2<3$, and the difference is $O(|y|^{-2})$ at infinity
+in the scaled coordinate. This gives $C\sqrt d$, which suffices.
+A second bound on the left of \eqref{onediff} is
+$C(B(x)+B(x'))$, with $B(x)=(1+|x|)^{-1}$, by convolution
+of $p$ with the inverse square. For large $|x|$ this follows
+by using $p(y)\le C|y|^{-2}$, and for bounded $|x|$ by the
+inner bound just used and the actual outer decay.
+
+Integrating in the second variable and using invariance removes
+the $b$ difference at a cost at most four. Apply \eqref{onediff}
+with $x'=x_a$. On the shell $|x|^{-1/2}\in L^3(\ddm)$ and
+$p(x)\in L^{3/2}(\ddm)$, and
+$\|x_a-x\|_{L^{3/2}(\ddm)}\le |a|\|p\|_{L^{3/2}(\ddm)}$.
+This proves the first assertion for $\theta=1$. Restricting
+the first factor to the two radial tails gives the power
+improvement in $R$. Interchange the variables for the other
+term. For $\theta<1$ interpolate the pointwise bounds with
+powers $\theta$ and $1-\theta$. Apply H\"older with
+$|x|^{-1/2}\in L^3$, $x_a-x\in L^{r_0}$ and
+$B(x)+B(x_a)\in L^q$. Take $p\in L^{r_0}$ with
+$1/r_0=2/3+\eta$ for small positive $\eta$, so that
+\[
+ \theta/3+\theta/r_0+(1-\theta)/q=1,
+ \qquad 1-1/q=\theta\eta/(1-\theta)>0 .
+\]
+The two radial estimates for $p$ give the claimed integrability
+for small $\eta$, and $B\in L^q$ for every $q>1$.
+\end{proof}
+
+\paragraph{Trace identity.}
+For $s\ge0$ let
+$\phi_s(u)=u^2 w(s|u|)/(1+u^2)$. There is a real even
+signed measure $\xi_s$ with
+\begin{equation}\label{cos}
+ \phi_s(u)=\int(1-\cos a u)\dd\xi_s(a),\qquad
+ \sup_{0\le s\le1}\int(1+|a|^\theta)|\dd\xi_s(a)|<\infty
+                   \quad(0<\theta<1).
+\end{equation}
+For $s=0$ take $e^{-|a|}\dd a/2$. Otherwise take the negative
+inverse Fourier transform of $\phi_s$, whose mass is zero.
+For the uniform bound, $w(|u|)$ is continuous with integrable
+piecewise second derivative and finitely many jumps in its first
+derivative. Its inverse transform is bounded by $C/(1+a^2)$.
+Dilation and convolution with the inverse transform of
+$u^2/(1+u^2)$ give \eqref{cos}.
+
+With $s=t/\wide$, the exact trace formula is
+\begin{equation}\label{difftrace}
+ \Tr\TT_{t,\wide}^2
+      =\tfrac14\int H(a/t,b/t)\dd\xi_s(a)\dd\xi_s(b).
+\end{equation}
+To justify it in the presence of a signed measure, put
+$Au(a,z)=(u(z_{a/t})-u(z))/\sqrt2$ in the product space
+with measure $|\xi_s|\otimes\mu$. Let $R$ be the sign of
+$\xi_s$. Then $f_{t,\wide}(D)=A^*RA$ by \eqref{cos}.
+The kernel of $A\VV A^*$ is $\Delta_{a/t,b/t} C/2$,
+as follows by testing on compactly supported functions
+away from collision and changing variables. It is square
+integrable by Lemma~\ref{diffbounds}, using
+$\min(|a|,|b|)\le\sqrt{|ab|}$. Thus $A\VV^{1/2}$ is in
+Schatten class four. Cyclicity for the product of four such
+factors and equality of the nonzero spectra of $B^*B$ and
+$BB^*$ give \eqref{difftrace} by integrating the squared kernel
+with the two signs. In particular for $t>0$,
+\begin{equation}\label{smallt}
+ \Tr\TT_{t,\wide}^2\le\Tr\TT_t^2
+     \le C\min(t^{-1},t^{-1/2}).
+\end{equation}
+The first bound uses the order on
+$\VV^{1/2}f_{t,\wide}(D)\VV^{1/2}$.
+
+\paragraph{High frequencies.}
+The precise short-time limit in \eqref{difftrace} is given by
+straight motion. For some $\delta>0$ and uniformly for $0\le t/\wide\le1$
+we have
+\begin{equation}\label{flaterror}
+ \Tr\TT_{t,\wide}^2
+    =\tr_{\rm loc}\sigma_{t,\wide}^2+O(t^{-1-\delta}),
+       \qquad t\ge2 .
+\end{equation}
+We give details to specify how the approximation treats both the
+point charge and its screened tail. After multiplying by $t$,
+the part $|a|+|b|>M$ in \eqref{difftrace} costs $O(M^{-1/4})$
+by the square root bound and the $3/4$ moment in \eqref{cos}.
+Outside radii $[R^{-1},R]$ use the geometric mean of the
+full bound and the tail bound of the lemma. For example in the
+$x$ tail one obtains
+$C R^{-\delta/2}\sqrt{|ab|}$ by using the full $b$ bound
+and the restricted $a$ bound. We may use a smooth spatial
+cutoff $\chi(x)\chi(y)$ equal to one on this interval and zero
+outside $[(2R)^{-1},2R]$, with gradient $O(R)$.
+
+
+On the remaining support use $y=x+z_1/t$. Each inverse distance
+is $t$ times an inverse distance in $z_1$ and the Jacobian is
+$t^{-3}$. For $t$ larger than a fixed polynomial in $R,M$, the
+displacements $t(x_{a/t}-x)$ and $t(y_{b/t}-y)$ have size
+bounded by $C M\sqrt R$. At $|z_1|>N\gg M\sqrt R$ the squared
+difference is bounded by $C M^2 R |z_1|^{-4}$ in these units.
+The integrated cost is therefore at most a fixed polynomial
+in $R,M$ divided by $N$. On $|z_1|\le N$ replace the displacements by
+$a p(x)\omega,b p(x)\omega'$ and $p(y)\chi(y)$ by $p(x)\chi(x)$.
+The errors in values and in the $z_1$ derivatives of the
+displacements are bounded by $P(R,M,N)/t$ for a fixed polynomial
+$P$, by the flow equation on a doubled annulus. Indeed the
+short time can be taken smaller than the reciprocal of a
+polynomial bound for the Lipschitz norm of its vector field.
+Each singular term is then a translate of $1/|z_1|$
+evaluated with a displacement of $C^1$ norm at most $\eta=P/t$.
+The squared $L^2$ error is $O(\eta)$: integrate on a ball
+of radius $2\eta$ by a change of variables with bounded Jacobian,
+and outside it use $C\eta/|z_1|^2$ in centered coordinates.
+The cross terms follow by Cauchy--Schwarz. Thus the error
+is at most $P_1(R,M,N)t^{-1/2}$ in the normalized integral.
+These estimates permit $R=M=t^\alpha$, $N=t^{A\alpha}$, first
+choosing $A$ sufficiently large, then $\alpha>0$ sufficiently
+small. For the frozen integral the tails can be restored since
+the single translated Coulomb difference has squared integral
+$C|a|p(x)$ in $z_1$, and $\int p^3<\infty$ with power tails.
+All errors have a positive power gain.
+
+Finally Fourier transform in $z_1$. The squared translation
+factors are $2(1-\cos(a p(x) k\cdot\omega))$ and the analogous
+factor with $b,\omega'$. The two factors of two cancel $1/4$,
+and \eqref{cos} followed by the angular averages gives exactly
+$t\,\tr_{\rm loc}\sigma_{t,\wide}^2$ by rescaling the momentum
+variable. This proves \eqref{flaterror}. In particular
+\begin{equation}\label{A}
+ \tr_{\rm loc}\sigma_{t,\wide}^2
+ =\frac{24}{\pi^2 t}\int_0^\infty
+     \left(\int_0^1\phi_{t/\wide}(z u)\dd u\right)^2
+                   \frac{\dd z}{z^2}.
+\end{equation}
+Here the cutoff is arbitrary. At infinite cutoff the integral on the right is
+$\pi(1-\log2)/3$, by integrating in $z$ first.
+
+\begin{proof}[Proof of Theorem~\ref{difference}]
+At low frequencies use \eqref{smallt} and
+$|\LLL(s)|\le C_q s^q$ for $1<q\le2$. For the local expression
+take $3/2<q<2$. The substitution $|k|=t z/p(x)$ gives
+\[
+ \tr_{\rm loc}\sigma_t^q\le C_q t^{3-2q}\int p(x)^{3q-3}\dd x
+\]
+by the bound $\phi_0(z)\le\min(1,z^2)$. Both integrals are finite
+at the relevant ends. At large $t$ the operator norm
+$\|\TT_t\|\le C/t$. To see this, test
+$\Jc^* f_{t,\infty}(D)\Jc$ on a Dirichlet function $u$ and
+split it smoothly at $r=t^{-2/3}$. The inner part is bounded
+using $p\le C t^{-1} r^{-2}$ there and Hardy. On the outer part
+use $f_{t,\infty}(D)\le D^2/t^2$ and
+$\|D\Jc u\|^2=\int p^3|\nabla u|^2/(3\pi^2)$ on smooth tests.
+Here $p^3\le C t$, and the cutoff derivative is again controlled
+by Hardy. This proves the norm bound by density. Together with
+\eqref{smallt} it makes the trace remainder after the quadratic
+term $O(t^{-2})$. For the local expression use
+$0\le\LLL(s)+s^2/2\le C s^{5/2}$, with the same rescaling now
+giving $C t^{-2}\int p^{9/2}<\infty$.
+These estimates and \eqref{flaterror} prove absolute convergence
+of \eqref{flowcor}.
+
+For $t>\wide$ we have $f_{t,\wide}\le C(\wide/t)^2
+f_{\wide,\infty}$ by its support, proving separate finiteness
+of \eqref{soft}. To pass to the limit in the difference, first
+restrict to $t\le\wide$. The stated bounds give domination.
+At each fixed $t$ use monotone convergence of the spectral
+multipliers, including on the trace by compact domination from
+\eqref{smallt}. On the interval $[\wide,M\wide]$ the proof of
+\eqref{flaterror} applies with constants depending on fixed $M$,
+since \eqref{cos} holds on every bounded $s$ interval.
+The integral on this interval tends to zero. The rest costs
+$O(M^{-3})$ by the support bound and \eqref{A}, \eqref{smallt}
+at $t=\wide$. Let $M$ tend to infinity.
+\end{proof}
+
+
+\section{Matching a four-energy cutoff}\label{sec:match}
+We now compute the finite part of the sum of \eqref{soft}
+and a specified high-transfer integral. The separation is by
+the maximum of four individual excitation energies. The matched
+expression will be denoted by $B_{\rm match}$.
+Its identification with the actual atomic coefficient $B_C$
+would require a further many-body estimate.
+
+\paragraph{The high contribution.}
+At fixed position use the local Fermi momentum $p$ as the unit
+of momentum. For $k,k'$ in the unit ball, $k+q,k'-q$ outside,
+set $z=|q|$ and write
+\[
+ k_\parallel=x-z/2,\quad k'_\parallel=y-z/2
+\]
+in the directions $q,-q$ respectively. The two positive
+excitation energies for the first pair are $p^2zx u$ and
+$p^2zx(1-u)$, where $0<u<1$. Use $y,v$ for the second.
+Define
+\begin{align*}
+ D_z&=\{(x,u):x>0,\ 0<u<1,\quad (x-z/2)^2+2zxu\le1\},\\
+ D_0&=(0,1)^2,\quad
+ M=\max(xu,x(1-u),yv,y(1-v)),\qquad W=\frac{xy}{x+y},\\
+ I(z)&=\int_{D_z\times D_z}W\,\dd x\dd u\dd y\dd v,\qquad
+ I_0=I(0)=\tfrac23(1-\log2),\\
+ K&=\int_0^\infty [I(z)-I_0\one_{z<1}]\,\frac{\dd z}{z}.
+\end{align*}
+Write $D_z^2=D_z\times D_z$. A compact notation for the remaining variables is
+$\dd\lambda=\dd x\dd u\dd y\dd v$. The high direct energy
+per electron at local momentum $p$ and cutoff $\tau$ is
+\begin{equation}\label{hard}
+ H_{\rm d}(\tau,p)
+ =-\frac{3}{\pi^2}\int_0^\infty\int_{D_z\times D_z}
+               W\,\one_{p^2z M>\tau}\dd\lambda\,\frac{\dd z}{z}.
+\end{equation}
+This normalization follows from the spin-two determinant
+contraction of \cite{logcorr}: the Jacobian per hole after
+azimuthal integration is $2\pi z x$, the denominator in unit
+momentum variables is $z(x+y)$, and one divides by the local
+density $p^3/(3\pi^2)$.
+The crossed energy $H_{\rm x}(\tau,p)$ has the opposite sign
+and the extra factor $z^2/(2|k-k'+q|^2)$ in the integrand,
+averaged over the two azimuths. In full three-vector units
+the zero-cutoff value is
+\begin{equation}\label{crossed}
+ X_2=\frac{3}{32\pi^5}
+ \int\frac{\dd k\,\dd k'\,\dd q}
+ {|q|^2 |k-k'+q|^2(|q|^2+(k-k')\cdot q)}
+   =\frac{\log2}{6}-\frac{3\zeta(3)}{4\pi^2}.
+\end{equation}
+Use the sphere restrictions just given. The evaluation on the
+right is the external result of Onsager, Mittag and Stephen
+\cite{oms,ziesche}. One may instead use the integral throughout.
+It converges: by exchange of the final particles it suffices
+to take $|k-k'+q|\ge|q|$. At small $z$ use
+$|k-k'+q|\ge x+y$ and the integrability of $W/(x+y)^2$
+on bounded positive rectangles. At large $z$ use the direct
+bound and $I(z)=O(z^{-3})$. Indeed the available $x$ interval
+has length two and the $u$ interval length $O(z^{-2})$ there.
+
+Put $\gamma=(1-\log2)/\pi^2$. For $z<1$ the symmetric
+difference of $D_z$ and $D_0$ has measure $O(z)$ in a bounded
+rectangle. Therefore $K$ is absolutely convergent. The same
+subtraction with the cutoff retained in both terms gives
+\begin{equation}\label{hardlimit}
+ H_{\rm d}(\tau,p)=-2\gamma\log(p^2/\tau)
+       -\frac{3}{\pi^2}\left(K+\int_{D_0^2}W\log M\dd\lambda\right)
+       +o(1)
+\end{equation}
+as $\tau\downarrow0$ for fixed $p>0$. In fact the $D_0$
+part before removing the cutoff is the integral of
+$W\log_+(p^2M/\tau)$, with the same prefactor.
+The error after subtracting the logarithm is bounded by
+$C(1+|\log p|)$ for $\tau\le1$. This is integrable against
+the unit-mass spatial density $n$. The crossed contribution
+converges under the same spatial integral by \eqref{crossed}.
+
+\paragraph{The low contribution in straight motion.}
+For each position set $k_s=(4p/\pi)^{1/2}$,
+$Y=\wide/(p k_s)$, $z=|k|/k_s$ and $b=t/(p|k|)$.
+In this paragraph $z$ is a screening wave number in these new
+units. Put
+\[
+ j(b)=\int_0^1\frac{x^2}{x^2+b^2}\dd x
+     =1-b\arctan(1/b),\qquad
+ j_d(b)=\int_0^1\frac{x^2 w(dx)}{x^2+b^2}\dd x .
+\]
+Then $\classical_{\rm loc}(\wide)$ is the integral against $n$
+of
+\[
+ S(Y)=\frac{12}{\pi^3}
+ \int_0^\infty\!\!\int_0^\infty z^3
+            \LLL(j_{z/Y}(b)/z^2)\dd z\dd b .
+\]
+For $0<z<Y$ this uses the uncut $j$. For any $0<r\le1$ and
+$Y\ge1$,
+\[
+ \int_0^Y z^3\LLL(r/z^2)\dd z
+ =-\tfrac12 r^2\log Y+r^2(\tfrac14\log r-\tfrac18)
+       +O(r^3/Y^2).
+\]
+Differentiate in $r$ to obtain $-r\log(1+Y^2/r)/2$, then integrate
+back from zero. Above $Y$ one can replace $\LLL$ by its quadratic
+term at cost $O(Y^{-2})$ after integration in $b$, since
+$\int_0^\infty j^3<\infty$.
+
+The origin of the cutoff cancellation is visible in that last
+quadratic term. We have
+$w(dx)=\int_0^1\one_{d\max(xu,x(1-u))\le1}\dd u$.
+Squaring the angular integral and integrating first in $b$
+gives
+\[
+ \int_0^\infty j_{z/Y}(b)^2\dd b
+  =\tfrac\pi2\int_{D_0^2}W\,\one_{zM\le Y}\dd\lambda .
+\]
+Thus the length integral from $Y$ to $Y/M$ gives precisely
+$-\log M$. It follows that
+\begin{align}
+ S(Y)&=-2\gamma\log Y+B_0
+       +\frac{3}{\pi^2}\int_{D_0^2}W\log M\dd\lambda+o(1),
+                         \label{softlimit}\\
+ B_0&=\frac{12}{\pi^3}\int_0^\infty
+          j(b)^2(\tfrac14\log j(b)-\tfrac18)\dd b .
+\end{align}
+For $Y<1$ the absolute value of $S(Y)$ is bounded by
+$|S(1)|$ by monotonicity, so spatial integration is justified
+as for \eqref{hardlimit}.
+
+\begin{theorem}\label{matching}
+Let $\wide\to\infty$ and $\tau=h\wide\to0$. Then
+\begin{align}
+ \classical(\wide)+\int n(x)
+      [H_{\rm d}(\tau,p(x))+H_{\rm x}(\tau,p(x))]\dd x
+   &=-2\gamma\log(1/h)+B_{\rm match}+o(1),\\
+ B_{\rm match}&=B_{\rm loc}+\diff,\nonumber\\
+ B_{\rm loc}&=\int n(x)
+   \left[\gamma\log\frac{(9\pi/4)^{1/3}}{p(x)}+\beta\right]\dd x,
+                 \label{Bloc}\\
+ \beta&=B_0-\frac{3K}{\pi^2}+X_2+
+       \gamma\log\frac{4/\pi}{(9\pi/4)^{1/3}} .\nonumber
+\end{align}
+\end{theorem}
+\begin{proof}
+Add \eqref{softlimit} and \eqref{hardlimit}. The two weighted
+averages of $\log M$ cancel. The product in the two logarithms
+is $p/(h k_s)$. Use \eqref{crossed} for the crossed term and
+Theorem~\ref{difference} for the change from straight motion
+to the actual flow.
+\end{proof}
+This computes the finite part without choosing a matching
+scale by a fit. In particular the uniform contribution gives
+$\beta\simeq-0.0469203$ hartree, in agreement with the
+high-density gas result~\cite{gb,cmz}. The two screened
+responses can still differ by a nonzero amount in the atom.
+
+
+\section{An angular formula for evaluating the correction}\label{sec:angular}
+Direct subtraction at a very high frequency requires resolving
+a narrow layer about coincident positions. For a central field
+there is another way to compute \eqref{flowcor}. We give the
+angular regularization explicitly, including the finite change of
+constant from this choice of cutoff.
+
+Let $b_l$ denote the contribution to the first trace in
+\eqref{flowcor}, integrated in $t$ with the factor $1/(2\pi)$
+and including the $2l+1$ magnetic substates of angular momentum
+$l$. These are angular momenta of a \emph{density perturbation}.
+They are unrelated to the angular momentum of an individual
+electron orbit. Write
+\[
+ W_{ml}=
+ \begin{cases}
+ \displaystyle\frac{m!(m+1)!}{(m-l)!(m+l+1)!},&0\le l\le m,\\
+ 0,&l>m,
+ \end{cases}
+\]
+\[
+ C_{\rm ang}=B_0+2\gamma\left(
+   \int n\log(r k_s)\dd x+\log2-1+\frac{\gamma_{\rm E}}2\right).
+\]
+Here $\gamma_{\rm E}$ is Euler's constant and $m$ is a positive
+integer.
+\begin{proposition}\label{angular}
+Each $b_l$ is finite, and
+\begin{equation}\label{spherical}
+ \diff=\lim_{m\to\infty}
+       \left[\sum_{l=0}^m W_{ml} b_l+\gamma\log m-C_{\rm ang}\right].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Average rotations $g$ with density proportional to
+$\cos^{2m}(\theta/2)$ relative to normalized Haar measure,
+where $0\le\theta\le\pi$ is the rotation angle. This central
+average acts on type $l$ by $W_{ml}$. Indeed the radial Haar
+density is $2\sin^2(\theta/2)/\pi$ and the character is
+$\sin((l+1/2)\theta)/\sin(\theta/2)$, obtained by summing
+the magnetic phases for a rotation about one axis. The
+character integral divided by $2l+1$ uses the difference of
+Fourier coefficients $l,l+1$ of $\cos^{2m}(\theta/2)$.
+Expanding the binomial and dividing by the zero-type integral
+gives the displayed ratio. In particular the weights are
+nonnegative and bounded by one.
+
+Insert this average in the first trace of \eqref{flowcor}
+and the weight $\exp(-|x\times k|^2/m)$ in the second.
+Their difference converges on integration to $\diff$.
+For the small-frequency and nonlinear bounds this follows at
+once by domination as in Theorem~\ref{difference}.
+For the quadratic term we verify the uniform high-frequency
+estimate. In \eqref{difftrace}, take $\wide=\infty$ and
+replace the squared difference by the product
+\[
+ \Delta_{a/t,b/t} C(z,z')\,
+ \Delta_{a/t,b/t} C(z,gz').
+\]
+This follows by inserting the rotation in the trace, since it
+commutes with the flow, $\Jc$ intertwines rotations and the
+Coulomb kernel is invariant under simultaneous rotation. All
+radial and time tail estimates are unchanged by Cauchy--Schwarz.
+
+Here are details of the uniform approximation to the rotation
+average. Use $R=M=t^\alpha$, $N=t^{A\alpha}$ as in
+\eqref{flaterror}, first choosing $A$ large. In each factor
+we may restrict its own separation to $N/t$ by the same
+square-integrable tail estimate and Cauchy--Schwarz. In the
+local formula the rotation is replaced by a translation by
+$\vartheta\times x$, where $\vartheta$ has independent centered
+Gaussian coordinates of variance $2/m$. Fourier transformation
+then gives the stated exponential weight. The same two
+separation estimates apply after translation by invariance
+of the flat volume integral.
+If $m\le t^{3/2}$, simultaneous restrictions in the actual
+integral require $|gx-x|\le C N/t$. The probability is
+$O(m(NR/t)^2)$, since the image of a fixed unit vector has
+angular density bounded by $C m$. To check the latter, integrate
+the rotation density over the circle fixing that vector.
+Equivalently lift to a uniform unit quaternion $(q_0,q_1,q_2,q_3)$
+with extra weight $q_0^{2m}$. For a unit vector on the third
+axis, $u=q_1^2+q_2^2=|ge_3-e_3|^2/4$ is uniform before
+weighting. Integration of the remaining circle angle in
+$(q_0,q_3)$ changes this density to $(m+1)(1-u)^m$.
+This gives the asserted bound. The Gaussian translation has the same
+small-ball bound in the transverse plane. The normalized
+integrals in this case gain a power of $t$ by Cauchy--Schwarz
+in the rotation variable, since the probability bound is
+uniform in the first position and the unrestricted squared norms
+are bounded after multiplication by $t$.
+
+If $m>t^{3/2}$, the law of the rotation vector \(\theta\omega_g\),
+where $\omega_g$ is the unit axis, differs in total variation
+from that of $\vartheta$ by $O(m^{-1})$. Expand the logarithm
+of the cosine and the radial Haar factor at
+$\theta=m^{-1/2}u$ to see this, bounding $u>m^{1/10}$ by a
+Gaussian tail. The same tail bound allows
+$|\vartheta|\le t^\alpha/\sqrt m$. On the first restricted
+separation the errors in replacing rotation by translation,
+in the scaled variable $z_1$, are bounded in $C^1$ by
+\[
+ C\big(tR|\vartheta|^2+|\vartheta|(1+N+M\sqrt R)\big)
+\]
+in addition to the previous flow errors. This is a negative
+power of $t$ with arbitrarily small polynomial losses in
+$R,M,N$. The translated singularities are estimated exactly
+as in \eqref{flaterror}, uniformly in their centers. For this
+case only the first separation need be truncated, by the same
+Cauchy--Schwarz estimate. Taking $\alpha$ sufficiently small
+proves the uniform $O(t^{-1-\delta})$ difference for some
+$\delta>0$. This proves the assertion about the two weighted
+traces once finiteness of the local integral is checked.
+
+For that integral repeat the straight-motion calculation with
+the uncut $j$ and weight $\exp(-z^2/Y^2)$, now with
+$Y=\sqrt m/(r k_s\sin\psi)$, $\psi$ the angle between position
+and wave vector. At large $Y$ the finite part at each point is
+\[
+ -2\gamma\log Y+B_0+\gamma\gamma_{\rm E}+o(1).
+\]
+Indeed the change from the sharp radial cutoff uses only the
+quadratic tail in the limit, with
+$\int_0^\infty(e^{-u^2}-\one_{u<1})\dd u/u=-\gamma_{\rm E}/2$.
+The remainder follows by domination using
+$|\LLL(s)|\le s^2/2$. This estimate for the \emph{change}
+also bounds its absolute value uniformly in $Y$.
+The integrand at finite $Y$ is integrable at zero as in
+\eqref{softlimit}. Since $r k_s$ is bounded above, the
+expansion is uniform as $m$ increases. The angular mean of
+$\log\sin\psi$ is $\log2-1$. Spatial averaging is legitimate
+by the power tails of $n$. This gives $-\gamma\log m+C_{\rm ang}$
+up to $o(1)$. Each angular component in the weighted flow trace
+has one sign, so its finiteness follows by choosing $m\ge l$.
+This proves \eqref{spherical}.
+\end{proof}
+
+
+\begin{corollary}\label{ordinarysum}
+The following series converges in ordinary angular order:
+\begin{equation}\label{ordinary}
+ \diff=\sum_{l=0}^\infty\left(b_l+\frac{2\gamma}{l+1/2}\right)
+         -2\gamma\left(2\log2+\frac{\gamma_{\rm E}}2\right)-C_{\rm ang}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The sign of the unrenormalized terms is essential. Put $a_l=-b_l\ge0$,
+$k_l=l+1/2$. Taking $m=(L+1)^2$ in \eqref{spherical} bounds
+$\sum_{l\le L}a_l$ by $C\log(2+L)$, since the weights there are
+bounded below. Indeed
+\[
+ W_{ml}=\prod_{j=1}^l\frac{m+1-j}{m+1+j}
+ \le e^{-l(l+1)/(m+1)}
+\]
+for $l\le m$. For $l\le\sqrt m\log m$, Taylor expansion of its
+logarithm gives $-k_l^2/m+O(m^{-1}(1+\log^4 m))$. The positive
+mass bound then permits replacement by $\exp(-k_l^2/m)$ with
+$o(1)$ error, using the exponential upper bound on the remaining
+dyadic intervals. For any fixed $t>0$, taking $m$ nearest to
+$M/t$ gives
+\[
+ T_M(t):=\sum_l a_l e^{-t x_l}
+    =\gamma\log M-\gamma\log t-C_{\rm ang}-\diff+o(1),
+ \qquad x_l=k_l^2/M .
+\]
+Rounding $m$ costs $o(1)$ by the same argument.
+
+Consider the positive measures with mass $a_l e^{-x_l}(1-e^{-x_l})$
+at $x_l$ on the compactification $[0,\infty]$. The moments of
+$e^{-x}$ of order $j\ge0$ tend to
+$\gamma\log((j+2)/(j+1))$ by taking differences of $T_M$.
+Polynomial approximation after the change of variable $e^{-x}$
+therefore gives weak convergence to
+$\gamma e^{-x}(1-e^{-x})\dd x/x$. Test against
+$(\one_{x\le1}-e^{-x})/(e^{-x}(1-e^{-x}))$. This is bounded,
+has finite limits at both endpoints, and its only jump has zero
+limiting mass. Consequently
+\[
+ \sum_{x_l\le1}a_l-T_M(1)
+   \longrightarrow\gamma\int_0^\infty
+       (\one_{x\le1}-e^{-x})\frac{\dd x}x=\gamma\gamma_{\rm E}.
+\]
+Take $M=k_L^2$ and use
+$\sum_{l=0}^L k_l^{-1}=\log k_L+2\log2+\gamma_{\rm E}+o(1)$.
+This proves \eqref{ordinary} without a termwise asymptotic
+assumption on $b_l$.
+\end{proof}
+
+\paragraph{Computing one angular component.}
+For a unit-normalized spherical harmonic $Y_{lm}$ put
+$u=r^{-1/2}a(\log r)Y_{lm}$. Its Dirichlet norm squared is
+\[
+ \frac1{4\pi}\int_{\RR}(|a'(s)|^2+(l+1/2)^2|a(s)|^2)\dd s .
+\]
+Let $J$ be the classical angular momentum of an orbit, with
+turning radii where $rp(r)=J$, radial period $T_J$, and
+azimuthal advance $2\pi\alpha_J$ during that period.
+For the neutral solution $rp(r)$ has one maximum. The short radial
+equation argument in Section~\ref{raysec} proves this directly.
+Parameterize a period by $\theta=2\pi s_{\rm time}/T_J$,
+starting at the inner turning point, and set
+$\phi_J(\theta)=\alpha_J\theta+\delta_J(\theta)$, where
+$\delta_J$ is periodic. Expand
+$P_l(\cos\phi)=\sum_{q=-l}^l c_{lq}e^{\ii q\phi}$ with
+$P_l$ the Legendre polynomial. The Fourier coefficients are
+nonnegative and sum to one by the spherical harmonic addition
+formula. Define
+\[
+ A_{Jmq}=\int_0^{2\pi} r_J(\theta)^{-1/2}
+  a(\log r_J(\theta)) e^{\ii q\delta_J(\theta)-\ii m\theta}
+                                  \frac{\dd\theta}{2\pi}.
+\]
+Here $m\in\mathbb Z$ in $A_{Jmq}$ is a radial frequency index.
+The restriction of $\Jc^* f_{t,\infty}(D)\Jc$ to one magnetic
+substate has the quadratic form
+\begin{equation}\label{orbit}
+ \int_0^{\max rp}\frac{J T_J\dd J}{2\pi^2}
+       \sum_{q=-l}^l c_{lq}\sum_{m\in\mathbb Z}
+        \frac{\nu_{Jmq}^2}{\nu_{Jmq}^2+t^2}|A_{Jmq}|^2,\qquad
+ \nu_{Jmq}=\frac{2\pi(m+q\alpha_J)}{T_J}.
+\end{equation}
+Indeed changing the angle of velocity to $J$ in \eqref{measure}
+gives the radial time element $\dd r/|v_r|$ on each branch.
+Explicitly the resulting measure is
+$(2/\pi)J\dd J\dd s_{\rm time}\dd g$ with $\dd g$ normalized
+Haar measure on the oriented orbital frames.
+The simultaneous rotation average of the two harmonics gives
+$P_l(\cos(\phi-\phi'))/(4\pi)$, so the remaining measure is
+$J\dd J$ times the time element divided by $2\pi^2$.
+Fourier expansion on one period gives \eqref{orbit}.
+The nonzero spectrum equals that of the shell operator
+on the same angular component. This permits evaluation without
+constructing a two-point spatial susceptibility.
+
+\input{counterterm}
+\input{p1}
+\input{meshflow}
+\input{timeinterp}
+\input{meshfinite}
+\input{orbitweights}
+\input{stratified}
+\input{endscale}
+\input{logfrequency}
+\section{What is left at linear precision}
+In the scaled energy of \cite{logcorr} the sufficient comparison
+for the actual atom would be
+\[
+ h^4 E_c[n_Z]=h\left\{\classical(\wide)+
+      \int n(H_{\rm d}+H_{\rm x})\dd x\right\}+o(h),
+ \qquad \tau=h\wide .
+\]
+The logarithmic estimate in that work permits errors larger
+than this entire finite part. At energies of order $h$ the
+small excitation probability used there no longer follows
+from the energy budget. A comparison at this scale must retain
+collective particle--hole fluctuations and the spectral
+distribution of their velocities in the self-consistent field.
+Theorem~\ref{matching} isolates a specific limiting expression
+against which such a comparison can be tested. It also distinguishes
+the effect of curvature of the classical trajectories from the
+known high-density constant of a homogeneous gas. Earlier
+semiclassical calculations of a ring contribution in a
+nonuniform atom include Kunz and Rueedi~\cite{kr}.
+
+\begin{thebibliography}{20}
+\bibitem{tf} E. H. Lieb and B. Simon, The Thomas--Fermi theory of atoms,
+molecules and solids, Adv. Math. \textbf{23}, 22--116 (1977).
+\bibitem{sol} J. P. Solovej, The ionization conjecture in
+Hartree--Fock theory, Ann. Math. \textbf{158}, 509--576 (2003),
+\href{https://arxiv.org/abs/math-ph/0012026}{arXiv:math-ph/0012026}.
+\bibitem{gb} M. Gell-Mann and K. A. Brueckner, Correlation energy of
+an electron gas at high density, Phys. Rev. \textbf{106}, 364--368 (1957).
+\bibitem{oms} L. Onsager, L. Mittag and M. J. Stephen, Integrals in
+the theory of electron correlations, Ann. Phys. (Leipzig)
+\textbf{18}, 71--77 (1966).
+\bibitem{ziesche} P. Ziesche, The self-energy of the uniform
+electron gas in the second order of exchange,
+\href{https://arxiv.org/abs/cond-mat/0605188}{arXiv:cond-mat/0605188}.
+\bibitem{kr} H. Kunz and R. Rueedi, Atoms and quantum dots with a
+large number of electrons: The ground-state energy,
+Phys. Rev. A \textbf{81}, 032122 (2010),
+\href{https://arxiv.org/abs/0912.4463}{arXiv:0912.4463}.
+\bibitem{cmz} Y. Chen, Y. Ma and Z. Zhao, The Gell-Mann--Brueckner
+formula through constant order for Coulomb jellium in the
+thermodynamic limit, \href{https://arxiv.org/abs/2612.34140}{arXiv:2612.34140}.
+\bibitem{sc} Z. Wen, \emph{Exchange in a screened field},
+companion draft \texttt{screen.pdf}.
+\bibitem{part} Z. Wen, \emph{The angular tail of the classical
+atomic ring energy}, companion note, \texttt{partial.pdf}.
+\bibitem{weber} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.22.E57}{Eq.~10.22.57}.
+\bibitem{pc} TianyuCodings, Physics Commons
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10144}{PC-7046,
+issue 10144}, 27 December 2026, module 8C of the
+\href{https://github.com/TianyuCodings/physics-commons-solutions/tree/0af740dd9f34b6371d9be069783e86b8fb6e10d8/PC-007046}{public calculation}.
+\bibitem{logcorr} Z. Wen, \emph{The correlation logarithm of a
+neutral atom at its interacting density}, companion draft
+\texttt{logcorr.pdf}.
+\end{thebibliography}
+\end{document}
+

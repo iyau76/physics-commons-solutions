@@ -1,0 +1,94 @@
+
+\section{A check on the inferred distance}
+
+A difficulty with a high power of the density arises already in
+a heteronuclear molecule. The largest contribution to $S$ can
+come from a different atom. Then $z_a=(1-a)/a$ measures the squared
+distance to that atom in units $1/k$, even where the local density
+varies on a much shorter length. Replacing a local gradient by
+this distance can suppress exchange throughout a valence shell.
+There is a way to test their compatibility. In the Coulomb range
+$n\propto r^{-3/2}$ one expects
+$s^2 z_a\simeq9/16$. In particular $s^4 z_a$ must tend to zero.
+The extra power of $s^2$ allows a finite amount of uncertainty
+in the proportionality without changing the logarithm.
+
+For two nonnegative parameters $p,t$, put
+\begin{equation}\label{guard}
+ W=\exp[-(4\pi^2/z_a)^2],\qquad
+ g_p=\frac{g}{1+(p\,s^4 z_a)^2},\qquad
+ T_{\eta,t}=T_\eta+(\kappa-T_\eta)
+                     \frac{t\,a^2W}{1+t\,a^2W}.
+\end{equation}
+Write $F_{\eta,p,t}$ for \eqref{dual} with $g_p$ in place
+of $g$ everywhere (including inside $\omega$ and $\omega_b$)
+and $T_{\eta,t}$ in place of $T_\eta$.
+The second change alone only affects the integrable error at
+large radius. The first restores the local branch in regions
+where the inferred core is too far away for the measured slope.
+All the conclusions of Proposition~\ref{bounds} still hold by
+the same proof, since $g_p\le g$ and $0\le T_{\eta,t}\le\kappa$.
+
+\begin{proposition}\label{guardprop}
+For $p=0$ the conclusions of Theorem~\ref{two} hold for every
+fixed $t\ge0$. For $p>0$ the same conclusions follow with the
+additional density-gradient estimates in \cite{gr}. In both cases
+$C_F$ in \eqref{twoC} uses the modified enhancement in the first
+integral and the original Thomas--Fermi integral.
+\end{proposition}
+\begin{proof}
+The change at $p=0$ is bounded by $\kappa t a^2$ and therefore
+costs $O_t(r^{-2})$ in $I_F$ by \eqref{acore}. On bounded Scott
+balls the new factors pass to the limit by the strong convergence
+in Lemma~\ref{scottstrong}, using a subsequence at points of
+positive density. For the remaining change use
+\begin{equation}
+ |F_{\eta,p,t}-F_{\eta,0,t}|
+ \le C_{\eta,t}\big(a+\min(s^2,1)\big)
+                 \min\{1,p^2 s^8/a^2\}.
+ \label{guarddiff}
+\end{equation}
+Consider a Scott shell $R<r<2R$, $R\gg1$, with $d=h^2R\le1$
+and $\eps=R^{-1/2}$. In coordinates $u=r/R$, put
+$f=R^{3/2}m_Z(Ru)$ and $f_*(u)=(2/u)^{3/2}/(3\pi^2)$.
+The estimates on the real density in \cite{gr}, in the notation
+of that paper with Thomas--Fermi radius $d$, give
+\[
+ c\le f\le C,\qquad
+ \|\partial_u(f-f_*)\|_2^2\le C(d^\beta+\eps^\beta)
+\]
+for some $\beta>0$. Also $a\asymp\eps^2$ by \eqref{acore},
+$s=\eps|\partial_u f|/(2k_f f)$, and the weight
+$r^2 k_m^4\dd r$ is bounded by $C\eps^{-2}\dd u$.
+Where $|\partial_u f|\le 1+2\|\partial_u f_*\|_\infty$,
+the weighted right hand side of \eqref{guarddiff} is at most
+$C\eps^4\dd u$. Elsewhere it is bounded by
+$C|\partial_u(f-f_*)|^2\dd u$. Thus the change is summable
+with a power gain away from both ends of the intermediate range.
+
+For fixed $d>0$ the scaled density converges uniformly to a
+positive profile with convergence of the derivative in $L^2$
+on the shell, again by \cite{gr}. The same split now gives
+a vanishing integral of the absolute difference. For $d>A>1$
+the $a$ term in \eqref{guarddiff} costs at most $C/A$ as in
+Theorem~\ref{two}. The term $\min(s^2,1)$ has vanishing tail as
+$A\to\infty$ after the large-$Z$ limit, by the exterior estimates
+for bounded quadratic enhancements of \cite{gr}. Taking first
+$h\to0$ on each fixed Scott shell also gives the summable
+$O(R^{-\min(4,\beta)/2})$ estimate there for $m_{\rm C}$.
+Together these bounds yield \eqref{twolim}--\eqref{twoC}.
+\end{proof}
+
+For example, with $c=1$, $\eta=17/144$ and $p=4$, taking $t=0$
+gives $C_F\simeq-0.28694$. To match the numerical estimate
+$1.274$ for the screened constant in \cite{fp} one needs
+$t\simeq59.03$. This is a quadrature estimate. The exact
+coefficient is defined by the integral. For fixed $\eta,p$
+the integral increases continuously and strictly with $t$,
+and diverges as $t\to\infty$. Indeed on $m_{\rm C}$ at large $r$
+the coefficient of $T_{\eta,t}$ tends to one in relative
+measure on each shell, by \eqref{acore} and the density estimates
+above. At fixed $r$ with $0<a<1$, $T_{\eta,t}\to\kappa$.
+Monotone convergence on dyadic shells proves divergence.
+Thus any target greater than the value at $t=0$ is attained
+uniquely in this one-parameter family.

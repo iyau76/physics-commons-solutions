@@ -1,0 +1,242 @@
+
+\section{Reduction to the high-energy source}\label{sec:source}
+We give the changes required in the variance estimate of \cite{ord}
+to prove \eqref{mapone}. They matter here because a bound by a
+fixed constant times $hL$ would change the coefficient.
+Recall that
+\[
+ R_g=\var_\Psi(\dG(g))-\Tr\gamma g^2+\Tr PgPg
+                    +2\Tr D_\gamma gPg
+\]
+integrates to twice the parenthesis in \eqref{mapone}.
+On a dyadic annulus let $p=R^{-1/2}$ for $R\le1$ and
+$p=R^{-2}$ for $R\ge1$, $\epsilon=h/(Rp)$,
+$M=\epsilon^{-3}$, $L_R=1+|\log\epsilon|$ and $w_R=Rp^2$.
+Use the three spectral blocks of \cite{ord} with central
+half-width $p^2\epsilon f_R$, where $f_R=\max(R,\epsilon)^\sigma$
+inside one and $f_R=1$ outside, $\sigma>0$ small.
+On a fixed finite collection of annuli we will use $f_R=\lambda_0$
+for an arbitrarily small \emph{fixed} $\lambda_0>0$.
+All errors below include $h^3$.
+
+\subsection{Removing the center and the tails}
+The innermost and outermost groups of \cite{ord} already give
+$o(hL)$ at fixed $C_0,c_b$. Recall that the upper radius of the
+annuli is $c_b h^{-2/5}$. On central probes $|y|\le8a$ with
+$a\ge L^{-10}$, the coarse estimate costs $O(h\log L)$.
+For $C_0h^2\le a<L^{-10}$ use the three blocks with $R$ the
+dyadic size of $a$. In the estimates for this group a single
+center integral $\int\dd y/a^3$ has bounded mass. The ball up
+to $C R$ has the same integrated spectral upper bounds
+$C M\max(u,\epsilon)$ as the annulus for bands up to bounded
+local energy, and $CM$ for the full negative spectrum.
+Indeed on the inner annulus $r$ the trace is bounded by
+$C(h^{-2}r+h^{-3}r^{5/2}u/R)$ by the one-body estimates of
+\cite{ord}. For the central band the trace is bounded by
+$CM\epsilon (R^\beta+\epsilon^\beta)$, decreasing $\beta$
+if necessary. On inner annuli the effective window in their
+own units is no larger than their narrow window up to a fixed
+factor, since $(r/R)^{3/2} f_R\le f_r$. Sum the small-mass
+bound there; the innermost ball contributes $O(1)$.
+
+In the normal ordering of \cite{ord}, use a fixed fraction of
+the diagonal square to absorb the mixed current. The diagonal
+losses cost at most the central trace and the high count
+$CG/(p^2\epsilon f_R)$. Multiplied by $h^3/R$ these sum to
+$O(h)+o(hL)$, including the central block self terms.
+Indeed the two sums are bounded by
+$C h\sum (R^\beta+\epsilon^\beta)=O(h)$ and
+$C h^2 G\sum R^{-1/2}/f_R=O(h^{1-2\sigma}G)$, respectively.
+For the mixed one-body terms use
+$C\sqrt{M G/(p^2\epsilon f_R)}$ per center as in that paper,
+now just using $\|g\|\le1$. Even allowing $O(L^2)$
+commutators when reordering the two currents, the integrated cost
+is bounded by
+$C h L^2\sqrt{G}\sum_{R\lesssim L^{-10}}\sqrt{R/f_R}=o(hL)$.
+The current squared, integrated at fixed $a$, is bounded by
+$CM L G/(p^2 f_R)$: in each rectangle take the integrated
+spectator diagonal on the ball and the global norm of the
+energetic leg. The loss per logarithmic scale is therefore
+$C R^{3/2}L G/f_R$, summable to $o(hL)$ up to $L^{-10}$.
+For the conjugate current use the crossing bound $CM\epsilon$
+for the particle--hole part on the ball, and the central trace
+for the two other blocks. This adds at most the geometric mean
+of the last cost and $C h$ per scale, still summable to $o(hL)$.
+Here and below an interval of size $O(1)$ at the inner cutoff
+can instead be included in the innermost group.
+
+For ordinary probes $|y|>8a$, first choose $c_b$ small for the
+ultraviolet diagonal cost of \cite{ord}. Off a fixed compact
+collection of annuli use its original splitting length
+\[
+ a_*=\eta\sqrt{f_R/(pL)}\min(R,R^{-1})^{1/8}.
+\]
+The squared current costs at most $C\eta^2G$. Take $\eta$ small.
+For $a\ge a_*$ the cost divided by $hL$ is bounded by
+\[
+ C_\eta\sum_{R\ \mathrm{outside}} (Rp)^3
+                  \max(R,R^{-1})^{1/4}/f_R+o(1).
+\]
+The paired current costs at most
+$C\sqrt{hLG}\sum_{\rm outside}(Rp)^{3/2}/\sqrt{f_R}$.
+The central self term costs
+$C h\sum_{\rm outside}w_R L_R m_R$, where
+$m_R=R^\beta+\epsilon^\beta$ inside one and one outside.
+For the $\epsilon^\beta$ term use
+$\sum_{R<1}L_R\epsilon^\beta=O(1)$. All remaining tails
+can be made arbitrarily small relative to $hL$ by enlarging
+the compact collection. The mixed one-body costs are $o(hL)$
+by \eqref{budget}. The estimates allow bounded nonnegative weights
+of the probe centers, so one may use a smooth partition with the
+weight $w$ in \eqref{source}. In the exhaustion choose $w=1$
+on the retained collection. Its transition annuli are estimated
+as part of the tails.
+
+\subsection{The compact collection}
+On these annuli the local widths $u$ can equivalently be
+measured in global energy, up to fixed factors. For the new
+choice $f_R=\lambda_0$ the central trace is at most
+$(C_R\lambda_0+o(1))M\epsilon$, by the nonreturn spectral
+estimate at fixed times in \cite{hr}. Indeed first bound a
+smooth majorant of this interval by a time cutoff of order
+$1/\lambda_0$, then use the fixed-time nonreturn result as
+$h\to0$. For fixed time the exceptional returning set may
+be taken with arbitrarily small measure before passage to the
+limit, as in the nonreturn proof of \cite{sc}. This leaves a
+bound proportional to the width with constant independent of
+$\lambda_0$. The central self cost has that same small factor,
+so take $\lambda_0$ small on this finite collection.
+Use a small fixed $a_*$, with the longer scales costing $O(h)$.
+Below it use the squared-current estimate with its gain on
+energies $u\gg h/a$. Explicitly, with $\dd\nu_a=\dd y/a^3$,
+let $Y_j$ be the rectangular currents of \cite{ord} ordered
+by increasing larger leg $u$. For $u$ from $c_R\lambda_0 h$
+to one, the last band including higher energies, write
+$G_j$ for the energy on the chosen leg and $\bar u=\max(u,h)$.
+We have
+\begin{equation}\label{Bj}
+ \bb_j=\int\|Y_j\Psi\|^2\dd\nu_a
+ \le C_R a^3 h^{-3}(\bar u/u)G_j\min(1,t/u)^2 ,
+ \qquad t=h/a .
+\end{equation}
+Thus
+$(\sum_j\sqrt{\bb_j})^2\le C_{R,\lambda_0}
+ a^3 h^{-3}(1+|\log a|)G$.
+With the ultraviolet weight of \cite{ord} the total loss is
+at most $C_{R,\lambda_0} G a_*^2(1+|\log a_*|)+o(hL)$.
+Take $a_*$ small after $\lambda_0$. All remaining diagonal and
+mixed costs on the compact collection are $o(hL)$.
+
+
+\paragraph{Restricting both currents.}
+In the remaining paired current put the larger rectangle on
+the right as in \cite{ord}. The one-body commutators there are
+$o(hL)$ even with a fixed power of $L$ in multiplicity.
+The squared-annihilator part of the estimate has just been
+bounded. The crossing part per $\dd t/t$, for a fixed larger
+index $j$, is bounded by
+\begin{equation}\label{tailpair}
+ C_R\sqrt{hG_j}\sqrt{\frac{\bar u}u\min(1,\bar u/t)}
+                              \min(1,t/u).
+\end{equation}
+This follows by pairing \eqref{Bj} with the prefix squared
+Hilbert--Schmidt bound $C_R h^{-3}\min(\bar u,t)$.
+Both bounds hold also for separately filtered legs with spectral
+multipliers of modulus at most one. For the prefix this follows
+from the squared Hilbert--Schmidt integral in the two spectral
+variables. For \eqref{Bj} the multipliers only reduce the
+diagonal or the chosen energy, including in the Sylvester
+representation. Products of multipliers may depend on $a$.
+
+Here is one explicit order of removing the tails in
+\eqref{tailpair}. The range $u<h$ has boundedly many terms for
+fixed $\lambda_0$, costing $O_{R,\lambda_0}(\sqrt{hG})$.
+For $u\ge h$ the integral on $t/u$ outside $[1/D,D]$
+costs $C_R D^{-1/2}\sqrt{hLG}$ after summation.
+On the remaining range excluding $t$ outside \eqref{window}
+costs $C_R\sqrt{hG(dL+1+\log D)}$ by the number of bands.
+Take $D$ large and $d$ small. Now one can require the second
+rectangle to have larger leg $v\ge u/D'$ with arbitrarily small
+loss on increasing $D'$. Indeed the omitted prefix has squared
+Hilbert--Schmidt bound $C_R h^{-3}(u/D'+h)$.
+Finally, for each of the boundedly many remaining ratios of the
+two rectangles, cutting a spectator leg to width $\le u/D''$
+gains a factor $C_{D,D'}(1/D''+h/u)$ in the squared bound.
+For a spectator on the right use its pointwise spectral diagonal
+in \eqref{Bj}, and on the left use its integrated trace in the
+crossing estimate. A leg in the middle block is included in
+this last loss. In the surviving range the two currents are thus
+pure particle--hole annihilators. They commute. Inserting $f$
+on each leg as in \eqref{source} has the same estimates on
+the omitted tails, by expanding the difference one leg at a time,
+provided $B$ is large enough to cover all retained ratios.
+This proves \eqref{mapone}, including the factor two from the
+paired current in \cite{ord} and the factor $1/2$ from the
+Coulomb pair normalization.
+
+\subsection{Vacuum on an energy band}
+We record precisely the consequence of the small excitation
+probability. Decompose the transfer integral into dyadic pieces
+$t\asymp u$. All four excitation energies on one piece lie in
+$[c u,C u]$ for fixed $c,C>0$. Use a slightly larger two-sign
+excitation band $J$ of that type. Its expected particle-plus-hole
+number is at most $C G/u=o(1)$, uniformly since
+$u\gtrsim h^{1-d}$. Factor the excitation space into the Fock
+factor of $J$ first and its environment, including purification.
+Write $\Psi_{0,J}$ for the unnormalized environment vector of
+its vacuum component. In expectations of $\ann(S)$ for this
+piece we may replace the bra by this vacuum component.
+Indeed the omitted bra $\xi$ has norm squared $\le CG/u$
+and excitation energy at most $G$ since the vacuum projection
+commutes with the excitation energy. For $t\asymp u$ the two
+annihilation norms on $\Psi,\xi$ obey \eqref{Bj} with $G$
+and a fixed number of rectangles. The conjugate crossing norm
+on the bra gains $\|\xi\|$. Thus the error for this piece is
+at most
+\begin{equation}\label{bra}
+ C_B\left((h/u)^2 G+\sqrt{hG}\sqrt{G/u}\right)=o(hL/L).
+\end{equation}
+The same applies if the vacuum band is enlarged or if one
+specified leg carries an extra bounded spectral filter.
+
+A useful formulation uses a smooth dyadic partition $q_j(e)$,
+$0\le q_j\le1$, $\sum_j q_j=1$ on the free-leg energies,
+supported at $e\asymp u_j$. For each $j$ choose
+$J_j=[c_B u_j,C_B u_j]$ large enough to contain all four
+energies whenever one lies in $\supp q_j$ in \eqref{source}.
+For a one-excitation orthonormal basis $e_i$ write
+\[
+ \Xi_i=\sum_j\left[c(q_j(\ee)\sqrt{\ee}\, e_i)\Theta\right]
+                  \otimes\Psi_{0,J_j}.
+\]
+In each summand the three-vector lives in the first Fock factor.
+We use conjugate Hilbert spaces or, equivalently, a real basis
+for the real one-body operators. The convention is that
+$c(v)$ is antilinear in $v$. Then
+\begin{align}
+ \sum_i\|\Xi_i\|^2&\le\Vs,\label{xis}\\
+ \langle\ann(S)\rangle_\Psi
+ &=\sum_i\langle\Xi_i,c(\sqrt{\ee}\,e_i)\Psi\rangle+o(hL).
+ \label{free}
+\end{align}
+For \eqref{xis} take the Hilbert--Schmidt norm in the free
+leg in its spectral representation. At each energy use convexity
+with weights $q_j$, and $\|\Psi_{0,J_j}\|\le1$. The full norm
+before tensoring is
+$\sum_i\|c(\sqrt{\ee}\,e_i)\Theta\|^2
+=\langle\Theta,\tauF_4\Theta\rangle=\Vs$.
+For \eqref{free}, contracting the free leg on the vacuum
+places its excitation energy on the source. Summing the four
+possible placements gives $\tauF_4\Theta=S$.
+To justify using different vacuum bands for these placements,
+apply \eqref{bra} first with one common enlarged band per
+transfer piece. The additional multiplier in each placement is
+$e q_j(e)/(e_1+e_2+e_3+e_4)$. On the allowed ratios it is an
+absolutely integrable superposition of products of bounded
+one-leg multipliers with uniformly bounded total weight:
+use the integral of the four exponentials in the denominator,
+in time units $1/u$. Thus \eqref{bra} also allows the change
+from the common vacuum to $J_j$ at cost $o(hL)$. Only boundedly
+many $j$ occur per transfer piece. This proves the formulas
+also for continuous spectrum by the spectral theorem.
+

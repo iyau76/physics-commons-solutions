@@ -1,0 +1,314 @@
+\section{How much energy is outside the two ends?}\label{robinlimit}
+
+The box in log radius removes functions at two physically
+different scales. Close to the nucleus a unit change of log
+radius takes a time of order $r^{3/2}$. At large distances it
+takes a time of order $r^3$. The integrated losses turn out to
+be proportional to the former time at the small end and to the
+\emph{inverse} of the latter at the large end. We first remove
+the logarithm in the upper bound \eqref{robin}. Then we identify
+the limiting operators for both constants. This calculation uses
+the continuous angular momentum and frequency integrals.
+
+In this section take the potential space to be $H^1(\RR)$ with
+norm $\|\cdot\|_T$. We use the same letters for operators on this
+space as for their unitary images under $T^{1/2}$. Let $Q_-$ and
+$Q_+$ be the orthogonal projections onto potentials supported on
+the closed negative and positive half-lines, respectively, with
+zero trace at $0$. They will be used after translating the end of
+interest to log radius zero. Write $a=e^{-S_-}$ and $R=e^{S_+}$.
+
+\begin{theorem}\label{robinasymp}
+The Robin remainder in \eqref{curvelog}, defined as the loss
+relative to the interior mesh with both exteriors free, satisfies
+\begin{align}
+ 0\le\mathcal R_{l,d,I}&\le C\nu^{-1}(a^{3/2}+R^{-3}),
+                  \label{betterbox}\\
+ \mathcal R_{l,d,I}&=c_l^- a^{3/2}+c_l^+ R^{-3}
+                    +o_l(a^{3/2}+R^{-3}),\qquad
+           0<c_l^\pm\le C/\nu .\label{boxcoeff}
+\end{align}
+The second line holds as $a\to0$, $R\to\infty$, $d\to0$ with
+no restriction on their ratios. Both lines hold also without
+a mesh. Either end can be left unrestricted, in which case
+its contribution is absent.
+\end{theorem}
+
+\subsection{The residence time bound}
+
+Use the patches of \eqref{ui}. The time spent in patch $i$
+in a period is at most $C/\omega_i$. Indeed, in a compact
+region this follows from \eqref{anomaly}. At either end
+\[
+  \int_{\rm patch}\frac{r^2|\dd s|}{\sqrt{Q-J^2}}
+       \le C\frac{e^{2i}}{\sqrt{Q(i)}}=\frac C{\omega_i}
+\]
+by $|\dd s|\asymp|\dd Q|/Q$ and $Q\asymp Q(i)$ there.
+Here and below $Q(s)=r^2p^2$ without a subscript. In particular
+the estimate includes a turn arbitrarily close to a cell edge.
+
+Let $W_t=1-D^2/(D^2+t^2)$. This is an average of translations
+with density $te^{-t|\tau|}/2$. Its block from patch $i$ to patch
+$j$ on the shell has norm at most
+\begin{equation}\label{twopatch}
+ C\sqrt{\min(1,(t+1)/\omega_i)
+          \min(1,(t+1)/\omega_j)}\ E_{ij}(t),
+\end{equation}
+where $E_{ij}=1$ for $|i-j|\le4$ and otherwise
+$E_{ij}=\exp[-ct/\omega_{\max(i,j)}]$.
+For the first factor integrate the time density over visits
+to patch $i$, using the residence bound on every period and
+$T_J\ge c$. Use the reverse visits for the second factor.
+Schur's test on the invariant measure gives the square root.
+For separated patches, traversing a unit log interval adjacent
+to the larger radius takes at least $c/\omega_{\max(i,j)}$.
+Reserve half the exponential for this separation before the
+test.
+
+For $i\le0$ the resulting bound on $U_i$ is
+\begin{equation}\label{ui2}
+  \|U_i\|_{\rm HS}^2\le
+       (C/\nu)m_i^2(1+\log_+(1/t)).
+\end{equation}
+To see this, the map onto patch $i$ before transport has
+squared Hilbert--Schmidt norm at most $C m_i/\nu$, by the
+diagonal of $T^{-1}$. Applying $B^*$ on the output patch $j$
+costs $C\sqrt{m_j}$. Sum the squares, using finite overlap.
+The immediate term in $1-W_t$ and the patches $j\le i+4$
+give $C m_i^2/\nu$ since $\sum_{j\le i+4}m_j\le C m_i$.
+For $j>i+4$ use $\min(1,(t+1)/\omega_i)\le C(t+1)m_i$ and
+\[
+ \sum_{j>i+4}m_j e^{-ct/\omega_j}\le
+   C(1+\log_+(1/t))/(1+t).
+\]
+The geometric series on the nuclear side has $m_j\asymp1/\omega_j$.
+On the exterior side one sums $\exp(-ct e^{3j})$.
+This proves \eqref{ui2}.
+
+Integrate $\nu^{-2}$ times \eqref{ui2} up to $\nu\omega_i$,
+then \eqref{ki} above it. For $i\le0$ this gives
+\begin{equation}\label{leftpatch}
+   \int_0^\infty\|K_i\|_{\rm HS}^2\dd t
+             \le C m_i/\nu^2 .
+\end{equation}
+Thus \eqref{betterbox} follows by the projection argument after
+\eqref{loss}. It also holds with a different approximation space
+on the interior, provided all exterior variations vanishing at
+the ends are initially allowed.
+
+\subsection{The trace loss when the limit itself has infinite trace}
+
+Let $K\ge0$ be bounded, $Q_0$ an orthogonal projection,
+$P=1-Q_0$, and $K Q_0$ Hilbert--Schmidt. On the range of $Q_0$
+write
+\[
+ Y=Q_0 K Q_0,\qquad X=P K Q_0,\qquad
+ D_0=X^*(1+P K P)^{-1}X,\qquad S=Y-D_0 .
+\]
+The matrix $S$ is positive by minimization in the $P$ variable.
+Define the loss by
+\begin{equation}\label{schurloss}
+ \mathcal E(K,Q_0)=\Tr D_0+\Tr[S-\log(1+S)].
+\end{equation}
+If $K$ is Hilbert--Schmidt, this equals $\delta_P$ in
+\eqref{loss} by the Schur determinant formula. Indeed this is
+immediate in finite dimension and extends by finite-rank
+compression exhausting both ranges. More generally
+\eqref{schurloss} is continuous under bounded strong convergence
+of the positive $K$ together with Hilbert--Schmidt convergence
+of $K Q_0$. The inverse converges strongly, so $D_0$ converges
+in trace norm. For the last trace use
+$x-\log(1+x)=\int_0^1 v x^2/(1+v x)\dd v$.
+Consequently the bounds of \eqref{loss} hold also for the
+extended loss. Similarly the small-amplitude limit is
+\begin{equation}\label{quadraticloss}
+ \lim_{\epsilon\to0}\epsilon^{-2}
+    \mathcal E(\epsilon K,Q_0)
+ =\|KQ_0\|_{\rm HS}^2-\tfrac12\|Q_0 K Q_0\|_{\rm HS}^2
+ =:\mathcal E_2(K,Q_0).
+\end{equation}
+The formula allows $K$ to vary with $\epsilon$ in the preceding
+topology, with the limiting operator on the right.
+
+
+\subsection{Two tangent flows}
+
+Use a new radius $y=r/b$ and log radius $\sigma=\log y$, with
+$b=a$ or $b=R$. The two changes of units are
+\[
+\begin{array}{c|ccc}
+ b & \text{momentum }p_b(y)& \text{unit of time }t_b
+      &\text{unit of response }\lambda_b\\ \hline
+ a &a^{1/2}p(ay)&a^{3/2}&a^{3/2}\\
+ R &R^2p(Ry)&R^3&1
+\end{array}
+\]
+Thus actual time divided by $t_b$ is the clock for $p_b$.
+Let $\widetilde K_b(\xi)$ be $K_{\xi/t_b}$ translated to the
+new log coordinate and divided by $\lambda_b$.
+It is exactly the same shell construction with speed $p_b$
+and frequency $\xi$. For instance the weight
+$m(\log b+\sigma)/\lambda_b$ becomes $4y^2 p_b(y)/\pi$,
+and the scaled angular speed is $p_b(y)/y$ for a tangent
+velocity. Denote the limits by $K^-(\xi)$ and $K^+(\xi)$.
+They correspond, respectively, to
+\begin{equation}\label{tangent}
+  p_-(y)=\sqrt{2/y},\qquad p_+(y)=\frac{9\pi}{2y^2}.
+\end{equation}
+The first trajectory is a zero-energy Coulomb orbit. The second
+needs a prescription at the origin, since the time to reach it
+is finite. At every encounter take the outgoing
+branch with the \emph{same limiting direction of position} and
+the same angular momentum vector. In particular no angular average
+is to be inserted there.
+
+Here is why this prescription occurs. Let $j>0$ be fixed angular
+momentum in the scaled outer problem. Its original value is
+$J=j/R$. On any positive compact interval of $y$,
+$p_R\to p_+$ smoothly by the Thomas--Fermi equation and its
+tail. For $\delta$ less than half the
+scaled outer turning radius, the duration
+of the part inside $\delta R$, in units $R^3$, has limsup
+$O_j(\delta^3)$ as $\delta\downarrow0$. This follows by summing
+the patch residence bounds. Its total angular advance is
+\[
+  2\int_{s_{\min}(J)}^{\log(\delta R)}
+       \frac{J\dd s}{\sqrt{Q(s)-J^2}}.
+\]
+On a fixed inner tail ending at $s=-A$ this tends to $2\pi$.
+Indeed set $Q=J^2 x$ there and use $\partial_s\log Q\to1$,
+so dominated convergence gives
+$2\int_1^\infty\dd x/(x\sqrt{x-1})=2\pi$.
+The compact middle part costs $O_A(J)$, the remaining outer
+part $O_j(\delta)$ by $Q\asymp r^{-2}$.
+A rotation by $2\pi$ restores the direction. For the limiting
+outer orbit the angle from zero to the outer turn is $\pi/2$,
+by direct integration using \eqref{tangent}. The total advance
+modulo $2\pi$ per period is therefore $\pi$. The estimates are uniform for $j$ on
+compact subintervals of $(0,\infty)$, with $\delta$ chosen
+using the smallest outer turn. In particular they apply to
+$j_R=y p_R(y)|\widehat x\times\widehat v|\to j>0$ at fixed
+initial radius and velocity direction. The time comparison
+on $y\ge\delta$ and the $O(\delta^3)$ bound imply convergence
+of the scaled period to a positive period. This also bounds the
+number of encounters on bounded scaled time intervals.
+
+Both limiting flows preserve the shell measure: for the
+continued flow use time and orbital coordinates as in
+\eqref{orbit}, identifying the ends with the fixed angular
+rotation. They act by strongly continuous translations in
+time on the resulting lines or twisted circles. The set of
+collisions has zero measure at a given time. For almost every
+initial position and velocity direction on a compact annulus,
+the scaled orbits converge at almost every fixed flight time.
+For the nuclear scaling this is ordinary continuous dependence
+away from a collision, since nonzero angular momentum prevents
+it. For the outer scaling use smooth dependence down to
+$y=\delta$, the preceding angle and time bounds, and take
+$\delta\downarrow0$. There are only finitely many encounters
+in any fixed time interval at a given $j$. Simple outer turns
+are regular points of the Cartesian equations.
+
+\subsection{Passage to the loss}
+
+For every $\xi>0$ one has
+\begin{equation}\label{tangentconv}
+ \widetilde K_b(\xi)\longrightarrow K^\pm(\xi)
+ \ \text{strongly},\qquad
+ \widetilde K_b(\xi)Q_\pm\longrightarrow K^\pm(\xi)Q_\pm
+       \ \text{in Hilbert--Schmidt norm}
+\end{equation}
+with the sign corresponding to the end. We detail the argument
+since weak convergence of local response kernels alone does
+not give the energy.
+
+In the nuclear coordinates, on a patch $\sigma\sim i$ the
+rescaled weight and frequency are bounded by $Ce^{3i/2}$ and
+$Ce^{-3i/2}$, respectively, everywhere. By the scaled
+\eqref{flowweights} the squared norm of the signal after the
+square root of the response multiplier, on localized potentials,
+is bounded by
+\[
+  C_l\min(e^{3i/2},\xi^{-2}e^{-3i/2})\|a_{\rm test}\|_T^2.
+\]
+The square roots are summable at either end for fixed $\xi$.
+This bounds the rescaled operators uniformly and permits
+truncation of the output pairing. In the outer coordinates
+the weight is bounded uniformly, so the unfiltered map is
+bounded. For a fixed compactly supported input, first restrict
+the output to a compact annulus. In the translated term of
+\eqref{oneflight} the unrestricted output outside a growing
+annulus costs at most a constant times the square root of the
+integral of the squared input on trajectories reaching that
+complement, with the exponential flight weight. This follows
+by Cauchy--Schwarz and invariance of the measure. The limsup
+of this cost tends to zero by the almost-everywhere convergence
+of flights above and the bounded input weight on its support.
+
+On compact input and output annuli, dominated convergence in
+\eqref{oneflight} gives convergence of the pairings for fixed
+continuous test functions. The convergence is uniform over
+output tests of norm one, by compactness of the embedding of
+$H^1$ into continuous functions on a fixed interval. One can
+use continuous cutoffs throughout. Density and the uniform
+bounds give strong convergence. For any fixed patch on the
+input side the response factors through restriction of the
+potential to $L^2$ on that patch, with bounded norm uniformly
+in $b$ for fixed $\xi$, since the unfiltered weight is bounded
+there. The restriction map is Hilbert--Schmidt by the diagonal
+of $T^{-1}$. Consequently the same convergence holds in
+Hilbert--Schmidt norm for localized inputs, by domination
+on an orthonormal basis.
+
+To remove this last localization on the $Q_\pm$ side, use a
+partition translated with the boundary. Patches wholly outside
+the chosen half-line give zero. For patches $i\le 1$ at the
+nuclear end, \eqref{ui2} gives, in the new variables, a bound
+on the squared Hilbert--Schmidt norm by
+$C_l e^{3i}(1+\log_+(1/\xi))$. For large $\xi$ use also
+$C_l e^{-3i/2}\xi^{-3}$ whenever
+$\xi\ge C_l e^{-3i/2}$ by \eqref{ki}.
+The integral in $\xi$ of the resulting bound is at most
+$C_l e^{3i/2}$. At the outer end for $i\ge-1$ use \eqref{ui}
+and \eqref{ki}: the corresponding squared bound is
+$C_l\min(1,e^{-9i}\xi^{-3})$ with integral at most
+$C_l e^{-3i}$. The patch bounds are uniform once the chosen
+end has moved a fixed distance from the middle. Summing the
+square roots proves \eqref{tangentconv} and gives integrable
+domination for the squared Hilbert--Schmidt norms.
+
+We can now give the constants in \eqref{boxcoeff}:
+\begin{equation}\label{endconstants}
+ c_l^-=\frac{\nu}{\pi}\int_0^\infty
+       \mathcal E_2(K^-(\xi),Q_-)\dd\xi,\qquad
+ c_l^+=\frac{\nu}{\pi}\int_0^\infty
+       \mathcal E(K^+(\xi),Q_+)\dd\xi .
+\end{equation}
+In fact the change of frequency gives $1/t_b$. At the nuclear
+end the quadratic loss contributes $\lambda_b^2=a^3$, leaving
+$a^{3/2}$. At the other end the full logarithm remains with
+prefactor $R^{-3}$. Equations \eqref{schurloss}--\eqref{tangentconv}
+and the domination just proved justify both limits.
+
+For both ends together, impose the continuations successively.
+Before imposing the end under study, the projection $P_b$ onto
+the already restricted space contains the entire range of the
+translated $Q_\pm$. This holds also when the interior mesh has
+already been imposed. In these coordinates $P_b\to1$ strongly
+by interpolation of smooth compactly supported functions,
+since $d\to0$ and the opposite end recedes. Replacing
+$\widetilde K_b$ by $P_b\widetilde K_b P_b$ preserves
+\eqref{tangentconv} and the domination on the $Q_\pm$ side,
+since $P_b Q_\pm=Q_\pm$ and
+\[
+ (P_b\widetilde K_bP_b-K^\pm)Q_\pm
+ =P_b(\widetilde K_b-K^\pm)Q_\pm+(P_b-1)K^\pm Q_\pm.
+\]
+Thus the leading losses add. Finally a nonzero smooth test
+potential supported strictly in the lost half-line can be chosen
+with nonconstant signal on a positive-measure set of orbits.
+The response on that subspace is nonzero for every $\xi>0$.
+The lower bound in \eqref{loss} gives strict positivity, and
+\eqref{betterbox} supplies the uniform upper bounds.
+\hfill$\square$
+

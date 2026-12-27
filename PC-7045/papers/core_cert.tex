@@ -1,0 +1,508 @@
+\appendix
+\section{A rigorous numerical interval for the Dirac finite part}
+\label{app:dirac}
+
+The Dirac term can be integrated without estimating the tail by
+a fit. In the normalization of \eqref{eq:L} set
+\begin{equation}\label{eq:nL}
+ n_L=\lim_{S\to\infty}\left\{\int_0^S (L(s)-4)\dd s
+                                    +\frac{\log S}{12}\right\}.
+\end{equation}
+This is the same inner constant that occurs in the expansion for
+a finite sequence of closed hydrogenic shells. We give details of
+the bounds behind the ball calculation in \texttt{code/core\_cert.py}.
+In particular the integrable error in Theorem~\ref{thm:hole} alone,
+without its constant, would be insufficient for this purpose.
+
+\begin{proposition}\label{prop:nL}
+The integral in \eqref{eq:nL} satisfies
+\[
+ |n_L+0.6180005616485231830341695|<10^{-24}.
+\]
+\end{proposition}
+
+We use two descriptions of the density. Up to the matching radius
+we keep the Taylor coefficients of the whole sum over all but a
+few very deep levels. Outside, we approximate the weight of the
+Bessel transform and estimate the error after repeated integrations
+by parts. In this way the rapid change of phase in the far tail
+never has to be resolved by a grid.
+
+\subsection{Finite intervals and the sum over all principal shells}
+
+For $s>0$ let $v(s;\nu)$ solve
+$v''=(\nu-2/s)v$ with $v(0)=0$, $v'(0)=2$.
+Then $v(s;j^{-2})=j^{3/2}u_j(s)$. From \eqref{eq:PT} we have
+\begin{align*}
+ G(s)&=\frac12\sum_{j\ge1}\big[u_j'(s)^2+(2/s-j^{-2})u_j(s)^2\big],
+ &
+ G'(s)&=-\sum_{j\ge1}u_j(s)^2/s^2 .
+\end{align*}
+For $0\le a_0<b_0$ consider the panel $[a_0,b_0]$. When $a_0$ is
+large, some low shells can be dropped uniformly. The generating
+function of $L_{j-1}^{1}(x)$ on the circle $|z|=1/2$ gives
+$e^{-x/2}|L_{j-1}^{1}(x)|\le 4\cdot 2^{j-1}e^{-x/6}$.
+Integrate the corresponding bound on $u_j^2/s^2$ from $s$ to infinity.
+Thus dropping $1\le j\le m$ costs at most
+$48\cdot 4^m e^{-2a_0/(3m)}$ in $G$, with zero cost when $m=0$.
+
+Set $v(s;\nu)^2/s^2=\sum_{k\ge0}(-1)^k p_k(\nu)(s/b_0)^k$.
+Differentiating $v^2$ three times gives $p_{-1}=0$, $p_0=4$ and
+\begin{equation}\label{eq:rec}
+ p_k=\frac{(8k+4)b_0}{k(k+1)(k+2)}p_{k-1}
+              +\frac{4b_0^2\nu}{(k+1)(k+2)}p_{k-2}.
+\end{equation}
+All coefficients are nonnegative. To sum each polynomial use
+$\nu^i\mapsto\zeta(3+2i,m+1)$, where the second argument is the
+initial principal shell in the Hurwitz zeta function. This includes
+the factor $j^{-3}$. The retained density starts at $2\zeta(3,m+1)$
+at the origin and follows by integrating the series for $G'$.
+When the two multipliers in \eqref{eq:rec}, with
+$\nu=(m+1)^{-2}$, sum to less than $1/2$, every two additional
+steps contract the maximum of a pair by at least $1/2$.
+The code checks this condition and bounds the tail by twice
+$b_0$ times the sum of the last two positive coefficients after
+the zeta substitution.
+
+The resulting polynomial is shifted to the panel coordinate
+$z$ on $[-1,1]$. When bisecting a panel one may drop terms with
+sufficiently small sum of absolute coefficients, adding that sum
+to the uniform error $e$. Write $p(z)=\sum c_jz^j$ for the
+retained density. Each terminal panel $s=s_0+\ell z$ passes
+\[
+ e+\sum_{j\ge1}2^j|c_j|<c_0 .
+\]
+For the two constant shifts $p\pm e$, the power $4/3$ is therefore
+analytic on $|z|\le2$. Their integrals sandwich the true integral by
+monotonicity on the real interval. Both integrals are included in a
+single ball Taylor calculation using $c_0+[-e,e]$. The power-series
+tail from index $M$ on, on the real interval, is bounded by
+$2^{1-M}$ times
+$(s_0+2\ell)^2(3\pi(c_0+e+\sum_{j\ge1}2^j|c_j|))^{4/3}$
+by Cauchy's estimate. Multiplying by $2\ell$ suffices for the integral.
+
+\subsection{Analytic radii for the transform weight}
+\label{sec:analytic}
+
+Write $W=W_0$ in \eqref{eq:W}, where the subscript now means
+$\lambda=0$. The leading cosine and sine in \eqref{eq:G} arise from
+$u=0$ and $u=8$. To keep enough terms with explicit errors we use the
+following disks, all in the variable $u$ or its reflection $8-u$.
+Define
+\[
+ m_0=13/2,\qquad L_0=799/100,\qquad D_0=3 .
+\]
+There are analytic functions $p,q,W_{\rm sm}$ such that
+\begin{align}
+ W(u)&=\sqrt u\,p(u)\quad (0<u\le m_0),&
+   \sup_{|z|\le L_0}|p(z)|&\le9000,\label{eq:Wp}\\
+ W(u)&=W_{\rm sm}(u)+u^3(8-u)_+^{1/2} q(8-u)\quad(u\ge m_0),&
+   \sup_{|z|\le D_0}|q(z)|&\le3.\label{eq:Wq}
+\end{align}
+The term with $q$ is set to zero for $u\ge8$.
+For real $u\ge m_0$, $W_{\rm sm}$ has an analytic disk with bound
+$2000(1+u)$ and radius
+\begin{equation}\label{eq:disk}
+ \rho(u)=\begin{cases}
+ 5/3&m_0\le u<8,\\
+ 2&8\le u\le12,\\
+ u/6&12<u .
+ \end{cases}
+\end{equation}
+
+\paragraph{Proof of the disks.}
+For this paragraph $U_-=A-D$, $U_+=A+D$.
+The following partial fractions follow from the product for
+$\sinh\sqrt y$ or the logarithmic derivative of the sine product,
+\begin{equation}\label{eq:stiel}
+ U_-(y)=16\!\!\sum_{\substack{k\ge1\\k\ {\rm odd}}}
+       \frac y{y+\pi^2 k^2},\qquad
+ U_+(y)=8+16\!\!\sum_{\substack{k\ge1\\k\ {\rm even}}}
+       \frac y{y+\pi^2 k^2}.
+\end{equation}
+For either series $U$, let $\Lambda$ be the first pole distance.
+On $|y|=d<\Lambda$ the modulus of $U(y)-U(0)$ is at least
+$U(d)-U(0)$, by taking real parts after division by $y$.
+Rouch\'e's theorem gives the inverse inside this last radius.
+If $\beta=d/\Lambda<1/\sqrt2$, also
+\[
+ \Re U'(y)\ge U'(0)(1-2\beta^2)/(1+\beta)^2 .
+\]
+Indeed the arguments of the individual denominators are at most
+$\arcsin\beta$ in absolute value. The product for the hyperbolic
+sine gives $|c(y)|\le c(-d)$. We will also use
+$|c(y)|\le c(\Re y)$ for $\Re y>-\pi^2$, by taking the modulus
+of each factor. On a circle $|y|=r<a$ the real part of
+$y/(a+y)$ is increasing in $\Re y$, as is seen by writing it
+as $(r^2+a\Re y)/(r^2+2a\Re y+a^2)$.
+
+First take $Y=U_-^{-1}$. Since $U_-(6)>8$, this inverse maps
+$|u|\le L_0$ into $|y|<6$. There $|Y'|\le6$ and $|c(y)|<18$.
+Writing $t=U_-(y)$ in \eqref{eq:W} and rescaling $t=xu$ gives
+\begin{equation}\label{eq:p}
+ p(u)=-\frac8\pi\int_0^1
+ \frac{c(Y(xu))Y'(xu)}
+      {\sqrt{1-x}\sqrt{U_+(Y(xu))-u}}\dd x .
+\end{equation}
+To bound the second square root uniformly, set $y=Y(xu)$.
+If $\Re y\ge0$ then $\Re U_+(y)\ge8$. If
+$\Re y=-d|y|<0$, the even series gives
+$\Re U_+(y)\ge8-4.8d$. Indeed for $a=\pi^2 k^2$ and even $k$,
+$\Re[y/(a+y)]\ge-d|y|/(a-|y|)$, and
+$4/(1-6/(4\pi^2))<4.8$. By the odd series in
+\eqref{eq:stiel} the angle between $u$ and $y$ is at most
+$\arcsin(6/\pi^2)$. Thus when $\Re u\ge0$ we have
+$\Re u\le8(0.61-0.79d)$ in this second case. The difference
+has real part at least $1/100$ in all cases. This proves
+\eqref{eq:Wp}.
+
+For the regular continuation at the other end, let $U_z(y)$
+temporarily denote the convex combination of $U_-,U_+$ with
+$U_z(0)=z$, $0\le z\le8$. For $u\ge m_0$ the real inverse value
+$y$ obeys $y\ge-9/4$, since $U_+(-9/4)\le8-(2/3)(9/4)$.
+Continue the angular formula in Lemma~\ref{lem:W} by using all angles
+with $z=4(1+\cos\theta)$, even when the inverse is negative.
+Thus $W_{\rm sm}$ is $-8/\pi$ times the angular integral of
+$c(y)/U_z'(y)$.
+
+On $|\Delta|=(y+\pi^2)/2$ the real part of
+$(U_z(y+\Delta)-U_z(y))/\Delta$ is at least $2U_z'(y)/3$, by
+\eqref{eq:stiel}. On and inside the circle
+$\Re U_z'(y+\Delta)\ge2U_z'(y)/9$ as above.
+Hence the inverse has a disk of radius $(y+\pi^2)U_z'(y)/3$,
+and $|c(y+\Delta)|\le c(-(\pi^2+9/4)/2)<16$ there.
+For $y<0$ the slope is at least $2/3$. For $y=t^2\ge0$,
+\[
+ U_z'(y)\ge U_+'(y)=\frac{2(\sinh t-t)}{t(\cosh t-1)}
+                   \ge\frac2{\sqrt{t^2+9}} .
+\]
+To see the last inequality, square and expand. In
+$(t^2+9)(\sinh t-t)^2-t^2(\cosh t-1)^2$ the coefficients below
+degree six vanish. At degree $2k$ for $k\ge3$, after multiplication
+by $(2k)!$, the coefficient is
+$9\cdot 2^{2k-1}-4k((2k-1)(2k-3)+9)\ge0$.
+Since $4t-4\le U_-(y)\le u\le U_+(y)\le4\sqrt{t^2+4}$,
+these estimates give \eqref{eq:disk} and its asserted bound.
+
+For $u=8-v<8$, the extra negative-$y$ portion in this continuation
+has to be removed. Take $Y(v)=U_+^{-1}(8-v)$ in this paragraph.
+Then
+\begin{equation}\label{eq:q}
+ q(v)=\frac{8}{\pi(8-v)^3}\int_0^1
+ \frac{-c(Y(xv))Y'(xv)}
+      {\sqrt{1-x}\sqrt{8-v-U_-(Y(xv))}}\dd x .
+\end{equation}
+For $|v|\le3$, $|Y|<5$ since $U_+(5)>11$. Here $|Y'|<2.1$
+and $|c|<11$. If $\Re Y(xv)\ge0$ and $x>0$,
+$\Re(8-v)\ge8$ and $\Re U_-(Y(xv))\le U_-(5)<7.3$.
+If $\Re Y(xv)\le0$ then $\Re U_-(Y(xv))\le25/6$, by bounding the
+real part of each term in \eqref{eq:stiel} by its value at $5\ii$
+and summing $16\cdot25/(\pi^4 k^4)$ over odd $k$.
+This proves \eqref{eq:Wq}. In particular the square roots used
+in both analytic continuations keep their branches.
+
+
+\subsection{A finite sum of waves and the absolute error}
+
+Let $N=2J+1\ge9$, and take the Taylor coefficients $p_j,q_j$
+at zero from \eqref{eq:p} and \eqref{eq:q}. Put
+\begin{equation}\label{eq:WN}
+ W_N(u)=\sqrt u\sum_{j=0}^J p_j u^j+
+       u^3\sum_{j=0}^{N-2}q_j(8-u)_+^{j+1/2}.
+\end{equation}
+For example, the code calculates $p_j$ by writing
+$A(t)=c(Y(t))Y'(t)$ and $B(t)=U_+(Y(t))/8$. The coefficient of
+$u^j$ is
+\[
+ -\frac8{\pi\sqrt8}\sum_{k+l=j}\frac{\binom{2l}l}{32^l}
+     \mathrm B(k+1,1/2)\,[t^k]\big(A(t)B(t)^{-l-1/2}\big)
+\]
+where $\mathrm B$ denotes the beta function. Equation \eqref{eq:q}
+uses the opposite sign, $A=-c(Y)Y'$, $B=1-U_-(Y)/8$ and a final
+division by $(8-v)^3$.
+
+For $\alpha=2\sqrt2/(3\pi)$, define $g(s)=s^{3/2}G(s)/\alpha$,
+so $L(s)=4g(s)^{4/3}$. Its approximation $g_N$ is given by
+\begin{align}
+ -2\alpha g_N(s)
+ &=\sum_{j=0}^J p_j \frac{\Gamma(j+3/2)}{\Gamma(5/2-j)}s^{-j}
+ \nonumber\\
+ &\quad+\sum_{j=0}^{N-2} q_j\Gamma(j+3/2)
+   8^{j/2+9/4}s^{-j/2-3/4}J_{j+9/2}(4\sqrt{2s}).\label{eq:gN}
+\end{align}
+Indeed this is \eqref{eq:TW} with the weight \eqref{eq:WN},
+using \eqref{eq:Sonine} and the upper integral in the proof of
+Lemma~\ref{lem:T}. The powers growing at infinity are taken with
+the smooth-cutoff interpretation throughout. This convention
+allows repeated integrations by parts, including with negative
+integer Bessel orders. We obtain
+\begin{align}
+ |g-g_N|&\le\frac{N!}{2\alpha}s^{-N/2} V_N,\label{eq:gerr}\\
+ V_N&=\frac1{N!}\int_0^\infty
+   |(W-W_N)^{(N)}(u)|u^{(N-3)/2}\dd u .\nonumber
+\end{align}
+Each integration transfers one derivative to the weight.
+At zero, the non-polynomial remainder starts with $u^{J+3/2}$,
+and the smooth term is divisible by $u^3$. For the first three
+boundary terms the differentiated weight vanishes. From the
+fourth on, the antiderivative has a positive Bessel power and
+the boundary terms still vanish. At $8$ the first omitted
+exponent is $N-1/2$. At infinity, cutoff derivatives vanish in the
+limit by the same scaling as the integrable last derivative
+(the highest growing power is $u^{J+1/2}$). The inequality uses
+$|J_j(x)|\le1$ for real $x$ and integer $j$.
+
+Here are explicit bounds for $V_N$. To abbreviate the limits in
+the next display write $m=m_0$, $d=8-m$ and $h=N/2$.
+The five rows below are added. They correspond respectively to
+the lower series below and above $m$, the upper series below and
+above $m$, and the regular continuation.
+\begin{align*}
+ &9000\left(\frac{2\sqrt m L_0^{-J-1}}{1-m/L_0}+
+ \frac{L_0^{1-N}m^{h-1}}{(h-1)(1-m/L_0)^{N+1}}\right),\\
+ &9000\sum_{j=0}^J \frac{m^{j-h}}{(h-j)L_0^j},\\
+ &3\binom{N+2}2 16^3\sqrt8\,(N-1)d^{-N}m^J/J,\\
+ &3\cdot16^3\cdot2\sqrt d\binom{N+3}3
+ D_0^{1-N}(1-d/D_0)^{-N-1}8^{J-1},\\
+ &2000\left(18\cdot8^{J-1}(5/3)^{-N}
+  +52\cdot12^{J-1}2^{-N}
+  +\frac{2\cdot6^N12^{1/2-h}}{h-1/2}\right).
+\end{align*}
+For the first row use $|\binom{j+1/2}N|\le1$ up to $j=N-1$.
+Starting at $j=N-1$ (a harmless overlap), bound by $\binom{j+1}N$ and sum the generating function.
+The differentiated lower monomial against the weight in $V_N$
+is then proportional to $u^{j-h-1}$. The second row integrates
+the subtracted monomials. For the third and fourth, expand
+$u^3=(8-(8-u))^3$ with absolute coefficient sum evaluated at $8$.
+For $8-u\ge d$ bound $(8-u)^{j-N}/D_0^j$ by $d^{-N}$ and the
+binomial coefficients by $\binom{N+2}2$.
+For $0<8-u\le d$ start with $j=N-1$ and use
+$\binom{N+3+k}N\le\binom{N+3}3\binom{N+k}N$ for $k\ge0$.
+The remaining endpoint integral is bounded by $2\sqrt d$.
+The last row is Cauchy's estimate from \eqref{eq:disk}, split at
+$8$ and $12$.
+
+\subsection{Integration of the tail and checks}
+
+For $s=Sy^2$, $y\ge1$, the half-integer Bessel functions in
+\eqref{eq:gN} give a finite polynomial in $y^{-1}$ and
+$e^{\pm\ii\omega y}$, $\omega=4\sqrt{2S}$. We use
+\[
+ J_{k+1/2}(x)=\sqrt{2/(\pi x)}
+ \Re\left[(-\ii)^{k+1}e^{\ii x}
+       \sum_{j=0}^k\frac{(k+j)!}{j!(k-j)!}
+                        \left(\frac{\ii}{2x}\right)^j\right].
+\]
+Let $A$ be the sum of absolute coefficients of $g_N-1$.
+Let $e$ denote the bound \eqref{eq:gerr} at $S$. The code checks
+$A+e<1/10$. Since only powers $y^{-2}$ and higher occur,
+substitution of $g_N$ for $g$ costs at most $6Se/(h-1)$ in the
+tail integral of $L$. Expanding the power $4/3$ through degree $p$
+costs at most $4SA^{p+1}/(p(1-A))$ more. The constant Fourier mode
+at power $y^{-2}$ is exactly $-1/(12S)$, canceling the subtraction.
+All higher powers in that mode are integrated directly.
+
+For the other modes use
+\[
+ I_j=\int_1^\infty y^{-j}e^{\ii\Omega y}\dd y
+     =-\frac{e^{\ii\Omega}}{\ii\Omega}+\frac{j}{\ii\Omega}I_{j+1},
+ \qquad j\ge1,\quad \Omega\in\omega\mathbb Z\setminus\{0\}.
+\]
+After 28 terms the absolute bound $|I_{j+28}|\le1/(j+27)$
+makes the remainder at most the magnitude of the last term
+retained. Degrees $y^{-30}$ and higher in the density are integrated
+by an absolute bound. The finite-interval and tail computations
+use Arb balls via python-flint. Two choices are
+\[
+\begin{array}{rrrrrl}
+ S&N&p&M&\text{first panel}&\text{enclosure for }n_L\\ \hline
+ 24576&53&6&128&[0,12]&-0.6180005616485231830\ \pm 6\cdot10^{-20}\\
+ 32768&69&8&149&[0,16]&-0.6180005616485231830341695\ \pm 10^{-25}.
+\end{array}
+\]
+The remaining initial panels double the preceding right endpoint.
+The complete input and the individual integral enclosures are in
+\texttt{results/core\_bounds.json}. In particular both calculations
+use an analytic bound on the omitted tail. Agreement between them
+is a check on the implementation.
+
+
+\section{Exchange from the derivative of the density}\label{app:flux}
+
+The finite part at the reference electron in \eqref{eq:fp} can now be
+evaluated with a similar accuracy. A direct integral of the exchange
+hole would still have two coordinates even after the angular average.
+The radial equations let us eliminate one of them, provided we retain
+the boundary term from this operation.
+
+\begin{proposition}\label{prop:enclosure}
+Put $\Phi(s)=(4\pi^2/3)s^5G'(s)^2$. Then the limit
+\[
+ n_\Phi=\lim_{S\to\infty}
+ \left\{\int_0^S(\Phi(s)-8/3)\dd s-\frac{17}{72}\log S
+                                         -\sin(2\sqrt{8S})\right\}
+\]
+exists. With $C_1$ as in \eqref{eq:convert} we have
+\[
+ \begin{split}
+ |n_\Phi+0.5189581601335087897|&<10^{-19},\\
+ |C_1-0.0432013401546200056|&<10^{-18}.
+ \end{split}
+\]
+\end{proposition}
+
+\subsection{The radial boundary term}
+
+At fixed $s$ the series in \eqref{eq:BT} and its derivatives converge
+locally uniformly. Subtract the two radial equations for the arguments
+$s(1\pm\sqrt\lambda)$ of each product. They give
+\[
+ s\partial_sT_\lambda-2\partial_\lambda(\lambda T_\lambda)
+ =\frac{2s B_\lambda}{1-\lambda}.
+\]
+Multiplication by $2(1-\lambda)T_\lambda$, followed by integration
+in $\lambda$ using $B_1=0$, gives
+\begin{align}
+ X_{\rm av}&=\Phi+Q',\qquad
+ Q=\frac{2\pi^2s}3\int_0^1(1-\lambda)T_\lambda^2\dd\lambda
+   =\frac s3X_{\rm av}-\frac29 M,\label{eq:flux}\\
+ M&=2\pi^2s\int_0^1\lambda T_\lambda^2\dd\lambda .\nonumber
+\end{align}
+Here we used $B_0=-s^2G'$ and \eqref{eq:XX}. For a finite sum the
+boundary term vanishes at zero and infinity. This gives the density
+formula of the companion finite-shell calculation. For the infinite
+sum the boundary term still vanishes at zero, but grows at infinity.
+
+The extra factor $\lambda=a^2$ in $M$ kills the singular part of
+the interference term. More explicitly, apply Lemma~\ref{lem:T}
+as in \eqref{eq:square}, now with $V=1$ and the angular weight
+replaced by $a^2$. The errors are $o(1)$ by the same estimates.
+In the mixed term the extra factor makes the weight integrable
+at zero, so averaging gives zero by the change to either phase
+$r_+\pm r_-$ on compact interior intervals, followed by dominated
+convergence at the ends. The direct correction likewise tends
+to zero. The two squares have weight
+\[
+ \frac2r\frac{1-r^2/4}{(1-r^2/6)^2}.
+\]
+Subtract $2H(tr)^2/r$ on $0<r<2$. In the upper half of the
+integral $H^2$ and the sine square both average to $1/2$.
+The same primitive as in \eqref{eq:C1} now gives
+\begin{align*}
+ M&=\log(4t)+\gamma-1+
+ \int_0^2\left(\frac{1-r^2/4}{(1-r^2/6)^2}-1\right)\frac{\dd r}r+o(1)\\
+  &=\log(4t)+\gamma-1+(\log3-1)/2+o(1).
+\end{align*}
+Since $sX_{\rm av}=4s+1/8-3\sin(2t)+o(1)$, we get
+\[
+ Q(s)=\frac{4s}3-\sin(2t)-\frac19\log s+\Delta+o(1),\quad
+ \Delta=\frac1{24}-\frac29
+       \left(\log(4\sqrt8)+\gamma+\frac{\log3}2-\frac32\right).
+\]
+This proves existence of $n_\Phi$ and the conversion rule
+\[
+ C_1=n_\Phi+\Delta-n_L+(C_1-C_{\rm av}).
+\]
+The ordinary limit after subtracting the sine coincides with the
+adjusted smooth-cutoff constant. Integration against a smooth
+cutoff derivative averages the sine to zero.
+
+\subsection{Finite panels}
+
+Differentiate the polynomial for $G$ in Appendix~\ref{app:dirac}
+before dropping any terms under panel bisection. The omitted shells
+in $G'$ have the same bound $48\cdot4^m e^{-2a_0/(3m)}$, since
+$u_j^2/s^2\le16\cdot4^j j^{-5}e^{-2s/(3j)}$.
+The omitted series for $G'$ costs at most twice the sum of the last
+two coefficients in the recurrence, covered by the bound for $G$
+because $b_0\ge1$. Denote the resulting approximation on a subpanel
+by $P$ and its uniform error by $e$, including any further polynomial
+compression. The code integrates $s^5P^2$ exactly in ball arithmetic
+and adds the interval length times
+$(s_0+\ell)^5e(2\sum|\operatorname{coeff} P|+e)$ to the error.
+
+\subsection{Derivative of the Bessel transform}
+
+Using $g=s^{3/2}G/\alpha$ as before gives
+\[
+ \Phi=\frac{32}{27}A^2,\qquad A=\frac32g-sg'.
+\]
+In \eqref{eq:TW} this operation on $g$ replaces the weight by
+$W_A=W+uW'$. Indeed $s\partial_s$ on the Bessel factor is
+$u\partial_u$ there, and the factor $u^{-3/2}$ accounts for the
+rest upon integration by parts. There is no point mass at $u=8$
+since the weight is continuous. The same rule applies to a polynomial
+tail with smooth cutoffs by integration by parts at infinity.
+Retain one extra returning coefficient, through $q_{N-1}$, in
+\eqref{eq:WN} and \eqref{eq:gN}, and apply $3/2-s\partial_s$ to
+the resulting finite wave. Call it $A_N$. We detail a conservative
+bound, using $V_N^*$ for the sum of the five explicit bounds on $V_N$.
+For the orders used in the computation,
+\begin{equation}\label{eq:Aest}
+ |A-A_N|\le10^6\,\frac{N!}{2\alpha}s^{-N/2}V_N^*.
+\end{equation}
+
+At the lower end replace $p$ by $3p/2+up'$, bounded by
+$9\cdot10^6$ on $|u|\le7.98$ by \eqref{eq:Wp} and Cauchy's
+estimate. At the other end, with $v=8-u$, replace $q$ by
+\[
+ -\frac{4q(0)}v+\frac92q+(v-8)q'
+                     -\frac{4(q-q(0))}v .
+\]
+The analytic part has modulus less than $3500$ on $|v|\le2.99$
+by \eqref{eq:Wq}, using the maximum principle for the divided
+difference. The singular coefficient has modulus at most $12$.
+Differentiating the truncated weight gives powers indexed
+$-1\le j\le N-1$ at this end. The remainder starts at $j=N-1$,
+with coefficient $-8(N+1/2)q_N$; both this coefficient and the
+retained coefficient there are bounded by $3500\,(2.99)^{1-N}$.
+Thus after subtraction the first exponent is $N-1/2$ as before.
+The singular term itself is integrable and has canceled before
+the $N$ integrations by parts.
+
+For clarity, rows one and two of the bound for $V_N$ now use
+$7.98$ and $9\cdot10^6$ in place of $L_0$ and $9000$. Row three
+uses $3500$ in place of $3$, $N+1$ terms, $\binom{N+3}3$ in place
+of $\binom{N+2}2$, and an extra factor two for index $-1$ since
+$2.99/d<2$. Row four uses $2.99$ and $3500$ in place of $D_0$ and
+$3$. Row five gains at most $7(N+1)$ since $u/\rho(u)\le6$ and
+$(W_{\rm sm}+uW_{\rm sm}')^{(N)}
+=(N+1)W_{\rm sm}^{(N)}+u W_{\rm sm}^{(N+1)}$.
+For row three the multiplier is at most
+$(3500/3)(N+1)(N+3)2/(3(N-1))<10^5$.
+Each modified row is bounded by $10^6$ times the corresponding old
+row for $9\le N\le80$. For example in row one the largest extra
+geometric factor is bounded by
+$(799/798)^{80}((1-6.5/7.99)/(1-6.5/7.98))^{81}<2$.
+The same comparison in row four costs less than two.
+This proves \eqref{eq:Aest}.
+
+\subsection{Integration and conversion}
+
+Let $e_A$ be the right side of \eqref{eq:Aest} at $S$.
+The sum of absolute coefficients of $A_N-3/2$ plus $e_A$ is
+checked to be below $1/4$. Replacing $\Phi$ by $(32/27)A_N^2$
+in the tail therefore costs at most $5Se_A/(N/2-1)$.
+The leading coefficients in \eqref{eq:p} and \eqref{eq:q} are
+$p_0=-2\sqrt2/\pi$, $p_1=\sqrt2/(72\pi)$ and
+$q_0=3/(64\pi\sqrt8)$. Substituting them in \eqref{eq:gN}
+reproduces \eqref{eq:G} for the finite series. Thus the exact
+subtractions below are fixed before interval evaluation.
+The mean at order $s^{-1}$ is $17/72$. In fact, with $t=\sqrt{8s}$,
+the first three contributions to the mean and the term with the
+slowest decay follow from
+\[
+ A_N=\frac32+\frac{18t}{64s}\cos(2t)-\frac5{128s}
+                    +\frac{c}{s}\sin(2t)+O(s^{-3/2})
+\]
+for a constant $c$ determined by the returning wave.
+In $\Phi$ the term $(t/s)\cos(2t)$ integrates to $\sin(2t)$;
+it is subtracted explicitly. The remaining Fourier modes are
+integrated as in Appendix~\ref{app:dirac}.
+The first computation, $S=24576$, gives
+$-0.5189581601335\pm3\cdot10^{-14}$ for $n_\Phi$; the second,
+$S=32768$, gives $-0.5189581601335087897\pm3\cdot10^{-20}$.
+Combining with \eqref{eq:convert} evaluated by the imaginary parts
+of the dilogarithm on the unit circle proves
+Proposition~\ref{prop:enclosure}.
+

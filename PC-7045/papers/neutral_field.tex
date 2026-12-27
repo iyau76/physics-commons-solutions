@@ -1,0 +1,252 @@
+
+\part{The screened field and its exchange hole}\label{part:field}
+We now verify the estimates of Section~\ref{loc} and prove
+\begin{equation}\label{goal:field}
+ \lim_{h\downarrow0}
+  \frac{\pi^2h^2[X(P)-\Jx(n_P)]}{\log(1/h)}=\frac{17}{36}.
+\end{equation}
+The left side is an integrated difference. Near the nucleus
+we must keep its bounded part on each scale: there are
+asymptotically $2\log(1/h)/\log 2$ dyadic scales. Away from
+the nucleus it is enough to compute the logarithmic part on
+each fixed annulus. In both cases the separate estimates on
+$X$ and $\Jx$ would be too large.
+
+\section{The radial mean field}\label{sec:radial}
+In this part a spectral kernel denotes \emph{one spin block}.
+In the next two sections we temporarily denote the block of
+$F$ by $P$, allowing the actual partial filling at zero.
+For the sharp exchange calculation $P$ will again denote the
+strictly negative step. The total density normalized to one is
+$n=2h^3P(x,x)$. Define the positive attraction $U$ and the
+exterior charge $q$ by
+\begin{equation}\label{eq:field}
+ U(r)=\frac1r-(n*|\cdot|^{-1})(x),\quad
+ q(r)=\int_{|x|>r}n(x)\dd x,\quad
+ U(r)=\int_r^\infty\frac{q(t)}{t^2}\dd t .
+\end{equation}
+The radial formula follows from Newton's theorem. For related
+screening estimates in full Hartree--Fock theory see \cite{Solovej}. With a chemical
+potential $-\lambda\le0$ set $W=U-\lambda$ and $H=-h^2\Delta/2-W$.
+Then
+\begin{equation}\label{eq:projector}
+ \Id_{H<0}\le P\le\Id_{H\le0},\qquad
+ \Delta W=4\pi n\quad (r>0) .
+\end{equation}
+The symbol $\lambda$ in these equations is unrelated to the
+coupling parameter in \eqref{excdef}. Thus $H=A$ in
+\eqref{Aref} and $\lambda=\lambda_F$. Here $U$ denotes the
+attraction, not the energy in \eqref{G}.
+Here are details ensuring that this problem is well defined. First
+minimize with trace at most $Z$. The kinetic energy is bounded along
+a minimizing sequence by the Coulomb form bound. Weak compactness
+of positive trace-class matrices with a kinetic weight gives a
+limit, with convergence of densities against compactly supported
+bounded multipliers by local compactness. The nuclear potential
+also passes to the limit by the local compactness of its form
+and its decay at infinity. Positivity and truncation give lower
+semicontinuity of $J$. Strict convexity in the density and rotation
+invariance give a unique radial density. The first variation says
+that the matrix minimizes the linear form in the resulting
+potential. If fewer than $Z$ particles were bound, the unscreened
+charge would give an attractive Coulomb tail with infinitely many
+negative levels, by disjoint annular test functions. This contradicts
+the linear minimum. Filling the levels gives \eqref{eq:projector},
+allowing the top occupied level itself as chemical potential.
+Averaging over spin and rotations preserves the minimum.
+In particular $0\le U\le 1/r$.
+
+The screening potential at the origin is bounded independently of
+$h$. Indeed the fermionic Lieb--Thirring inequality \cite{LT} bounds
+$\int n^{5/3}$ by a constant times the normalized scaled kinetic
+energy. The variational energy is nonpositive since the empty
+matrix was admissible. The nuclear attraction is at most
+$1+C\|n\|_{5/3}$ by splitting at one. Thus both quantities are
+bounded, and Newton's theorem gives
+\begin{equation}
+ U(r)=1/r+O(1).
+\end{equation}
+Also $\lambda=O(1)$ by counting the negative levels of the pure
+Coulomb problem below $-\lambda$.
+
+\section{The charge outside a sphere}\label{sec:charge}
+
+We use a local bound valid without differentiating the potential.
+For $A=-\epsilon^2\Delta/2+V$ with $|V|\le C$ on a fixed enlarged
+patch and $0<\epsilon\le 1$,
+\begin{equation}\label{eq:coarse}
+ \Id_{A\le J}(x,x)\le C'\epsilon^{-3}(1+J_+)^{3/2}
+\end{equation}
+in its interior. Indeed, in a band $|E|\le M$ with $M\ge1$,
+a unit vector has local $H^2$ bounds at scale
+$\epsilon/\sqrt M$ by interior elliptic estimates, so the
+squared evaluation norm is at most $C(\sqrt M/\epsilon)^3$.
+For a deep negative band $[-2M,-M]$, $M\ge 2C+2$, insert nested
+cutoffs in the resolvent of $A/M$ at spectral values in the
+band, using a bounded extension of the potential on the patch.
+A smooth cutoff in energy equal to one on the band and supported
+below $-3/4$ has zero local model operator if the extension is
+bounded below by $-C$. Commuting through disjoint spatial cutoffs
+in its almost analytic resolvent integral gains arbitrarily many
+powers of $\epsilon/\sqrt M$. Each commutator contains only
+derivatives of a spatial cutoff and at most one scaled derivative
+of a resolvent, bounded by the interior energy estimate with
+polynomial loss in $|\operatorname{Im} z|^{-1}$. One final interior
+$H^2$ estimate applies also to the cutoff times $A/M$. This
+bounds the squared evaluation norms in the deep bands by
+$C_j(\epsilon/\sqrt M)^j$ for any fixed $j$. Summation proves
+\eqref{eq:coarse}. Only a global self-adjoint resolvent bound
+was needed outside the patch.
+
+We will also use local weak convergence for $\epsilon\to0$ and
+potentials converging uniformly on a larger patch to a continuous
+limit $V_0$:
+\begin{equation}\label{eq:weak}
+ 2\epsilon^3 P(x,x)\dd x\ \rightharpoonup\
+       \frac{(-2V_0)_+^{3/2}}{3\pi^2}\dd x .
+\end{equation}
+Here $P$ can fill any fraction at energy zero. For a proof, first
+test a smooth compact energy function. The same local resolvent
+argument replaces the potential outside the patch, with arbitrary
+power error. Approximate the extended potential uniformly by a
+smooth potential with a common lower bound. For two such globally
+bounded potentials a resolvent difference tested on the diagonal
+is bounded by $C\epsilon^{-3}\|V_1-V_2\|_\infty$ times a polynomial
+in the inverse imaginary part, on a fixed spectral rectangle.
+Indeed each resolvent maps a point mass into $L^2$ with norm
+$O(\epsilon^{-3/2})$ times that polynomial by \eqref{eq:coarse}
+and dyadic summation. Smooth functional calculus now gives the
+phase-space integral. Upper and lower smooth cutoffs at zero and
+the deep negative bound prove \eqref{eq:weak}. This proof only
+requires the energy surface to have zero phase volume.
+
+
+\begin{lemma}[Exterior charge]\label{lem:tail}
+With constants independent of $h$,
+\begin{equation}\label{eq:qbound}
+ q(r)\le C(r^{-3}+h^3),\qquad \lambda\le C h^4 .
+\end{equation}
+The fields $U$ converge locally in $C^1$ on $r>0$ to the neutral
+Thomas--Fermi attraction $U_{\rm TF}$. Along $d\to\infty$, $hd\to0$,
+\begin{equation}\label{eq:Sommerfeld}
+ d^4 W(dr)\longrightarrow C_{\rm S} r^{-4}
+       \quad\hbox{in } C^1_{\rm loc}(r>0),\qquad
+ C_{\rm S}=(12/a)^2,\quad a=\frac{4\,2^{3/2}}{3\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose the maximum of $q(d)/(d^{-3}+h^3)$ tends to infinity,
+choosing a maximizing radius for each $h$ along a sequence.
+The ratio tends to zero at either end of the positive axis for
+fixed $h$. Write $m=q(d)$, so $q(d/2)\le 8m$, $d^3m\to\infty$
+and $m/h^3\to\infty$. In units of length $d$ and energy $m/d$
+the parameter is $\epsilon=h/\sqrt{dm}\to0$, since its square equals
+$(h^3/m)^{2/3}(d^3m)^{-1/3}$. The rescaled
+attraction $u(r)=dU(dr)/m$ is bounded and Lipschitz on $r\ge1/2$,
+and $-u'(r)\ge1$ for $1/2\le r\le1$.
+
+We claim $u(1)-d\lambda/m\le-1/8$ for all sufficiently late
+members of the sequence. Otherwise there is a uniformly allowed
+subannulus in $1/2<r<3/4$ along a subsequence for which the
+rescaled chemical shift stays bounded. By compactness and
+\eqref{eq:weak} the particle number there is at least $c\epsilon^{-3}$.
+Its fraction of the atom is at least $c(dm)^{3/2}$, exceeding
+$8m$ because $d^3m\to\infty$. This proves the claim.
+Consequently the exterior $r>1-c$ in these units is forbidden
+by a fixed amount. For a smooth cutoff $\chi$ supported there
+and equal to one on $r\ge1$, the eigenfunction equation at
+energy at most zero gives
+\begin{equation}\label{eq:IMS}
+ c'\int\chi^2|\psi|^2\le
+            \tfrac12\epsilon^2\int|\nabla\chi|^2|\psi|^2.
+\end{equation}
+Sum over occupied states. This gives $m\le C\epsilon^2 q(d/2)$,
+a contradiction. The first bound in \eqref{eq:qbound} follows.
+The same argument with a uniformly forbidden annulus works when
+the rescaled chemical shift diverges.
+
+On fixed annuli, subsequential limits of $U$ exist by
+\eqref{eq:field}. The local bound \eqref{eq:coarse} and the radial
+Poisson equation give $C^1$ compactness.
+For any limit chemical shift $\lambda_0$, \eqref{eq:weak} gives
+\[
+ \Delta U_0=a(U_0-\lambda_0)_+^{3/2},\qquad
+ U_0=1/r+O(1)\quad(r\downarrow0),\qquad
+ U_0=O(r^{-4})\quad(r\to\infty).
+\]
+The last bound follows by integrating the first estimate in
+\eqref{eq:qbound}. A positive $\lambda_0$ would give a harmonic
+exterior with this decay and hence a zero solution, contrary to
+uniqueness of the radial initial-value problem and the singularity
+at zero. Thus $\lambda_0=0$ and the limit is the unique neutral
+Thomas--Fermi solution \cite{LS,Solovej}.
+
+We next show that the exterior charge cannot fall much faster
+than $d^{-3}$ when $hd$ is small. In the scale $d\to\infty$,
+$hd\to0$ use length $d$, energy $d^{-4}$ and parameter
+$\epsilon=hd$. The rescaled enclosed exterior charge
+$Q(r)=d^3 q(dr)$ is bounded by $C(r^{-3}+\epsilon^3)$.
+If $Q(1)$ is bounded below by a positive constant then $d^4\lambda$
+stays bounded, by \eqref{eq:IMS} and the bound on $Q(1/2)$.
+The potential $u(r)=d^4U(dr)$ has the same compactness as above.
+In fact $2\epsilon^3$ times the new one-spin diagonal equals
+$d^6 n(dr)$, exactly the rescaled source of the Poisson equation.
+Every limiting field now satisfies
+\begin{equation}\label{eq:limit}
+ \Delta u=a u^{3/2},\quad 0\le u\le C r^{-4},
+ \quad \lim d^4\lambda=0,\quad
+ -r^2 u'(r)=\lim Q(r),
+\end{equation}
+where the limits are subsequential. Positivity of the limiting
+charge at one excludes the identically zero field, so the same
+harmonic-exterior argument excludes a positive shift.
+
+The limiting Thomas--Fermi charge satisfies
+$r^3q_{\rm TF}(r)\to4 C_{\rm S}$ as $r\to\infty$.
+Indeed $\varphi=r U_{\rm TF}$ has $\varphi''\sim12C_{\rm S}r^{-5}$
+and $\varphi'(\infty)=0$, hence $-\varphi'\sim3C_{\rm S}r^{-4}$.
+The charge is $\varphi-r\varphi'$.
+Choose $0<b<4 C_{\rm S}$ below its infimum on
+$[r_*,\infty)$. If along any sequence with $d\to\infty$,
+$hd\to0$ one has $d^3q(d)\le b$, pass instead to the first
+crossing of $b$ after $r_*$. These new radii also tend to infinity.
+At this scale $Q(1)=b$ and the limiting $Q(r)\ge b r^{-3}$ on
+$0<r<1$. The latter inequality gives $r^4u(r)\ge c>0$ near zero.
+
+To classify such limits set $s=\log r$ and $y=r^4u/C_{\rm S}$.
+The bounded function $y$ has bounded derivative by the charge
+bound and obeys
+\[
+ y''-7y'=12(y^{3/2}-y).
+\]
+The quantity
+$\tfrac12(y')^2+6y^2-\tfrac{24}5 y^{5/2}$ increases with
+derivative $7(y')^2$. Both limit sets consist of equilibria
+by compactness of time translates and this identity. The lower
+bound near $s=-\infty$ forces $y\to1$ there. The other equilibrium
+$0$ has lower energy, so the solution is identically one.
+This contradicts $Q(1)=b$. The lower bound therefore holds
+throughout the indicated exterior scale. Repeating the classification
+at any such scale gives \eqref{eq:Sommerfeld}, since for each
+fixed $r>0$ the lower bound applies at $dr$ as well.
+
+Finally, if $\lambda/h^4$ were unbounded take a subsequence and
+$d=\lambda^{-1/4}$. We already know $\lambda\to0$, and now
+$hd\to0$, contradicting the zero limit of $d^4\lambda$.
+\end{proof}
+
+In particular outside $\Nr=h^{-1/2}$ the potential is
+$O(h^2)$ in absolute value. On $1\le d\le\Nr$ the potential
+in units of length $d$ and energy $d^{-4}$ is uniformly
+negative with a uniform $C^1$ bound on fixed enlarged annuli.
+For $d\le1$ use energy $d^{-1}$. At small $d$ the latter
+assertion follows from $U=1/r+O(1)$, $\lambda=O(1)$, and
+Newton's formula. These are the field and exterior charge
+bounds in Section~\ref{loc}.
+
+\input{neutral_wave}
+\input{neutral_core}
+\input{neutral_match}
+\input{neutral_sharp}
+\input{neutral_close}

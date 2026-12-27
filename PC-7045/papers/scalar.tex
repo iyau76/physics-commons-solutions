@@ -1,0 +1,765 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\sm}{\mathcal{E}}
+\newcommand{\Om}{\Omega}
+\newcommand{\act}{\Pi}
+\newcommand{\HHH}{\mathsf H}
+\title{Pair correlations at a kinetic minimum\\without locating the chemical potential}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{A second comparison for the term of order \(Z\)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exchange defined by the right derivative of the constrained
+search depends on a pair expectation. Even complete knowledge
+of a one-body density matrix leaves a genuine ambiguity at order
+$Z$. For spherical kinetic minimizers we give a way to exclude
+a lowering at this order. At short distances we compress one
+factor of a connected four-point function and use a rank bound
+on the fractional space. At longer distances we test the
+particle--hole matrix on this space. The sign of an undetermined
+additive constant decides which of the two legs can be discarded.
+We specify the one-body and end estimates needed for the argument.
+The proof uses no global spectral realization of the local
+kinetic multiplier.
+\end{abstract}
+
+\section{A comparison at one density}
+
+Consider a neutral nonrelativistic atom with $Z$ electrons,
+two spin states and a point nucleus. Write $h=Z^{-1/3}$ and
+measure lengths in units $h$ and one-particle energies in units
+$h^{-4}$, starting in atomic units. The shifted reduced Hartree
+operator and its spectral projections are
+\[
+ A=-h^2\Delta/2+V,\qquad
+ V=-1/r+h^3 n_F*|\cdot|^{-1}+\lambda_F,\qquad
+ P=\one_{A<0}\le F\le\one_{A\le0},\quad Q=1-P .
+\]
+Here $F$ is a spherical minimizer with trace $Z$ and $\lambda_F$
+puts the Fermi energy at zero. For a normalized fixed-number
+state $\Gamma$ write $\gamma$ for its one-body contraction,
+$n$ for its density and
+\[
+ I=\left\langle\sum_{i<j}\frac1{|x_i-x_j|}\right\rangle_\Gamma-J(n),
+\]
+\[
+ J(n)=\frac12\iint\frac{n(x)n(x')}{|x-x'|}\dd x\dd x',\quad
+ X(B)=\frac12\iint\frac{|B(x,x')|_{\HS}^2}{|x-x'|}\dd x\dd x' .
+\]
+The norm in this integral includes spin. We use $L=1+\log(1/h)$.
+Write $\sm$ for any quantity bounded by $C_m L^{-m}$ for
+every fixed $m$. A polynomial cost means $O(L^C)$.
+The errors below may depend on a fixed polynomial annulus
+$\Om_b=\{L^{-b}<|x|<L^b\}$.
+
+\begin{theorem}\label{th}
+Suppose $\Gamma$ minimizes kinetic energy at the
+spin-summed spherical ground density and is averaged over
+space and spin rotations. Under the inputs below,
+\begin{equation}\label{cov}
+                       h^2(I+X(\gamma))\ge-o(1).
+\end{equation}
+For the minimum-repulsion member of this set the left side
+is $o(1)$. Consequently the exchange residual at the true
+density is the one evaluated on $P$ up to $o(Z)$ in atomic
+units, using the one-body linear comparison in \cite{tr}.
+\end{theorem}
+
+The lower bound only concerns the possible gain from a
+correlated state. The upper bound follows from rounding
+occupations at fixed particle number with nonpositive
+covariances \cite{ne}. Each direct-minus-exchange pair integral
+is nonnegative, and the rounding preserves both one-body data
+and kinetic energy. In the last assertion the subtracted Dirac
+term uses the density of the respective matrix. Both the Fock
+and Dirac first variations can individually matter at this order.
+
+\paragraph{Inputs and dependencies.}
+The spectral input is for $A$, with no reference to an
+exchange expression at the interacting density.
+\begin{enumerate}
+\item Use the local and exterior estimates of \cite[Parts I and II]{ne}
+and the thin-window and number estimates of \cite{shell}. In particular
+for $\delta=hL^{-D_0}$, the diagonal of $\one_{|A|\le\delta}$
+on $\Om_b$ is $O(h^{-2}L^{-m})$ for any specified $m$ on taking
+$D_0$ sufficiently large. The same holds with one $h\nabla$
+on each side. Also $V\ge-C/r$ near zero,
+$V\ge-C/r^4$ for $1\le r\le h^{-1/2}$, and
+$V\ge-Ch^2$ beyond.
+\item The excitation estimate of \cite{ne} and the one-body
+estimates of \cite{shell,tr} give, with $D=\gamma-P$,
+\begin{align}
+ D_p&=Q\gamma Q,\qquad D_h=P(1-\gamma)P,\qquad
+ D^2\le D_p+D_h, \nonumber\\
+ G&=\Tr |A|(D_p+D_h)=O(hL),\qquad
+ h^2\Tr(1+r^{-1})(D_p+D_h)=\sm . \label{count}
+\end{align}
+We use the density bound
+$n\le C h^{-3}(r+h^2)^{-3/2}$ from \cite{fr}.
+\item We use the radial stress estimate of \cite[\S3]{tr}
+only up to a scalar. Denote the fractional projection by
+$\act=\one_{(0,1)}(\gamma)$. On every $\Om_b$ there is a
+scalar $c$ such that the local kinetic equation reads
+\begin{equation}\label{eq}
+  (A+c+\mathcal R)\act=0,\qquad
+  \|\mathcal R\|_{H^1_h\to H^{-1}_h}=h\sm .
+\end{equation}
+Here $H^1_h$ measures derivatives as $h\nabla$. The error is a
+real radial multiplication form, and the equation holds in
+distributions against compact tests. We recall its derivation
+below. We allow any size of $c$ and make no sign assumption.
+\item Only for the ends of the Coulomb integral we use the
+estimates of \cite[Current estimates and the ends]{lin}.
+We specify the exact part used in Section~\ref{ends}. It
+precedes the extraction of the hard source or of the collective
+variables and uses neither of them.
+\end{enumerate}
+
+\paragraph{Why the scalar occurs.}
+A compact radial change of density can be undone by matching
+the cumulative masses. For a trace-preserving path with density
+derivative $f$, the restoring velocity $\xi$ solves
+$\operatorname{div}(n\xi)=f$. The kinetic cost of this
+velocity is $\int V_s f$, where the radial stress gives
+\[
+ n V_s'=-\tau_r'-2(\tau_r-\tau_t)/r+h^2(\Delta n)'/4 .
+\]
+Here $\tau_r,\tau_t$ are the radial and one transverse entries
+of $h^2\sum_i f_i\Re(\nabla u_i^*\otimes\nabla u_i)$ for
+the natural spin orbitals $u_i$ and occupations $f_i$.
+The density is positive and analytic away from the nucleus
+\cite{pos,an}. Testing the resulting first variation on
+$|u_i\rangle\langle v|+|v\rangle\langle u_i|$ for fractional
+$u_i$ and arbitrary compact smooth $v$, with one trace compensator,
+gives a common eigenvalue for all fractional orbitals on
+punctured space \cite[\S2]{fr}. Subtract this eigenvalue
+in the definition of $V_s$. Locally $V_s$ is integrable.
+The corresponding stress identity for $P$ has multiplier $V$.
+Subtracting the two identities and integrating on $\Om_b$
+gives \eqref{eq} up to the scalar $c$ by the estimates before
+the two sign tests in \cite[\S3]{tr}. In particular we never
+use those tests to normalize the primitive.
+
+At angular momentum $l$ the reduced radial fractional space
+has dimension at most two by the local second-order equation
+and uniqueness with a locally integrable potential. Let $p_l,q_l$
+be the radial counts of full and positive occupations, excluding
+multiplicities. A transfer to the preceding angular momentum
+preserving radial density gives $q_{l+1}\le p_l$ \cite{ne}.
+Thus $\sum_{l\ge1}l^2(q_l-p_l)\le Z/2$. At $l\le h^{-1}$
+sum the elementary dimension bound times $2(2l+1)$.
+At higher angular momenta use $2(2l+1)\le 6h l^2$. This gives
+\begin{equation}\label{rank}
+                              \operatorname{rank}\act\le C h^{-2}.
+\end{equation}
+The two-dimensional bound suffices. No endpoint condition
+on the local differential equation was used.
+
+\section{A one-sided estimate for any local observable}
+\label{long}
+
+A fractional orbital is a solution at a single energy.
+If the additive shift raises the reference operator, its
+positive spectral part is unfavorable. If the shift lowers
+it, the negative part is unfavorable. This gives a test of
+the density fluctuations even when the energy itself is
+unknown.
+
+\begin{lemma}\label{soft}
+Fix $b>0$ and put $B_b=\one_{\Om_b}$. In \eqref{eq}
+choose an annulus sufficiently large for the required precision.
+For each prescribed $m$, the two alternatives are
+\begin{align}
+ c\le0&:\qquad h\|B_b P\act\|_{\HS}\le C_m L^{-m},\label{minus}\\
+ c\ge0&:\qquad h\|B_b Q\act\|_{\HS}\le C_m L^{-m}.\label{plus}
+\end{align}
+In particular, for every bounded one-body operator
+$g=B_b g B_b$ with $\|g\|\le1$,
+\begin{equation}\label{obs}
+ h\|\act QgP\act\|_{\HS}+
+ h\|\act(1-\gamma)^{1/2} g\gamma^{1/2}\act\|_{\HS}=\sm .
+\end{equation}
+The last assertion is uniform in $g$, with no derivative bound.
+For multiplication operators \eqref{obs} holds also on the
+whole ball $|x|\le L^b$.
+\end{lemma}
+\begin{proof}
+Throughout the proof estimates $\sm$ involving an angular
+cutoff or a thin spectral window mean a chosen inverse power
+of $L$ fixed by the desired accuracy of the conclusion.
+We give the order of choices explicitly.
+
+Discard the part of $\act$ on $h(l+1)<L^{-k}$. Its rank
+is at most $C h^{-2}L^{-2k}$ by the radial dimension bound.
+The contribution to either left side is therefore at most
+$C L^{-k}$. Choose $k>m+1$, let $J$ project onto the remaining
+angular momenta and put $\act_>=J\act$. All the spherical
+operators in the proof commute with $J$.
+
+A radial cutoff $\eta$ will equal one between two collars.
+Choose $d>2k+b+10$, put its inner transition at $r\asymp L^{-d}$
+and its outer transition at $r\asymp L^d$, and leave fixed
+relative margins. All transitions are inside the annulus of
+\eqref{eq}. In the sector $J$, half the angular kinetic energy
+plus $V$ is bounded below by an inverse polynomial throughout
+both collars. This follows by comparing $L^{-2k}/r^2$ with
+$r^{-1}$ at the inner end and with $r^{-4}$ at the outer
+end. The inner barrier persists down to zero, and the outer
+one persists out to $h^{-1/2}$ with a nonnegative lower bound.
+Further out use $V\ge-Ch^2$.
+
+Fix $w=hL^{-D_0}$, taking $D_0$ sufficiently large for the
+thin spectral bound on the entire enlarged annulus. Write
+$P_-=\one_{A<-w}$, $Q_+=\one_{A>w}$, and $M=\one_{|A|\le w}$.
+The thin bound and the volume of the annulus give
+\begin{equation}\label{localized}
+ h\|\eta M\|_{\HS}+h\|B_b M\|_{\HS}=\sm,\qquad
+ \|(1-\eta)P_-J\|_{\HS}=\bigO(h^\infty).
+\end{equation}
+We will also need the stronger inner estimate
+$\|\one_{r<2L^{-d}} M J\|=O(h^\infty)$, taking the
+collar wide enough to contain this transition. In that region the angular barrier
+makes the localized band projection small even for the
+positive continuum.
+
+For $E=MJ$ on the inner region, let $\chi_j$ be nested inner
+cutoffs with the next equal to one on the support of its
+predecessor. If $\alpha_j=\|\chi_j E\|$, the localized energy
+identity gives
+\[
+ L^{-C}\alpha_j^2
+       \le w\alpha_j^2+C h^2 L^C\alpha_{j+1}^2 .
+\]
+Indeed $\|\chi_j A E\|\le w\alpha_j$. All cutoff derivatives
+are supported in the forbidden inner collar. Any fixed number of
+iterations is possible, giving an operator bound of arbitrary
+order. We will apply this bound only to columns of $\act_>$,
+whose rank is controlled by \eqref{rank}. Thus no local trace
+on the positive continuum near the nucleus is required.
+An inner cutoff constant down to the origin is admissible
+in the Coulomb form domain.
+
+For $P_-J$, use normalized negative eigenfunctions. On the union
+of the two outer sides, including both collars, the difference
+between the effective potential and the eigenvalue is at least
+$w/2$ for small $h$, since $w/h^2\to\infty$. Iteration now costs at most
+$C h^2L^C/w$ in squared norm per step. There are at most $h^{-3}$
+occupied columns. This proves the last estimate in
+\eqref{localized}, including the same estimate with a scaled
+gradient on the collars. In the whole sector $J$, the negative
+spectral space has $H^1_h$ operator norm bounded by a polynomial,
+by completing the square between the angular kinetic energy
+and $1/r$.
+
+We use \eqref{eq} in two different ways. For either sign, the
+local energy identity for $u\in\operatorname{ran}\act_>$ yields
+\begin{equation}\label{cacc}
+ \|\chi u\|_{H^1_h}\le L^C(1+|c|)^{1/2}\|u\|
+\end{equation}
+for any of the enlarged local cutoffs. Indeed the form of
+$A+c+\mathcal R$ on $\chi u$ equals
+$h^2\|u\nabla\chi\|^2/2$. Absorb the gradient part of
+$\mathcal R$ and use the polynomial bound on $V$ on the
+cutoff support.
+
+If $c\le0$, test the equation against columns of $\eta P_-J$.
+On $\operatorname{ran}P_-$ the inverse of $A+c$ has norm at
+most $(w+|c|)^{-1}$. The commutator $[A,\eta]P_-J$ is of
+arbitrary order by the collar estimate. The remaining local
+term is controlled by \eqref{cacc} and the form error. Thus
+\[
+ \|\act_>\eta P_-\|\le
+ \frac{O(h^\infty)+ h\sm(1+|c|)^{1/2}}{w+|c|}=\sm.
+\]
+Multiplying this bound by $\sqrt{\operatorname{rank}\act}$
+and using \eqref{localized} gives \eqref{minus}.
+
+Suppose next that $c\ge0$. The angular barrier now applies
+directly to $u\in\operatorname{ran}\act_>$ on the two
+transition collars. In the energy identity for $\chi_j u$
+drop $c\|\chi_j u\|^2$ and absorb $\mathcal R$. Nested
+collars give $O(h^\infty)$ for the local $H^1_h$ norm of
+a unit input there. On the full support of $\eta$ the bound
+\eqref{cacc} holds with the factor $(1+|c|)^{1/2}$ removed,
+by the same sign. Hence
+\[
+ \|(A+c)\eta\act_>\|_{L^2\to H^{-1}_h}
+        \le \|[A,\eta]\act_>\| + \|\mathcal R\eta\act_>\|_{L^2\to H^{-1}_h}
+        \le h\sm.
+\]
+The inverse $(A+c)^{-1}Q_+J$ from $L^2$ to $H^1_h$ costs at
+most $L^C/w$, uniformly for $c\ge0$, by the same angular
+form bound and the spectral theorem. Apply its adjoint to
+obtain $\|Q_+\eta\act_>\|=\sm$.
+To remove the input cutoff, first use $\eta M$ for the
+narrow part of $Q$. Then use
+\[
+ B_b Q(1-\eta)\act_>
+ =B_b(1-\eta)\act_>-B_bP(1-\eta)\act_>.
+\]
+The first term vanishes. The second uses $(1-\eta)P_-J$
+on the right by adjunction and $B_b M$ on the left.
+This proves \eqref{plus}. The local equation for $\act$
+was required only on the chosen annulus, even at the inner
+end of this argument.
+
+The first estimate in \eqref{obs} follows from the estimate on
+one of the two legs. For a multiplier supported on the whole
+ball, first remove the low angular part of the \emph{right}
+$\act$ at a cost $C L^{-k}$ in this normalization. The
+remaining $P\act_>$ on $r<2L^{-d}$ has Hilbert--Schmidt norm
+of arbitrary order by the two inner estimates and \eqref{rank}. The rest of
+the multiplier is treated on a larger polynomial annulus.
+More precisely fix this inner radius using $k$ first, then
+apply the annular assertion with $b$ replaced by $d+1$.
+No sign of $c$ on the larger annulus is prescribed.
+Finally,
+\[
+  \|\sqrt\gamma-P\|_{\HS}^2
+       \le \Tr(D_p+D_h),\qquad
+  \|\sqrt{1-\gamma}-Q\|_{\HS}^2\le \Tr(D_p+D_h).
+\]
+For example, split the first difference on the input spaces
+$P,Q$ and use $(1-\sqrt t)^2\le1-t$ on $[0,1]$.
+Equation~\eqref{count} proves the second assertion of
+\eqref{obs}.
+\end{proof}
+
+
+\section{The distance split}\label{ends}
+Use a nonnegative radial $g_0\le1$ supported smoothly on the
+unit ball, with $g_0$ nonzero. For center $y$ and radius $a$ put
+\[
+ g(x)=g_0((x-y)/a),\qquad \dd\nu_a=\dd y/a^3,\qquad
+ \dd\mu=c_0\dd\nu_a\dd a/a^2,\qquad
+ \int g(x)g(x')\dd\mu=|x-x'|^{-1}.
+\]
+The last equality fixes $c_0$. We suppress the center and radius
+in $g$. With $\dG$ denoting second quantization define
+\[
+ R_g=\operatorname{Var}_\Gamma\dG(g)-\Tr\gamma g^2+
+                   \Tr PgPg+2\Tr DgPg.
+\]
+The probe identity of \cite{ne} reads
+\begin{equation}\label{probe}
+ h^2(I+X(\gamma))= h^2 X(D)+\tfrac12h^2\int R_g\dd\mu,\qquad
+ R_g=\operatorname{Var}_\Gamma\dG(g)-
+       \Tr\gamma g(1-\gamma)g-\Tr DgDg.
+\end{equation}
+Because $g\ge0$, $\Tr DgDg\ge0$, and
+$\int\Tr DgDg\,\dd\mu=2X(D)$.
+
+\paragraph{The parts of the estimates at the ends that we need.}
+Take $b$ large and fixed and then $a_0=L^{-q}$, with $q$
+sufficiently large depending on $b$. The estimates in the first
+subsection of the lower bound of \cite{lin}, up to and including
+the paragraph on the shortest regular probes, give the following
+statements with the factor $h^2$ included.
+\begin{enumerate}
+\item The integral of $R_g$ on the following discarded groups
+is bounded below by $-o(1)$. For $|y|>8a$, discard
+$|y|\notin[L^{-b},L^b]$. For $|y|\le8a$, discard
+$a<a_0$ and $a>L^b$. Constant factors in the endpoints do
+not affect the bounds.
+\item In the remaining group with $a<a_0$, choose
+$\delta=hL^{-D_0}$ with $D_0$ fixed sufficiently large for
+$b$, independently of $q$. Use three orthogonal projections
+$F_-,M,F_+$ of $A$ below, inside and above $[-\delta,\delta]$
+and put
+\[
+ y_g=F_- g M+F_- g F_++M g F_+,\qquad Y=\dG(y_g).
+\]
+On this group, denoted by $\mathcal U$, the lower bound is
+\begin{equation}\label{needed}
+ h^2\int_{\mathcal U}R_g\dd\mu
+ \ge 2 h^2\Re\int_{\mathcal U}\langle Y^2\rangle_\Gamma\dd\mu-o(1).
+\end{equation}
+\end{enumerate}
+The first estimate uses the excitation and local density
+bounds, the weighted count in \eqref{count} and the one-body
+estimates at the ends. The Scott ball there has radius
+$C h^2 L^{B_0}$, and the exterior cutoff is $h^{-21/50}$.
+Between these cutoffs the ordinary groups use the narrower
+central window of that proof. Neither the collective lower
+bound nor the preparation of a trial state in \cite{lin} is used.
+To state the dependence more precisely, the discarded-group
+bounds in this argument use no upper bound on the integral of
+$R_g$ itself. We spell out the two places where the endpoint
+scaling matters.
+
+In the Scott ball of radius $C h^2 L^{B_0}$, first take
+$a<h^2L^{-D_s}$. Both diagonal densities are $O(h^{-6})$,
+for $P$ by the local Coulomb estimate on the Scott scale, for
+$\gamma$ by the ground density bound. The two quadratic costs
+are then bounded after integration by $C L^{3B_0-2D_s}$.
+Take $2D_s>3B_0$. At the remaining radii in this ball set
+$y_g=PgQ$, $Y=\dG(y_g)$. In the current identity of \cite{lin}
+the one-body matrix now reduces to
+$\diag((PgP)^2,-(QgQ)^2)$ on $P\oplus Q$.
+The defect trace is therefore bounded by
+$\Tr(D_p+D_h)g=\sm$ by \eqref{count}.
+The squared norm of the lowering current is at most
+$\Tr Pg\,\Tr D_p g=\sm$ by Cauchy--Schwarz; the creation
+norm is polynomial by the commutator. Even the whole measure
+$h^2\int\dd\mu$ on these probes is $O(L^{3B_0+4D_s})$.
+
+On ordinary exterior probes stop the annular sum at
+$R_*=h^{-1/2}L^{-D_1}$ with $D_1>2$.
+The low-band loss from $h^{-21/50}$ outwards is $O(h^{1/10})$
+and the upper bands cost $O(L^{1-2D_1})$.
+Beyond $R_*$ put $v_*=h^2 L^{4D_1}$.
+For a localized band with squared mass $t$ and squared
+$h\nabla$ norm $s$, the Hardy cost in the present units
+is $C h\sqrt{ts}$. On the low positive band,
+$t\le h^{-2}\sm$ and $s\le C v_*t$ using a slightly enlarged
+cutoff in $t$. The negative band has the latter estimate and
+$t\le C h^{-3}R_*^{-3}$. On each higher positive band $v$
+use $t\le C G/v$ and $s\le C G$. Thus the three costs are
+$L^{2D_1}\sm$, $O(h^{1/2} L^{5D_1})$ and
+$O(hG/\sqrt{v_*})$ after the geometric sum.
+One may sum square roots before squaring to cover the cross
+terms. For large central probes the integrated variance
+estimate of \cite[Part I]{ne} gives $O(L^{-b})$.
+The remaining annular sums use the current estimates in
+\cite{lin} with $G=O(hL)$, independently of any subsequent
+estimate of the total correlation energy.
+
+We detail the second estimate below.
+
+On all remaining probes of length $a\ge a_0$, write
+$T=(1-\gamma)^{1/2}g\gamma^{1/2}$.
+The difference between the variance in \eqref{probe} and
+$\|T\|_{\HS}^2$ is the same difference with $g$ compressed on
+both sides to $\act$. In fact, in a basis of natural orbitals,
+a mode with occupation zero or one has deterministic occupation.
+Commuting either field of such a mode through the other three
+gives exactly the two-point contractions. This is the
+four-field identity in \cite[Part I]{ne}.
+The compressed variance is nonnegative, and the possible loss
+is therefore at most $\|\act T\act\|_{\HS}^2$.
+These probes are supported in a ball of radius at most $10L^b$,
+and their $\mu$ measure is polynomial since $a\ge a_0$.
+Lemma~\ref{soft} gives a total scaled loss $\sm$. The term
+$-\Tr DgDg$ on this group is paid by $h^2 X(D)$ in
+\eqref{probe}. This reduces the theorem to the right side
+of \eqref{needed}.
+
+\section{Compression of one spectator at short distances}
+\label{short}
+Throughout this section $L^C$ may change from line to line.
+The exponent can depend on $b,D_0$ but not on $q$.
+On $\mathcal U$ the support of the probe is in a polynomial
+annulus. We have
+\begin{equation}\label{cost}
+ \Tr(F_-\,(1-\gamma))+\Tr(F_+\gamma)\le G/\delta\le L^C.
+\end{equation}
+In the block $F_-g F_+$, an excitation far from the Fermi
+level may be paired with one just outside the central strip.
+Using only \eqref{cost} on the latter would lose a factor of
+$h^{-1}$ in a squared norm. To keep the excitation energy,
+split the two outer projections into dyadic bands by distance
+from zero, starting at $\delta$. Cap the distance at one and
+assign each pair to the larger band, with the positive band
+taking precedence in ties. Always assign $M$ lower priority.
+At each distance $u$ there are a bounded number of resulting
+rectangles, the chosen band and its eligible partners.
+Write $y_g=\sum_i y_i$. Each $y_i$ is a compression of $g$.
+There are $O(L)$ terms.
+
+On the chosen end, the particle count on a positive band
+or the hole count on a negative band is at most $G/u$.
+The spectral projection on the other end, the spectator, has
+diagonal bounded on the annulus by $L^C h^{-3}u$.
+Indeed below the local regular energy range one uses the
+band estimate with $\max(u,h)$ and $h/u\le L^{D_0}$.
+For widths comparable to the local potential depth the
+entire diagonal bound suffices at a polynomial cost. With the
+tie convention the positive continuum of unbounded energy
+is never a spectator.
+
+For each rectangle replace the spectator projection $J_i$ by
+the orthogonal projection onto $\operatorname{ran}(J_i\act)$.
+Denote the resulting sum by $z_g$ and put $Z_g=\dG(z_g)$.
+Then $\act z_g\act=\act y_g\act$.
+For each $a$ restrict the centers in the following estimates
+to $\mathcal U$:
+\begin{align}
+ \int\big(\|Y\Psi\|^2+\|Z_g\Psi\|^2\big)\dd\nu_a
+       &\le a^3 h^{-3} G L^C\le a^3h^{-2}L^C,\label{Ybound}\\
+ \int\|z_g\|_{\HS}^2\dd\nu_a&\le h^{-2}L^C .\label{Zbound}
+\end{align}
+Here $\Psi$ can purify any state with matrix $\gamma$.
+For \eqref{Ybound} write each rectangle as the integral of
+a creation field times an annihilation field. For a chosen
+positive end, bound the creation field in norm by the square
+root of the spectator diagonal. The integrated squared norm
+of the other field on $\Psi$ is the chosen particle count.
+For a chosen negative end, anticommute the fields first and
+use the chosen hole count instead. Cauchy--Schwarz on the
+probe support costs $C a^3$ and $\int g^2\dd\nu_a\le C$.
+This gives \eqref{Ybound} for the original and restricted
+spectators, since $u$ from the diagonal cancels $1/u$
+from the count. The field estimate can first be made in
+finite rank before passing to the limit. For \eqref{Zbound}
+drop the chosen projection, integrate $g^2$ and use
+\eqref{rank} on each of the $O(L)$ summands. In particular
+$J_i\act$ has closed range and the new projection $J_i'$
+satisfies $J_i'\act=J_i\act$ and $\act J_i'=\act J_i$.
+
+
+
+\paragraph{Terms omitted in \eqref{needed}.}
+On this annulus the local band estimates of \cite{ne} give
+\begin{equation}\label{ctl}
+ \left\|\int_{\mathcal U} g M g\,\dd\mu\right\|\le L^C .
+\end{equation}
+For $a$ larger than a local wavelength, the bound for
+$\|\sqrt g M\sqrt g\|$ is $L^C a$ by the local ball
+estimate. At smaller scales it is at most $L^C a^3h^{-2}$
+by the diagonal. Use $\int g\dd\nu_a\le C$.
+The exponent in \eqref{ctl} is independent of $D_0$ once
+$\delta$ is narrower than the local energy width at one
+wavelength divided by the annular radius, in the notation
+$p^2\epsilon$ of \cite{ne}. Signed integrals with a measurable
+factor of modulus at most one and subprojections of $M$ obey
+the same estimate by Cauchy--Schwarz.
+
+With $C_g=\dG(g-y_g-y_g^*)-\Tr\gamma g$, commuting the
+lowering operators to the right leaves
+$2\|Y\Psi\|^2+\|C_g\Psi\|^2+2\Re\langle Y^2\rangle+
+4\Re\langle C_gY\rangle$ and the one-body terms listed in
+\cite[Part I, particle and hole currents]{ne}.
+Use $\theta_a=\frac12\min(1,(a/h)^{3/2})$ to absorb the
+cross term into the square of $C_g$. The cost from
+\eqref{Ybound} is at most
+\[
+ L^C\int_0^{a_0} a\,\theta_a^{-1}\dd a
+                    \le L^C(a_0^2+h^2).
+\]
+The middle self term costs $h^2 L^C\Tr M\chi^2=o(1)$,
+where $\chi$ is a spatial cutoff on the probe supports.
+This uses \eqref{ctl} and the thin trace estimate, choosing
+$D_0$ after $b$. A mixed trace is bounded, after integration,
+by
+\[
+ h^2 L^C\|D F_\pm\|_{\HS}\|\chi J_1\|_{\HS}
+       \le h^{1/2}L^C .
+\]
+Here $J_1$ is bounded above in energy and the energetic
+leg is chosen positive when the continuum occurs. Indeed
+$\|D F_\pm\|_{\HS}^2\le G/\delta$ and the middle operator
+between the two legs satisfies \eqref{ctl}.
+For the diagonal terms the bounded spectral ends have the
+integrable factor $\min(1,a^3 h^{-3}L^C)$. For the positive
+unbounded end use the number square retained in $C_g^2$.
+As in the ultraviolet estimate of \cite{ne}, for
+$s=\Tr\gamma g\le1$, it dominates $N_+^2-2sN_+$ where
+$N_+=\dG(F_+gF_+)$. For $s>1$ drop the square.
+Explicitly, for $s\le1$ write $C_g=N_B+N_+-s$ with the
+other two diagonal blocks in $N_B$. Both number operators
+are positive and commute, giving
+\[
+ (1-\theta_a)C_g^2-\dG((F_+gF_+)^2)
+       \ge-(\theta_a+2s)N_+.
+\]
+Here $N_+^2\ge\dG((F_+gF_+)^2)$ and
+$\dG((F_+gF_+)^2)\le N_+$. Since $s\le a^3 h^{-3} L^C$
+by the density bound, the
+scaled integrated loss on this leg is at most
+\[
+ C h^2(G/\delta)
+ \int_0^{a_0}\big[\theta_a+\min(1,a^3h^{-3}L^C)\big]
+             \frac{\dd a}{a^2}\le h L^C .
+\]
+These estimates give \eqref{needed}.
+
+\paragraph{Cancellation of the disconnected part.}
+Take the independent occupation ensemble $\omega$ of matrix
+$\gamma$ as an algebraic comparison. It may fluctuate in
+particle number. Its second moment of number is bounded by
+$Z^2+Z$. For bounded one-body operators $b,c$ it gives
+\[
+ \langle\dG(b)\dG(c)\rangle_\omega
+ =\Tr\gamma b\,\Tr\gamma c+\Tr\gamma b(1-\gamma)c .
+\]
+The difference from the expectation at $\Gamma$ depends only
+on $\act b\act$ and $\act c\act$, by the same deterministic-mode
+argument used above. Therefore
+\begin{equation}\label{swap}
+ \langle Y^2\rangle_\Gamma
+ =\langle Z_gY\rangle_\Gamma-\langle Z_gY\rangle_\omega
+                      +\langle Y^2\rangle_\omega .
+\end{equation}
+For either state the one-body commutator gives
+$\|Z_g^*\Psi\|^2\le\|Z_g\Psi\|^2+\|z_g\|_{\HS}^2$.
+Using \eqref{Ybound}--\eqref{Zbound}, each of the first two
+terms in \eqref{swap} costs at most
+\[
+ C L^C\int_0^{a_0}(a^3+a^{3/2})\,\frac{\dd a}{a^2}
+                 \le L^C(a_0^2+\sqrt{a_0})
+\]
+after multiplication by $h^2$. The square of the mean in the
+last term costs at most $L^C a_0^2$.
+
+It remains to bound $\Tr\gamma y_g(1-\gamma)y_g$.
+Expand $\gamma=P+D$. The constant term vanishes by strict
+triangularity. The linear term is
+\[
+     \Tr D y_g(Q-P)y_g
+        =\Tr D F_-g M(Q-P)M g F_+ .
+\]
+It is one of the mixed traces just estimated.
+For the quadratic term, use the original three rectangles
+$b,c$ of $y_g$. If the right end of $c$ is $F_+$, pair
+$bD$ with $cD$ in the trace. Otherwise use $Db$ and $Dc$,
+since the left end of $c$ is then $F_-$. In the first case
+\[
+ \int\|bD\|_{\HS}^2\dd\nu_a\le C\|D\|_{\HS}^2,\quad
+ \int\|cD\|_{\HS}^2\dd\nu_a
+ \le C (G/\delta)\min(1,a^3h^{-3}L^C).
+\]
+For the second inequality the spectator is bounded above
+in energy. Use its diagonal to bound the norm of the
+compression by $\sqrt g$ on both sides, then integrate
+$g$ in the centers. The other orientation gives the
+same estimate. Since $\|D\|_{\HS}=h^{-1}\sm$, the scaled
+integral is bounded by
+\[
+ h\sm\int_0^{a_0}\min(1,(a/h)^{3/2})\frac{\dd a}{a^2}
+                         =\sm .
+\]
+We have proved that the right side of \eqref{needed} is at
+least $-o(1)$. Choose $b$ for the ends, $D_0$ for the narrow
+trace, and then $q$ large enough to absorb the polynomial
+losses by $\sqrt{a_0}$. The long groups have $\mu$ measure at most $C L^{3b+q}$.
+In Lemma~\ref{soft} take $2m>3b+q$, then the angular
+threshold, collars, and a new thin window sufficiently narrow
+for those collars. The stress estimate can subsequently be
+requested with any inverse power required to pay for the inverse
+window width. Its internal choice of a spectral window is
+independent of the two windows here.
+This completes the proof of Theorem~\ref{th}.
+
+\paragraph{Scope.}
+The local observable estimate \eqref{obs} and the short
+probe argument have different uses. The former applies to
+arbitrary bounded probes, including ones with rapid spatial
+variation, but integrating its error to zero Coulomb length
+would give an infinite bound. In the latter the spatial volume
+$a^3$ gained on the annihilation side and the fractional rank
+on the other give an integrable $a^{-1/2}\dd a$. The proof
+uses no global control of a fractional orbital in the Coulomb
+core and does not identify the linear term of correlation.
+It supplies a comparison separate from the row estimates
+in \cite{tr} and from the oscillator argument in \cite{lin}.
+
+\begin{thebibliography}{9}
+\bibitem{ne} Z. Wen, \emph{The logarithmic exchange correction
+at the interacting density of a neutral atom}, \texttt{neutral.pdf}.
+\bibitem{shell} Z. Wen, thin spectral windows, \texttt{shell.pdf}.
+\bibitem{tr} Z. Wen, exchange to order $Z$, \texttt{transfer.pdf}.
+\bibitem{fr} Z. Wen, local kinetic variations, \texttt{frontier.pdf}.
+\bibitem{lin} Z. Wen, correlation to order $Z$, \texttt{constant.pdf},
+see in particular the bounds for probes near the nucleus and in
+the exterior in \texttt{separation.tex}.
+\bibitem{pos} S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof
+and T. {\O}. S{\o}rensen, \emph{Positivity and lower bounds to the
+decay of the atomic one-electron density},
+\href{https://arxiv.org/abs/math-ph/0608022}{arXiv:math-ph/0608022}.
+\bibitem{an} The same authors, \emph{Analyticity of the
+density of electronic wavefunctions},
+\href{https://arxiv.org/abs/math-ph/0211075}{arXiv:math-ph/0211075}.
+\end{thebibliography}
+\end{document}
+

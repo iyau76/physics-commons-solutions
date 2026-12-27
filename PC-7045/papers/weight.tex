@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\title{Sharp nuclear weights from absolute excitation energy\\in a screened Coulomb field}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+At the Fermi level of a large atom, kinetic and nuclear energies
+can be separately large. We estimate how strongly a state of
+small absolute excitation energy can concentrate at a nucleus.
+For a three-dimensional Coulomb Hamiltonian $A$ with a bounded
+screening term, the form of $r^{-s}$ is controlled uniformly by
+$1+(|A|/h)^{2s/3}$ for $0<s<3/2$. At $s=3/2$ the optimal loss
+is of order $\log^2(1/h)$. A cutoff virial argument gives the
+upper bounds. Nested truncations of a single regular zero-energy
+Coulomb wave attain the loss, even in the presence of screening.
+The bound converts unweighted particle and hole counts into
+nuclear estimates without resolving individual shells.
+\end{abstract}
+
+\section{The time scale near a nucleus}
+
+In atomic semiclassical units an electron at radius $r\ll1$ and
+energy near zero has speed of order $r^{-1/2}$. The time for a
+radial passage is of order $r^{3/2}$. Consequently a wave with
+energy uncertainty $t$ resolves the radial scale
+$R=(h/t)^{2/3}$ when its time resolution $h/t$ matches this
+passage time. A potential difficulty is interference between
+waves with different radial extents. Near the origin they can
+all follow the same regular Coulomb solution.
+
+A setting in which this issue arises is the comparison of a
+neutral atom with a Fermi projection of a screened one-body
+operator. One may know the number of particles and holes and
+their energy measured from the Fermi level. A single electron
+at the nuclear radius $h^2$ has Coulomb weight $h^{-2}$.
+Counting alone therefore gives poor control of even the first
+moment of $1/r$. We will use both pieces of information,
+permitting arbitrary coherence between spectral intervals.
+
+Let $0<h\le1$, $r=|x|$ and consider the self-adjoint operator
+\begin{equation}\label{A}
+ A=-\tfrac12 h^2\Delta-1/r+W(x)
+ \quad\text{on }L^2(\RR^3),\qquad
+ \|W\|_\infty+\|x\cdot\nabla W\|_{L^\infty(r<3)}\le C_0 .
+\end{equation}
+We take $W$ real and allow a weak radial derivative and dependence
+on $h$. A bounded shift of the reference energy can be included
+in $W$. The domain is $H^2(\RR^3)$ by Hardy's inequality and
+relative boundedness with relative bound zero.
+We use $|A|$ in the spectral sense. Throughout,
+$L=1+\log(1/h)$.
+
+\begin{theorem}\label{main}
+With constants independent of $W$ subject to \eqref{A},
+the following inequalities hold as quadratic forms:
+\begin{align}
+ r^{-s}&\le C_s\left(1+(|A|/h)^{2s/3}\right),
+                                      &&0<s<3/2,\label{sub}\\
+ r^{-3/2}&\le C L^2(1+|A|/h).\label{border}
+\end{align}
+The exponent in \eqref{sub} cannot be decreased uniformly.
+The best constant multiplying $1+|A|/h$ in \eqref{border} is
+at least $cL^2$ for small $h$, uniformly in the same class.
+\end{theorem}
+
+The endpoint is sensitive to two integrations. A single radial
+wave has mass proportional to $r^{3/2}$ in an annulus of fixed
+aspect ratio outside the nuclear scale. Its $r^{-3/2}$ moment
+receives comparable contributions from every such annulus.
+A second loss arises when we sum waves that agree on the inner
+annuli. This distinction will appear in both bounds.
+
+Our use of a local dilation is related to positive commutator
+methods in scattering theory. For other applications to Coulomb
+singularities and to threshold scattering see
+\cite{cjk,fs,sk}. The estimate here concerns a power of the
+absolute Hamiltonian on the full spectrum. We impose no
+condition on the remote classical trajectories.
+
+\section{Compression to a spectral window}
+
+Write $P_t=\one_{|A|\le t}$. In the main range
+$h\le t\le h^{-2}$ set $R=(h/t)^{2/3}$, so that
+\begin{equation}\label{scales}
+ h^2\le R\le1,\qquad t=hR^{-3/2}\le R^{-1}.
+\end{equation}
+We first prove
+\begin{align}
+ \|r^{-s/2}P_t\|^2&\le C_s R^{-s}
+                       &&(0<s<3/2),\label{local}\\
+ \|r^{-3/4}P_t\|^2&\le C L R^{-3/2}.\label{locend}
+\end{align}
+Here and below $\|\cdot\|$ for operators denotes the $L^2$
+operator norm. Only one logarithm occurs in \eqref{locend}.
+
+Let $\|u\|=1$ and $u=P_t u$. Choose a nonnegative smooth radial
+cutoff $\chi$ equal to one up to radius one and zero from
+radius two onward. Put
+\[
+ f=r^{-\delta}\chi(r/R),\quad X=xf,\quad
+ B=\tfrac12(X\cdot p+p\cdot X),\quad p=-ih\nabla ,
+ \qquad 0\le\delta<1/2 .
+\]
+The field $X$ has an extra power of $r$ compared with $f$.
+This factor is needed to bound the action of $B$ even when
+the momentum is large.
+
+For any real smooth weight $w$ of compact support the energy
+identity is
+\begin{equation}\label{test}
+ \int w|h\nabla u|^2
+ =2\Re\langle wu,Au\rangle+
+   2\int w(1/r-W)|u|^2+\tfrac12h^2\int\Delta w\,|u|^2 .
+\end{equation}
+We integrate over $\RR^3$ unless a region is displayed.
+An annular cutoff equal to one on $R\le r\le2R$ and supported
+in $R/2<r<3R$ yields
+\begin{equation}\label{ann}
+ \int_{R\le r\le2R}|h\nabla u|^2
+ \le C(t+1/R+h^2/R^2)\le C/R .
+\end{equation}
+The commutator in forms gives
+\begin{equation}\label{comm}
+ \left\langle\tfrac{i}{h}[A,B]\right\rangle_u
+ =\int (h\nabla u)^*(\nabla X)_{\rm sym}(h\nabla u)
+ -\tfrac{h^2}4\int\Delta\operatorname{div}X\,|u|^2
+ -\int X\cdot\nabla(-1/r+W)|u|^2 .
+\end{equation}
+Inside the cutoff the smallest eigenvalue of
+$(\nabla X)_{\rm sym}$ is $(1-\delta)r^{-\delta}$.
+Use \eqref{ann} on the derivatives of the cutoff. Substituting
+\eqref{test} with $w=f$ in the resulting kinetic term gives
+\begin{align}
+ &(1-2\delta)\int \chi(r/R)r^{-1-\delta}|u|^2
+  +c_\delta h^2\int\chi(r/R)r^{-2-\delta}|u|^2 \nonumber\\
+ &\hspace{10mm}\le C\left(R^{-1-\delta}
+       +(1+t)\|fu\|+(t/h)\|Bu\|\right),
+ \qquad c_\delta=\frac{\delta(1-\delta)(1+\delta)}4 .\label{pos}
+\end{align}
+In fact $\Delta r^{-\delta}=-\delta(1-\delta)r^{-2-\delta}$
+and $\operatorname{div}(xr^{-\delta})=(3-\delta)r^{-\delta}$.
+The two Laplacian terms in \eqref{test} and \eqref{comm} have
+combined coefficient
+$\delta(1-\delta)((3-\delta)/4-(1-\delta)/2)=c_\delta$.
+All constants on the right are uniform up to $\delta=1/2$.
+
+One can derive these identities first for smooth $u$ by excluding
+a ball about zero and letting its radius decrease to zero.
+The most singular coefficient $r^{-2-\delta}$ is locally
+integrable and the corresponding boundary term is $O(r^{1-\delta})$.
+Approximation in $H^2$ then suffices by the embeddings into
+$L^\infty$ and $W^{1,6}$. On the left of \eqref{comm} we
+use the pairing between $Au$ and $Bu$. Thus no domain assumption
+on $ABu$ is needed. The derivative of $W$ in that identity is
+only in the radial direction.
+
+To bound the two norms on the right of \eqref{pos}, first take
+$\delta=0$. Now $f$ is bounded. Equation \eqref{test} with
+$w=|X|^2$ gives $\|Bu\|\le C\sqrt R$, since
+$|X|^2/r\le C R$, $tR^2\le R$ and $h^2\le R$.
+It follows that $\int |u|^2/r\le C/R$, including the part
+outside the cutoff. For $0\le2\delta\le1$, Jensen's inequality
+now yields
+\[
+  \int r^{-2\delta}|u|^2\le C R^{-2\delta}.
+\]
+In particular $\|fu\|\le C R^{-\delta}$.
+Use \eqref{test} again with $w=|X|^2$.
+The potential and energy terms are bounded by
+$C(R^{1-2\delta}+tR^{2-2\delta})$. Since
+$|\Delta w|+|\operatorname{div}X|^2\le C r^{-2\delta}$,
+this gives $\|Bu\|\le C R^{1/2-\delta}$. The right side of
+\eqref{pos} is therefore at most $C R^{-1-\delta}$.
+This proves \eqref{local} for $s=1+\delta$ and hence for
+all smaller positive $s$.
+
+For \eqref{locend} take $\delta=1/2-1/(4L)$.
+Between $h^2$ and $R$ the weight $r^{-3/2}$ is at most
+$e^{1/2}r^{-1-\delta}$. Below $h^2$ it is bounded by
+$e^{1/2}h^2r^{-2-\delta}$. In the latter region we need
+the positive second term of \eqref{pos}, whose coefficient
+is bounded away from zero for this choice of $\delta$.
+The first term costs $2L$. This proves \eqref{locend}.
+
+When $t>h^{-2}$, the energy bound and Hardy's inequality give
+$\|\nabla u\|\le C\sqrt t/h$. Hence for $0<s\le2$,
+\begin{equation}\label{high}
+ \|r^{-s/2}P_t\|^2\le C(\sqrt t/h)^s
+     =C(t/h)^{2s/3}(h^{-2}/t)^{s/6}.
+\end{equation}
+The extra decay will make the high-energy sum finite even at
+the critical weight.
+
+\section{Coherence between energy intervals}
+
+Let $u_0=P_hu$ and
+$u_j=(P_{2^j h}-P_{2^{j-1}h})u$ for $j\ge1$.
+For $s$ in the open range of \eqref{sub}, take $\varepsilon>0$
+so that $s\pm\varepsilon$ are also in that range.
+If $j\le k$, put the larger power on the lower energy.
+Cauchy--Schwarz and \eqref{local}, \eqref{high} give
+\[
+ |\langle u_j,r^{-s}u_k\rangle|
+ \le C_s\,2^{-(k-j)\varepsilon/3}
+       \big(2^{js/3}\|u_j\|\big)\big(2^{ks/3}\|u_k\|\big).
+\]
+The convolution is summable. The sum of the squared factors
+on the right is controlled by the form in \eqref{sub}.
+We may first use finite sums and then pass to the form domain
+by closure.
+
+At $s=3/2$, no larger exponent is available. There are $O(L)$
+bands with $2^j h\le h^{-2}$. For them Cauchy--Schwarz gives
+\[
+ \left\|\sum_{2^j h\le h^{-2}}r^{-3/4}u_j\right\|^2
+ \le C L\sum_{2^j h\le h^{-2}}\|r^{-3/4}u_j\|^2
+ \le C L^2\sum_j 2^j\|u_j\|^2 .
+\]
+The higher bands have a geometric gain by \eqref{high}.
+This proves the upper estimates in Theorem~\ref{main}.
+
+\section{Sharpness on nested Coulomb waves}
+
+First test a normalized smooth wave supported at
+$h^2<r<2h^2$ obtained by dilation of a fixed function.
+Its moment is comparable to $h^{-2s}$ and
+$\|Au\|\le C h^{-2}$. No smaller nonnegative exponent than
+$2s/3$ can hold uniformly in \eqref{sub}.
+
+For the logarithmic loss we use the radial convention in which
+the full wave is $v(r)/(\sqrt{4\pi}\,r)$ and the norm is in
+$L^2(\dd r)$. The regular zero-energy Coulomb solution
+\[
+ v(r)=h^{-1/2}\sqrt r\,J_1(\sqrt{8r}/h)
+\]
+satisfies $-h^2v''/2-v/r=0$ by the Bessel equation.
+Near zero it is a constant times $r+O_h(r^2)$.
+At $r\ge h^2$, the large-argument estimates for $J_1$ and
+its derivative give $|v|\le C r^{1/4}$ and
+$|v'|\le C h^{-1}r^{-1/4}$.
+The bound on $v$ extends to smaller $r$ by its series at zero.
+On each annulus $[a,2a]$ with $a\ge C_1 h^2$ and $C_1$
+sufficiently large,
+\begin{equation}\label{mass}
+ \int_a^{2a} r^{-3/2}|v(r)|^2\dd r\ \ge\ c .
+\end{equation}
+Indeed the change $x=\sqrt{8r}/h$ gives a constant multiple
+of the integral of $J_1(x)^2$ from $b=\sqrt{8a}/h$ to
+$\sqrt2 b$. Its leading term integrates to
+$\log(\sqrt2)/\pi+O(1/b)$ by the cosine expansion \cite{dlmf}.
+
+Choose $R_j=2^{-j}h^{2/3}$, $j=0,\ldots,N-1$, stopping
+at the last radius at least $h$. Then $N\asymp L$ as $h\to0$.
+Put $v_j(r)=\chi(r/R_j)v(r)$ and denote the corresponding
+three-dimensional vectors by $w_j$. Their estimates are
+\[
+ \|w_j\|\le C R_j^{3/4},\qquad
+ \|Aw_j\|\le C h R_j^{-3/4}.
+\]
+For the second estimate the free Coulomb part acts on the
+cutoff by the product rule. The bounded screening term costs
+at most $C R_j^{3/4}\le C h R_j^{-3/4}$, explaining the
+choice of the largest radius. Each $w_j$ lies in $H^2$.
+Since $\||A|w_j\|=\|Aw_j\|$, we have
+\[
+ h^{-1}|\langle w_j,|A|w_k\rangle|
+   \le C\,2^{-3|j-k|/4}.
+\]
+Here we put $|A|$ on the wave of larger radius. The absolute
+Hamiltonian need not be local.
+For $w=\sum_jw_j$, summation and the triangle inequality
+therefore give
+\[
+  \langle w,(1+|A|/h)w\rangle\le C N .
+\]
+All $N$ radial factors agree for $C_1h^2\le r\le h$.
+There are order $L$ disjoint dyadic annuli in this interval.
+By \eqref{mass}, the critical moment of $w$ is at least
+$cN^2 L$. This proves the matching lower bound.
+
+\section{Consequence for particle and hole densities}
+
+Let $T$ be positive trace class with $M=\Tr T$ and
+$G=\Tr |A|^{1/2}T|A|^{1/2}<\infty$.
+Using the scalar spectral measure of $A$ weighted by $T$,
+\eqref{sub} gives
+\[
+ \Tr r^{-s}T\le C_s\big(M+M^{1-2s/3}(G/h)^{2s/3}\big).
+\]
+We understand traces with singular weights as positive form
+traces. For any radius $a>0$, \eqref{border} also gives
+\begin{equation}\label{endtr}
+ \Tr \one_{r<a}\,r^{-1}T\le C\sqrt a\,L^2(M+G/h).
+\end{equation}
+Both estimates continue to hold after compressing $T$ by any
+spectral projection of $A$, with the original $M,G$.
+
+In particular take $T$ to be the sum of particle and hole
+density matrices relative to the strictly negative projection
+of a neutral reduced Hartree atom, $h=Z^{-1/3}$.
+The electronic potential satisfies \eqref{A} by the uniform
+kinetic bound and Newton's formula. If $M=O(h^{-2})$ and
+$G=O(hL^d)$ for fixed $d$, the contribution of the entire
+Scott ball $r<h^2L^b$ to $h^2\Tr r^{-1}T$ is
+$O(hL^{2+b/2})$. This uses only the coarse count.
+To control the weighted trace on all of space to every inverse
+power of $L$, it suffices to prove the same improvement of
+$h^2 M$ with the unweighted count. In particular possible
+coherences in $T$ cost no additional assumption on individual
+radial levels.
+
+\begin{thebibliography}{9}
+\bibitem{cjk} F. Castella, T. Jecko and A. Knauf,
+Semiclassical resolvent estimates for Schr\"odinger operators
+with Coulomb singularities, Ann. Henri Poincar\'e
+\textbf{9} (2008), 775--815,
+\href{https://arxiv.org/abs/math/0702009}{math/0702009}.
+\bibitem{fs} S. Fournais and E. Skibsted, Zero energy
+asymptotics of the resolvent for a class of slowly decaying
+potentials, \href{https://arxiv.org/abs/math-ph/0306051}{math-ph/0306051}.
+\bibitem{sk} E. Skibsted, Sommerfeld radiation condition at
+threshold, \href{https://arxiv.org/abs/1106.4654}{arXiv:1106.4654}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.17}{\S10.17}, asymptotic expansions
+for large argument.
+\end{thebibliography}
+\end{document}

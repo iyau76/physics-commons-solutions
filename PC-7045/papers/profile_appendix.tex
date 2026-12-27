@@ -1,0 +1,112 @@
+\section{Enclosing the constants in the radial law}\label{numapp}
+The interval calculations use \texttt{python-flint}.
+Run \texttt{python code/profile\_verify.py} from the directory
+containing the paper. The program encloses integrals of specified
+functions. The reduction from the atomic problem to those functions
+is analytic.
+
+\paragraph{The orbit contribution.}
+Let $\delta=2^{-35}$. The code \texttt{radial\_cert.py} integrates
+$s^2H(s)-2\one_{s<1}/(3s)$ and $s^4H(s)$ on
+$[\delta,48]$ in dyadic pieces, with a last piece $[32,48]$.
+In the complex ball quadrature, arctangents in \eqref{kernel}
+are used on analytic test disks only when their arguments lie
+in the open right half-plane. To check the omitted interval
+at zero, analytically continue the positive branch with
+$z=\tanh(s/4)$, writing the first arctangent as
+$\pi/2-\arctan(2z/\sqrt{12})$. The function
+$H(s)-2/(3s^3)$ has a removable singularity. Indeed
+the numerator in \eqref{kernel} has singular part
+$64/(3s^3)+32/(3s)$, and multiplication by
+$\cosh^{-4}(s/2)=1-s^2/2+O(s^4)$ cancels the simple pole. On $|s|=1/4$
+one has $1/20<|z|<1/12$, $|\cosh(s/2)|>0.99$
+by the elementary power series. Substitution and the triangle
+inequality give $|H(s)-2/(3s^3)|<200$ there and therefore
+on the disk. Thus the omitted intervals contribute at most
+$200\delta^3/3$ in magnitude to the first integral, and
+$\delta^2/3$ with absolute error at most $200\delta^5/5$ to
+the second. At $s\ge48$ the interval in the $u$ integral has
+length at most $3 e^{-s/2}$ and lies in $[0.49,0.51]$, where
+the integrand is below 30. Hence $H(s)\le50 e^{-5s/2}$ and
+the two tail integrals are bounded by $25e^{-96}$, using
+$s^4\le e^{s/2}$ there.
+
+\paragraph{The screening contribution.}
+This part requires a boundary-value estimate. With $\chi(r)=rU(r)$
+and $\alpha=4\cdot 2^{3/2}/(3\pi)$ the radial equation is
+\[
+ \chi''(r)=\alpha r^{-1/2}\chi(r)^{3/2},\quad
+ \chi(0)=1,\quad\chi(\infty)=0 .
+\]
+Put $C=(12/\alpha)^2$. Comparison with the exact singular solution
+$Cr^{-3}$ gives $\chi\le Cr^{-3}$. Also $0\le1-\chi\le(1+2\alpha)r$,
+by bounding the screening potential at zero with the unit mass
+outside radius one and the Coulomb upper bound for $\TFd$
+inside it. The number $b_{\TF}$ also equals
+$\frac23(\int\TFd(x)\log|x|\dd x-1)$ by integration of the
+spherical Coulomb potential.
+
+Set $r=Ae^t$, with $A$ to be fixed. From $t=T$ towards $t=-S$
+use a dot for differentiation in the \emph{decreasing} $t$
+direction. Solve the following regular initial value problem:
+\begin{equation}
+ \dot y=(w-3)y/2,\qquad \dot w=12y-w-w^2,\qquad
+ \dot q=wq,\qquad \dot j=q .
+\end{equation}
+The starting values are $y=\sqrt{1-e^{-\sigma T}}$,
+$w=3-\sigma e^{-\sigma T}$, $q=e^{-3T}y^2$, $j=0$,
+where $\sigma=(\sqrt{73}-7)/2$. We need no asymptotic
+error estimate for these starting values. Indeed
+$0\le y\le1$, $0\le w\le3$ form an invariant rectangle,
+and $q=e^{-3t}y^2$ throughout. In the increasing $t$
+coordinate the equations give $q_{tt}-q_t=12 yq$. Write $b=q(-S)>0$, take
+$A=(Cb)^{1/3}$, and put $\psi(r)=q(t)/b$. Then $\psi$
+solves exactly the same equation as $\chi$ on
+$[r_-,r_+]=[Ae^{-S},Ae^T]$.
+At the inner endpoint $\psi=1$, and at the outer endpoint
+both solutions are between zero and $C/r_+^3$.
+Their difference solves a linear equation $d''=a(r)d$ with
+$a\ge0$. Its absolute maximum is bounded by the largest
+endpoint error. With $e_-=(1+2\alpha)r_-$,
+$e_+=C/r_+^3$ and $r_-<1<r_+$ this proves
+\[
+ \left|b_{\TF}-\frac23\big(j(-S)/b+\log A-S\big)\right|
+ \le\frac23\left((S+T)(e_-+e_+)+e_-+e_+/3\right).
+\]
+
+\paragraph{Enclosure of the initial value problem.}
+The program \texttt{tf\_log\_bound.py} evaluates Taylor polynomials
+of order $n-1$ for a time step $1/m$. For the derivatives
+divided by the factorial at a point of the exact trajectory,
+the bounds at degree $i$ are $y6^i$, $3\cdot 6^i$, $q6^i$
+for $y,w,q$, respectively. To check the induction use the
+product rule on power series. For $w$ the degree-one bound
+follows from $|\dot w|\le12$ and the step from $i\ge1$ uses
+$12+3+9(i+1)\le18(i+1)$. For $y$ and $q$ the recurrences
+give the bounds directly. The integral component has the
+same bound as $q$ at positive degrees. On each step $y$ is
+nonincreasing and $q$ grows by a factor at most $e^{3/m}<2$
+for $m\ge8$. Thus Taylor's theorem gives absolute errors at
+most $(6/m)^n$ times the starting values $y,3,2q,2q$
+respectively. The off-diagonal partial derivatives of the
+vector field are nonnegative on this domain. By order
+preservation the image of a box is enclosed by the lower
+and upper corners evolved separately with the preceding
+error bounds. Both input corners are checked at every step.
+The two runs use $(T,S,m,n)=(24,72,32,60)$ and
+$(22,68,24,70)$.
+
+
+The outward-rounded intervals from the first runs
+(196 bits for the orbit and 220 for the radial equation) are contained in the following ranges:
+\begin{align*}
+ B(s^2/2)&=1.1684367342016138077198865968\ \pm 10^{-28},\\
+ b_{\TF}&=-0.369262964322751465402746964\ \pm 10^{-27},\\
+ 2B(s^2/2)+b_{\TF}&=1.967610504080476150037026229\ \pm 10^{-27},\\
+ 2B(s^4/24)&=0.3366473732191724186743888070\ \pm 10^{-28}.
+\end{align*}
+The two enclosure calculations for each quantity intersect.
+The widths express arithmetic and endpoint errors in the
+specified limiting integrals. They do not bound the finite-$Z$
+remainder.
+

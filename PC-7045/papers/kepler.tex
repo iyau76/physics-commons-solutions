@@ -1,0 +1,245 @@
+
+\section{First screening correction at the core}\label{sec:kepler}
+
+The inner cutoff in \eqref{C} can be made considerably less
+sensitive by evaluating the first term after the parabolic law.
+Let $A=\lim_{r\downarrow0}(V(r)+1/r)$, in the physical
+Thomas--Fermi coordinates of this paper. The Poisson equation
+gives $V(r)=-1/r+A+O(\sqrt r)$ and the corresponding differentiated
+estimates, by radial integration and differentiation off zero.
+We claim
+\begin{equation}\label{nextterm}
+ r^3\xx(r)=\frac7{24}+\frac9{40}Ar+
+                  O\big(r^{3/2}(1+|\log r|)\big).
+\end{equation}
+The error here means an $L^1(\dd r/r)$ estimate on every dyadic
+annulus. This interpretation avoids any assumption on exceptional
+return directions at a single radius.
+
+\paragraph{Reducing the variation to bounded orbits.}
+Dilation by the launch radius gives a unit source position
+and local potential
+$-1/s+W_r(s)$, with $W_r(s)=Ar+O(r^{3/2}\sqrt{s})$ for $rs$
+small. By \eqref{scale}, the change due to logarithms of local
+units and the local $d$ term in \eqref{local} is bounded by
+the stated error. We therefore need the variation of the
+time finite part. The two signs of time give equal angular
+averages. Identify the oriented plane of an orbit with
+$\mathbb C$, with the source at $1$. Use
+\[
+ X=U^2,\qquad \dd \tau=\sqrt2 |U|^2\dd v,\qquad
+ U(0)=1,\qquad U'(0)=\sqrt{1-W_r(1)}\, e^{\mathrm i\theta}.
+\]
+Here $z=\cos\theta$ has uniform measure $\dd z/2$.
+Conservation of angular momentum and energy gives
+\[
+ U''=-(W_r(s)+sW_r'(s))U,\qquad s=|U|^2 .
+\]
+These identities follow also by substitution before collision.
+The force in this last equation extends continuously with bounded
+first derivatives to $U=0$. Its difference from $-ArU$
+is $O(r^{3/2}|U|^2)$ with derivative $O(r^{3/2}|U|)$.
+This change of variable treats the nearly radial trajectories
+that approach the nucleus.
+
+Write $w=Ar$. Up to $v_*=c r^{-1/2}$ for a small fixed $c$,
+twice integrating the equation bounds $|U|\le C(1+v)$.
+Indeed the coefficient of $U$ is $O(r)$ throughout this
+range by continuation, and $r v_*^2=c^2$. The difference from
+the solution at constant $W_r=w$ has bound $Cr^{3/2}(1+v)^4$
+by the same estimate. On $4\le v\le v_*$ one has $|U|\asymp v$
+by comparison with $1+v e^{\mathrm i\theta}$, decreasing $c$
+if needed. Time is comparable to $v^3$ there. The integrand
+of \eqref{flight} in $v$ is $O(v^{-6})$, with relative change
+$O(r^{3/2}v^3)$ from replacing $W_r$ by $w$. This is integrable
+at cost $O(r^{3/2})$. Expanding the constant-offset expression
+through first order costs $O(r^2)$ after integration, since the
+relative Taylor remainder is $O(w^2v^4)$. The omitted part of
+the actual trajectory starts at time at least $c' r^{-3/2}$.
+For $R\le r\le 2R$, this lower bound becomes
+$c''R^{-3/2}$ in common annular time units. The launch measure
+$p_{\rm loc}\,\dd^3 x\,\dd\Omega$ in the same units has radial
+part comparable to $\dd r/r$. Applying \eqref{tail} thus costs
+$O(R^{3/2}(1+|\log R|))$ in the asserted norm. The zeroth and first Taylor integrands
+beyond $v_*$ cost $O(r^{5/2})$ in total.
+
+On $v\le 4$ consider first the launch point. The function
+$H(\tau)=p_{\rm loc}\tau\langle|X_\tau-1|^{-1}\rangle$
+for $\tau>0$ has a smooth even extension at zero. Its first
+two even coefficients are $1$ and $d_{\rm loc}/18$, by the
+chord expansion above. In a fixed neighborhood of the launch
+point, $W_r-w=O(r^{3/2})$ in every fixed derivative norm.
+Subtracting the two coefficients from each of the two functions
+$H$ therefore leaves a difference $O(r^{3/2}\tau^4)$ by smooth
+dependence of the local flow. The weight $2/\tau^3$ is now
+integrable against the difference. Elsewhere only the return to $1$ when
+$v=2,\theta=\pi$ in the parabolic limit needs attention.
+The map from $v$ and the two angular coordinates of the
+launch direction to $X-1$ has invertible derivative there.
+Indeed the longitudinal derivative of the parabolic orbit
+is $2$ along the source axis, and the tangential coefficient
+$2v+2zv^2$ is $-4$. In three dimensions the same
+regularization uses the scalar real part of $U$ and a
+transverse vector for its imaginary part, with $U^2$
+interpreted as $(U_1^2-|U_\perp|^2,2U_1 U_\perp)$.
+Thus the small perturbations just estimated are uniformly
+$C^1$ small on this chart. On a sufficiently small fixed patch
+the interpolating maps are injective with uniformly bounded
+inverse Jacobians. All time and speed weights there are bounded.
+Changing the position map by
+$O(r^{3/2})$ costs $O(r^{3/2})$ in the integral, by local
+integrability of $|X-1|^{-2}$ along the interpolating maps.
+For the constant offset the first variation under the
+integral costs a Taylor remainder $O(w^2(1+|\log w|))$,
+by splitting at an unperturbed distance $Cw$ and integrating
+$O(w^2|X-1|^{-3})$ outside it. In the inner ball the original
+and displaced kernels and the linear term each cost $O(w^2)$.
+This proves that the first variation can be computed from
+the constant offset alone, without assuming differentiability
+of a full elliptic orbit integral through its periodic returns.
+
+\paragraph{The coefficient.}
+For constant $w$, let $g=\sqrt{1-w}$,
+$C=\sin^2(\sqrt w\,v)/w$ and $S=\sin(2\sqrt w\,v)/(2\sqrt w)$,
+using their continuous limits at zero. The solution for $U$
+is $\cos(\sqrt w\,v)+g e^{\mathrm i\theta}\sin(\sqrt w\,v)/\sqrt w$.
+Writing $T=\tau/\sqrt2$ gives
+\begin{align*}
+ s&=1+(1-2w)C+2gzS,& T&= S+gzC+(v-S)/(2w),\\
+ D&=\frac{|X-1|^2}{4v^2}
+   =\frac{C^2+M^2-2zCM}{4v^2},&
+ M&=2gS+2g^2zC .
+\end{align*}
+The integrand in $\dd v/v^3$ is
+$K_w=g s/((T/v)^2\sqrt D)$, which at zero offset is
+\eqref{par}. First account for the moving lower cutoff.
+Near zero,
+\[
+ T=v+gzv^2+(1-2w)v^3/3+O(v^4),\quad
+ K_w=1-(g-1/(2g))zv+O(v^2).
+\]
+Reexpress the lower endpoint $T=\sigma/\sqrt2$ in $v$.
+The finite shift after angular averaging is
+\[
+ (1-2w)/3-\left(g^2/2+g^2-1/2\right)/3=-w/6 .
+\]
+The possible logarithm has zero coefficient here because the
+shifted Coulomb potential is harmonic near the source.
+
+For the derivative of the remaining integral use the same
+$y,u$ as in \eqref{par}. With the measure included, the integrand
+in $\dd y\dd u$ is
+\[
+ \frac{y^3(2u^2-y^2+1/2)}{(u^2+1/12)^2}
+ \left.\left(-\frac12+\frac{\partial_w s}{s}
+   -2\frac{\partial_w T}{T}
+   -\frac{\partial_w D}{2D}\right)\right|_{w=0},
+ \qquad z=(u^2-y^2-1/4)/y .
+\]
+It is an odd polynomial in $y$ with rational coefficients in
+$u$. At finite $y\le B$ the return singularity at $u=0$ is
+absolutely integrable by the preceding argument. We take
+$B\to\infty$ only after including the end strip. Integrating from $|u-1/2|$ to $u+1/2$ gives
+$8u(84u^2+1)/(5(12u^2+1)^3)$, with integral $4/15$ on the
+positive axis. With $y\le B$ imposed first, the end strip
+$u=B+q$, $|q|\le1/2$, is integrated only up to $y=B$.
+The result there is $3(1-4q^2)/16+O(1/B)$ uniformly,
+contributing $1/8$. Both identities can be checked by
+polynomial division in \texttt{code/kepler.py}.
+This gives $4/15+1/8-1/6=9/40$ as claimed.
+
+\subsection{The first nonanalytic term in the screened field}
+
+A sharper check is available because the TF equation fixes the
+first variation that is not a constant potential shift. Set
+\[
+ d_0=\frac{8\sqrt2}{3\pi},\qquad B=-\frac43d_0.
+\]
+The radial Poisson equation gives
+$V(r)=-1/r+A+B\sqrt r+O(r^{3/2})$.
+With the same annular norm as in \eqref{nextterm}, we have
+\begin{equation}\label{secondtf}
+ r^3\xx(r)=\kappa+\frac9{40}Ar
+       +r^{3/2}\left(C_{\rm TF}-\frac{d_0}{18}\log r\right)
+       +O(r^2(1+|\log r|)).
+\end{equation}
+The logarithm comes from $\log(RP_R)$ in \eqref{scale}.
+Its coefficient is independent of the change in the time
+finite part. We give an integral for the remaining constant.
+
+For the tail we can improve the previous estimate. At $v_*$ the
+physical radius is bounded below by a positive constant and the
+particle is outgoing, by the same comparison, including its first
+derivative. The angular momentum in physical TF units is
+$O(\sqrt r)$. On first returning to half that radius the orbit has
+reached distance at least $c_1/\sqrt r$. In fact $s^2p(s)^2$
+decreases to zero like a positive constant times $s^{-2}$ on the
+outer branch, with $J^2=s_{\rm out}^2p(s_{\rm out})^2$ at the outer
+turning radius $s_{\rm out}$. Traversing even the last fixed fraction of that
+distance takes time at least $c_2r^{-3/2}$, since speed is bounded
+by $C/s^2$. Thus the return to half the physical radius at $v_*$ cannot occur
+before local time $c_2r^{-3}$.
+Before then the reciprocal local chord length on the omitted
+segment is $O(r)$. Its integral is $O(r^{5/2})$. After that time
+\eqref{tail} costs $O(r^3(1+|\log r|))$ in the annular norm.
+The outgoing radial ray that never returns satisfies the same
+estimate.
+
+In local variables $W_r(s)=Ar+B r^{3/2}\sqrt s+
+O(r^{5/2}s^{3/2})$. For the coefficient of $B r^{3/2}$ use the
+force variation $-3|U|U/2$ at the parabolic orbit. On the
+unbounded part $4\le v\le v_*$ the relative linear term for
+this variation is $O(r^{3/2}v^3)$. After both first variations,
+the relative remainder is bounded by
+\[
+ C\left(r^{5/2}v^5+(rv^2+r^{3/2}v^3)^2\right).
+\]
+Indeed the integral equation for $U$ gains two powers of $v$
+on a monomial bound. The derivative of the quadratic force is
+$O(|U|)$, so inserting the first displacement costs the displayed
+quadratic error. Division by the unperturbed size, of order $v$,
+and the same comparison for the time integral give the bound
+also for the chord integrand. Its integral against $v^{-6}$ is
+$O(r^2)$, and extending the first variation in $B$ from $v_*$ to infinity costs $O(r^{5/2})$. The
+bounded part uses the launch and return estimates above.
+At the origin of the regularized coordinates the map
+$U\mapsto |U|U$ has locally Lipschitz first derivative, which
+suffices for the first-order remainder.
+
+Here are explicit quadratures. Put $n=e^{\mathrm i\theta}$,
+$U_0(v)=1+vn$, and let dots mean variation in the direction
+$W(s)=\sqrt s$. Then
+\[
+ \dot U=-vn/2-\frac32\int_0^v(v-b)|1+bn|(1+bn)\dd b,
+ \qquad
+ \dot s=2\Re(\overline{U_0}\dot U),\qquad
+ \dot T=\int_0^v\dot s(b)\dd b .
+\]
+In the following formula $s,T$ are evaluated on $U_0$.
+The two terms in the last sum are the logarithmic derivatives
+of the factors of $|U^2-1|$.
+\begin{align*}
+ \dot K
+ &= K\left[-\tfrac12+\dot s/s-2\dot T/T
+        -\Re\sum_{\pm}\dot U/(U_0\pm1)\right],\\
+ C_{\rm TF}
+ &= B\left[
+ \int_0^\infty
+ \frac{\langle\dot K\rangle-(v^2/12)\one_{v<1}}{v^3}\dd v
+ -\frac14+\frac{\log\sqrt2+\log4+\eul-3}{12}\right].
+\end{align*}
+To check the endpoints, perturb the field by $\epsilon\sqrt s$.
+The cubic coefficient of $T$ is now
+$(1-5\epsilon/2)/3$, and the coefficient of $zv$ in the
+integrand $K_\epsilon$ is $-(1-5\epsilon/2)/(2\sqrt{1-\epsilon})$.
+Thus the moving-endpoint shift has derivative $-1/4$.
+The Laplacian at the unit source is $3\epsilon/4$, giving the
+logarithmic subtraction $\epsilon/12$ and the conversion
+$\log\sqrt2$ between $v$ and time. The last three terms in
+the numerator of the remaining fraction follow from
+\eqref{local}. Numerically $C_{\rm TF}\simeq-0.835197$.
+The integral can be evaluated by integrating the moments
+$b^j|1+bn|$ for $0\le j\le4$ on $[0,v]$. The implementation
+\texttt{code/kepler\_tf.py} refines both quadratures and resolves
+the corner $(v,z)=(2,-1)$.
+
