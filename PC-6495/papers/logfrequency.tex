@@ -1,0 +1,130 @@
+\section{Frequency spacing and missing endpoints}\label{freqbound}
+
+A change of origin on the logarithmic frequency grid also moves
+its lowest sample. We separate the two effects by first analyzing
+the infinite grid. No orbit interpolation estimate is required
+for this step. It is enough to preserve the positivity and frequency
+dependence of the exact time multiplier.
+
+\begin{proposition}\label{mellin}
+Let $D$ be self-adjoint, $V$ a bounded map into its Hilbert space,
+and write
+\[
+ K_t=V^*\frac{D^2}{D^2+t^2}V,\qquad
+ F(t)=\Tr[K_t-\log(1+K_t)],\qquad J=\int_0^\infty F(t)\dd t .
+\]
+Suppose $J<\infty$ and $K_t$ is Hilbert--Schmidt for $t>0$.
+For $t_j=\exp(\alpha+j\delta)$ with arbitrary real $\alpha$
+and spacing $\delta>0$,
+\begin{align}
+ \left|\delta\sum_{j\in\mathbb Z}t_j F(t_j)-J\right|
+  &\le \mathcal R(\delta)J,\nonumber\\
+ \mathcal R(\delta)&=
+ 2\sum_{j=1}^\infty\frac{\sqrt{1+(2\pi j/\delta)^2}}
+                           {\cosh(\pi^2 j/\delta)}.\label{logrule}
+\end{align}
+In particular $\mathcal R(0.325)<5.27\,10^{-12}$.
+\end{proposition}
+
+\begin{proof}
+For a positive scalar $x$,
+\[
+ x-\log(1+x)=\int_0^1(1-u)\left(\frac{x}{1+ux}\right)^2\dd u .
+\]
+First restrict the input space to finite dimension and $D$ to a
+bounded spectral range avoiding zero, keeping zero response on its
+orthogonal complement. Put $C=|D|V$ for the restricted map.
+The resolvent identity gives
+\[
+ K_t(1+uK_t)^{-1}
+       = C^*(D^2+uCC^*+t^2)^{-1} C .
+\]
+The trace appearing in the scalar integral is
+$\Tr[(K_t(1+uK_t)^{-1})^2]$, the Hilbert--Schmidt norm squared.
+It is a positive mixture of
+$[(t^2+a^2)(t^2+b^2)]^{-1}$. Indeed use the spectral measure
+of $(D^2+uCC^*)^{1/2}$ on both sides of $CC^*$.
+The weight on a rectangle of spectral sets is the squared
+Hilbert--Schmidt norm of the corresponding block of $CC^*$.
+
+For one such scalar kernel the Fourier transform in $\log t$
+with the Jacobian is
+\[
+ \int_0^\infty\frac{t^{\ii y}\dd t}{(a^2+t^2)(b^2+t^2)}
+   =\frac{\pi}{2\cosh(\pi y/2)}
+                \frac{a^{-1+\ii y}-b^{-1+\ii y}}{b^2-a^2} .
+\]
+This follows by partial fractions and the beta integral,
+with the diagonal given by continuity. Relative to its integral
+at $y=0$ the modulus is at most
+$\sqrt{1+y^2}/\cosh(\pi y/2)$: integrate the derivative of
+$x^{1-\ii y}$ between $1/a$ and $1/b$. Poisson summation for
+the scalar kernel in $\log t$ proves \eqref{logrule}.
+Positivity then gives the same inequality for the mixture.
+
+To remove the restrictions, first increase the spectral range,
+then the input subspaces, using a dense union. Each ordered
+eigenvalue of the corresponding positive compressions increases
+to its full value by the minimum principle and strong convergence
+on finite-dimensional test spaces. Monotone convergence applies
+to both the integral and the sum of $F$. For the numerical bound,
+use $\sqrt{1+y^2}\le 1+y$ and sum the two geometric series with
+ratio $\exp(-\pi^2/\delta)$.
+\end{proof}
+
+This result applies both to the exact $K_t$ in the preceding
+section and to a positive quadrature in angular momentum with
+linearly interpolated time signals on each orbit. In the latter
+case $V$ is a direct sum of the maps to the sampled orbits with
+their positive square-root weights. The time signal includes the
+angular phase, with its proper twist after one radial period.
+The time derivative is taken on these twisted circles.
+
+\paragraph{Two endpoint tests.}
+Suppose the first and last retained frequencies are $a$ and $b$.
+Let $S$ be an upper bound on $K_{0+}$ in the order of quadratic
+forms and let $H=(DV)^*DV$ be finite in the discretized system.
+Write $F_S=\Tr[S-\log(1+S)]$. For the omitted low and high parts
+$L_-$ and $L_+$ of the infinite sum one has
+\begin{align}
+ \frac{\delta a}{e^\delta-1}F(a)
+   &\le L_-\le\frac{\delta a}{e^\delta-1}F_S,
+                                                \label{leftfreq}\\
+ \frac{\delta b}{e^{3\delta}-1}F(b)
+   &\le L_+\le\frac{\delta b}{e^{3\delta}-1}
+                              \frac{\Tr H^2}{2b^4} .\label{rightfreq}
+\end{align}
+At the low end use monotonicity. At the high end
+$(b/t)^2K_b\le K_t\le H/t^2$ for $t\ge b$. For the lower bound
+use that $[x-\log(1+x)]/x^2$ decreases on the positive axis.
+There is no assertion that the static trace on the \emph{full}
+unbounded radial line is finite.
+
+The endpoint matrices require no long-time integration.
+For a linear time signal on an interval of duration $u$ and
+endpoint values $f,g$, its squared $L^2$ and derivative norms are
+\[
+ \tfrac u3(|f|^2+\Re(\overline f g)+|g|^2),
+             \qquad |f-g|^2/u .
+\]
+Use the first form for $S$, subtracting the squared projection
+onto the constant temporal mode for the zero azimuthal harmonic.
+Additional exact resonances can only lower the response.
+The second form gives $H$. Both are expressed in the Dirichlet
+metric of the radial mesh.
+
+For the 24 channels of Table~\ref{meshcalc} at $1/d=224$,
+\texttt{code/frequency\_bound.py} evaluates \eqref{leftfreq}
+and \eqref{rightfreq} in double precision. Including the
+factor $\nu/\pi$ and summing, the contribution missing in
+magnitude at the low end lies between about $0.00707$ and
+$0.00998$ millihartree per electron. At the high end the analogous
+numbers are $1.88\,10^{-7}$ and $3.23\,10^{-7}$ millihartree.
+Both omitted tails make the energy more negative. These sizes
+refer to the discrete response with the stated boxes and time
+cells. The inequalities are analytic, whereas the displayed
+matrix evaluations have no interval rounding certificate.
+The frequency bounds presuppose exact evaluation of the orbit
+forms at the retained nodes. Scalar series truncation during
+assembly and errors of the matrix factorization are separate.
+

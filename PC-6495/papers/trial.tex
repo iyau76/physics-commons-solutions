@@ -1,0 +1,273 @@
+
+\section{A trial state with the correct electron number}
+The kinetic minimizer need not be a determinant or even a
+projection off one isolated shell. We first prepare a contraction
+with the same number and no excitations above a small energy.
+The preparation is one-sided in energy. It need not preserve
+the density, since we use the resulting state as a trial state
+for the full atomic ground energy.
+
+\subsection{Clearing the high modes}
+Let $\tau=c h^{1-d}$ be smaller than the minimum excitation
+energy of every leg of $S$ (with a suitably small fixed $c$).
+Denote by $J_<,J_>$ the projections onto $|A|\le\tau$ and its
+complement. Initially set
+\[
+ B'=J_<\gamma_0 J_<+J_>P,\qquad
+ \nu=\Tr J_>\big(Q\gamma_0 Q+P(1-\gamma_0)P\big)
+        \le G_0/\tau=O(h^d L).
+\]
+The trace error is at most $\nu$ and $G_{B'}\le G_0$.
+It can be corrected on the low subspace at energy cost $o(hL)$.
+Indeed choose a smooth spatial cutoff $\chi$ in a fixed regular
+annulus and $b_0=h^{1-d/2}$. Use the positive trace class
+contraction $J=E\chi^2 E$, with $E$ the spectral band
+$b_0/2\le\pm A\le b_0$. Use the negative sign on removing
+mass and the positive sign on adding it. Remove a multiple of
+$B'J B'$ or add a multiple of $(1-B')J(1-B')$, respectively.
+The possible traces at multiplier one are at least
+$c h^{-3}b_0$ by local Weyl and the hole or particle count
+$O(h^{-2})$. The multipliers are therefore $O(\nu h^3/b_0)$.
+The change preserves $0\le B\le1$. The energy cost is at most
+\[
+ C (\nu h^3/b_0)(b_0\Tr J+G_0)=o(hL),
+\]
+using $B'=P+D_{B'}$ and
+$\||A|^{1/2}D_{B'}\|_{\HS}^2\le G_0$. All choices can be radial.
+Write $B$ for the corrected matrix.
+
+We need two small variations:
+\begin{equation}\label{prep}
+ h^3 J(n_B-n)=o(hL),\qquad h^3\Tr K_P(B-\gamma_0)=o(hL).
+\end{equation}
+Here is the first one in detail. By radial duality test the
+density difference against a smooth compact radial $v$ with
+$\|\nabla v\|_2\le1$, so $|v(r)|\le C r^{-1/2}$ by integrating
+to infinity. We need $o(h^{-1}\sqrt L)$ for the pairing.
+For the trace correction just constructed and for the high
+diagonal blocks the absolute change has trace at most $C\nu$
+and absolute energy moment bounded by $C hL$. The pairing is
+$O(\nu/h+\sqrt{\nu hL})$ up to harmless larger terms, as can
+also be seen from
+\begin{equation}\label{hardtest}
+ \Tr |x|^{-1}D\le C(h^{-2}\Tr D+\Tr |A|D),\qquad D\ge0.
+\end{equation}
+Indeed $|x|^{-1}\le C/h^2-h^2\Delta/4$ in forms and the
+repulsive potential is positive. Use Cauchy--Schwarz for
+the square root of the weight.
+
+For a same-sign block from high to low use positivity of the
+particle or hole matrix on that sign. The bound is
+$C\sqrt{\nu h^{-2}L}$ since
+\begin{equation}\label{weighted}
+ \Tr |x|^{-1} J_<\big(Q\gamma_0Q+P(1-\gamma_0)P\big)J_<
+ \le C h^{-2} L .
+\end{equation}
+On the inner annuli $R\ge h^2$ the local mass bound
+$Ch^{-2}R$ of \cite{ord} applies also after the commuting
+spectral restriction. Indeed split at $|A|=p^2\epsilon$. The
+central part is bounded by its local spectral trace and the
+other by its energy, giving
+$C(M\epsilon+G_0/(p^2\epsilon))\le Ch^{-2}R$ by the
+triangle inequality on square roots of the positive matrices. Outside one use the total count, and
+on the innermost ball integrate the low spectral diagonal
+$\le Ch^{-6}$.
+
+For opposite signs the aggregate pairing on $r\gtrsim h^\zeta$
+is especially simple, with $0<\zeta<d$. Multiply $v$ by a
+smooth cutoff to this region. Its gradient norm is still
+bounded by a constant. The energy-weighted identity
+\begin{equation}\label{fsum}
+ \int_{a<0\le b}(b-a)\|\dd P_a\, v\,\dd P_b\|_{\HS}^2
+  =\tfrac{h^2}2\int n_P |\nabla v|^2
+\end{equation}
+uses the joint spectral measure of the matrix elements of
+$v$ in the Hilbert--Schmidt space, with $\dd P_a$ the spectral
+resolution of $A$. It follows from the double commutator
+$[v,[A,v]]=h^2|\nabla v|^2$ by tracing in $P$. The right side
+is bounded by $C h^{-1-3\zeta/2}$ by the Hartree diagonal.
+At least one leg has energy distance $\ge\tau$, so Cauchy--Schwarz
+against the opposite-sign energy of $D_{\gamma_0}$ gives
+$C\sqrt{G_0 h^{-1-3\zeta/2}}/\tau=o(h^{-1}\sqrt L)$.
+On $h^2\lesssim R\lesssim h^\zeta$ split into local spectral
+bands as in the proof of the density estimate in \cite{ord}.
+If both energies lie within $p^2\epsilon$ of zero, put
+the squared Hilbert--Schmidt bound $\nu$ on a high leg.
+For the others put the excitation cost on the larger leg.
+The resulting bound per annulus is
+\[
+ C R^{-1/2}\left(\sqrt{\nu M\epsilon}
+                  +\sqrt{M L G_0}/p\right)
+ \le C h^{-1}(\sqrt\nu+R^{3/4}L).
+\]
+When both legs are beyond the local energy scale, the negative
+leg gives the trace bound and the other the energy cost.
+The innermost ball costs $C h^{-1}\sqrt\nu$ by the weighted
+local diagonal on the opposite low or negative leg, or by
+putting the high-energy count on the positive leg if both
+energies are high. The terms sum to the required little-oh.
+All estimates give a positive power improvement times at most
+fixed logarithms for fixed $d$. This proves the first part
+of \eqref{prep}.
+
+
+For the second part use the linear comparison in \cite{bridge}
+on $B$ and $\gamma_0$. It suffices to control the pairing with
+$v_P=(3n_P/\pi)^{1/3}$. In this application the only additional
+density requirement in the linear estimates is the innermost
+ball bound $C h^{-6}$, valid for $B\le\one_{A\le\tau}$ by the
+Hardy graph estimate there. On interior annuli, if needed,
+the same upper spectral projector has diagonal bounded by
+$C h^{-3}(p^2+\tau)^{3/2}$ by local elliptic bounds.
+On the exterior the end estimate uses only excitation energy
+and total count. The latter follows for $B$ from the same
+trace and hole bounds. On the annuli through $h^{-9/20}$
+replace $v_P$ by the cut-off classical momentum divided by
+$\pi h$, as in \cite{ord}. The gradient norm is $O(h^{-1}\sqrt L)$
+and the first part of \eqref{prep} suffices by duality.
+The replacement error on an annulus is bounded by $C/R$.
+To see that its total cost is $o(hL)$ even though there are
+$O(L)$ inner annuli, use the estimate
+\[
+ \int_{|x|\asymp R}|n_D-n_P|
+  \le C\left(M\epsilon m_R+
+       \sqrt{M L G_D\,\epsilon^{-\sigma}}/p+G_D/p^2\right)
+\]
+for $D=B,\gamma_0$. This is the triangular proof of \cite{ord}
+with central width $\epsilon^{1+\sigma}$ in local energy units,
+$m_R\le C(R^\beta+\epsilon^\beta)$ on inner annuli and bounded
+on outer ones, as in \cite{bridge}. The second term uses
+$\max(u,\epsilon)/u\le\epsilon^{-\sigma}$, and $\sigma>0$
+is fixed small. After multiplying by $h^3/R$, the first term
+sums to $O(h)$ and the last two to $o(hL)$ by the budget.
+The ends cost $o(hL)$ by \cite{bridge}. This proves \eqref{prep}.
+
+Consequently, using \eqref{budget}, \eqref{linear}, the
+nonnegative square $X(B-P)$ and \eqref{exchange}, we have
+\begin{align}
+ \mathcal E(B)-h^3 X(B)&\le
+ \mathcal E(\gamma_0)-h^3 X(\gamma_0)+o(hL)\nonumber\\
+ &= E_{\rm gs}-h^4 E_c[n_Z]+o(hL),\label{base}
+\end{align}
+where $E_{\rm gs}$ denotes the scaled ground energy.
+Occupation rounding in the low subspace at fixed total number
+yields a mixture of determinants with average matrix $B$
+and energy at most the left side of \eqref{base}, by negative
+pair covariances as in \cite{ord}. The high factor is precisely
+its excitation vacuum. If there are infinitely many low
+occupations, collapse a tail of total mass $r<1$ to one dummy
+occupation $r$. Round the finite list. When the dummy is
+selected, select exactly one tail orbital with probabilities
+given by its occupation divided by $r$. Each marginal is
+correct, each head--tail covariance is the corresponding dummy
+covariance times a nonnegative factor, and distinct tail orbitals
+are mutually exclusive. The nonnegative direct-minus-exchange
+pair coefficients allow Tonelli's theorem.
+
+\subsection{Dressing the vacuum}
+In each member of the mixture replace this high factor by
+\[
+ \frac{\Vac-\Theta}{(1+\|\Theta\|^2)^{1/2}} .
+\]
+Here $\Vac$ denotes the vacuum on the high factor only.
+Every term preserves the physical number since the vector
+contains two holes and two particles. In the energy expectation
+the cross term is exactly
+$-2\Re\langle S_{\rm all},\Theta\rangle$ before normalization.
+Only the four high operators in the interaction can connect
+the two components. The projection onto high legs is automatic
+in the pairing. In the quadratic term the contribution of $A$
+relative to the high vacuum is
+$\langle\Theta,\tauF_4\Theta\rangle=\Vs$.
+
+We give details showing that the other quadratic costs are
+$o(hL)$. In the normalized four-excitation component denote the
+high matrix change relative to the vacuum by $D$. It is particle
+mass two minus hole mass two, with no anomalous block since the
+excitation number is fixed. Both positive terms have
+$\Tr(-\Delta)D_\pm\le C h^{-4}$ by \eqref{hardtest} and the
+bounded excitation energies. On subtracting the interaction of
+the high vacuum and the direct part already included in $A$,
+the one-body terms on averaging the low state are
+\begin{equation}
+ h^3\int \big((n_B-n_F)*|\cdot|^{-1}\big)n_D
+                    -h^3\Tr K_B D .
+\end{equation}
+Indeed expanding the two physical creators and annihilators
+in the two spectral subspaces, the mixed terms with two low
+fields give direct minus exchange against the low matrix.
+Normal ordering the high terms at the vacuum gives the same
+contractions with the filled high projection. The purely low
+term cancels. Cauchy--Schwarz in Coulomb energy bounds the
+direct difference by $C h\sqrt L$ since
+$J(n_D)\le C h^{-2}$ by translated Hardy and
+$h^3J(n_B-n_F)\le ChL$. Also $\|K_B\|\le C h^{-2}$.
+Indeed $n_B\le C h^{-6}$ globally, by the spectral upper bound
+for $A\le\tau$ or directly by the global Hardy graph estimate
+after dilation by $h^2$. In the latter units the potential
+is bounded by $1/r+O(1)$ in absolute value, so the spectral
+subspace has bounded $H^2$ norm per unit vector. In the
+positive probe representation integrate the bound
+$\|\sqrt g B\sqrt g\|\le\min(1,C a^3 h^{-6})$.
+
+For the remaining high normal-ordered quartic keep the
+terms preserving excitation number. They are pair terms between
+two particles, two holes, or one of each, and a particle--hole
+transition term. In the coordinate wave function of the
+four excitations the first three are bounded by the sum of
+six Coulomb expectations, each at most $C h^{-2}$ by
+Hardy. The transition term places a particle and a hole at
+the same point on each side, giving the Coulomb quadratic form
+of a pair diagonal. We give a separate bound for it below.
+
+
+In terms of the unnormalized $\Theta$ the absolute transition
+cost is bounded by a fixed multiple of
+\[
+ h^3\int\|\dG(PgQ)\Theta\|^2\dd\mu.
+\]
+This follows directly by writing the two probe factors before
+normal ordering: pairing the two creation fields on one side
+with the two annihilation fields on the other gives the
+transition form. The harmless factor depends only on the
+fixed number of legs. One can multiply $g$ by a spatial cutoff
+supported on a fixed compact annulus larger than the centers of
+$S$. Indeed the integral error is $O(h^\infty)$ in squared
+norm. The pointwise annihilation field bound is $C n_P(x)$
+times the particle density of $\Theta$ there, with
+$n_P\le C h^{-6}$. The particle mass away from the annulus is
+$O(h^\infty)$ by the smooth filters as in \eqref{replace}.
+This proves the assertion for $a\le1$ by Cauchy--Schwarz on
+the ball, giving the integrable factor $a^3$ after integration
+in centers. For $a>1$ use the $L^1$ norm of the field instead,
+by $\int n_P\le Z$ and Cauchy--Schwarz, since
+$\int g(x)g(x')\dd\nu_a\le C$.
+
+For the cut-off field repeat \eqref{Bj}, now with all
+excitation legs between $\tau$ and a bounded energy, and
+excitation cost $\Vs$. With $b=\min(a,1)$ the bound is
+\[
+ \int\|\dG(Pg\chi_0 Q)\Theta\|^2\dd\nu_a
+ \le C b^3 h^{-3} L\Vs\min(1,h/(b\tau))^2 .
+\]
+The support volume in Cauchy--Schwarz is $O(b^3)$, the
+cutoff and probe cost $C/b$ per derivative and their squared
+integral in the centers is bounded at the corresponding
+scale. Every rectangle has gap at least $\tau$.
+After integration the cost is at most
+$C L\Vs (h/\tau)^2(1+|\log(h/\tau)|)=o(hL)$.
+This explains why a crude Hardy bound on pair probabilities
+alone would not suffice for the quartic.
+
+All previous estimates on the normalized component are now
+multiplied by $\|\Theta\|^2=O(h^d L)$.
+Thus the energy difference of the mixture relative to the
+undressed mixture is
+\[
+ \frac{\Vs-2\Re\langle S_{\rm all},\Theta\rangle+o(hL)}
+      {1+\|\Theta\|^2}
+ =-\Vs+o_*(hL).
+\]
+The variational upper bound on the ground energy together with
+\eqref{base} proves \eqref{mapfour}.
+

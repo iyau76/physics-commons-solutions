@@ -1,0 +1,1047 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\TFV}{V_{\rm TF}}
+\newcommand{\Om}{\Omega}
+\newcommand{\tinyL}{L^{-\infty}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\Jc}{J_{\rm c}}
+\newcommand{\en}{\mathcal E}
+\newcommand{\tfp}{p_{\rm TF}}
+\newcommand{\Par}{\mathfrak P}
+\title{The thin spectral layer of a neutral atom\\and its particle--hole content}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a regular region of the scaled Hartree atom the Weyl estimate
+alone allows order $h^{-2}$ orbitals in a spectral window much
+thinner than $h$. This number is large enough to change a
+correlation energy of order $Z$. The classical apsidal angle
+of the neutral Thomas--Fermi potential varies with angular
+momentum. We use this variation to resolve windows as thin as
+$h$ divided by any fixed power of $\log(1/h)$. Local pointwise
+bounds follow by excluding grazing directions and using the
+radial equation. An estimate at the Coulomb center then gives
+a global bound on the particle and hole counts in states with
+a small energy excess. We also give a two-energy trace formula
+that retains the motion along a whole classical orbit.
+\end{abstract}
+
+\section{Statement and scales}
+Take $h=Z^{-1/3}$, $N=Z$ with two spin states and the scaled
+one-body operator
+\[
+ A=-h^2\Delta/2+V_h,\quad
+ V_h(x)=-1/|x|+h^3(n_F*|\cdot|^{-1})(x)+\lambda,\quad
+ P=\one_{A<0}.
+\]
+Here $F$ is a spherically symmetric neutral reduced Hartree--Fock
+minimizer, $P\le F\le\one_{A\le0}$, $\Tr F=h^{-3}$.
+We use the scaled coordinates of \cite{hr} and its estimates
+on this minimizer. Our shell estimates also apply to the
+prescribed field $\TFV$ of the neutral Thomas--Fermi atom.
+Write $L=1+\log(1/h)$. A logarithmic annulus is
+$\Om_b=\{L^{-b}<r<L^b\}$, $b>0$ fixed. An error $O(L^{-\infty})$
+is smaller than every fixed inverse power of $L$.
+Bounds called polynomial below have the form $C L^C$.
+The exponent may depend on the fixed annular width or the
+number of differentiations. In power errors $h^\kappa$ the
+positive exponent may decrease from line to line.
+
+\begin{theorem}\label{shells}
+For every $b,d,m>0$ there is $D$ such that for all $|E|\le h L^d$,
+the spectral projector $R=\one_{|A-E|\le hL^{-D}}$ satisfies
+\begin{equation}\label{thin}
+ \sup_{\Om_b}\sum_j \big(|u_j(x)|^2+|h\nabla u_j(x)|^2\big)
+ \le C h^{-2}L^{-m}.
+\end{equation}
+The sum is over any orthonormal basis of its range. On the
+whole space let $0\le B\le1$ have $\Tr B=\Tr F$ and
+$G_B=\Tr A(B-F)\le h L^d$. Then
+\begin{equation}\label{numbers}
+ \Tr\big(P(1-B)P+(1-P)B(1-P)\big)
+        =O(h^{-2}L^{-\infty}).
+\end{equation}
+The count in \eqref{numbers} is for the self-consistent field.
+\end{theorem}
+The spectral interval can include continuous spectrum.
+A global trace of its positive part would be infinite.
+For \eqref{numbers} we shall count holes first and use the
+neutral trace condition to count particles.
+
+\paragraph{Why Coulomb attraction alone does not suffice.}
+Take instead $-h^2\Delta/2-1/r+1/2$ with $h=1/n$,
+$n$ a positive integer. Its $n$th hydrogenic shell lies at
+exactly zero and has $2n^2$ states. A normalized state of
+angular momentum $l$ in that shell has
+\[
+ \langle 1/r\rangle=1,\qquad
+ \langle r\rangle=\tfrac12 h^2[3n^2-l(l+1)]\le\tfrac32.
+\]
+For example, with $x=2r/(nh^2)$ the radial probability has
+weight $x$ times the orthogonality weight for
+$L_{n-l-1}^{2l+1}(x)$. The diagonal of multiplication by $x$
+is $2n$, and that of its square is $4n^2+(n-l)(n+l+1)
++(n-l-1)(n+l)$. Taking the ratios gives both expectations.
+At least three quarters of each state's mass therefore lies
+between radii $1/8$ and $12$. Any window containing zero
+has local trace at least $3h^{-2}/2$ on this fixed annulus.
+This contradicts \eqref{thin} for that field, however narrow
+the window. To rule out such coherent shells one needs
+information about the return of whole trajectories.
+
+\section{The angular advance at zero energy}
+Write $\TFV=-\varphi(r)/r$, $s=\log r$, $U(s)=2r\varphi(r)$,
+and let $\Jc^2$ be its maximum. From the neutral
+Thomas--Fermi equation as in \cite{sc}, $U$ is analytic with
+one nondegenerate maximum. For angular momentum $0<J<\Jc$
+the radial motion has two simple turning points, and the change
+in azimuth over a radial period is
+\[
+ \Theta(J)=2J\int_{U>J^2}\frac{\dd s}{\sqrt{U(s)-J^2}}.
+\]
+Two closely related facts will be useful. Closed orbits occupy
+a small set, and the derivative of a long orbit grows only
+polynomially in the number of periods.
+
+\begin{lemma}\label{angle}
+There are $c,\beta>0$ such that the measure of
+$\{0<J<\Jc:|\Theta(J)-a|\le u\}$ is at most $c u^\beta$,
+uniformly in $a\in\RR$, $0<u<1$.
+\end{lemma}
+\begin{proof}
+At positive $J$ the integral is analytic, including a one-sided
+analytic extension to $\Jc$. Near the maximum use the analytic
+Morse variable $v$ with $U=\Jc^2-v^2$ and integrate the even
+Taylor series of $\dd s/\dd v$ against the arcsine measure.
+At the other endpoint put $\sigma=(\sqrt{73}-7)/2$ and
+$\alpha=\sigma/2<1/2$. If $W(v)$ is the length of $\{U>v\}$
+in $s$, the two asymptotics of the screening function give
+\[
+ W(v)=C-\tfrac32\log v-d_0v^\alpha+O(v^{\alpha+\eta}),
+ \qquad d_0>0,\quad 0<\eta<\tfrac12-\alpha.
+\]
+The bound holds with any fixed number of logarithmic derivatives.
+Indeed at infinity the stable solution of the analytic autonomous
+equation for $r^3\varphi$ has a nonzero term proportional to
+$r^{-\sigma}$ and a remainder $O(r^{-2\sigma})$, as follows
+by integrating its scalar equation on the stable curve.
+At zero the correction to $\varphi(0)=1$ is $O(r)$ with
+the same derivative bounds. In the integral for $\Theta$
+use the measure $-W'(v)\dd v$ and split at a small fixed $v_0$.
+Putting $v=J^2 z$ below $v_0$ gives
+\begin{equation}\label{smallJ}
+ \Theta(J)=3\pi+
+ 2d_0\alpha\,\mathrm B(1/2,1/2-\alpha) J^{2\alpha}
+ +O(J^{2\alpha+2\eta}).
+\end{equation}
+The same operation gives the logarithmic derivative of the
+expansion, since the discarded upper tail, including its
+logarithmic derivative, is $O(J)$. In particular $|\Theta'|$
+is bounded below at small $J$. Elsewhere analyticity,
+nonconstancy and compactness give finitely many monotonicity
+intervals, with finite order at each critical point. This proves
+the asserted estimate.
+\end{proof}
+
+Theorem 1.1 of Fefferman and Seco \cite{fs} gives the stronger
+conclusion $\Theta'\ge c>0$. Their radial action after constant
+rescalings is $\int\sqrt{U-J^2}_+\,\dd s$, with derivative
+$-\Theta/2$. Thus one can also use that theorem with $\beta=1$.
+The preceding proof of the weaker estimate allows isolated
+stationary angles.
+Equation \eqref{smallJ} is useful because we need uniform estimates
+as the set of excluded nearly radial orbits shrinks.
+
+\subsection{Motion for logarithmically many periods}
+We record explicitly the scales of the classical argument. Put
+$p(x,\xi)=|\xi|^2/2+\TFV(r)$, $\Phi_t$ its Hamilton flow, and
+$J=|x\times\xi|$. Fix $B,D_1>0$. On the zero-energy shell with
+\[
+ L^{-B}\le J\le\Jc-L^{-B},\qquad |t|\le L^{D_1},
+\]
+all positions stay on a logarithmic annulus and all momenta
+are polynomially bounded. The same is true of each fixed number
+of derivatives of the flow. These statements continue to hold
+on a tube $|p|\le L^{-C}$ about the trapped component for a
+sufficiently large fixed $C$.
+
+For details, denote the two turning radii by $a,b$ in this
+paragraph. Near zero momentum $J$ they have orders $J^2$ and
+$J^{-1}$, by the ends of the Thomas--Fermi solution. Near
+$\Jc$ they separate by order $\sqrt{\Jc-J}$. In these ranges
+all the simple-root derivatives and the separation are bounded
+below by inverse polynomials. In the allowed interval factor
+\[
+ 2(E-\TFV(r))-J^2/r^2=(r-a)(b-r)H(r,E,J).
+\]
+The function $H$ and its reciprocal are polynomially bounded,
+as are their derivatives to any fixed order. For the reciprocal
+at $E=0$, one can bound $U-J^2$ near the roots by the simple
+slopes on inverse polynomial neighborhoods. Between those
+neighborhoods use the single maximum of $U$. Division by a
+zero with the fundamental theorem of calculus gives the
+derivative bounds up to the endpoints. By continuity with
+these quantitative bounds we may vary the energy and potential
+by a sufficiently small inverse polynomial in the relevant
+smooth norms. The extra unbounded component at positive energy
+is separated from our region by a forbidden interval.
+In fact the effective potential $\TFV(r)+J^2/(2r^2)$
+is at least $c/J^2$ at $r=c_0 J^2$ and at least $cJ^4$
+at $r=K/J$, for $c_0$ small and $K$ large, uniformly on the
+retained range. This uses $|\TFV(r)|\le\min(1/r,C_*r^{-4})$.
+Beyond the latter radius it is at least $J^2/(4r^2)$.
+For an initial support with $r\le L^b$ take
+$C>\max(4B+1,2(B+b+1))$ and enlarge it for derivatives and
+root stability as necessary. The extra component then misses
+the initial support. In the smooth comparison choose the
+annulus of approximation to contain the initial support
+and both barriers with room to spare.
+
+Write $r=(a+b)/2-(b-a)\cos\theta/2$ and
+$\xi_r=(b-a)\sqrt{H}\sin\theta/2$. The time differential is
+$\dd\theta/\sqrt H$ and $\dot\phi=J/r^2$ in the orbital plane.
+A normalized integral of the time differential gives a phase
+increasing at constant speed. Subtracting the periodic part
+of the azimuth makes the second phase linear in time as well.
+The changes of coordinates and their inverses have polynomial
+derivative bounds, including at a turning point where the
+sine coordinate uses $\xi_r$. The plane of motion uses a finite
+atlas for the direction of angular momentum. Differentiating
+the phase translation proves the asserted bounds. The radial
+period and its reciprocal also have polynomial bounds.
+
+Given a target $L^{-m_0}$ on the total length of excluded
+angular momenta, take $B>m_0+2$. In addition to the two ends,
+exclude smooth enlargements of the sets
+\[
+ |k\Theta(J)-2\pi n|\le L^{-B_1},\qquad
+ 1\le k\le L^{B_2},\qquad n\in\mathbb Z,
+\]
+where $L^{B_2}$ exceeds the maximum number of radial periods
+for $|t|\le 2L^{D_1}$. By Lemma~\ref{angle} an adequate $B_1$
+exists. The sets have polynomially many components and smoothed
+cutoffs can have polynomial bounds on every fixed derivative.
+Use cutoffs between zero and one. The two phase coordinates
+show that for any prescribed $D_0>0$,
+\begin{equation}\label{noret}
+ |\Phi_t(z)-z|\ge L^{-C_1},\qquad
+ L^{-D_0}\le |t|\le L^{D_1}
+\end{equation}
+on the remaining orbits, with some $C_1$. Indeed a smaller
+displacement would require the first phase to be close to an
+integer turn. Zero turns are excluded by the period bound and
+the lower time cutoff. The second phase would then violate the
+angular exclusion. Widening the exclusions by fixed factors,
+\eqref{noret} persists on a sufficiently thin inverse polynomial
+tube and after a power-small perturbation of the potential.
+The exponent of the tube is chosen after the exclusions.
+
+\section{A local spectral trace on the scale of the level spacing}
+A sharp energy cutoff at zero resolves the orbital motion.
+We first use smooth cutoffs on the same scale, allowing their
+widths in units of $h$ to shrink or grow as powers of $L$.
+We shall write $\mathrm d\Sigma=2(2\pi)^{-3}\delta(p)
+\,\mathrm dx\,\mathrm d\xi$, with both spin states included.
+
+\subsection{Smoothing the Hartree field}
+On any prescribed logarithmic annulus we may choose a smooth
+radial $V_0$ satisfying
+\begin{equation}\label{smoothV}
+ \|V_h-V_0\|_\infty\le h^{1+\kappa},
+ \qquad \|V_0-\TFV\|_{C^M}\le h^\kappa
+\end{equation}
+for any prescribed finite $M$, with $\kappa>0$ depending on $M$.
+The first inequality follows from the local smoothing lemma of
+\cite{hr} and a radial partition in annuli of fixed aspect
+ratio. To see the power rate in the second, on
+$h^{1/10}\le r\le h^{-1/10}$ the diagonal lemma there gives
+\[
+ \Delta V_h=-4\pi\,(-2V_h)^{3/2}/(3\pi^2)+e,\qquad
+ |e|\le C p_r^3\big(h/(r p_r)\big)^{3/4},
+\]
+where here $p_r=r^{-1/2}$ inside one and $r^{-2}$ outside.
+The bounds on the field and the Sommerfeld limit in \cite{hr}
+ensure that it is negative throughout this interval.
+Subtract the Thomas--Fermi equation. The left side after moving
+the linearized difference is $\Delta-c(r)$ with $c(r)\ge0$.
+On the inner boundary the difference is $O(1)$, by the
+bounded potential of the electronic cloud. This also follows by
+splitting its potential at radius one and using the kinetic
+inequality and H\"older. On the outer boundary it is $O(h^{2/5})$.
+The maximum principle with the harmonic majorants
+$C(h^{1/10}/r+h^{2/5})$ and the Newton potential of $|e|/(4\pi)$
+bounds the difference. The latter potential is at most
+$\int r |e(r)|\dd r=O(h^{3/4})$. Sup norm convergence at
+a power rate on logarithmic annuli follows. Interpolate the
+higher polynomial derivative bounds on a slightly larger
+annulus to get \eqref{smoothV}. We can take the field equal
+to the original field outside a larger logarithmic annulus,
+retaining the global first inequality. Denote the resulting
+operator by $A_0$.
+
+\paragraph{Localizing functions of the energy.}
+For a smooth function $f$ supported in $|s|\le L^D$ with
+polynomial derivative bounds, the operator $f(A/h)$ satisfies
+\begin{align}
+ \sup_{x\in\Om_b}\|f(A/h)\delta_x\|_2
+      &\le C h^{-1} L^C,\label{res1}\\
+ \sup_{x\in\Om_b}\|[f(A/h)-f(A_0/h)]\delta_x\|_2
+      &\le C h^{-1+\kappa} .\label{res2}
+\end{align}
+Here $D$ is any fixed positive exponent. The first follows
+from the local unit-band estimate in \cite{hr}, after scaling
+the dyadic annuli. More precisely the smooth short-time
+majorant and the potential comparison by the resolvent at
+imaginary part equal to the local semiclassical parameter work
+unchanged for translated bands in a small fixed regular
+interval of local energies. The momentum on this interval is
+bounded above and away from zero in local units. Hence one may
+sum those bounds for a polynomial number of bands with centers
+displaced from zero. This comparison is local even when the
+translated band meets the positive continuous spectrum. On a
+fixed enlargement of a rescaled annulus take the smooth
+comparison potential from \cite{hr} and extend it smoothly,
+confining it outside that enlargement. The short-time spectral
+majorant on the inner patch only uses trajectories staying in
+the enlargement. The resolvent comparison, with the cutoffs
+on the patch and imaginary part as above, uses the spectral
+theorem for the original operator. One obtains a bound for a
+local spectral measure, with no global eigenvalue count
+required of $A$ or $A_0$.
+
+For the second use the almost analytic
+resolvent formula for $f$. The norm of
+$(A/h-z)^{-1}\delta_x$ is at most
+$Ch^{-1}L^C(1+|\Im z|^{-1})$ in the indicated rectangle
+$|\Re z|\le 2L^D$, $0<|\Im z|\le 1$.
+Sum in unit bands in $A/h$ through a fixed fraction of the
+local kinetic energy. Beyond it the coarse cumulative bound
+$C h^{-3}L^C(1+|E|)^{3/2}$ and dyadic summation suffice.
+The second resolvent has norm at most $|\Im z|^{-1}$ and the
+intervening difference is $O(h^\kappa)$ by \eqref{smoothV}.
+These estimates also hold in Hilbert--Schmidt norm after a
+spatial cutoff in place of $\delta_x$. The factor from the
+volume is polynomial. The construction can use arbitrarily
+many fixed derivatives before the positive power is chosen.
+
+
+\subsection{A microlocal estimate}
+We spell out the dependence on time and on the angular exclusion
+because a remainder $o(h^{-2})$ without a rate is insufficient.
+Let $b_h$ be a scalar symbol supported over $\Om_b$ in a
+polynomially bounded momentum ball. Suppose each of its required
+derivatives has a polynomial bound, and use properly supported
+Weyl quantization. For smooth $f$ as above,
+\begin{equation}\label{trace1}
+ h^2\Tr f(A_0/h)\Op_h(b_h)
+  =\int f(s)\dd s\int b_h\dd\Sigma+O(L^{-\infty}).
+\end{equation}
+Each error estimate $O(L^{-m})$ in this statement uses only
+finitely many symbol bounds. If $\Op_h(b_h)$ occurs between
+two smooth spatial cutoffs they are included in the symbol on
+the right. We give the proof using the usual propagation and
+short-time constructions of semiclassical analysis
+\cite{zw,dl}.
+
+First one may restrict to an inverse polynomial tube about
+energy zero, of any prescribed exponent, by the smooth functional
+calculus. To do so, insert a function of $A_0$ equal to one
+on half that tube. In the almost analytic formula, each
+resolvent in the symbol expansion costs a fixed power of
+$|\Im z|^{-1}$, and derivatives of the energy cutoff cost powers
+of $L$. A finite expansion gives the principal cutoff and a
+remainder $O(hL^C)$ in operator norm. With disjoint symbol supports
+one gains any prescribed finite power of $h$ by increasing the
+number of terms. Near spatial boundaries insert separated
+spatial cutoffs, each commutator costing $hL^C$ as in
+\cite{hr}. This last procedure also covers a nonsmooth original
+field outside the enlarged annulus. The same arguments give
+local momentum localization, including arbitrarily high decay
+in the excluded large momenta by ellipticity. Operator norm
+errors $O(hL^C)$ between the spatial cutoffs are sufficient by
+\eqref{res1} applied to both factors of a spectral cutoff.
+The expansion can instead be taken in local trace norm or on
+the diagonal by taking enough extra terms for three-dimensional
+Sobolev embedding. In these arguments one fixes the desired
+power of $h$ in advance and uses \eqref{smoothV} with a
+sufficient finite $M$.
+
+We will also need this construction in trace norm with a
+spatial cutoff on just one side. Here is an explicit version.
+Let $u(x)$ be supported in the smooth annulus and let $g$ be
+the ordinary energy cutoff on a polynomial scale in $L$.
+Use left quantization temporarily, writing
+$p_0=|\xi|^2/2+V_0(x)$. Starting with $q_0=u/(p_0-z)$, solve
+\[
+ (p_0-z)q_j=\mathrm i\,\xi\cdot\nabla_x q_{j-1}
+                     +\tfrac12\Delta_x q_{j-2},\qquad q_{-1}=0 .
+\]
+All coefficients vanish outside $\supp u$ in the output variable.
+For $Q_N$ quantizing $\sum_{j<N}h^jq_j$, the differential
+operator identity gives $(A_0-z)Q_N=u+h^N R_N$ with $R_N$ of
+order at most $-N$ in $\xi$. Its symbol seminorms have at most
+polynomial losses in $L$ and $1/|\Im z|$. For $N$ sufficiently
+large its trace norm is $O(h^{-3}L^C|\Im z|^{-C_N})$
+on the integration region $0<|\Im z|\le1$. Indeed factor off
+$\chi(1-h^2\Delta)^{-1}$ on the left, with $\chi=1$ near
+$\supp u$. This factor and $(1-h^2\Delta)R_N$ are
+Hilbert--Schmidt with $h^{-3/2}$ times polynomial bounds
+by Plancherel. Multiplication on the left by the exact
+resolvent now costs only $1/|\Im z|$. Almost analytic
+integration with enough vanishing orders gives $g(A_0)u$
+to any prescribed power in trace norm, with leading symbol
+$g(p_0)u$. Higher coefficients have support in the same
+energy tube by the resolvent powers. A smooth angular
+multiplier commuting with $A_0$ can be placed on the left
+of this formula and composed there in local spherical charts.
+This proof of the one-sided estimate requires no spatial
+regularity of the potential outside the enlarged annulus.
+
+For a smooth compact phase-space amplitude $b'$ in this tube,
+consider the trace of $e^{it A_0/h}\Op_h(b')$ multiplied by
+a smooth time amplitude supported at $|t|\le 2L^{-D_0}$.
+Here $D_0$ can be fixed sufficiently large using only the size
+of the spatial patch and local field bounds. After integration
+with $\widehat f(t)/(2\pi)$ and a cutoff equal to one near
+zero, the result, multiplied by $h^2$, is
+\begin{equation}\label{short}
+ \widehat f(0)\int b'\dd\Sigma_0+O(hL^C),
+\end{equation}
+where the Fourier convention is
+$\widehat f(t)=\int e^{-\ii ts}f(s)\dd s$ and $\Sigma_0$ uses $V_0$.
+This also holds at a fixed $x$ with only the momentum integral
+in $\dd\Sigma_0$. In detail, the short-time Hamilton--Jacobi
+phase on the diagonal is $t p_0+O(t^2L^C)$ for
+$p_0=|\xi|^2/2+V_0$. Divide the phase by $t$ and use the
+quotient as radial energy coordinate at fixed direction. The
+radial derivative is bounded away from zero by an inverse
+polynomial. In these coordinates the phase is exactly $te$.
+Stationary phase in $(t,e)$ yields $2\pi h$, the leading
+transport amplitude at $t=0$ is one, and the Jacobian gives
+the shell measure. On the chosen time interval the classical
+graph is a perturbation of identity with bounded inverse
+differential. Solving the Hamilton--Jacobi and transport
+equations to fixed order thus costs polynomial factors.
+The integrated error in the propagator is bounded by Duhamel's
+formula for its differential residual. For trace or pointwise
+errors apply the construction between smooth local energy
+cutoffs, with their $O(h^{-3/2}L^C)$ evaluation norms. This
+explains why shrinking the patch and its time interval only
+changes the polynomial factors in the remainder.
+
+In particular for any angular interval set $I$ with polynomially
+many endpoints one may estimate the local mass in
+$|A_0|\le hL^{D'}$ and $J\in I$ by
+\begin{equation}\label{bad}
+ C h^{-2}L^{C_0}|I^+|^{1/2}+O(h^{-1}L^C).
+\end{equation}
+Here $J$ on wavefunctions is $\sqrt{-h^2\Delta_{S^2}}$,
+$I^+$ is any inverse-polynomial enlargement of $I$, and
+$C_0$ depends on $b,D'$ and the short propagation time
+but not on the complexity of $I$. This bound holds at a
+point and after integration on the annulus. Choose a nonnegative
+Schwartz function of $A_0/(hL^{D''})$ above one on that energy
+band, with compact Fourier support and $D''>\max(D',D_0)+2$.
+The angular cutoff commutes with it and is bounded by one.
+In the short-time formula insert a smooth majorant of the
+angular indicator supported in $I^+$, using angular momentum
+squared at the origin. Functional calculus on the sphere gives
+principal symbol the same function of $|x\times\xi|^2$ with
+polynomial derivative bounds. One can first insert an ordinary
+smooth energy cutoff since the Schwartz tail costs arbitrary
+powers of $h$ there. On the momentum sphere $J=r|\xi|\sin\theta$.
+For $J_{\max}=r|\xi|$ the angular probability density is
+$J/(J_{\max}\sqrt{J_{\max}^2-J^2})$ on $0<J<J_{\max}$.
+It increases up to the integrable singularity at grazing
+incidence. Moving a set of given total length to that endpoint
+only increases its integral. This gives the square-root bound
+in \eqref{bad} even for a union of many intervals. Enlarging
+the interval past the circular value $J_c$ needs one detail.
+Keep the strip $|J-J_c|\le 2L^{-B}$ in the belt estimate.
+For $J>J_c+2L^{-B}$ take a smooth majorant vanishing below
+$J_c+L^{-B}$. The principal shell integral vanishes since
+$\max_r r\sqrt{-2\TFV}=J_c$ and \eqref{smoothV} gives a
+smaller error on the patch. Only the short-time remainder
+survives there. The same
+argument estimates a positive phase-space localization by
+putting a symbol and its adjoint on opposite sides of the
+nonnegative majorant.
+
+Fix a target accuracy $L^{-m}$. We may truncate the time
+Fourier integral at $L^{D_1}$ for some fixed $D_1$ chosen before
+the exclusions. Indeed a smooth Fourier truncation of $f$
+has error $O(L^{-M'})(1+|s|)^{-6}$ for any prescribed $M'$
+by integration by parts, on taking $D_1$ large enough for the
+finitely many seminorms used. Local spectral summation as in
+\eqref{res1} controls the trace error. For $\Op_h(b_h)$ the
+localized trace norm of the spectral factor uses only the volume
+and energy window and the norm of $b_h$, independent of any
+later exclusion. Now discard the bad angular set above with
+$m_0$ sufficiently large. Estimate it by \eqref{bad} and
+Cauchy--Schwarz before Fourier inversion, using the original
+$f$ and the commuting angular cutoff. The cost is $O(L^{-m})$
+also on the classical side. The angular multipliers for the
+remaining trace have polynomial derivatives. After this
+restriction we use the thin energy tube of \eqref{noret};
+Fourier truncation errors obey the same estimate since the
+new multipliers are bounded by one. We may put the spatial
+cutoffs in a slightly larger annulus. The relevant component
+is trapped, because the energy tube is thinner than the
+centrifugal barrier at its outer boundary. Indeed for
+$r\ge K/J$ with a large fixed $K$ the Thomas--Fermi tail
+gives $J^2/(2r^2)+\TFV\ge cJ^2/r^2$. Thus any outer allowed
+point at energy at most $L^{-C}$ must have
+$r\gtrsim J L^{C/2}$, which misses the annulus if
+$C/2>B+b+1$. The same strict separation on the annulus holds
+for the smooth comparison by \eqref{smoothV}.
+
+For $L^{-D_0}\le|t|\le L^{D_1}$ the trace of this part
+is smaller than any prescribed fixed power of $h$.
+To see the quantitative assertion, use a smooth square
+partition into phase-space boxes of diameter $L^{-C_2}$,
+with $C_2$ large enough that each enlarged box is disjoint
+from its image by a distance at least $L^{-C_1}/2$.
+There are polynomially many boxes. Partition the symbol itself,
+to the required order, and denote its quantized pieces by
+$B_j$. Take a self-adjoint cutoff $Q_j$ whose symbol equals
+one near the support of this piece and vanishes outside the
+enlarged box. Properly supported composition gives
+\[
+ \|B_j\|_{\ctr_1}\le Ch^{-3}L^C,\qquad
+ \|B_j-Q_j B_j Q_j\|_{\ctr_1}\le C_N h^{N-3} L^{C_N}.
+\]
+For these trace estimates one can use two compact phase
+cutoffs with Hilbert--Schmidt norms $O(h^{-3/2}L^C)$, or
+factor the remainder through two sufficiently high inverse
+powers of the semiclassical harmonic oscillator. With
+$U(t)=e^{\ii tA_0/h}$ the trace therefore reduces by cyclicity
+to $\Tr[(Q_jU(t)Q_j)B_j]$. The factor in parentheses is
+$O(h^N L^{C_N})$ in operator norm by propagation and the
+separation of the supports. In fact
+\[
+ \|Q_jU(t)Q_j\|^2
+   =\|Q_j\, U(t)^*Q_j^2 U(t)\,Q_j\|.
+\]
+Every coefficient of the propagated symbol of $Q_j^2$ is
+supported in the transported enlarged box. It therefore vanishes
+on a neighborhood of $\supp Q_j$ in phase space. Taking the
+expansion past order $2N$ gives the required error after
+the square root. In the Heisenberg equation the successive symbols are obtained by
+transport along the flow and time integration of finitely many
+derivatives of earlier symbols with derivatives of $V_0$.
+The polynomial bounds on flow derivatives therefore persist
+at each finite order. The operator error follows by integrating
+the residual with unitary propagators over polynomial time,
+without an exponential loss. All these symbols stay within
+the smooth region, with room for an inverse polynomial
+enlargement. Restrict both ends of the quantization kernels
+to this region. Errors from differentiating the new cutoffs
+are arbitrarily small by integration by parts off the
+diagonal. Thus the residual bound also applies to the
+propagator of the unmodified operator outside the region.
+
+The remaining integral is \eqref{short}. Replacing $\Sigma_0$
+by $\Sigma$ there costs $O(h^\kappa)$ by \eqref{smoothV}.
+This proves \eqref{trace1}. When the time multiplier is
+$\widehat f$ multiplied by a smooth short-time cutoff, only
+its value at zero enters \eqref{short}.
+
+
+\subsection{From integrated traces to a local diagonal}
+For a smooth majorant of the window in \eqref{thin}, choose
+a fixed bump applied to $L^D(A_0-E)/h$. With a smooth
+spatial cutoff on an enlargement, \eqref{trace1} gives
+\[
+ \Tr\chi^2\one_{|A_0-E|\le 2hL^{-D}}
+       \le C h^{-2}L^{C_b-D}+O(h^{-2}L^{-\infty}).
+\]
+The factor $L^{C_b}$ comes only from the enlarged spatial
+volume and the momentum on that shell. This estimate is also
+valid for $A$ by \eqref{res2}, applied to a majorizing square.
+
+At radius $r$ put $J_0^2=-2r^2 V_0(r)$. The angular sector
+$|J^2-J_0^2|\le 2L^{-B_3}$ contributes at most
+$Ch^{-2} L^{-m-2}$ to the diagonal on choosing $B_3$ large
+enough, by \eqref{bad} with fixed $D'$ greater than $d$.
+For the unbounded complement first insert the local compact
+momentum cutoff described above, using an elliptic parametrix
+outside that ball before the angular localization. The cutoff
+can be made rotation invariant, and hence commutes with the
+angular projection. The excluded evaluation vector is small
+to arbitrary prescribed order by local ellipticity and Sobolev
+embedding. The sector $J^2>J_0^2+2L^{-B_3}$ costs $O(h^{-1}L^C)$ by
+the same short-time estimate with zero principal symbol.
+For $J^2<J_0^2-2L^{-B_3}$ it remains to bound the evaluation
+of the radial wave. In the usual $u(r)/r$ convention, on an
+interval of inverse-polynomial length centered at $r$ we have
+\[
+ -h^2 u''-q u=2(A_0 u)_{\rm rad},\qquad
+ q=-2V_0-J^2/r^2\ge L^{-C}.
+\]
+For an individual vector let $H_u=h^2|u'|^2+q|u|^2$.
+Its derivative is $q'|u|^2-4\Re(\bar u'(A_0u)_{\rm rad})$.
+Choose the interval short enough that
+$\int |q'|/q\le1$ for all these angular momenta, which uses
+only $b,B_3$. Integrating the inequality for $\sqrt{H_u}$
+and averaging the starting point bounds the central value
+of $|u|^2$ by a polynomial times the integral of
+$|u|^2+h^2|u'|^2+h^{-2}|(A_0-E)u|^2$ there. We used
+$|E/h|\le L^d$. For the derivative integral, integration
+by parts on a doubled interval gives the same bound with
+no derivative on the right. Sum over an orthonormal basis
+in each angular momentum sector of the band $R$. The radial
+functions in this basis need not be energy eigenvectors.
+For the enlarged radial cutoff $\chi$ the summed source
+contribution satisfies
+\[
+ h^{-2}\Tr\chi(A_0-E)^2 R\chi
+       \le 4 L^{-2D}\Tr\chi R\chi
+\]
+by spectral order. Here $R$ may include the retained angular
+projection, which commutes with $A_0$. The spherical harmonic
+addition theorem gives the angular average at a point and
+$r^{-2}$ costs only a polynomial independent of $D$.
+Choosing $D$ last proves
+the diagonal estimate for $A_0$.
+
+Apply \eqref{res2} to the majorizing square to return to $A$.
+The estimate of the gradient follows from interior elliptic
+estimates on balls of radius $h$ divided by a suitable power
+of $L$. Indeed a norm one spectral vector and its image under
+$A$ are bounded there by the square root of the diagonal bound
+and that root times $|E|+h L^{-D}$, respectively. The scaled
+gradient costs only a fixed polynomial times the former bound.
+Taking the squared norm of each scalar evaluation functional
+proves \eqref{thin} with a compensating increase of $m$ in the
+preceding estimates.
+
+\section{Counting holes and particles}
+We first count the part of $F$ supported at zero and the holes
+in $P$. The quantity
+\[
+ D_-=P(1-B)P+(F-P)
+\]
+is bounded by $\one_{A\le0}$ and has energy moment at most
+$G_B$. In a region with a spectral cutoff of width $u$, the
+contribution to its local mass from $|A|>u$ is at most $G_B/u$.
+We allow a factor of two on both pieces by applying the triangle
+inequality to $D_-^{1/2}$. On $\Om_b$ take $u=hL^{-D}$ and
+use \eqref{thin} with an arbitrarily large target power.
+The other cost $L^{d+D}$ is smaller than $h^{-2}L^{-m}$ for
+any fixed $m$.
+
+At $C h^2\le R\le L^{-b}$ use dyadic annuli and the rough
+diagonal bound of \cite{hr} at the local spectral width
+$h R^{-3/2}$. This gives
+\[
+ \Tr\one_{R<r<2R}D_-\le C(h^{-2} R+L^d R^{3/2}).
+\]
+In the innermost ball the entire negative and zero spectrum
+has bounded local mass by the Coulomb scaling of \cite{hr}.
+At $L^b\le R\le h^{-2/5}$ use the local width $h R^{-3}$
+to get $C(h^{-2}R^{-2}+L^dR^3)$. Outside $h^{-2/5}$ the
+total mass of $F$ is $O(h^{-9/5}+1)$ by its exterior charge
+bound. Here $D_-\le F$ suffices. Thus taking $b$ sufficiently
+large for a given target proves $\Tr D_-=O(h^{-2}L^{-\infty})$.
+The identity $\Tr (1-P)B(1-P)=\Tr D_-$ proves
+\eqref{numbers}. This completes the proof of
+Theorem~\ref{shells}.
+
+\subsection{A weighted estimate at the Coulomb center}
+A test weighted by $1/r$ requires special care. The entire
+innermost ball contains only $O(1)$ electrons, yet its Coulomb
+weight can be $h^{-2}$. We need a small factor in that region.
+
+\begin{lemma}\label{inner}
+If $A_{\rm c}=h^2 A$ in coordinates $x=h^2z$, then on
+$\Pi_\delta=\one_{|A_{\rm c}|\le\delta}$, $h^2\le\delta\ll1$,
+\[
+ \|\Pi_\delta |z|^{-1}\Pi_\delta\|\le C\sqrt\delta,\qquad
+ \Pi_\delta(z,z)\le C\sqrt\delta .
+\]
+Moreover for $D_+= (1-P)B(1-P)$ and $D_-$ above,
+\begin{equation}\label{strongcount}
+ \Tr |x|^{-1}(D_++D_-)=O(h^{-2} L^{-\infty}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $A_{\rm c}=H_{\rm c}+O(h^2)$ in operator difference,
+$H_{\rm c}=-\Delta_z/2-1/|z|$. A normalized vector $u$ in
+the window satisfies $\|H_{\rm c}u\|\le C\delta$ and
+$\|\nabla u\|\le C$ by Hardy. For a smooth dilation field
+$X=z\chi(z/R)$, where $\chi=1$ inside one and vanishes outside
+two, the symmetrized generator has norm on $u$ at most $CR$.
+Its commutator expectation with $H_{\rm c}$ is $O(R\delta)$.
+Replacing $X$ by $z$ in the commutator costs
+\[
+ C\int_{|z|>R}|\nabla u|^2+C/R\le C(\delta+1/R).
+\]
+The last bound follows by testing the equation with an exterior
+cutoff times $u$. The uncut commutator form is
+$2H_{\rm c}+1/|z|$. These form identities follow by smooth
+approximation in $H^2$, with the potential terms controlled by
+Hardy. Take $R=\delta^{-1/2}$. This proves the first assertion.
+It gives $\|\nabla u\|^2\le C\sqrt\delta$, and then
+$\|\Delta u\|\le C\delta^{1/4}$ by Hardy. The homogeneous
+Sobolev estimate
+$\|u\|_\infty^2\le C\|\nabla u\|_2\|\Delta u\|_2$
+gives the diagonal bound.
+
+One can improve both $\sqrt\delta$ bounds to $C\delta^{2/3}$
+using the independent weighted inequality of \cite{wt} with
+$s=1$. Indeed in original variables it gives
+\[
+ \|\Pi_\delta |z|^{-1}\Pi_\delta\|
+ \le C h^2[1+(\delta/h^3)^{2/3}]\le C'\delta^{2/3}.
+\]
+Then $\|\nabla_z u\|+\|\Delta_z u\|\le C\delta^{1/3}$
+as above, and the same homogeneous Sobolev estimate applies.
+
+For the weighted count there is a direct argument. We give it
+separately because it removes the need for a comparison of
+spectral windows on all intermediate Coulomb annuli.
+\end{proof}
+
+\begin{proposition}[A weighted form bound at a Coulomb center]\label{vir}
+Suppose $A=-h^2\Delta/2-1/r+W$ with
+$|W|\le C$, $|r\partial_r W|\le C$ on $r\le 3$ and
+$W\ge-C$ globally. For $0<h\le1$ one has, in quadratic forms,
+\begin{equation}\label{vircount}
+       r^{-1}\ \le\ C'\big(1+h^{-2}|A|\big).
+\end{equation}
+Here $W$ is locally regular away from the center, as in the Hartree case.
+The constant is independent of spectral multiplicities and
+of $h$. In particular the estimate requires no commutation
+between a tested density matrix and $A$.
+\end{proposition}
+\begin{proof}
+The difficult states have energy close to zero. Dilate near the
+nucleus so that the kinetic and Coulomb energies enter with
+different weights. The key to a uniform bound is that the factor
+$r$ in the dilation field compensates the large local velocity.
+
+For $u=\one_{|A|\le1}u$, testing the equation with
+$r^2\chi_1^2 u$, with $\chi_1$ supported in $r<3$ and one up to
+$r=2$, gives
+\[
+ \|r\chi_1 h\nabla u\|^2\le C\|u\|^2.
+\]
+Indeed the differentiated cutoff costs $O(h^2)\|u\|^2$,
+$r^2/r$ is bounded on its support and $\|Au\|\le\|u\|$.
+Use the symmetrized generator $B$ of the field
+$X=x\chi(r)$ with momentum $-ih\nabla$, where $\chi$ is one
+up to radius one and zero from radius two onward.
+The preceding estimate gives $\|Bu\|\le C\|u\|$.
+The form of $i[A,B]/h$ is
+\[
+ \int (h\nabla u)^*(\nabla X)_{\rm sym}(h\nabla u)
+ -\tfrac{h^2}4\int \Delta\operatorname{div}X\,|u|^2
+ -\int X\cdot\nabla(-1/r+W)|u|^2 .
+\]
+The kinetic term equals $\int \chi|h\nabla u|^2+O(\|u\|^2)$,
+since derivatives of $\chi$ occur in a fixed annulus.
+By testing $Au$ against $\chi u$ this is
+$2\int\chi|u|^2/r+O(\|u\|^2)$. The potential derivative
+subtracts one copy of the same integral up to a bounded error.
+Bounding the commutator by $2\|Au\|\|Bu\|/h$ yields
+\[
+ \int |u|^2/r
+ \le C(\|u\|^2+h^{-1}\|Au\|\|u\|)
+ \le C'(\|u\|^2+h^{-2}\langle u,|A|u\rangle).
+\]
+In the last step $A^2\le |A|$ on this subspace. These identities
+follow by local approximation in the operator domain; the
+Coulomb terms are continuous by Hardy's inequality.
+On $|A|>1$ the ordinary Hardy bound
+$r^{-1}\le C(A+C'h^{-2})$ suffices, since the norm squared
+there is at most the absolute-energy form. Split an arbitrary
+vector into these two parts in the $r^{-1}$ norm and use
+$(a+b)^2\le2(a^2+b^2)$. This proves \eqref{vircount}.
+\end{proof}
+
+For the present field the electronic potential and the shift
+are uniformly bounded. Newton's formula bounds the radial
+derivative times $r$ by the electronic potential itself.
+Apply \eqref{vircount} to $D_++D_-$, also allowing compression
+by any spectral projection of $A$. The count
+\eqref{numbers} and its proof for $F-P$ bound the identity term,
+and $h^{-2}G_B\le h^{-1}L^d$ is smaller than
+$h^{-2}L^{-m}$ for every fixed $m$. This proves
+\eqref{strongcount}.
+
+\section{The two-energy trace}
+To relate these counting bounds to a response, let
+$D=-\ii X_p$ denote the generator of pullback by the classical
+flow, $e^{\ii t D}v=v\circ\Phi_t$ on $L^2(\dd\Sigma)$ as
+in \cite{match}. Nonzero angular momentum gives complete
+trajectories on the zero-energy shell, and the radial rays
+have zero shell measure. Liouville invariance therefore gives
+a strongly continuous unitary group, first tested on smooth
+functions away from the radial rays. We take $D$ to be its
+self-adjoint generator. Functions of $x$ act there by restriction.
+For scalar $u,v$ of compact spatial support in $\Om_b$ define
+a locally finite transition measure in spectral variables
+$s,s'$ by
+\[
+ \int f(s)g(s')\,\dd M_h(u,v)
+    = h^2\Tr f(A/h)\bar u\,g(A/h)v .
+\]
+The measure on a compact rectangle is the joint spectral measure
+of left and right multiplication on the Hilbert--Schmidt class.
+Indeed, writing $P_I=\Id_I(A/h)$, the value on $I\times I'$
+is $h^2$ times the inner product of $P_{I'}uP_I$ and
+$P_{I'}vP_I$, finite by \eqref{res1}. Thus the construction
+also covers transitions into the continuum. It is positive
+for $u=v$.
+
+\begin{theorem}\label{two}
+Suppose $u,v$ are smooth, supported compactly in $\Om_b$,
+with polynomial derivative bounds, and $F_1(s,s')$ is smooth with polynomial bounds and support
+in a polynomially growing rectangle. Then
+\begin{equation}\label{pair}
+ \int F_1\,\dd M_h(u,v)
+  =\int_{\RR}\langle u,F_1(s,s+D)v\rangle_{L^2(\dd\Sigma)}
+                         \dd s + O(L^{-\infty}).
+\end{equation}
+One may multiply $F_1$ by the characteristic functions of
+any polynomial number of coordinate intervals at polynomial
+energies, with arbitrary endpoint conventions.
+\end{theorem}
+\begin{proof}
+First take $F_1=f\otimes g$. The replacement by $A_0$ costs
+$O(h^\kappa)$ in the normalized trace by \eqref{res1}--\eqref{res2}
+and the Hilbert--Schmidt inequality. Fourier inversion on $g$
+gives the integrand
+\[
+ h^2\Tr [f(s)e^{\ii ts}](A_0/h)\,\bar u
+             e^{\ii tA_0/h}v e^{-\ii tA_0/h}.
+\]
+To specify this trace before phase-space localization,
+let $G$ be either the identity or a nonnegative angular cutoff
+bounded by one, inserted in the $s$ variable. Put $U=e^{\ii tA_0/h}$,
+$B=|f|^{1/2}(A_0/h)G^{1/2}$ and $\vartheta=(f/|f|)(A_0/h)$,
+with zero on the zero set. The exact integrand with this
+insertion is
+\[
+ h^2\Tr[(B\bar u)\, U\, (vB)\,\vartheta].
+\]
+Both parenthesized factors are Hilbert--Schmidt. This form
+uses cyclicity and commutation of the angular cutoff with
+$A_0$. The cutoff stays on its own side of each spatial probe.
+For $|t|$ beyond a sufficiently large power of $L$ the trace
+is harmless. To justify the truncation, split $f$ into two
+factors of modulus $|f|^{1/2}$ on the two sides of the trace.
+After multiplication by $u$ or $v$ each has Hilbert--Schmidt
+norm at most $h^{-1} L^C$ by \eqref{res1}. The remaining
+multiplier error for $g$ only costs its sup norm, bounded by
+the $L^1$ tail of $\widehat g$ times $(2\pi)^{-1}$. The tail
+on the classical side obeys the same estimate by unitarity.
+
+Here are details of the localization for bounded polynomial
+times. In the original product restrict the spectral variable
+$s$ to good angular momenta by a smooth cutoff as in
+\eqref{noret}. Both $A_0$ and the spatial annular cutoff commute
+with this angular multiplier. The discarded trace is small
+to any prescribed inverse polynomial by \eqref{bad}, using one
+Hilbert--Schmidt factor adjacent to $u$, another adjacent to $v$,
+and spectral localization on both sides. The corresponding
+classical loss is bounded by the shell mass of the same angular
+set on the support of $u$ and the sup norm of $v$. Take the
+angular exclusion sufficiently small for the chosen time
+range. Insert on the $s$ side a smooth spectral cutoff on the
+trapped energy tube, identically one for $\supp f(A_0/h)$.
+The product of the tube cutoff, the good angular momentum
+multiplier and $\bar u$ immediately to their right is a local
+pseudodifferential operator modulo a trace-norm
+error of arbitrarily high prescribed power of $h$, by the
+symbol expansion above. Its symbol is supported in the regular
+tube over $\supp u$. The narrow factor $f(A_0/h)$ remains
+an exact spectral multiplier outside this product throughout.
+Thus Fourier inversion can be performed
+under the trace. In particular we did not assume a global
+trace estimate on a positive energy window.
+
+Propagate the localized product with $v$ by the Heisenberg
+construction used in \eqref{noret}. In more detail, if $B$
+is a phase cutoff to the left of the conjugated multiplier,
+move a larger transported cutoff to the right of the first
+unitary, by integrating the Heisenberg equation. It can be
+made one there on the transported support of $B$. Multiply
+by $v$ there and propagate back. The result when preceded
+by $B$ has principal symbol $B(z)v(\Phi_t^0(z))$,
+where $\Phi_t^0$ is the $V_0$ flow. All remainders can be
+expanded to any required finite order with polynomial seminorms.
+The coefficients of order at least one cost $O(hL^C)$ after
+local spectral restriction by \eqref{res1}. The last
+operator remainder, if used inside a trace, may be taken with
+one extra compact phase cutoff in trace norm $O(h^{-3}L^C)$.
+For example factor the localized product by a larger phase
+cutoff before propagating the latter. The polynomial flow
+bounds and \eqref{smoothV} allow use of $\Phi_t$ in the principal
+symbol up to a positive power of $h$. In fact integrate the
+derivative of $\Phi_{t-s}\circ\Phi_s^0$ in $s$. The vector
+field difference is power-small and the derivative of the
+unperturbed flow incurs only a polynomial factor on the
+slightly enlarged tube. Apply \eqref{trace1} to
+$f(s)e^{\ii ts}$ and this symbol. This gives
+\[
+ \int f(s)e^{\ii ts}\dd s\int\bar u(z)v(\Phi_t z)\dd\Sigma(z)
+\]
+up to the target error, after restoring the small angular set.
+All cutoffs used to prove \eqref{trace1} for this product are
+free to be finer than the original good angular partition.
+The bounds are uniform on the stated time range. Integrate
+against $\widehat g(t)/(2\pi)$ to get \eqref{pair}.
+
+For general $F_1$ use its Fourier series on an enlarged box
+times spatially separate cutoffs in $s,s'$. For each target
+accuracy the derivatives give an inverse-polynomial tail at
+a polynomial frequency cutoff. The total variations of both
+measures on the box have polynomial bounds by Cauchy--Schwarz,
+\eqref{res1}, and the spectral theorem for $D$.
+For sharp interval endpoints smooth on a sufficiently small
+inverse polynomial length. On the quantum side the discarded
+strips have arbitrarily small mass by \eqref{thin} and
+Cauchy--Schwarz. On the classical side the Lebesgue integration
+in $s$ gives the same assertion at either endpoint, even at
+an atom in the spectral measure of $D$. This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{tri}
+Let $u,v$ be real, $\Lambda,t>0$ with these parameters and
+their reciprocals polynomially bounded. Then
+\begin{equation}\label{flow}
+ 2\int_{-\Lambda<s<0<s'<\Lambda}
+ \frac{s'-s}{t^2+(s'-s)^2}\,\dd M_h(u,v)
+ =\left\langle u,\frac{D^2}{t^2+D^2}
+                    w(|D|/\Lambda)v\right\rangle+O(L^{-\infty}),
+\end{equation}
+where $w(a)=\max(0,\min(1,2/a-1))$ for $a>0$, $w(0)=1$.
+\end{corollary}
+Indeed at $\nu=s'-s>0$ the length of allowed initial energies
+is $\nu w(\nu/\Lambda)$. Velocity reversal sends $D$ to $-D$
+and preserves the spatial test functions. The two signs thus
+combine to give \eqref{flow}. This computation derives the
+triangular factor in the screening integral of \cite{match}
+from sharp quantum energy windows. It applies to polynomially
+many smooth probes. Summing the interaction over all probes
+and comparing to the many-electron energy still requires
+uniform estimates on discarded modes.
+
+\begin{thebibliography}{9}
+\bibitem{fs} C. Fefferman and L. Seco, Aperiodicity of the
+Hamiltonian flow in the Thomas--Fermi potential, Rev. Mat.
+Iberoam. \textbf{9} (1993), 409--551,
+\href{https://doi.org/10.4171/RMI/142}{Theorem 1.1}.
+\bibitem{zw} M. Zworski, \emph{Semiclassical Analysis},
+Graduate Studies in Mathematics \textbf{138}, AMS, 2012,
+Chapters 4, 10 and 11.
+\bibitem{dl} A. Deleporte and G. Lambert,
+Universality for free fermions and the local Weyl law for
+semiclassical Schr\"odinger operators,
+\href{https://arxiv.org/abs/2109.02121}{arXiv:2109.02121}.
+\bibitem{sc} Z. Wen, \emph{Exchange in a screened field},
+companion draft \texttt{screen.pdf}.
+\bibitem{hr} Z. Wen, \emph{Neutral Hartree atoms},
+companion draft \texttt{hartree.pdf}.
+\bibitem{wt} Z. Wen, \emph{Sharp nuclear weights from absolute
+excitation energy in a screened Coulomb field}, companion draft
+\texttt{weight.pdf}.
+\bibitem{match} Z. Wen, \emph{A finite screening correction
+on the neutral Thomas--Fermi energy shell}, companion draft
+\texttt{matching.pdf}.
+\end{thebibliography}
+\end{document}
+

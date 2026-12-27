@@ -1,0 +1,186 @@
+\section{Signs of the two fractional powers}\label{app:cert}
+The first two powers of $h^{2/3}$ in the Dirac integral
+come from a moving edge. At fixed negative $s$ the coefficients
+are derivatives of the Airy wave with respect to the position
+of that edge. Far inside the atom these derivatives amplify a small
+change in phase. Stopping the integral at a large negative argument
+can therefore give a large error even in the sign.
+
+\begin{proposition}\label{prop:edge}
+With the conventions of \eqref{eq:constants} and \eqref{eq:EL},
+the three intervals of radius $10^{-16}$ about the following
+numbers contain the indicated integrals:
+\[
+ \begin{array}{rrr}
+ t_L & e_{L,1}&e_{L,2}\\ \hline
+ 0.00871451849046853 &-0.29878202562280129&0.35639974681390194 .
+ \end{array}
+\]
+In particular the powers $Z^{7/9}$ and $Z^{5/9}$ in the signed
+exchange difference have negative and positive coefficients,
+respectively.
+\end{proposition}
+\begin{proof}
+We give the details of the interval calculation in
+\texttt{code/edge\_cert.py}. Recall $A=k\Ai(ks)$,
+$B=A'$, $k=2^{-1/3}$. We split each integral into
+$[-X,Y]$ and two tails. For $j=0,1,2$ integrate $F_j$ as
+written on this central interval. Add, in the same order,
+\begin{equation}\label{eq:subtractedge}
+ -X^3/3+(\log X)/12,\qquad 17X/24,\qquad -79X^2/96 .
+\end{equation}
+The remaining integrals at $s=-x$, $x>X$, have their constant
+Fourier modes through second order in $x^{-3/2}$ removed.
+
+\paragraph{A nonvanishing density on complex disks.}
+From \eqref{eq:airyg}, $G_0'=(sA^2-2B^2)/4$ and $G_0''=A^2/4$.
+It follows from decay at $+\infty$ that
+\begin{equation}\label{eq:doubleair}
+ G_0(s)=\frac14\int_s^\infty(t-s)A(t)^2\dd t>0
+ \qquad (s\ \text{real}).
+\end{equation}
+On an interval of midpoint $s_0$ and half-width $d$, put
+$R=2d$, $T=|s_0|+R$, $L=1+\sqrt{T/2}$. The norm
+$|A|+|B|/L$ grows along any radius of the complex disk at a
+rate at most $L$ times itself, by $B'=sA/2$. Thus on the disk
+\[
+ |A|\le M,\quad |B|\le LM,\quad
+ M=(|A(s_0)|+|B(s_0)|/L)e^{LR}.
+\]
+We bisect until
+$D=R|G_0'(s_0)|+R^2 M^2/8<3G_0(s_0)/4$. This disk lies in the
+domain of the Taylor expansion of the positive cube root composed
+with $G_0$, since $|G_0-G_0(s_0)|\le D$.
+By the triangle inequality in \eqref{eq:airyg} and the two formulas
+following it, these bounds and $G_0(s_0)-D\le|G_0|\le G_0(s_0)+D$
+give an upper bound $M_j$ for $|F_j|$. Use the Airy equation
+to generate Taylor coefficients and integrate the terms of degrees
+$0,\ldots,m-1$ exactly up to interval rounding. The error is bounded
+by $2d M_j\,2^{1-m}$ by the Cauchy inequalities.
+
+\paragraph{Decay at the outer end.}
+For $x>0$ put $z=\sqrt2\,x^{3/2}/3$ and $c=2^{-1/4}/(2\sqrt\pi)$.
+Write $D_\nu(z)$ for the mean of
+$(1+t/(2z))^{\nu-1/2}$ under the gamma density
+$e^{-t}t^{\nu-1/2}/\Gamma(\nu+1/2)$ on the positive line.
+The Airy--Bessel identities and the integral for $K_\nu$
+\cite[\S\S9.6, 10.32, in particular (10.32.8)]{NIST} give
+\[
+ A(x)=c x^{-1/4}e^{-z}D_{1/3}(z),\qquad
+ -B(x)=c x^{1/4}e^{-z}D_{2/3}(z)/\sqrt2 .
+\]
+The integral for $D_\nu$ extends to $\Re z\ge0$, $z\ne0$, by
+analytic continuation and dominated convergence.
+For $x\ge Y\ge12$ the two factors $D_\nu$ lie respectively
+between $1-5/(72z)$ and $1$, and between $1$ and $1+7/(72z)$.
+Hence $A(x)x^{1/4} e^z$ lies between $1/8$ and $1$, and
+$|B(x)|\le x^{1/4}e^{-z}$. In \eqref{eq:doubleair} retain the first
+$x^{-1/2}$ units of integration, over which $z$ increases by at
+most one. These estimates give
+\[
+ G_0(x)\ge x^{-3/2}e^{-2z}/8192,\qquad
+ |G_j(x)|\le x^{3/2+j}e^{-2z}\quad(0\le j\le 2).
+\]
+All three $|F_j|$ are bounded by $10^5 x^6e^{-8z/3}$. Its
+integral from $Y$ is bounded by its value there divided by
+$8\sqrt{Y/2}/3-6/Y$, a lower bound for its negative logarithmic
+derivative.
+
+\paragraph{The oscillating end.}
+At $s=-x$ let $w=1/(3z)$, $y=\ii w$, $\theta=z+\pi/4$ and
+$p=e^{2\ii\theta}$. Rotation of $\Ai$ by \cite[(9.2.12)]{NIST}
+gives
+\begin{align*}
+ A(-x)&=2c x^{-1/4}a,&
+ a&=\Im\{e^{\ii\theta} D_{1/3}(-\ii z)\},\\
+ -B(-x)&=\sqrt2 c x^{1/4}b,&
+ b&=\Re\{e^{\ii\theta}D_{2/3}(-\ii z)\}.
+\end{align*}
+Writing $G_j(-x)=x^{3/2+j}(H,J,K)_j/(6\sqrt2\pi)$,
+we obtain
+\begin{align*}
+ H&=a^2+b^2+wab,\\
+ 20J&=15(a^2+b^2)+12wab-44w^2a^2,\\
+ 8400K&=(3969+1064w^2)a^2+(3906+25600w^2)b^2+996wab.
+\end{align*}
+After division by $x^{2+j}$ the three integrands are
+\begin{equation}\label{eq:scaledF}
+ H^{4/3},\quad (4J/3-H)H^{1/3},\quad
+ [H/4+4(K-J)/3]H^{1/3}+2J^2H^{-2/3}/9 .
+\end{equation}
+
+We expand each gamma average in $y$ through degree $N-1$.
+The coefficients start at $c_0=1$ and satisfy
+\[
+ c_j=-\frac3{2j}\big[(j-1/2)^2-\nu^2\big]c_{j-1}.
+\]
+Taylor's formula in the gamma integral bounds its remainder by
+$|c_N|w^N$, because $|1+\ii u|^{\nu-1/2-N}\le1$ for $u$ real.
+The conjugate polynomial uses $-y$. At fixed phase we can now
+use complex $y$, keeping these two polynomials separate.
+For both $\nu$ the rational computation checks
+$\sum_{j=1}^N |c_j|32^{-j}<1/32$. Hence for $|y|\le1/32$
+the polynomials for $a,b$ differ from $\sin\theta,\cos\theta$
+by less than $1/32$. In particular $|H-1|<1/6$ and
+$|J|,|K|<2$.
+
+Put $\rho=32w\le1/3$. The bounds just given imply a maximum
+of 16 for each expression in \eqref{eq:scaledF}. Cauchy's
+estimate bounds its discarded polynomial terms by
+$16\rho^N/(1-\rho)$. Replacing both truncated averages by their
+exact values changes $a,b$ by at most $\rho^N/32$ each. Along the
+straight interpolation the same $1/32$ bounds hold, since the
+coefficient check included $j=N$. With an extra complex variation
+of modulus at most $1/32$ in each of $a,b$ we have
+$|H-1|<1/2$, $|J|,|K|<2$, and the same maximum of 16.
+A one-variable Cauchy estimate along the direction of variation
+therefore bounds this change in each expression by $16\rho^N$.
+We use $64\rho^N$ for the combined error. Its integral with
+weight $x^{2+j}$ is
+$64X^{3+j}\rho(X)^N/(3N/2-3-j)$.
+
+\paragraph{Integrating a finite sum.}
+All retained terms are rational combinations of $x^{2+j}y^n p^l$.
+At $l=0$ the terms through $n=2$ are
+$x^2-1/(12x),-17/24,79x/48$, respectively. They account for
+\eqref{eq:subtractedge}. In $F_0$ the terms of degree one
+all vanish, since the coefficients of $yp$ in $a^2,b^2,wab$
+are $5/48,7/48,-12/48$. Its remaining oscillations are therefore
+integrable even with an ordinary sharp upper limit. This is
+important for the definition of $t_L$.
+
+All remaining zero frequencies give convergent power integrals.
+For $l\ne0$ substitute $v=(x/X)^{3/2}$. Apart from explicit
+factors one needs the smooth-cutoff value
+\[
+ I(\alpha)=\int_1^\infty v^\alpha e^{\ii\omega v}\dd v,\quad
+ \alpha=2(3+j)/3-1-n,\qquad \omega=2l z(X).
+\]
+Integration by parts gives
+$I(\alpha)=\ii(e^{\ii\omega}+\alpha I(\alpha-1))/\omega$.
+After $b_*$ steps, $b_*>\alpha+1$, terms with a derivative on a
+smooth cutoff at $v\asymp T$ are $O(T^{1+\alpha-b_*})$
+in integrated absolute value. The surviving remainder is at most
+\[
+ \frac{|\alpha(\alpha-1)\cdots(\alpha-b_*+1)|}
+      {|\omega|^{b_*}(b_*-1-\alpha)} .
+\]
+This applies to the rescaled cutoff from \eqref{eq:EL}, which
+is constant near zero. The real part is taken after pairing
+opposite frequencies.
+
+The parameters $(X,Y,N,b_*,m)$ were $(50,18,26,30,120)$
+at 248 bits and $(40,16,22,24,104)$ at 200 bits.
+We used rational arithmetic for the Laurent coefficients and
+Arb balls for the integrations. Both calculations give overlapping
+intervals. The first has radii below $10^{-17}$ for all three
+integrals. For example, in the last integral the central term is
+about $-958.96$, the subtraction is $-2057.29$ and the remaining
+oscillating end contributes about $3016.60$. This cancellation
+explains the sensitivity to the endpoint treatment.
+The script records the contributions and error bounds in
+\texttt{results/edge\_bounds.json}. Since the corresponding exchange
+powers have zero coefficients and the physical energy difference
+is $Z(\mathcal L-\mathcal X)/\pi^2$, these intervals give the
+asserted signs.
+\end{proof}

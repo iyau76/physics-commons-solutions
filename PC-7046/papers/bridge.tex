@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+\title{Transfer of the Fock logarithm to an interacting atom\\and its kinetic minimizers}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+A one-body density matrix close to a Fermi sea in excitation
+energy need not commute with its Hamiltonian. The off-diagonal
+blocks are the difficulty in transferring a subleading exchange
+asymptotic. We show how the simultaneous appearance of Fock and
+Dirac exchange cancels their leading effect. The point is that the
+linearized kernel admits both a left and a right factorization by
+the Fermi energy difference. On opposite spectral blocks a Sylvester
+equation then removes the large factor from the estimate. With the
+one-body input and energy bound from the companion papers, the
+$-17/(108\pi^2)$ coefficient transfers to the Fock square of the
+interacting one-body matrix and to every noninteracting kinetic
+minimizer at the same density. The ensemble right derivative has a
+separate possible two-body term in a partially occupied subspace.
+\end{abstract}
+
+\section{Statement and inputs}
+Use the notation of \cite{variance}: $h=Z^{-1/3}$, lengths in
+Thomas--Fermi coordinates, spatial density integrating to $Z=h^{-3}$,
+spin included in the trace, $L=1+|\log h|$. The physical Coulomb
+energies are $h^{-1}$ times the exchange forms below. Let $F$ be
+the neutral Hartree minimizer, $A$ its one-particle Hamiltonian
+shifted to chemical potential zero, $P=\Id_{A<0}$, $Q=1-P$.
+For a contraction $0\le\gamma\le1$ write
+\[
+ D=\gamma-P,\qquad D_p=Q\gamma Q,\quad D_h=P(1-\gamma)P,\qquad
+ G=\Tr |A|(D_p+D_h),\quad D^2\le D_p+D_h.
+\]
+The last inequality is the identity
+$D_p+D_h-D^2=\gamma-\gamma^2$. Put
+\[
+ X(\gamma)=\tfrac12\iint\frac{|\gamma(x,y)|_{\HS}^2}{|x-y|}
+                  \dd x\dd y,\quad
+ J_x(n)=\tfrac34(3/\pi)^{1/3}\int n^{4/3},\qquad
+ \mathcal B(\gamma)=X(\gamma)-J_x(n_\gamma).
+\]
+Both exchange magnitudes are positive.
+
+\begin{theorem}\label{main}
+Suppose that $\Tr\gamma=Z$, $G=O(L)$ and
+$n_\gamma\le C h^{-3}(|x|+h^2)^{-3/2}$. Then
+\[
+ \mathcal B(\gamma)=\mathcal B(P)+o(h^{-2}L),
+ \qquad X(D)=o(h^{-2}L).
+\]
+With the Hartree exchange asymptotic of \cite{hr} this gives, in
+physical units,
+\[
+ -h^{-1}\mathcal B(\gamma)
+ =-\frac{17}{108\pi^2}Z\log Z+o(Z\log Z).
+\]
+\end{theorem}
+The hypotheses hold for the one-body matrix of the rotationally
+averaged physical ground state and for \emph{every} one-body kinetic
+minimizer constrained to its density. Indeed the excitation budget
+is supplied by \cite{variance} and decreases under the second
+minimization, since the potential term is unchanged. Apply the transfer first to $F$
+itself ($G=0$) to identify the coefficient of $P$. Its density
+satisfies the required estimate by the interior and exterior
+bounds in \cite{hr}, including
+$C R^{-3}(1+hR)^{3/2}$ on the far exterior $R\gtrsim h^{-1}$
+in the present normalization. The Fock square
+of the physical matrix need not equal Kohn--Sham exchange.
+
+Here is the list of local inputs. On a dyadic shell of radius $R$
+let $p=R^{-1/2}$ for $R\le1$, $p=R^{-2}$ for $R\ge1$,
+$\epsilon=h/(Rp)$, $M=\epsilon^{-3}$ and $L_R=1+|\log\epsilon|$.
+Except for the end regions, rescale the length by $R$ and the
+energy by $p^2$, writing $H=A/p^2$ after this unitary change.
+In local units a squared Coulomb form acquires the factor $1/R$
+on returning to the original coordinates. Work on
+$C_0 h^2\le R\le h^{-1/2}$ with a sufficiently large fixed $C_0$.
+Use fixed-size patches in the rescaled annulus and cutoffs $\chi$
+supported there. The following are the relevant conclusions from
+\cite{screen,hr,variance}:
+\begin{enumerate}
+\item The local potential is strictly negative and uniformly bounded
+with its first derivative. On a slightly larger patch it agrees
+up to $O(\epsilon^{1+\kappa})$ with a smooth potential with uniform
+bounds to any prescribed finite order, for some fixed $\kappa>0$.
+Take the comparison operator equal to the actual one outside a
+further enlargement. The local spectral diagonal is bounded by $CMu$
+on $|H|\le u$ for $\epsilon\le u\le1$, and by $CM$ on the entire
+negative spectrum. If $p_0(x)$ denotes the local momentum of the
+smooth potential in these units, then
+\[
+ n_P(x)=p_0(x)^3/(3\pi^2\epsilon^3)+O(\epsilon^{-2}) .
+\]
+Indeed the small potential discrepancy transfers the local Weyl
+bound by the near and far block proof of \cite{hr}, or by the sharp-kernel comparison
+in the proof of Lemma~\ref{factor} below.
+\item For some fixed sufficiently small $\sigma>0$, put
+$u_*=\epsilon^{1+\sigma}$ and
+\begin{equation}
+ m_R=(M\epsilon)^{-1}\Tr\chi \Id_{|H|\le u_*}\chi .
+\end{equation}
+We can use any fixed enlargement in this definition. Then
+$m_R\le C$ and $m_R=o(1)$ for each fixed radius. In the nuclear
+regime $R\ll1$ one has $m_R\le C(R^\beta+\epsilon^\beta)$ for
+some $\beta>0$. These are the narrow-window estimates in the
+Hartree comparison, with the propagation exponent decreased after
+choosing $\sigma$. Use $0<\sigma<\kappa$. In a tube of growing size $T$ choose
+the growth exponent so that $T^C\epsilon^{\kappa-\sigma}=o(1)$
+for all comparison losses, and $T^2\epsilon^{2\sigma}\le T^{-1}$.
+The first bound controls the resolvent comparison at $\ii u_*$,
+the second its positive spectral tail.
+\item For a cutoff $\chi$ and its fixed enlargement, the local ball
+estimate of \cite{screen} applies to $H$ with the right side localized
+to that enlargement as detailed below. The commutator bound
+$\|[\chi,P]\|_{\HS}^2\le CM\epsilon$ follows from the local
+probe estimate in \cite{variance} at probe size $R$.
+\end{enumerate}
+We spell out the argument with these inputs so that the role of
+quantitative, rather than just weak, convergence is explicit.
+
+
+\section{Discarding the ends and counting excitations}
+All error estimates in the rest of the proof include the factor
+$h^2$ in front of Coulomb and Dirac energies, unless explicitly
+in regional units. In particular our error allowance is $o(L)$.
+For an operator $B$ use the row quantity
+\[
+ {\cal Q}(\chi B)=\int\frac{|(\chi B)(x,y)|_{\HS}^2}{|x-y|}
+                      \dd x\dd y .
+\]
+We take square roots before adding distinct operators. Its
+definition involves the full $y$-space.
+
+First, $\Tr D_p+\Tr D_h\le Ch^{-2}$ by the count estimate of
+\cite{variance} (split holes at $|A|=h^{4/3}$ and use the Hartree
+tail beyond $h^{-1/3}$). A ball of radius $C_0h^2$ accounts for
+$O(1)$ in the scaled energies for $\gamma,P$ and in the row
+quantity for $D$. For the exchange of a positive contraction,
+bound its squared kernel by the product of the two diagonal
+densities at separations below $h^2$ and use the contraction
+bound above $h^2$. Use the assumed density bound for $\gamma$ and
+the inner bound for $P$.
+
+At the other end put $R_0=h^{-9/20}$. We claim that the region
+$|x|\ge R_0$ accounts for $o(L)$, for each of the same quantities.
+We use the following elementary estimates. If $B$ has operator
+norm bounded by a constant, write $t=\|B\|_{\HS}^2$ and
+$s=\|h\nabla B\|_{\HS}^2$. Then
+\begin{equation}\label{hardy}
+ h^2\left({\cal Q}(B)+\int n_{BB^*}^{4/3}\right)
+      \le C h\sqrt{ts}.
+\end{equation}
+These follow by Hardy and Cauchy--Schwarz in the first variable
+and by kinetic Lieb--Thirring with interpolation. For localized
+rows $\chi\gamma$ split the left factor in $\chi\gamma^{1/2}$,
+multiplying back by the contraction $\gamma^{1/2}$ to estimate the
+kernel. The density estimate uses
+$n_{(\chi\gamma^{1/2})(\chi\gamma^{1/2})^*}^{1/2}$, with the triangle
+inequality in $L^{8/3}$. Thus if the energies on the right of
+\eqref{hardy} sum geometrically, their sum up to a constant is
+also a bound for the original contribution.
+
+For $R_0\le R\le h^{-1/2}$ split into $P$, $0\le A\le R^{-4}$
+and the dyadic positive bands $v\le A<2v$ above $R^{-4}$. The
+first two give $t\le CM$ and $s\le CR^{-4}M$ by the local
+diagonal and interior kinetic bounds. For the latter bound one may
+apply integration by parts on each generalized eigenfunction, or
+integrate the identity for the localized trace against the
+spectral measure. The cost is $Ch^{-2}R^{-5}$, summable to $o(1)$.
+For a positive band with projector $E_v$ put $N_v=\Tr E_v D_p$.
+By localizing the energy identity on a fixed enlargement,
+$\|h\nabla\chi E_v\|_{\rm op}\le C\sqrt v$ since the potential is
+$O(v)$ there and $h/R\le\sqrt v$. Hence $t\le CN_v$, $s\le CvN_v$.
+The cost is bounded by
+\[
+ C h\sqrt v\min(h^{-2},G/v)
+\]
+which sums geometrically on either side of $v=h^2 L$. For a single
+annulus this costs at most $C\min(\sqrt L,h L R^2)$. Sum up to
+$R=h^{-1/2} L^{-1/4}$ and count the remaining $O(1+\log L)$
+annuli to get $o(L)$. Finally use one smooth exterior cutoff for
+$|x|\gtrsim h^{-1/2}$. The multiplication potential is bounded
+by $Ch^2$ there, and the same reasoning applies with split at
+$v=h^2$ and the full $Ch^{-2}$ particle bound below the split.
+The negative part uses $\Tr\chi^2P\le C h^{-3/2}$ by the exterior
+charge estimate and the same localized kinetic estimate.
+This proves the claim. Cutoffs here and below may shift an endpoint
+by a fixed factor.
+
+On the remaining annuli define
+\begin{equation}\label{et}
+ w_R=Rp^2,\qquad
+ b_R=\frac{h^2G}{R p^2 u_*}=\frac{hG}{p}\epsilon^{-\sigma},
+ \qquad e_R=w_R m_R+b_R.
+\end{equation}
+Choose $0<\sigma<1/20$ small enough for the input estimates.
+Then $b_R\le C h^{1/10-\sigma}L$. The identity
+$h^2 M\epsilon/R=w_R$ and the low--high split at $u_*$ give
+\begin{equation}\label{mass}
+ \frac{h^2}R\|\chi D\|_{\HS}^2
+ \le \frac{h^2}R\Tr\chi(D_p+D_h)\chi\le C e_R .
+\end{equation}
+Indeed use the triangle inequality on each square root, its
+operator norm at most one on the low band and its global squared
+Hilbert--Schmidt mass at most $G/(p^2u_*)$ on the high band.
+The same estimates apply to enlarged cutoffs. We will repeatedly use
+\begin{equation}\label{sum}
+ \sum_R L_R w_R m_R^\delta=o(L),\qquad
+ \sum_R L^a b_R^\delta=o(1)
+ \qquad(\delta>0,\ a\text{ fixed}).
+\end{equation}
+On the outer annuli use $w_R=R^{-3}$ and bounded convergence.
+On the inner ones the term in $R^{\beta\delta}$ is treated by
+bounded convergence and the term in $\epsilon^{\beta\delta}$
+sums with $L_R$ to $O(1)$, starting at the nuclear end.
+Take dyadic annuli aligned at $R=1$.
+
+
+\section{The two nonlinear remainders}
+We give the estimates in annular units before multiplying by
+$h^2/R$. Separate the spectral subspace $S_0=\Id_{|H|\le u_*}$,
+dyadic bands $S_u$ of width and distance comparable to $u$ up
+to a sufficiently small fixed constant $c$, and the rest.
+
+\paragraph{A band tested in a ball.}
+In the regular range a vector of spectral width $\epsilon$ has
+squared mass at most $C d$ times its squared norm in a ball of
+radius $d\in[\epsilon,1]$ based in the patch. More precisely for
+$|e|\le 2c$ and $v$ with local source $f=(H-e)v$, the bound is
+\[
+ C d\left(\|\chi_1 v\|^2+\epsilon^{-2}\|\chi_1 f\|^2\right)
+\]
+with a fixed larger cutoff $\chi_1$. Indeed first multiply by
+an intermediate cutoff. Integration by parts against a squared
+cutoff bounds the resulting commutator by
+$C\epsilon(\|\chi_1 v\|+\|\chi_1 f\|)$, and replacing the
+potential by the smooth one costs $O(\epsilon^{1+\kappa})$.
+Now use the local ball lemma of \cite{screen} at energy $e$.
+Inside the ball of radius $\epsilon$ the integral of $|v|^2/t$,
+$t$ the distance from its center, is at most $C$ times the
+parenthesis. Bound the mass on the ball of radius $3\epsilon$
+by the last estimate, use the interior energy identity at scale
+$\epsilon$ and then Hardy on a cutoff of that ball.
+Thus the integral with weight $1/t$ on the patch costs at most
+$C L_R$ times the parenthesis (for centers outside the patch
+use a slight enlargement or the crude distance bound).
+For a spectral band of width $u$ within the regular range, subdivision
+into $O(1+u/\epsilon)$ pieces and Cauchy--Schwarz give the global-norm
+version with this extra factor.
+
+Apply the estimate to the columns of $S_0D$, with source $H S_0D$.
+Their squared local norms sum to at most $CM\epsilon m_R$ and
+$Cu_*^2 M\epsilon m_R$ respectively, since $\|D\|\le1$.
+Thus $\mathcal Q(\chi S_0 D)\le C L_R M\epsilon m_R$.
+For each other regular band we have
+\[
+ \mathcal Q(\chi S_u D)\le
+ C L_R(1+u/\epsilon)\frac{G}{p^2u}.
+\]
+At $|H|\asymp u\gtrsim1$, the energy identity gives
+$\|\epsilon\nabla(\chi S_u)\|_{\rm op}\le C\sqrt u$
+for either sign. Hardy gives $C \sqrt u\,G/(\epsilon p^2 u)$
+for that band. Summing square roots and restoring units gives
+\begin{equation}
+ h^2 \mathcal Q(\chi D)\le C(L_R w_R m_R+L^3 b_R).
+\end{equation}
+Together with \eqref{sum} this proves the assertion for $X(D)$.
+
+\paragraph{Dirac exchange.}
+The density of $P$ is comparable to $M$ on the patch. The Taylor
+remainder at $n_P$ is bounded by a constant times
+\[
+ \min(M^{-2/3}|\delta n|^2,|\delta n|^{4/3}),\qquad
+ \delta n=n_\gamma-n_P .
+\]
+We may use the first bound for a part of $\delta n$ and the
+second for the rest, up to absolute constants, by taking the
+larger summand pointwise. Split $D$ into a low--low term, terms
+with one leg in a band of size $u$ and the other at energies of
+absolute value at most $2u$, and the remaining high blocks.
+For projections $S,T$, pointwise Cauchy--Schwarz gives
+\begin{equation}
+ |n_{S D T}(x)|^2\le n_T(x)n_{S D^2 S}(x) .
+\end{equation}
+In the low--low term use $n_{S_0}\le CM\epsilon$ on one side
+and local mass $CM\epsilon m_R$ on the other. With
+$M^{-2/3}=\epsilon^2$ the integrated cost is $CM\epsilon m_R$.
+For each triangular term with $u\le c$ use
+$n_T\le CM\max(u,\epsilon)$ and mass $G/(p^2u)$ on the other
+leg. The cost is bounded by $CG/(p^2u_*)$ per band. For terms
+touching a deep negative band or a high positive band where the
+other leg has spectral upper endpoint $\le c$, the entire latter
+projection has diagonal $O(M)$ and the high leg costs $CG/p^2$
+in mass. Group these without subdivision. The last square, both
+legs at positive energies above $c$, is positive. For it use the
+$4/3$ estimate of \eqref{hardy} in annular units and sum the
+$L^{8/3}$ norms of the density square roots as before, for a cost
+$CG/(p^2\epsilon)$. Consequently the scaled Dirac remainder on
+the patch is at most $C(w_R m_R+L^2 b_R)$.
+
+
+\section{Factorization for the sharp sea}
+Still in annular units put $v_P=(3n_P/\pi)^{1/3}$, including
+both spins in $n_P$. The exchange kernel acts diagonally in spin.
+The localized first variation is
+\[
+ B=\chi\left(\frac{P(x,y)}{|x-y|}-v_P(x)\delta(x-y)\right)\chi.
+\]
+Here the first term denotes division of the spatial kernel.
+\begin{lemma}\label{factor}
+There are properly localized operators $\Dloc=\Dloc^*$ and
+$\Rloc$ such that
+\begin{equation}
+ B=\Dloc H+\Rloc=H\Dloc+\Rloc^*,\qquad
+ \epsilon\|\Dloc\|+\|\Rloc\|\le C L_R,\qquad \|B\|\le C/\epsilon .
+\end{equation}
+Both $\Dloc$ and $\Rloc$ are unchanged by multiplication
+on both sides by a common enlarged spatial cutoff. All products
+with $H$ can first be read on its domain.
+\end{lemma}
+\begin{proof}
+For the smooth comparison $H_0$ and the short-time approximation
+to its negative projector $P_0$, the first identity with the flat
+diagonal $p_0/(\pi\epsilon)$ is the linear variation lemma of
+\cite{screen}. The sine of the short symmetric action in that
+lemma gives a symmetric $\Dloc$. Use a symmetric near-diagonal
+cutoff. The rest of the localized Coulomb kernel is bounded in
+operator norm by a constant: a smooth weight away from the
+diagonal is an absolutely summable series of products of two
+bounded functions on a box (Fourier series after cutoff).
+Changing $\Dloc H_0$ to $\Dloc H$ costs $O(\epsilon^\kappa L_R)$.
+
+Here are details of the sharp cutoff transfer. For projections
+$S,T$ of $H$ or $H_0$ onto regular bands of widths $u,v\ge\epsilon$
+and a bounded operator $J$, write $K(SJT)$ for the localized
+kernel of $SJT$ divided by the distance, including the two
+spatial cutoffs. Then
+\begin{equation}\label{mult}
+ \|K(SJT)\|\le C L_R\epsilon^{-1}\sqrt{uv}\,\|J\|.
+\end{equation}
+Use the positive probe representation from \cite{variance}
+at all scales $a$. At any center the two factors
+$\|Sg\chi f\|,\|Tg\chi f'\|$ are bounded by the corresponding
+norms of $g\chi f,g\chi f'$ times the concentration factors
+of the bands on their support. For example the squared factor
+for $S$ is bounded by
+\[
+ C\min(1, a u/\epsilon, a^3 M u)
+\]
+by the ball estimate for $a\ge\epsilon$ and the local diagonal
+for smaller $a$ (for $a\gtrsim1$ use one). The centers touching
+a cutoff have the needed estimates in a fixed enlargement for
+small $a$. Integrate in the center by Cauchy--Schwarz, then
+integrate $\dd a/a^2$ using the third bound below $\epsilon$,
+the second up to one and the first afterwards. This proves
+\eqref{mult}. If just one leg is in the whole negative sea, its
+factor $\min(1,C(a/\epsilon)^{3/2})$ alone gives $C/\epsilon$.
+This proves the last bound of the lemma for $P$, with the local
+diagonal bound for $v_P$. These estimates also apply to a smooth
+weight multiplying the kernel by the Fourier argument just given.
+
+The difference between $P_0$ and its short-time approximation
+is a spectral multiplier bounded by $C_N(1+|H_0|/\epsilon)^{-N}$.
+Apply \eqref{mult} on the central band and regular dyadic bands.
+Outside them use the crude diagonal bound $CM(1+v)^{3/2}$ up
+to positive energy $v$, which follows from the rescaled interior
+$H^2$ estimate on balls of radius $\epsilon/\sqrt{1+v}$ on
+each band and summation. The resulting operator error is
+$O(L_R)$ and the pointwise diagonal error $O(M\epsilon)$.
+
+Finally expand
+$P-P_0=P(1-P_0)-(1-P)P_0$ into opposite spectral blocks
+with lowest width $\epsilon$. If two bands have widths $u,v$
+in the regular range, their projection product has norm at most
+\[
+ C\min(1,\epsilon^{1+\kappa}/\max(u,v))
+\]
+except for two central bands where we use one. This follows from
+the spectral separation and $\|H-H_0\|\le C\epsilon^{1+\kappa}$
+by the Sylvester integral. Insert this product as $J$ in
+\eqref{mult} and sum. The extra $O(L_R)$ band count is absorbed
+by $\epsilon^\kappa$. Outside the regular range group the entire
+negative spectrum against a high positive dyadic band, or a
+deep negative band against the remaining bounded positive part.
+Use $C/\epsilon$ from the negative leg, with the separation
+factor above. For diagonals use the product of square roots of
+the two local diagonals instead of \eqref{mult}. At positive
+energy $v\gg1$ the extra factor $v^{3/4}$ against $v^{-1}$ is
+summable. Altogether the diagonal error is $O(M\epsilon)$.
+Thus $v_P-p_0/(\pi\epsilon)=O(1)$ and the lemma follows.
+\end{proof}
+
+
+\section{Transfer across the Fermi level}
+Use a smooth partition of unity by squares, with the end contributions
+already estimated, and take the real part of all linear traces.
+In the exchange variation replace $\chi(x)^2$ by $\chi(x)\chi(y)$.
+By symmetry their difference gives $\tfrac12(\chi(x)-\chi(y))^2$.
+One factor divided by the distance is $O(1/R)$ and the other
+gives the commutator with $P$. Either $x$ or $y$ is in the support.
+By \eqref{mass} and the commutator estimate the resulting error,
+in scaled units, is at most $C\sqrt{w_R e_R}$ on a patch.
+It sums to $o(L)$ by \eqref{sum}. The remaining linear trace,
+in regional units, is $\Tr BD$.
+
+Use the same bands as for the quadratic remainder, now separating
+the signs above $u_*$ and collecting all $|H|\ge c$ in one band
+for each sign. The low--low trace is bounded by
+$CL_R M\epsilon m_R$. Indeed for each factorization use the
+two Hilbert--Schmidt factors from the enlarged cutoff times $S_0$
+on either side, with the extra $u_*$ when $H$ occurs. With only
+one low leg, use
+\[
+ \|B S_0\|_{\HS}\le C L_R\sqrt{M\epsilon m_R},\qquad
+ \|(1-S_0)D\|_{\HS}^2\le G/(p^2u_*).
+\]
+Both contributions are within the summed allowance.
+
+For two bands of the same sign at distances $u,v$ (take $u=1$
+or $v=1$ for an entire high band), positivity of the corresponding
+diagonal block of $D$ or $-D$ gives
+\[
+ \|S_u D S_v\|_1\le CG/(p^2\sqrt{uv}).
+\]
+The other factor has norm at most $CL_R(1+\min(u,v)/\epsilon)$
+by Lemma~\ref{factor}, choosing the smaller leg for $H$ and
+using $C/\epsilon$ for two high bands. The scaled trace is
+therefore at most $C L_R b_R$ per pair.
+
+For opposite signs a trace-norm bound on the off-diagonal block
+of $D$ would lose a square root. This is where both factorizations
+are needed. With spectral variables $a<0<b$, they give the identity
+\begin{equation}\label{convex}
+ B(a,b)=\frac{-a}{b-a}\Rloc(a,b)
+                 +\frac{b}{b-a}\Rloc^*(a,b).
+\end{equation}
+On these blocks the remainders are Hilbert--Schmidt by localization
+on the negative leg. The identity holds in their double spectral
+representation, by first taking bounded spectral intervals
+separated from zero, where both equations hold and the left
+and right spectral multiplications commute on the Hilbert--Schmidt
+space. Equivalently eliminate $\Dloc$ from the two equations
+by the Sylvester equation. Truncation gives the result for the
+high bands as well. Both multipliers in \eqref{convex} are
+bounded by one. Localize on the leg with smaller available trace,
+using the negative one if both are high. Then
+\[
+ \|S_u B S_v\|_{\HS}\le
+ C L_R\sqrt{M\max(\epsilon,\min(u,v))},\qquad
+ \|S_v D S_u\|_{\HS}\le C\sqrt{G/(p^2\max(u,v))}.
+\]
+For instance when $u\le v$ the product, after multiplication by
+$h^2/R$, is bounded by
+$CL_R\sqrt{w_R b_R}$ because
+$u_*\max(u,\epsilon)\le \epsilon v$.
+There are $O(L_R^2)$ band pairs. Equation~\eqref{sum} proves
+that the linear trace is $o(L)$ after summation. This completes
+the proof of Theorem~\ref{main}.
+
+\section{The exchange definition}
+Write $F_\lambda[n]$ for the fixed-particle-number ensemble
+constrained search for $T+\lambda V_{ee}$ in physical coordinates.
+Its right derivative at zero is the minimum pair expectation
+among the kinetic minimizers by compactness, as in \cite{hr}.
+For any such minimizer with one-body matrix $\gamma$, rounding
+its occupations with nonpositive pair covariances gives
+\[
+ E_x[n]=F'_+(0)[n]-J[n]\le -h^{-1}X(\gamma).
+\]
+Thus the Fock coefficient gives a one-sided inequality.
+A matching lower bound needs control of the two-body covariance
+in the fractional subspace, even when one uses a rotationally
+averaged density. It follows immediately for any sequence with
+an idempotent minimizing matrix \emph{realizing the derivative},
+or if the fractional projector of a derivative minimizer has
+$X=o(h^{-2}L)$ by the variance argument of \cite{hr}.
+The theorem alone does not require either hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{hr} Z. Wen, \emph{Self-consistent neutral Hartree atoms},
+companion draft, \texttt{hartree.pdf}.
+\bibitem{variance} Z. Wen, \emph{Local variance estimates for the
+correlation energy of atoms}, companion draft, \texttt{correlation.pdf}.
+\bibitem{screen} Z. Wen, \emph{The exchange logarithm in a screened
+field}, companion draft, \texttt{screen.pdf}.
+\bibitem{dens} Z. Wen, \emph{Separation of the atomic and gradient
+coefficients}, companion draft, \texttt{design.pdf}.
+\end{thebibliography}
+\end{document}
+

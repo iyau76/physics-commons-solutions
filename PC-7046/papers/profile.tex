@@ -1,0 +1,845 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\TFd}{n_{\rm TF}}
+\newcommand{\Wh}{\mathsf W}
+\newcommand{\Kh}{\mathsf K}
+\newcommand{\Jx}{\mathsf J}
+\newcommand{\Nn}{\mathsf N}
+\newcommand{\mean}[1]{\overline{#1}}
+\title{Where the atomic exchange logarithm is generated}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a neutral atom we distribute the difference between exchange
+and the Dirac integral over space, keeping the physical density
+fixed. We use the many-body and spectral estimates of the
+companion draft \emph{Neutral} and establish weighted versions.
+With the electron as reference, the limiting signed distribution
+is $7\delta_0/12-n_{\rm TF}/9$. With the pair midpoint as
+reference it is $3\delta_0/4-5n_{\rm TF}/18$. Both have mass
+$17/36$, in units of the full logarithm of a filled Bohr atom.
+A radial magnification spreads the nuclear mass uniformly over
+two logarithmic units. A separate test, in which the two electrons
+are weighted by functions of their log radii, sees a squared
+logarithm. The argument includes the connected pair density
+of a kinetic minimizer, even in the presence of fractional
+occupations.
+\end{abstract}
+
+\section{Two spatial conventions and a two-point test}
+Only the integrated exchange is independent of the convention
+for locating a pair. We keep the convention visible because a
+nuclear coefficient of $3/4$ in one of them agrees numerically
+with the proposed \emph{total} neutral-to-Bohr ratio
+of Argaman et al.\ \cite{ARCB}. A spatial measurement also sees
+the oppositely signed term spread over the atom.
+
+Use the neutral nonrelativistic atom with a point nucleus,
+two spin states and no external field. Write $h=Z^{-1/3}$,
+$L=\log(1/h)$, and use $x$ for position in units of $h$ Bohr
+radii. The spin-summed number density $n$ in these coordinates
+comes from an actual ground ensemble averaged over spatial
+and spin rotations. It integrates to $Z$. Write $\TFd$ for the
+neutral Thomas--Fermi density of mass one and set
+\[
+ U=|x|^{-1}-\TFd*|\cdot|^{-1},\qquad
+ p=\sqrt{2U},\qquad \TFd=p^3/(3\pi^2).
+\]
+At $n$, minimize the kinetic energy over fixed-particle-number
+ensembles and then the Coulomb repulsion among the minimizers.
+Average such a state under the same rotations and call it
+$\Gamma$. Let $P_2$ be its spin-summed ordered pair density, of
+mass $Z(Z-1)$. For a real symmetric bounded test $W$ define
+\begin{align}
+ I_W&=\tfrac12\iint W(x,y)
+       \frac{P_2(x,y)-n(x)n(y)}{|x-y|}\dd x\dd y,\\
+ \cD_h(W)&=\pi^2 h^2\left[-I_W
+        -C_x\int W(x,x)n(x)^{4/3}\dd x\right],
+ \qquad C_x=\tfrac34(3/\pi)^{1/3} . \label{def}
+\end{align}
+At $W=1$ this normalization gives the physical exchange
+minus its same-density local approximation upon multiplying
+by $-Z/\pi^2$. Exchange is the right derivative at zero
+interaction of the ensemble constrained search, less the
+Hartree energy. No one-particle ground state representation
+of $n$ is assumed.
+
+\begin{theorem}[Spatial profile]\label{spatial}
+Suppose $W$ is smooth and compactly supported on $\RR^6$,
+or a finite sum of symmetrized products of smooth functions
+constant outside fixed balls. With $w(x)=W(x,x)$ the limit is
+\begin{equation}\label{general}
+ \lim\frac{\cD_h(W)}L=
+ \frac7{12}w(0)-\frac19\int w\TFd\dd x
+ -\frac1{12\pi}\int p^2(x)
+   (\nabla_1\cdot\nabla_2 W)(x,x)\dd x .
+\end{equation}
+For $f$ smooth and constant off a compact set, the two
+conventions give
+\begin{align}
+ W=(f(x)+f(y))/2&:\quad
+ \lim\frac{\cD_h(W)}L=\frac7{12}f(0)-\frac19\int f\TFd\dd x,
+                                      \label{end}\\
+ W=f((x+y)/2)&:\quad
+ \lim\frac{\cD_h(W)}L=\frac34f(0)-\frac5{18}\int f\TFd\dd x .
+                                      \label{mid}
+\end{align}
+In \eqref{mid} no cutoff in the electron separation is needed.
+\end{theorem}
+
+The mixed derivative in \eqref{general} makes the two conventions
+different. For the midpoint it is $\Delta f/4$. The distributional
+identity $\Delta p^2=8\pi(\TFd-\delta_0)$ accounts for both
+changes of coefficient. For example, a test supported away from
+the origin reads a strictly negative coefficient in either
+convention if $f\ge0$ is nonzero.
+
+\begin{theorem}[Magnification in the core]\label{mellin}
+For $F$ smooth with all derivatives including order zero bounded,
+put $f_h(x)=F(-\log|x|/L)$. Then
+\begin{equation}\label{shell}
+ \lim\frac{\cD_h((f_h(x)+f_h(y))/2)}L
+   =\frac7{24}\int_0^2 F(u)\dd u-\frac19 F(0).
+\end{equation}
+For $W_\xi(x,y)=\cos(\xi\log(|x|/|y|))$ and real bounded
+frequencies $\xi=\xi_h$,
+\begin{equation}\label{four}
+ \cD_h(W_\xi)=\frac{17}{36}L-\frac23\,\xi^2 L^2+
+                        o(L+\xi^2 L^2).
+\end{equation}
+Values at isolated singularities of a test may be chosen arbitrarily.
+\end{theorem}
+
+In physical coordinates the interval in \eqref{shell} runs from
+the Thomas--Fermi radius $h$ down to the Coulomb radius $h^3$.
+At fixed nonzero frequency, \eqref{four} alone specifies the
+quadratic log coefficient. The linear one will be calculated
+separately below. The squared logarithm in \eqref{four} involves two ranges, the
+radius and the separation at that radius. Even the perturbation
+$\xi=\zeta/\sqrt L$ changes the limiting coefficient by
+$-2\zeta^2/3$ while $W_\xi$ tends to one at each fixed pair.
+Thus weak convergence on smooth macroscopic tests does not give
+uniform control on all bounded pair tests.
+
+\section{A weighted many-body comparison}
+An integrated error of one sign for the original repulsion
+need not keep that sign after localization. We first obtain
+an absolute estimate in a continuous family of positive probes.
+
+As in \emph{Neutral} \cite{N}, denote the one-body matrix of
+$\Gamma$ by $\gamma$, the strict negative projector of the shifted
+Hartree Hamiltonian $A$ by $P$, and put $D=\gamma-P$,
+$Q=1-P$, $D_p=Q\gamma Q$, $D_h=P(1-\gamma)P$.
+The estimates used here from that draft are the following.
+The excitation cost $G=\Tr |A|(D_p+D_h)$ is $O(h L)$ and
+the total count $\Tr(D_p+D_h)$ is $O(h^{-2})$.
+For $C_0h^2\le R\le h^{-1/2}$ use annuli $|x|\asymp R$, with
+\[
+ p_R=\min(R^{-1/2},R^{-2}),\qquad
+ \eps_R=h/(Rp_R),\qquad M_R=\eps_R^{-3}.
+\]
+A fixed smooth cutoff $u$ on a rescaled annulus satisfies
+$\|[P,u]\|_{\HS}^2\le C M_R\eps_R$. On an enlarged annulus
+the local mass of $D_p+D_h$ is bounded by
+$C(M_R\eps_R+G/(p_R^2\eps_R))$. The mass of $P$ in a nuclear
+ball of radius $C_0 h^2$ is bounded, and its mass outside
+$h^{-1/2}$ is $O(h^{-3/2})$.
+We refer below to specific estimates in \emph{Neutral} by
+their section headings. All uses of its logarithmic upper
+bounds allow $1+L$ in place of $L$.
+
+For multiplication by real bounded $u,v$ write
+\begin{align*}
+ \Wh(u,v)&=\Tr \gamma u(1-\gamma)v,\\
+ \Kh(u,v)&=\operatorname{Cov}_{\Gamma}(\dG(u),\dG(v))-\Wh(u,v).
+\end{align*}
+Here $\dG(u)=\sum_i u(x_i)$. Both forms in the difference
+are real symmetric and positive semidefinite. In position
+coordinates $\Kh$ has kernel
+\[
+ K(x,y)=P_2(x,y)-n(x)n(y)+|\gamma(x,y)|_{\HS}^2 .
+\]
+In particular it contains no diagonal self term.
+
+\subsection{Absolute estimate for a fixed shape}
+Write $g_{a,y}(x)=g((x-y)/a)$ and
+$\dd\mu_0=(\dd y/a^3)(\dd a/a^2)$ for $a>0$.
+For $g$ smooth, real and supported in a fixed ball, we claim
+\begin{equation}\label{packet}
+ \int |\Kh(g_{a,y},g_{a,y})|\dd\mu_0=o(h^{-2}L).
+\end{equation}
+The same estimate holds with two different fixed shapes.
+The quotient by $h^{-2}L$ has a bound by finitely many
+derivative norms of both shapes, uniform in $h$.
+
+First take $0\le g\le1$ supported in the unit ball. In the
+notation of the section on lower bounds on the pair correction
+in \emph{Neutral},
+\[
+ \Kh(g_{a,y},g_{a,y})= R_{g_{a,y}}+\Tr Dg_{a,y}Dg_{a,y}.
+\]
+The trace on the right is nonnegative, being the squared
+Hilbert--Schmidt norm of $\sqrt{g_{a,y}}D\sqrt{g_{a,y}}$.
+The estimate for a kinetic minimizer in that section gives
+\begin{equation}\label{negative}
+ \int (R_{g_{a,y}})_-\dd\mu_0=o(h^{-2}L).
+\end{equation}
+We spell out why the negative part and a nonradial shape are
+allowed. Restrict every center and scale integral in the proof
+to an arbitrary measurable set. The two end estimates from
+pair count and variance and all estimates on crossing norms,
+annihilation norms and middle traces are upper bounds on
+integrals of nonnegative quantities. For the ordered products
+of currents, the one-body commutators are bounded in integrated
+absolute value. The restriction to fractional modes is an
+identity for each probe. The reverse estimate, the bounds on
+both disconnected traces, and Cauchy--Schwarz for the two
+currents all hold on the restricted domain. Hence the same
+proof bounds the negative integral on every such set, in
+particular on $R_{g_{a,y}}<0$. The only differentiations of
+the probe are in commutators with $A$, using ordinary
+derivatives of order at most two on its support. The symmetry
+used to restrict the fractional space is that of the state and
+of $A$. No angular average of the probe enters these bounds.
+More generally \eqref{negative} applies to varying probes
+$0\le q_{a,y}\le1$ supported in the ball $B(y,a)$.
+For $|y|>8a$ require derivatives through order two bounded
+in units of $a$. For $|y|\le8a$ require the same bounds
+on annuli of radius $b\lesssim a$ in units of $b$,
+where the crossing norm is estimated using a partition.
+In fact the spectral commutator estimate on
+$|x|\asymp b$ gives $\|Q\chi_b q_{a,y}P\|_{\HS}\le C bp_b/h$.
+The geometric sum is bounded by $C\sqrt a/h$ for $h^2\lesssim a\le1$
+and by $C/h$ above one. At the two ends use the trace of $P$.
+These
+conditions are uniform after a fixed scalar normalization.
+
+To control the positive part use rotational invariance of
+$K$. With $H(z)=\int g(u)g(u+z)\dd u$ and $\bar H$ its
+spherical average, translation and then rotation give
+\[
+ \int\Kh(g_{a,y},g_{a,y})\dd\mu_0
+ =\left(\int_0^\infty\bar H(t)\dd t\right)
+       \iint\frac{K(x,x')}{|x-x'|}\dd x\dd x' .
+\]
+Absolute convergence for each fixed atom follows by replacing
+the three terms of $K$ by their absolute values. The last
+integral is nonpositive. In fact, rounding the occupations of
+$\gamma$ with fixed particle number gives a mixed state of
+the same density and kinetic energy and of repulsion at most
+$J(n)-X(\gamma)$. Here $J$ is the Hartree integral and
+$X(\gamma)$ the positive Fock square. The selected state
+minimizes that repulsion. Now $|t|=t+2t_-$ gives \eqref{packet} by
+\eqref{negative}. Rescaling takes care of a larger support.
+Subtracting a multiple of a positive smooth cutoff equal to
+one on the support expresses a signed shape as a difference
+of two nonnegative shapes. Apply polarization to sums of
+nonnegative shapes and normalize each input separately. This
+proves the two-shape estimate with a bound
+$C h^{-2}L\|g\|_{C^2}\|g'\|_{C^2}$ for fixed supports.
+
+
+\subsection{Multipliers varying with the radius}
+Call a real family $a_h$ admissible if
+\begin{equation}\label{symbol}
+ \sup_{h,x\ne0}|x|^{|\alpha|}|\partial^\alpha a_h(x)|<\infty
+       \qquad\text{for every multi-index $\alpha$}.
+\end{equation}
+We show that for admissible $u,v$ (suppressing $h$) and fixed
+$g$,
+\begin{equation}\label{vary}
+ \int |\Kh(ug_{a,y},vg_{a,y})|\dd\mu_0=o(h^{-2}L).
+\end{equation}
+For $|y|>8a$ and $g$ supported in the unit ball, expand
+$u(y+az)g(z)$ on a fixed cube in $z$, applying a smooth
+cutoff equal to one on the unit ball to the Fourier modes.
+All coefficients decrease faster than any fixed power of
+the frequency, uniformly in $a,y,h$. Use real trigonometric
+functions. The two-shape estimate and dominated convergence
+for the double series give \eqref{vary} on these centers.
+
+For $|y|\le8a$ one first cuts out $|x|<\delta a$ by a smooth
+radial cutoff for fixed $\delta>0$. Fourier expansion now
+works again. We give the bound for the omitted part, since
+derivatives of $u$ can diverge at the nucleus. For a packet
+$B$ with center parameter $y$ and scale parameter $a$, use
+the seminorm
+\[
+ \|B\|_\circ^2=\int_{|y|\le8a}
+   \big(\Wh(B,B)+\var_\Gamma(\dG(B))\big)\dd\mu_0.
+\]
+Split the packet into dyadic annuli $|x|\asymp b=2^{-j}a$,
+$j\ge-4$, with smooth cutoffs. Each piece $B_j$ has bounded
+derivatives in units of $b$, and
+\begin{equation}\label{dyad}
+     \|B_j\|_\circ^2\le C\, 2^{-j}h^{-2}(1+L).
+\end{equation}
+Indeed after changing scale to $b$ and center to $y/a$, the
+measure is $2^{-j}\dd(y/a)\dd b/b^2$. To estimate $\Kh$,
+insert an average over $|z|\le b$ with normalized volume
+$3\dd z/(4\pi b^3)$.
+Expand each piece in $(x-z)/b$ on a fixed enlarged cube.
+The preceding Fourier proof and \eqref{packet} bound this
+contribution by $2^{-j}o(h^{-2}L)$ uniformly in $j$, since $b/a\le16$.
+
+For $\Wh$, expansion about $P$ as in the crossing estimate
+gives, for any real multiplier $B$,
+\[
+ \Wh(B,B)\le C\left(\|[P,B]\|_{\HS}^2+
+                        \Tr(D_p+D_h)B^2\right).
+\]
+The mixed blocks are bounded by the geometric mean of the
+two terms, and $|\Tr DBDB|\le\Tr D^2 B^2$ with
+$D^2\le D_p+D_h$. At $h^2\lesssim b\le1$ this costs
+$C(h^{-2}b+Gb^{3/2}/h)$, integrable against $\dd b/b^2$
+with the bound in \eqref{dyad}. At $b\ge1$ the cost is
+$O(h^{-2})$ by the total count and the commutator or exterior
+trace. At $b\lesssim h^2$ use $\Wh(B,B)\le\Tr\gamma B^2$.
+Its integral is bounded by $C\int_{|x|\lesssim h^2}n(x)/|x|\dd x
+=O(h^{-2})$. The last bound follows from localized Hardy and
+the core mass and kinetic estimates in \emph{Neutral}, applied
+to $\gamma^{1/2}$ with an enlarged cutoff. This proves
+\eqref{dyad}. Minkowski's inequality sums the norms. Bounded partial sums
+converge strongly as multipliers, so Fatou's lemma transfers
+the estimate to the full sum. The
+discarded region has norm $O(\sqrt{\delta}\,h^{-1}\sqrt L)$,
+and the full packet has norm $O(h^{-1}\sqrt L)$. Apply
+Cauchy--Schwarz separately to the two positive forms, and
+let $\delta$ decrease to zero. This proves \eqref{vary}.
+Only a fixed finite number of seminorms in \eqref{symbol}
+enters an upper bound of order $h^{-2}L$.
+
+
+\subsection{Weighted reduction}
+For a contraction $B$ set
+\[
+ X_W(B)=\frac12\iint W(x,y)\frac{|B(x,y)|_{\HS}^2}{|x-y|}\dd x\dd y,
+ \qquad \Jx_w(n)=C_x\int w n^{4/3}\dd x .
+\]
+For $W=(u\otimes v+v\otimes u)/2$ with admissible $u,v$,
+choose a nonzero radial nonnegative probe in \eqref{vary}.
+Its integrated autocorrelation is a positive constant times
+the Coulomb kernel. Even for varying nonnegative probes bounded
+by the ball indicator, their integrated products are bounded
+by $C/|x-x'|$ by ball autocorrelation. This justifies cutoff
+removal against the absolute values of the three terms of $K$
+and the squared kernel of $D$. Thus $I_W+X_W(\gamma)=o(h^{-2}L)$.
+We claim further that
+\begin{equation}\label{comparison}
+ \cD_h(W)=\pi^2h^2[X_W(P)-\Jx_w(n_P)]+o(L),
+               \qquad w=uv .
+\end{equation}
+The proof of the uniform one-body comparison in \emph{Neutral}
+bounds the absolute quadratic remainders against the unweighted
+positive kernels. Bounded weights preserve those bounds.
+For the linear terms polarize and take $u=v$. The operator
+to pair with $D$ is then $u(K_P-v_P)u$, with
+$K_P(x,y)=P(x,y)/|x-y|$ and $v_P=(3n_P/\pi)^{1/3}$.
+The partition cost for a sum of squares $\sum\chi_R^2=1$
+is unchanged up to $\|u\|_\infty^2$, since it uses the factor
+$(\chi_R(x)-\chi_R(y))^2/|x-y|$. On each remaining annulus
+the first-variation factorization there applies with cutoff
+$u\chi_R$ in place of $\chi_R$, by \eqref{symbol}.
+The two ends are controlled in absolute value by the same
+Hardy and density bounds. This proves \eqref{comparison}.
+It also proves the comparison for smooth compactly supported
+$W(x,y)$ by a Fourier series on a fixed box in $\RR^6$ with
+separate cutoffs. The bounds on each term, after division
+by $L$, grow at most polynomially in its frequencies.
+
+\paragraph{Pairs far apart.}
+We record the extra argument needed for a genuine midpoint
+test. For a fixed $c>0$, one has
+\begin{equation}\label{off}
+ \iint_{|x-y|>c}|P(x,y)|_{\HS}^2\dd x\dd y=O_c(h^{-2}),
+\end{equation}
+and likewise for $\gamma$ by $\Tr D^2=O(h^{-2})$.
+To see this, integrate the squared commutator with a nonzero
+bump of diameter less than $c$ over translations at a fixed
+scale. The crossing estimate in \emph{Neutral} bounds the
+central part by $O_c(h^{-2})$, by a sum of annular norms.
+At $R\gg1$ the ordinary-center bound is
+$C_c M_R h/p_R=C_c h^{-2}/R$ per annulus. Beyond
+$h^{-1/2}$ use the exterior trace. The integrated square of
+the bump difference is constant for these separations.
+
+Take a globally smooth multiplier $B(x,y)$ with bounded
+ derivatives supported in $|x-y|>c$, $|x+y|\le C$. Then
+\begin{equation}\label{offk}
+             \iint B(x,y) K(x,y)\dd x\dd y=o(h^{-2}L).
+\end{equation}
+Indeed localize each argument by a smooth partition on unit
+cubes. Each cube is paired with at most a bounded number of
+opposite cubes. The localized multipliers have uniformly
+rapidly decaying double Fourier coefficients. For any fixed
+compact shape $\psi$ and its lattice translates $\psi_j$,
+\[
+ \sum_j |\Kh(\psi_j,\psi_j)|=o(h^{-2}L),\qquad
+ \sum_j \Wh(\psi_j,\psi_j)=O(h^{-2}).
+\]
+For the first estimate average over centers within one unit
+of $j$ and scales in $[1,2]$. Expand $\psi_j$ in the centered
+scaled variable with a common compact cutoff and apply
+\eqref{packet}, using bounded overlap. For the second use
+the total excitation count with bounded overlap and
+\eqref{off}'s commutator argument. More explicitly the sum
+of squares of the translate differences is at most
+$C\min(1,|x-y|^2)$, controlled by the translation integral
+for a nonzero radial bump. The latter is quadratic near zero
+with positive coefficient and positive at every nonzero
+separation. The variance sum is therefore $o(h^{-2}L)$.
+Apply Cauchy--Schwarz to each positive form over all paired
+cubes and then sum frequencies. This proves \eqref{offk},
+also when $B$ includes $1/|x-y|$ cut off away from zero.
+Consequently the compactly supported part of $f$ in
+\eqref{mid} may first be multiplied at the midpoint by a
+smooth separation cutoff equal to one near zero. The omitted
+part has vanishing contribution after division by $L$.
+
+
+\section{Evaluation on one projector}
+\subsection{Location of one electron}
+Let $\bar w(r)$ denote the angular average at radius $r$.
+For every admissible $w=w_h$ the endpoint result is
+\begin{equation}\label{point}
+ \cD_h((w(x)+w(y))/2)=
+ \frac7{24}\int_{h^2}^1\bar w(r)\frac{\dd r}r
+ -\frac{L}{9}\int w\TFd\dd x+o(L).
+\end{equation}
+Indeed we may use $P$ by \eqref{comparison} and angular
+average by symmetry. We give the uniformity argument for
+the annular results of \emph{Neutral}. On fixed annuli,
+the scaled residual divided by $L$ converges on each smooth
+test $b$ to $-\int b\TFd/9$. The convergence is uniform on
+bounded sets of smooth tests on a fixed compact support, by
+equicontinuity and compactness. The exterior scaled residual
+on one dyadic annulus of radius $R\ge1$ is
+$O(R^{-3}(1+L))$ up to the last cutoff, with bounded
+residual beyond. These constants are uniform for bounded
+families of rescaled tests.
+
+On an inner annulus of radius $R$ the scaled residual for
+$b(x/R)$ has value
+\[
+ c(b)+o(1)+O\big((R^\beta+\eps_R^\beta)
+                 (1+|\log\eps_R|)\big),
+ \qquad c(b)=\frac7{24}\int_0^\infty\bar b(s)\frac{\dd s}{s}
+\]
+as $R,\eps_R$ tend to zero. This is the common nuclear
+contribution and the parabolic orbit integral of \emph{Neutral}.
+For clarity one can use this estimate even if its constants
+are known only for individual tests. Divide the residual
+minus $c(b)$ by one plus the displayed error weight.
+The resulting linear functionals are pointwise bounded on
+smooth functions on the common compact annulus. Where one
+parameter stays above a fixed small threshold depending on
+the test, the crude $O_b(1+|\log\eps_R|)$ annular estimate
+suffices for this boundedness. They are
+equicontinuous by uniform boundedness on that Fr\'echet
+space. For rescaled tests satisfying \eqref{symbol}, the
+closure of the family in that space is compact. Along sequences
+with both parameters and the error weight tending to zero
+the error thus tends uniformly to zero. Equivalently one
+can approximate by a finite net and sum the net error
+against one plus the displayed weight.
+On $R\le\delta$ the sum of weights is $O(1+\delta^\beta L)$,
+and there are $O(L)$ annuli. Hence the limsup of the total
+error divided by $L$ can be made arbitrarily small, first
+by the net and then by taking $\delta$ small. A fixed
+number of innermost annuli and a ball of radius $C_0 h^2$
+cost $O(1)$ by the core bound.
+Summing a smooth partition of unity now gives \eqref{point},
+since the omitted inner Thomas--Fermi mass is $O(\delta^{3/2})$
+and extending the radial integral from $\delta$ to one costs
+$O(|\log\delta|)$ for fixed $\delta$.
+
+For $w$ smooth at zero the radial integral equals
+$2Lw(0)+O(1)$. For $w=f_h$ of Theorem~\ref{mellin},
+the substitution $r=\exp(-Lu)$ gives exactly
+$L\int_0^2 F(u)\dd u$. At a fixed positive radius
+$f_h\to F(0)$, so dominated convergence handles screening.
+Another useful consequence, for $0<\alpha<2$ and any
+smooth compact cutoff $\chi$ equal to one near zero, is
+\[
+ \lim\frac{\cD_h((\chi(x/h^\alpha)+\chi(y/h^\alpha))/2)}L
+        =\frac7{24}(2-\alpha).
+\]
+No resolution of individual atomic shells enters this limit.
+
+\subsection{Cost of weighting the two positions differently}
+For two admissible functions $u,v$ consider the form
+\[
+ \mathcal B_h(u,v)=\frac{\pi^2 h^2}{4}\iint
+  \frac{|P(x,y)|_{\HS}^2}{|x-y|}
+  (u(x)-u(y))(v(x)-v(y))\dd x\dd y .
+\]
+The residual for the symmetrized product equals that of
+the endpoint test $uv$, minus $\mathcal B_h(u,v)$, up to $o(L)$.
+This follows by subtraction in \eqref{comparison}. The following
+estimate will allow weights oscillating even at the nucleus.
+
+Suppose that on inner annuli $R\le1$ the positive-order
+derivatives of $u(R\,\cdot)$ are $O(R+a)$ and those of
+$v(R\,\cdot)$ are $O(R+b)$, where $0\le a,b\le C$ can depend
+on $h$. On exterior annuli use \eqref{symbol}. Then
+\begin{align}
+ \mathcal B_h(u,v)
+ &=\frac1{12\pi}\int_{h^2<|x|<h^{-1/2}}
+    p^2(x)\log\!\left(\frac{|x|p(x)}h\right)
+           \nabla u(x)\cdot\nabla v(x)\dd x
+       +o(L+abL^2). \label{metric}
+\end{align}
+In applications one may take $a=b=0$ for smooth functions
+constant at infinity, and $a=b=|\xi|$ for $\cos(\xi\log r)$
+and $\sin(\xi\log r)$ separately.
+
+
+\begin{proof}[Proof of \eqref{metric}]
+Use a smooth partition in the first position by the annuli
+above. The core and the exterior beyond the last annulus
+cost $O(1)$ by the end estimates of \emph{Neutral}.
+On $|x|\asymp R$, first restrict to $|x-y|<cR$ with
+a sufficiently small fixed $c$. Rescale both positions by $R$.
+The normalized prefactor becomes $R p_R^2\pi^2\eps_R^2/4$.
+Write $\epsilon=\eps_R$, $t$ for separation in rescaled units,
+and $n'$ for the unit separation vector. The rescaled potential
+is the potential of $A$ divided by $p_R^2$.
+
+On a fixed enlargement we use a smooth comparison field $V_0$
+of \emph{Neutral} at this scale with a \emph{fixed} short time
+window. Its direct kernel $Q_0$ differs from the strict step
+in squared Hilbert--Schmidt norm by $O(\epsilon^{-2})$ locally.
+Indeed use the far and near block estimates in the transfer
+of the residual with $m=O(1)$, then the local band estimate
+for the smoothed step. All constants are uniform since only
+the enlarged annulus and fixed-time bounds are used.
+The factor multiplying the squared kernel from the two
+differences divided by separation is bounded by $C A_R t$,
+where $A_R=(R+a)(R+b)$ inside one and $A_R=1$ outside.
+The direct-wave formula there, in one spin block, is
+\[
+  2\pi^2 Q_0(x,y)=\frac1{\epsilon t^2}
+      \left(-p_0(X)\cos(\phi/\epsilon)
+                        +O(t^2+\epsilon/t)\right)
+       \quad(\epsilon<t<c).
+\]
+Here coordinates are rescaled, $X$ is the midpoint,
+$p_0=\sqrt{-2V_0}$ and $\partial_t\phi$ is bounded away
+from zero. Below $\epsilon$ the kernel is $O(\epsilon^{-3})$.
+Thus the direct square integrated with factor $\epsilon^2 t$
+is $O(1+|\log\epsilon|)$. By Cauchy--Schwarz the replacement
+of the step by this wave costs at most
+\[
+ C R p_R^2 A_R\sqrt{1+|\log\epsilon|}.
+\]
+Taylor expand the two differences at $X$. Moving the annular
+partition to $X$ costs the same bound, since its change is
+$O(t)$. Only the product
+$t^2(n'\cdot\nabla u)(n'\cdot\nabla v)$ contributes a logarithm
+in the rescaled variables. The angular integral of
+$n_i'n_j'$ is $4\pi\delta_{ij}/3$. Replacing the squared cosine by
+$1/2$ has bounded radial error by one integration by parts
+against $\dd t/t$. Together with the two spin blocks these
+factors give $1/(12\pi)$. After undoing the dilation the
+coefficient in \eqref{metric} has at this point the local
+squared momentum of the comparison and the logarithm
+$\log(1/\eps_R)$.
+
+It remains to check separations at least $cR$. For comparable
+radii cover the annulus in the first position by a bounded
+number of cutoffs of diameter $<cR/2$ and use their commutator
+bounds. This costs $O(Rp_R^2 A_R)$, since the difference of
+each multiplier is bounded by its first derivative in rescaled
+coordinates times a bounded path length on the enlarged annulus.
+For radii $R\ll T$ use the commutator on the smaller annulus,
+and the separation denominator $C/T$. For $T\le1$ the cost is
+bounded by
+\[
+ C(R/T)\big(T+a(1+\log(T/R))\big)
+            \big(T+b(1+\log(T/R))\big).
+\]
+This follows by integrating the radial derivatives and then
+changing angle. It sums to $O(1+abL)$.
+For $T\ge1$ use $C(R/T)R p_R^2$ and sum geometrically.
+Pairs meeting either end were already bounded in absolute value.
+
+The sum of direct-wave errors is
+$O(\sqrt{1+L}+ab(1+L)^{3/2})$.
+Replacing the logarithm by that in \eqref{metric} costs
+$O(1+abL)$ by $p\asymp p_R$. The relative error of the squared
+momentum on fixed annuli tends to zero by the field convergence.
+On inner annuli it is $O(R+\eps_R^\beta)$ for some $\beta>0$
+by the uniform Coulomb comparison, and it is bounded on
+exterior annuli. These facts give the claimed error by summation:
+the exterior weights $Rp_R^2$ are summable, while inside a
+fixed small radius $\delta$ the factor $R$ costs at most
+$C(\delta^3+(a+b)\delta^2+ab\delta)(1+L)$ and the factor
+$\eps_R^\beta(1+|\log\eps_R|)$ has bounded sum. Finally, changing
+the end cutoffs in the resulting integral costs $O(1)$.
+\end{proof}
+
+For the fixed smooth tests the metric term divided by $L$ now
+converges by integrability. Equations \eqref{point} and
+\eqref{metric}, the compact Fourier expansion and
+\eqref{offk} give Theorem~\ref{spatial}.
+For \eqref{four} add the forms for the cosine and sine.
+The endpoint weight is identically one and the sum of squared
+gradients is exactly $\xi^2/r^2$. As $p^2=2/r+O(1)$ at zero,
+the inner integral after multiplication by $1/(12\pi)$ contributes
+\[
+ \frac{2\xi^2}{3}\int_{h^2}^1
+              (L+\tfrac12\log r)\,\frac{\dd r}r+O(\xi^2(1+L))
+   =\frac23\,\xi^2 L^2+O(\xi^2(1+L)).
+\]
+The exterior costs $O(\xi^2(1+L))$. This proves
+Theorem~\ref{mellin}.
+
+\input{profile_radial}
+\section{Changing the interaction in the derivative}
+The same calculation can be tested without selecting a
+particular Coulomb-minimizing state. Suppose
+$W(x,y)=\sum_{j=1}^m u_j(x)u_j(y)$ for a fixed number of
+nonnegative, radial, admissible multipliers. Use
+$W(x,y)/|x-y|$ in the right derivative of the constrained
+search, subtract its own direct integral, and keep the original
+physical density fixed. The conclusion \eqref{comparison}
+continues to hold. Indeed $0\le V_W\le\|W\|_\infty V_{\rm ee}$ as forms, and
+the positive multiplication operator has lower semicontinuous
+expectation under trace-norm convergence. The compactness
+argument for the derivative is unchanged. One may average
+the new kinetic minimizer over both spatial and spin rotations. The one-body estimates only used
+its kinetic energy and density. The upper bound for the
+weighted cumulant follows by the same rounding, since each
+two-orbital repulsion is nonnegative. The sign holds for the
+sum over $j$, and is needed only for that sum. For the lower bound
+apply the argument of \eqref{negative} directly to
+$u_j g_{a,y}$ with a positive radial $g$. Ordinary probes
+have uniform scaled derivatives. At central probes, the
+crossing estimate is obtained by cutting into annuli, on
+each of which the same derivatives are bounded in units of
+its own radius. The short central groups of \emph{Neutral}
+use only the integrated trace and the crossing bound, so need
+no derivatives at the origin. The two end estimates use only
+boundedness and positivity. Hence the integrated weighted
+cumulant is $o(h^{-2}L)$. For instance $1+cW_\xi$ for
+$0\le c\le1/2$ has such a representation by averaging the
+products of $1+\sqrt{2c}\cos(\xi\log r+j\pi/2)$ over
+$j=0,1,2,3$.
+
+This distinction matters when interpreting a local exchange
+energy. The endpoint law resolves an unmodified derivative.
+The modified interaction probes how much that derivative
+changes when the two charges resolve different radial scales.
+The spatial formula here concerns a right derivative at zero
+coupling. Extending a spatial decomposition to the energy at
+full interaction requires the connected pair correlations that
+are negligible in this derivative.
+
+\section{Numerical checks with two one-body fields}
+For each field we evaluate the spin-summed Fock square
+with the two-point weights, rather than using the orbit
+integral to generate data. The first field is the prescribed
+Thomas--Fermi potential $-U$ with all levels below zero
+filled. Its particle count need not equal $k^3$ for
+$k=1/h$. The second is a radial reduced Hartree--Fock
+minimization with $k^3$ electrons and ensemble occupation
+at the threshold. It uses the Fock square of that one-body
+matrix. These tests isolate the one-body calculation.
+In particular they cannot test the estimate on the
+connected density in the constrained search.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.99\textwidth]{figures/profile.pdf}
+ \caption{Two-point and spatial tests. In (a) and (b)
+ $M_2=M_h(s^2/2)$, $M_4=M_h(s^4/24)$ and $L=\log k$.
+ The lines have the predicted slopes, shifted vertically
+ to pass through the log-grid point at $k=12$.
+ In (c) $M_\xi=M_h((1-\cos(\xi s))/\xi^2)$.
+ The predicted curve is
+ $4\int_0^\infty [s^2/2-(1-\cos(\xi s))/\xi^2] H(s)\dd s/\xi^2$.
+ Panel (d) weights the first electron by the indicated
+ Gaussian. At $\alpha=0$ the macroscopic screening term
+ survives (solid point). At $\alpha>0$ the limiting slope
+ is $7(2-\alpha)/24$. These follow from \eqref{point}.
+ Slopes in the bottom panels use ordinary least squares
+ against $L$ with an intercept, from $k=48$ to the last
+ displayed point of each series.}
+ \label{fig:profile}
+\end{figure}
+
+The log grid and the rationally mapped discrete variable
+representation (DVR) have different quadrature errors.
+At $k=160$ in the prescribed field the two primary grids
+give the same particle count and differ in $M_2$ by about
+$0.012$. Changing the mapped grid shifts $M_2$ by about
+$0.010$. The small differences of the slopes in
+Fig.~\ref{fig:profile} should be read in that light.
+The log-grid series reaches $k=576$, where the strict negative
+projector contains $191\,102\,774$ electrons. A second log mesh
+at $k=352$ leaves the particle count unchanged and shifts both
+moments by less than $10^{-9}$. Between $48$ and $576$ the
+fitted slopes of $M_2-\tfrac23 L^2$ and $M_4$ are $1.96697$ and
+$0.336651$, compared with $1.96761$ and $0.336647$. For the unweighted
+exchange difference on the \emph{same} rows the fitted slope is
+$0.48505$, compared with $17/36\simeq0.47222$. Agreement in a weighted
+moment need not extend to the diagonal part of the exchange hole.
+The raw values, additional fitting windows and direct
+grid comparisons are tabulated by
+\texttt{code/profile\_summary.py}. The interval estimates
+in the appendix concern the limiting coefficients only.
+
+\subsection{Separating the nuclear and cloud coefficients}
+
+The slope of the total exchange difference determines only a sum.
+We can find out which term still changes at accessible sizes by
+moving a smooth probe through the cloud. Choose
+$w_R(x)=\exp[-(|x|/R)^2]$ and define $m_R=\int w_R\TFd\dd x$.
+Every fixed $R>0$ gives unit weight to the nucleus. By
+\eqref{point}, adding more of the cloud reduces the slope by
+exactly one ninth of the added Thomas--Fermi charge in the limit.
+This prediction tests the spatial location and the sign of the
+correction independently of the total.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.99\textwidth]{figures/probes.pdf}
+ \caption{Fixing the nuclear weight. (a) Each symbol is a slope of
+ the weighted exchange deficit obtained by regression on $\log k$
+ with a separate intercept at each radius. The rightmost probe is
+ the identity. The solid line has no adjustable parameters. Some
+ circles and squares nearly coincide at small charge. (b) Varying
+ the left endpoint of the regression for the identity probe.
+ Neighboring windows share observations.}
+ \label{fig:probes}
+\end{figure}
+
+For the prescribed field on $96\le k\le576$ the eight slopes
+are fitted by $0.58276-0.10331m_R$ with a maximum absolute
+residual of $0.00102$. Leaving the total out of this fit gives
+$0.47973$ at $m_R=1$, against $0.47918$ measured there.
+On the ten points from $256$ to $576$ the two fitted coefficients
+are $0.58293$ and $-0.10458$. For the self-consistent reduced
+Hartree--Fock field on $96\le k\le160$ we find
+$0.58157-0.09478m_R$. Thus both fields already resolve the
+nuclear contribution near $7/12$. Most of the excess relative to
+$17/36$ in these windows is in the cloud.
+
+An independent check uses the constant term calculated from
+classical trajectories in \cite{fin}. Subtracting
+$(17/36)\log k$ directly from the unweighted deficit gives
+$1.27285$, $1.27402$ and $1.27226$ for $k=448,512,576$ in the
+prescribed field, respectively. The orbit calculation gives about
+$1.274$. These finite-size differences do not bound its quadrature
+error. The conjectured coefficient $1/(4\pi^2)$ would instead
+require slope $3/4$ in this normalization. All the tests in
+Fig.~\ref{fig:probes} are one-body checks, so the passage to the
+physical constrained search in \cite{N} remains essential.
+
+\appendix
+\input{profile_appendix}
+\begin{thebibliography}{9}
+\bibitem{N} Z. Wen, \emph{The logarithmic exchange correction at the
+interacting density of a neutral atom}, companion research draft
+(\texttt{neutral.pdf}), Parts I--II.
+\bibitem{fin} Z. Wen, \emph{The linear term beyond local exchange
+in a neutral screened atom}, companion derivation (\texttt{finite.pdf}).
+\bibitem{ARCB} N. Argaman, J. Redd, A. C. Cancio and K. Burke,
+\emph{Leading correction to the local density approximation for exchange
+in large-$Z$ atoms}, Phys. Rev. Lett. \textbf{129}, 153001 (2022),
+\href{https://arxiv.org/abs/2204.01030}{arXiv:2204.01030}.
+\end{thebibliography}
+\end{document}
+

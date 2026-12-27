@@ -1,0 +1,657 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\LO}{\mathrm{LO}}
+\newcommand{\ex}{\mathrm{x}}
+\newcommand{\Ec}{E_{\mathrm c}}
+\newcommand{\comm}{\mathrm{c}}
+\title{Two moment ratios for separating the atomic exchange logarithm from the gradient expansion}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+Small reduced gradients occur in two physically different settings.
+A slowly modulated positive background has no dense core. A neutral
+atom has one even in the radial range where its reduced gradient is small.
+Two density convolutions distinguish the limits. For any $\eta>0$ we
+construct a bounded exchange enhancement having the exact second-order
+coefficient $10/81$ and, on the \emph{interacting} spherical neutral
+ground-state densities, a correction to Dirac exchange of
+$-4\eta Z\log Z/(3\pi^2)-C_F Z/\pi^2+o(Z)$. We express $C_F$
+by two convergent integrals. Even exact agreement on all densities
+up to any fixed particle number and near finitely many periodic
+examples leaves $\eta>0$ and $C_F\in\mathbb R$ free. Their physical values
+must be determined independently.
+We also give a two-term local correlation formula at these densities.
+The proof matches two Scott corrections and uses local heat kernel
+and quantitative wave packet estimates. It needs no differentiable expansion of atomic shells.
+\end{abstract}
+
+\section{Two ways to obtain a small gradient}
+Use atomic units, two spin states and the positive kinetic operator
+$-\Delta/2$. For a density $n$ let
+\[
+ k=(3\pi^2 n)^{1/3},\qquad s=\frac{|\nabla n|}{2kn},
+ \qquad E_{\ex}[n]=-\int\frac{k^4}{4\pi^3}F[n](x)\dd x .
+\]
+Dirac exchange has $F=1$. In a Coulomb atom of charge $Z$, the density
+between the innermost shell and the Thomas--Fermi radius has the leading
+profile $k^2\simeq 2Z/r$, where $r$ is the distance from the nucleus.
+Differentiating this profile formally gives $s^2\simeq9/(16 k^2r^2)$.
+Consequently a term $\mu s^2$ would contribute
+$-(3\mu/4\pi^2)Z\log Z$. The slowly varying gas gives $\mu=10/81$,
+whereas the atomic conjecture of Argaman et al.~\cite{arg} would
+require $\mu=1/3$. Shell oscillations make differentiation of a leading
+density asymptotic especially precarious. Qiu~\cite{qiu1,qiu2}
+proposed the alternative atomic coefficient $17/(108\pi^2)$.
+The smooth Thomas--Fermi calculation in version 2 requires
+$\mu=17/81$ for a bounded gradient enhancement with that
+logarithm. Here a separate nonlocal variable allows the two
+limits to retain different slopes.
+
+We exploit a different observation. If a positive source is concentrated
+near the nucleus, the ratio of two of its weighted integrals estimates
+$(1+k^2r^2)^{-1}$ at a distant observation point. This needs no external
+potential or list of nuclei. The construction uses the source only
+when its contrast with the immediate environment is high.
+
+\section{Density functional and bounds}
+For $j=2,3$ put
+\begin{equation}
+ W_j f(x)=\frac{k(x)^3}{\pi^2}\int_{\RR^3}
+       \frac{f(y)\dd y}{(1+k(x)^2|x-y|^2)^j}.
+\end{equation}
+With $k$ frozen at the observation point the Fourier multipliers are
+$e^{-|q|/k}$ and $(1+|q|/k)e^{-|q|/k}/4$. In particular $W_2 1=1$.
+A raw eighth power of $n$ need not be integrable on the kinetic form
+domain. First average the density and limit its local contribution:
+\[
+ M=\frac{W_2n}{n},\qquad b=\frac{2M}{1+M},\qquad
+ S=(nb)^8,\qquad B=\frac{W_2S}{n^8},\qquad a=\frac{W_3S}{W_2S}.
+\]
+At zero density set $S$ and the energy integrand to zero. For a uniform
+gas $B=1$ and $a=1/4$. Use the switch
+\[
+ v=(B^{1/8}-1)_+,\qquad g=\frac{v^4}{v^4+c^4},\quad c>0.
+\]
+The following family has a single free coefficient in the atomic limit:
+\begin{equation}\label{functional}
+ F_\eta=1+(1-g)\frac{\mu s^2}{1+\mu s^2/\kappa}
+          +g\frac{\eta a}{1-a+\eta a/\kappa},\qquad
+ \mu=\frac{10}{81},\quad \kappa=0.804,\quad\eta>0 .
+\end{equation}
+Throughout the proof $c$ is fixed, independently of $Z$. We use ordinary
+exchange spin scaling, averaging the two exchange energies at $2n_\uparrow$
+and $2n_\downarrow$. This convention leaves the unpolarized formula intact.
+
+\begin{proposition}\label{bounds}
+Formula \eqref{functional} is translation and rotation invariant,
+has the exact exchange scaling $E_{\ex}[\lambda^3 n(\lambda\,\cdot)]
+=\lambda E_{\ex}[n]$, and satisfies $1\le F_\eta\le1+\kappa$. It is
+well defined on finite-mass densities with $\sqrt n\in H^1$. For
+positive $C^2$ periodic $n$ bounded away from zero and $n_\delta(x)=
+n(\delta x)$ it satisfies, uniformly as $\delta\downarrow0$,
+\[
+ F_\eta[n_\delta](x)=1+\mu s[n_\delta](x)^2+O(\delta^4).
+\]
+\end{proposition}
+\begin{proof}
+By Sobolev embedding $n\in L^1\cap L^3$. H\"older gives
+$M\le C\|n\|_3 k^{-2}$, so that $S\le C\|n\|_3^8 n^{8/3}\in L^1$.
+Both ratios are well defined where $n>0$, and $0<a\le1$ by the pointwise
+kernel comparison. The bound and scaling follow by substitution. For
+separated compactly supported inputs, each remote contribution tends
+to zero pointwise on the other body. The bound on $F_\eta$ gives
+additivity in the limit by dominated convergence.
+
+In the periodic test, symmetrize the $W_2$ integral about $x$. For
+$|y-x|<1/\delta$ the second difference of $n_\delta$ is
+$O(\delta^2|x-y|^2)$, giving an $O(\delta)$ error after integration.
+The exterior kernel mass is itself $O(\delta)$. Thus $M=1+O(\delta)$
+and $S=n_\delta^8+O(\delta)$. Applying the same estimate to $n_\delta^8$
+gives $B=1+O(\delta)$, hence $g=O(\delta^4)$. This last step matters
+because the first moment of the $W_2$ kernel diverges.
+\end{proof}
+For fixed nuclei and particle number, the negative exchange is bounded
+in magnitude by $C\int n^{4/3}\le C N^{1/2}(\int n^{5/3})^{1/2}$.
+The fermionic kinetic inequality and Hardy's inequality now bound the
+total orbital energy below, including any correlation satisfying
+$E_c\ge-C\int n^{4/3}$. This statement concerns the infimum. It does
+not imply positive orbital curvature at every stationary point.
+
+\begin{theorem}\label{atomic}
+Let $n_Z$ be the spin-summed density of a rotationally invariant,
+spin-unpolarized ground-state ensemble of the nonrelativistic Coulomb
+atom with $N=Z$. For \eqref{functional},
+\begin{equation}\label{goal}
+ E_{\ex,\eta}[n_Z]-E_{\ex,\mathrm{Dirac}}[n_Z]
+ =-\frac{4\eta}{3\pi^2}Z\log Z+o(Z\log Z).
+\end{equation}
+In particular $\eta=3/16$ realizes the conjectured coefficient
+$1/(4\pi^2)$, while $\eta=17/144$ realizes $17/(108\pi^2)$ from
+the independent screened calculation~\cite{screen}.
+\end{theorem}
+The test in \eqref{goal} evaluates the approximation on the physical
+density. It makes no assumption that this density minimizes an
+approximate functional.
+
+
+\section{The density in a moving annulus}
+For clarity we give the estimates needed on the many-electron density.
+Only coarse trace asymptotics enter this part. Put $h=Z^{-1/3}$ and use
+the Thomas--Fermi coordinate $u=Z^{1/3}x$. Define
+\[
+ \rho_h(u)=Z^{-2} n_Z(Z^{-1/3}u),\qquad
+ U(u)=|u|^{-1}-(\rho_{\TF}*|\cdot|^{-1})(u),\qquad
+ A=-h^2\Delta_u/2-U .
+\]
+Here $\rho_\TF=(2U)^{3/2}/(3\pi^2)$ is the unit-mass neutral
+Thomas--Fermi solution. In particular $0<U\le1/|u|$,
+$1/|u|-U$ is bounded and $\rho_\TF=O(|u|^{-6})$ at infinity
+\cite{ls}. Write $J(f)=\frac12\iint f(u)f(v)/|u-v|\dd u\dd v$.
+Let $\Gamma$ be the spinful one-body matrix in these coordinates,
+so $0\le\Gamma\le1$ and $\rho_h=h^3\operatorname{tr}_{\rm spin}
+\Gamma(u,u)$. Let $P=\Id_{A<0}$, with spin included.
+
+\begin{lemma}\label{budget}
+The cost of exciting particles across the zero-energy surface obeys
+\begin{equation}\label{scott}
+ G=\Tr A(\Gamma-P)\ge0,\qquad
+ G+h^{-3}J(\rho_h-\rho_\TF)\le C h^{-2}.
+\end{equation}
+Also $\int\rho_h^{5/3}\le C$ uniformly.
+\end{lemma}
+\begin{proof}
+By the molecular Scott bounds of Solovej and Spitzer
+\cite[Theorems 1 and 16]{ss}, for one nucleus, with the Laplacian
+parameter in the trace formula equal to $h/\sqrt{2}$ and two spin states,
+\begin{align*}
+ Z^{-4/3} E_Z&=h^{-3}E_\TF(1)+O(h^{-2}),\\
+ \Tr AP-h^{-3}J(\rho_\TF)&=h^{-3}E_\TF(1)+O(h^{-2}).
+\end{align*}
+Here $E_Z$ is the physical ground energy. The second equality uses the
+neutral Euler equation to evaluate the leading phase-space integral.
+The virial theorem and the fermionic kinetic inequality~\cite{lt}
+give the asserted $L^{5/3}$ bound. Thus the indirect Coulomb lower
+bound~\cite{lo}, after division by $Z^{4/3}$, costs at most
+$C h^{-1}\int \rho_h^{4/3}\le C h^{-1}$. For a mixture apply the bound
+first to its pure ground states, each of which has the same kinetic
+bound, and use convexity of $J$. Expanding the direct term about
+$\rho_\TF$ now gives
+\[
+ Z^{-4/3}E_Z\ge \Tr A\Gamma-h^{-3}J(\rho_\TF)
+             +h^{-3}J(\rho_h-\rho_\TF)-C h^{-1}.
+\]
+Subtraction proves \eqref{scott}. The sign of $G$ follows from filling
+the negative subspace.
+\end{proof}
+
+\begin{lemma}\label{ann}
+In Scott coordinates $z=Zx$ write $m_Z(z)=Z^{-3}n_Z(z/Z)$.
+On any compact annulus about zero,
+\begin{equation}\label{shape}
+ R^{3/2}m_Z(Rz)\ \longrightarrow\
+          \frac{(2/|z|)^{3/2}}{3\pi^2}\quad\hbox{in }L^1
+ \quad(R\to\infty,\ h^2R\to0).
+\end{equation}
+Uniformly for $R\ge1$,
+\begin{equation}\label{mass}
+ \int_{|z|\le R}m_Z(z)\dd z\le C R^{3/2},\qquad
+ m_Z(z)\le \frac{C}{(1+|z|)^{3/2}}.
+\end{equation}
+Also $\rho_h\to\rho_\TF$ in $L^1$ on compact annuli.
+\end{lemma}
+
+\begin{proof}
+Change variables $u=dz$, where $d=h^2R\le1$ and $\eps=h/\sqrt d$.
+The rescaled one-particle operator is
+$A_d=-\eps^2\Delta/2-dU(dz)$, unitarily equivalent to $dA$.
+In this coordinate $\eps^3$ times the spin-summed diagonal of
+$\Gamma$ is exactly $R^{3/2}m_Z(Rz)$. For a sequence with
+$\eps\to0$, $d\to d_*\in[0,1]$, the positive potential $dU(dz)$
+converges locally off zero to $V_*(z)=d_* U(d_*z)$ for $d_*>0$
+and to $1/|z|$ at $d_*=0$.
+
+Here is a local Weyl argument that also handles the deep nuclear
+levels. For a fixed point $z$ let $\nu_z$ be the one-spin local
+spectral measure of $A_d$, normalized by $\eps^3$. For sufficiently
+small fixed $t>0$ and $z$ in a compact annulus,
+\begin{equation}\label{heat}
+ \int e^{-tE}\dd\nu_z(E)
+  =(2\pi t)^{-3/2}\mathbb E
+    \exp\left(\int_0^t dU\big(d(z+\eps b_s)\big)\dd s\right)
+ \longrightarrow(2\pi t)^{-3/2}e^{tV_*(z)} ,
+\end{equation}
+where $b$ is a standard Brownian bridge of length $t$ from zero to
+zero. One can first truncate the attractive potential, use the
+Feynman--Kac formula~\cite{sim}, and increase the truncation. For
+bridges with arbitrary endpoints the expected integral of
+$2/|z+\eps b_s|$ is bounded by $C\sqrt t/\eps$, by integrating the
+inverse distance against the Gaussians of variance $\eps^2s(t-s)/t$.
+On intervals of length at most $c\eps^2$ the exponential moment is
+thus bounded by two. Indeed the ordered moment integrals are bounded
+by a geometric series by conditioning at the first integration time.
+Conditioning next at subdivision points gives $C\exp(Ct/\eps^2)$
+for the full exponential moment with twice the potential.
+The probability of leaving a ball of fixed radius $b_0$ about $z$
+is at most $C\exp(-c b_0^2/(\eps^2t))$. Cauchy--Schwarz makes the
+exiting paths negligible for small fixed $t$. The others give the
+limit by bounded convergence. The same proof works along any sequence
+of observation points converging within the annulus.
+
+Tilt these measures by $e^{-t_0 E}$ for $t_0$ interior to the interval
+of convergence. Their masses converge and they have uniform two-sided
+exponential tails. Uniqueness of the Laplace transform then gives weak
+convergence of the tilted measures to the tilted pushforward of
+$(2\pi)^{-3}\dd p$ by $|p|^2/2-V_*(z)$. Undo the tilt on $E\le b$
+for any fixed $b$; there is no point mass at the endpoint. It follows
+that the normalized diagonal of $P$, with both spins, tends uniformly
+to $(2V_*)^{3/2}/(3\pi^2)$. The normalized diagonal for $|A_d|\le\xi$
+has limsup at most $C\xi$ for fixed $0<\xi<1$.
+For the mass estimates we also have
+$\eps^3\Id_{A_d\le1}(z,z)\le e^t\eps^3 e^{-tA_d}(z,z)\le C$
+uniformly on the annulus for $0<\eps\le1$ by the same exit estimate.
+At $\eps=1$ the unconditional exponential bound suffices on the
+whole unit ball, including its center.
+
+To transfer the limit to the interacting density, put
+$D=P(1-\Gamma)P+(1-P)\Gamma(1-P)$. Then $0\le D\le1$ and
+$\Tr |A_d|D=dG$. For the indicator $\chi$ of the annulus, split
+$D^{1/2}\chi$ with the spectral cutoff $|A_d|\le\xi$ to obtain
+\begin{equation}
+ \eps^3\Tr\chi D\chi\le
+ 2\eps^3\Tr\chi\Id_{|A_d|\le\xi}\chi+2\eps^3dG/\xi .
+\end{equation}
+The last term is at most $C\eps/\xi$ by \eqref{scott}. First let
+$\eps\to0$, then $\xi\to0$. The two off-diagonal blocks in
+$\chi(\Gamma-P)\chi$ have trace norm at most
+$2(\Tr\chi P\chi)^{1/2}(\Tr\chi D\chi)^{1/2}$ together, by factoring
+through $\Gamma^{1/2}$. This proves local convergence of the normalized
+diagonals in $L^1$. Taking $d=1$ gives the Thomas--Fermi assertion.
+The same estimates with $\xi=1$ bound the mass on every dyadic annulus
+and on the unit ball. Sum them and use $\int m_Z=Z$ beyond $R=h^{-2}$.
+
+It remains to rule out excessive concentration in the source. The
+many-body equation implies, in distributions,
+\[
+ -\Delta m_Z\le 4m_Z/|z|.
+\]
+Indeed the other $Z-1$ electrons at the same nuclear charge have energy
+at least $E_Z$ by sending an electron to infinity. Their repulsion
+from the distinguished electron and the positive gradient square
+in the density equation both help. This argument applies to every
+member of the mixture. For fixed $Z$ the eigenfunctions belong to $H^2$ by the infinitesimal
+Laplacian bound of Coulomb potentials. Viewed as functions of one
+coordinate with values in the $L^2$ space of the other variables,
+they are bounded by three-dimensional Sobolev embedding. Hence the
+marginal density is in $H^1_{\rm loc}$, also after averaging over
+the finite-dimensional ground space. The local subsolution estimate
+gives
+$\sup_{B_{\ell/2}}m_Z\le C\ell^{-3}\int_{B_\ell}m_Z$ when the
+rescaled right-hand coefficient is bounded in $L^2$ on the unit ball
+\cite[Theorem 8.17]{gt}. Near zero take a fixed ball. For $r=|z|\ge4$
+take $\ell=\sqrt r/2$ centered at $z$. Spherical symmetry places at
+most a fraction $C\ell^2/r^2$ of each intersected sphere in the ball.
+A sharper version of the mass bound on this thin shell is useful.
+Repeat the spectral split with $R=r$, $\xi=1$, taking $\chi$ to
+restrict to the shell $|\,|z|-1\,|\le\eps/2$ in the annular coordinate.
+The normalized low-energy trace is $O(\eps)$ by its pointwise bound
+and the volume. The high-energy trace is $O(\eps)$ by the budget.
+Both hold even if $d>1$ since the upper heat estimate uses only
+$dU(dz)\le1/|z|$ and $d h^{-2}=\eps^{-2}$. The off-diagonal estimate
+is again $O(\eps)$ after normalization. In the original Scott variable
+this gives at most $C\eps^{-2}=Cr$ particles on the shell. Its
+intersection with the ball therefore contains $O(1)$ particles.
+The subsolution estimate now gives $m_Z(z)\le C r^{-3/2}$.
+\end{proof}
+
+
+\section{Reading out the core}
+\begin{proof}[Proof of Theorem~\ref{atomic}]
+By scaling it suffices to evaluate the correction on $m=m_Z$ and
+multiply by $Z$. Below $k=(3\pi^2m)^{1/3}$ and $r=|z|$ are in Scott
+coordinates. We show
+\begin{equation}\label{source}
+ 0<c_1\le\int S\le C,\qquad
+ \int_{|y|>R} S(y)\dd y\le C R^{-9}\quad (R\ge1)
+\end{equation}
+for all sufficiently large $Z$. The upper bounds follow by summing
+$S\le 2^8m^8\le C(1+r)^{-12}$ with volume $O(r^3)$ on
+dyadic shells. For the lower
+bound, \eqref{shape} ensures positive mass in some fixed large annulus
+for all sufficiently large $Z$. Otherwise one could choose a sequence
+of radii tending to infinity and arbitrarily large $Z$ at each radius
+that contradicts \eqref{shape}. On that annulus $k$ is bounded above
+and
+$M=3\int m(y)(1+k^2|z-y|^2)^{-2}\dd y$ is bounded below by a positive
+constant. H\"older on the annulus bounds $\int (mb)^8$ from below.
+
+In $W_j S$ split at $|y|=r/2$. On the inner part divide the
+kernel by its value at $y=0$. Its second derivatives in $y$ are
+bounded there by $C/r^2$ uniformly in $k$. The linear term integrates
+to zero by radial symmetry, and the second moment of $S$ is bounded.
+On the outer part the ratio is at most $(1+k^2r^2)^j\le C r^3$
+for $j\le3$ by \eqref{mass}, against mass $O(r^{-9})$ by
+\eqref{source}. Consequently, uniformly as $r\to\infty$ where $m>0$,
+\begin{equation}\label{acore}
+ a=\frac{1+O(r^{-2})}{1+k^2r^2},\qquad
+ B\ge C^{-1} k^{-21}(1+k^2r^2)^{-2}\ge C^{-1}r^{17/2}.
+\end{equation}
+Here $1-g=O(B^{-1/2})=o(a)$ since $a\gtrsim r^{-1}$. The bounded
+reduced-gradient term in \eqref{functional} is thus negligible even
+where the gradient is large. We have the uniform asymptotic
+\begin{equation}\label{radial}
+ F_\eta-1=\frac{\eta}{k^2r^2+\eta/\kappa}(1+o(1)).
+\end{equation}
+In the intermediate range of \eqref{shape}, $R k(Rz)^2\to2/|z|$ in
+$L^1$ on $1<|z|<2$. The positive integrand in the correction is
+bounded by $C k^2/r^2$. Uniform integrability and \eqref{radial} give
+\begin{equation}
+ \int_{R<|z|<2R}\frac{k^4}{4\pi^3}(F_\eta-1)\dd z
+ \longrightarrow \frac{2\eta}{\pi^2}\log 2 .
+\end{equation}
+For every $R\ge 1$ this integral is bounded by
+$C R^{-1}(\int_{R<|z|<2R}m)^{2/3}\le C\min(1,h^{-2}/R)$, after
+increasing $C$ on a bounded range of radii. The inner ball contributes
+$O(1)$ by \eqref{mass}, the annuli beyond $h^{-2}$ contribute $O(1)$
+by geometric summation. Between them the average of the annular
+integrals converges to the displayed limit by the two-parameter
+convergence in \eqref{shape}. There are
+$(2/3)\log Z/\log 2+O(1)$ such annuli. Restoring the minus sign and
+factor $Z$ proves \eqref{goal}.
+\end{proof}
+
+
+\section{A separation result for finite benchmarks}
+A small error on atoms does not by itself identify the large-$Z$
+coefficient. One can make the ambiguity exact, even when
+every density for a finite range of particle numbers is tested.
+
+\begin{theorem}\label{separate}
+Let $F_0$ be a translation, rotation and scale invariant enhancement
+in $[1,1+\kappa]$ with the second-order expansion of Proposition~\ref{bounds}
+and a pointwise separated-fragment limit. For any finite $N_0$ and every
+$\eta>0$ there is another such functional satisfying \eqref{goal}
+which agrees with $F_0$ on \emph{every} density of mass at most $N_0$.
+One may at the same time preserve the energies per cell of any prescribed
+finite list of smooth positive periodic densities bounded away from zero.
+\end{theorem}
+
+\begin{proof}
+Keep the scale estimate $a$ and measure
+the amount of charge on that scale:
+\begin{equation}
+ \mathcal N(x)=\int \frac{n(y)}{(1+k(x)^2a(x)|x-y|^2)^2}\dd y .
+\end{equation}
+For isolated inputs $\mathcal N\le \int n$. In the uniform gas
+$\mathcal N=1/(3a^{3/2})=8/3$. For a fixed positive periodic density
+with upper and lower bounds, $k$ and $a$ have positive lower bounds,
+so $\mathcal N$ is uniformly finite. For the slow-periodic test it
+approaches $8/3$ uniformly, by the argument in Proposition~\ref{bounds}.
+
+Choose a constant $L$ strictly larger than $8/3$, $N_0$ and all the
+periodic bounds just described. Take a smooth function $\psi$ in
+$[0,1]$ equal to zero on $[0,L]$ and one on $[2L,\infty)$. Set
+\[
+ F=(1-\psi(\mathcal N))F_0+\psi(\mathcal N)
+ \left(1+\frac{\eta a}{1-a+\eta a/\kappa}\right).
+\]
+On the small systems the equality with $F_0$ holds for all trial
+densities, so it survives a variational minimization. Ordinary spin
+scaling can be accommodated by taking $L>2N_0$. Each ingredient is
+scale invariant, and at fixed positive density the new kernel loses
+all remote contributions from a compact fragment sent to infinity.
+The bounded enhancement gives the integrated separation property.
+
+To see why the modification survives in a large neutral atom, return
+to Scott units. For $r$ sufficiently large the source estimate gives
+$k^2 a\le 2/r^2$. It follows that
+$\mathcal N(z)\ge 9^{-2}\int_{|y|\le r}m_Z(y)\dd y$.
+Choose a fixed annulus large enough to contain more than $162L$
+particles for every sufficiently large $Z$. This follows from
+\eqref{shape} by the same diagonal argument as in \eqref{source}.
+Outside its outer radius the switch is identically one. The finite
+inner ball changes the exchange by $O(Z)$ in physical units, so the
+proof of \eqref{goal} applies unchanged.
+\end{proof}
+
+This construction isolates the logical content of an asymptotic
+constraint. Small-atom energies and their variational responses, even augmented by
+the specified periodic examples, leave the logarithm undetermined
+within this class. Conversely the logarithm places no additional
+restriction on those finite-system observables. The threshold
+in Theorem~\ref{separate} serves only to prove this statement. None
+of the calculations below uses a particle-number threshold.
+
+\section{A finite-resolution modification}
+The estimate of the distance to a concentrated source becomes useful
+when the observation point resolves that distance. With $z_a=(1-a)/a$,
+the inferred distance in local Fermi wavelengths is $\sqrt{z_a}/(2\pi)$.
+We therefore also test
+\begin{align}
+ \omega&=g\exp[-(4\pi^2/z_a)^2],&
+ \mu_v(s)&=\mu+(1/3-\mu)\frac{(s^2/2)^4}{1+(s^2/2)^4},\\
+ F_{\rm res}&=\;1+(1-\omega)
+        \frac{\mu_v(s)s^2}{1+\mu_v(s)s^2/\kappa}
+        +\omega\frac{\eta a}{1-a+\eta a/\kappa} . \label{res}
+\end{align}
+At $a=1$ set $\omega=0$. The wavelength factor tends to one with
+error $O(a^2)$ when $a\to0$. For all $0<a\le1$ its deficit is bounded
+by $C a^2$. Thus $F_{\rm res}-1\le C a$ for large radii in Scott
+coordinates, and \eqref{radial} holds with relative error tending
+to zero wherever $a\to0$. On the intermediate annuli $a\to0$ in
+measure by \eqref{shape}, so uniform integrability gives exactly the
+same logarithm. At small $s$ the change of $\mu_v$ is $O(s^8)$.
+The lower bound and gradient expansion are preserved.
+
+The crossover in $\mu_v$ changes exchange in the valence region,
+even when the core switch is inactive. Its scale and exponent were
+selected after comparing several simple rational crossovers on the
+twelve-molecule pilot. We report these choices to distinguish a
+finite-system design decision from the coefficient imposed in the
+limit. They are not consequences of a semiclassical theorem.
+
+\input{second_design}
+\input{protected}
+
+\section{A density-dependent alternative to equal mixing}
+
+In an extended system the estimates at two different averaging
+lengths can agree even where the gradient test rejects the
+inferred distance. This suggests combining the two distance
+estimates. In a molecule an unconditional average also restores
+half of the error from a remote heavy nucleus. For example,
+evaluating both enhancements on the same PBE orbitals of
+$\mathrm{SO}_3$ and its separated atoms, the half mixture changes
+the protected atomization energy by $-256.4$ kcal/mol at the
+parameters $\eta=3/16$, $p=4$, $t=0$.
+We therefore consider a second use of the size ratio $q$,
+\begin{align}
+ F_{\rm M}&=\tfrac12(F_{\rm D}+F_{\eta,4,t}),\nonumber\\
+ F_{\rm B}&=\theta(q) F_{\rm D}+
+                  [1-\theta(q)] F_{\eta,4,t},
+ \qquad \theta(q)=\tfrac12(1-\lambda)^4 .
+ \label{mixedvar}
+\end{align}
+The last power has been chosen with knowledge of this failure.
+At $q=1/8$ it gives a weight below $2\times10^{-14}$,
+and at $q=1$ it gives $1/2$. On the same orbitals the second
+change on $\mathrm{SO}_3$ is less than $0.001$ kcal/mol.
+The weight must be differentiated as part of the energy
+in a self-consistent test.
+
+Both branches have the same second-order slowly varying limit
+and the same atomic logarithm. Pointwise convex combination
+preserves the bound and the integrated error estimates. The
+linear term still depends on the entire enhancement on $m_{\rm C}$.
+For example, using $\eta=17/144$ and $t=59.03$, quadrature gives
+$C_F\simeq1.274$ for the protected branch, $0.494$ for $F_{\rm M}$
+and $0.877$ for $F_{\rm B}$. The latter would require $t$ near
+$79.36$ to recover the first number. We kept the common $t$ for
+the molecular and periodic comparisons.
+
+An orbital change can in principle create a large contribution to
+the eighth moment in a set of very small mass. This issue matters
+when comparing variational energies at two different densities.
+The companion argument \cite{work} controls the integrated influence
+of these sets on \eqref{mixedvar}. Under the one-body estimates
+specified there, the same two coefficients govern the difference
+of the energy infima for these enhancements and for Dirac exchange
+with a common correlation term of at most logarithmic growth per
+electron. The argument also applies to the individual branches.
+An orbital iteration must meet an energy condition to be covered
+by that conclusion.
+
+\section{What a local correlation formula predicts on the true density}
+Let $e(n)$ be a continuous correlation energy per electron, bounded
+at low density, with
+\[
+ e(n)=-\frac{\gamma}{3}\log n+e_\infty+o(1)
+ \qquad (n\to\infty).
+\]
+The electron density here is the numerical value in atomic units.
+The usual high-density constant in front of $\log r_s$ is
+$\gamma=(1-\log2)/\pi^2$ with $r_s=(3/(4\pi n))^{1/3}$
+\cite{burke}. The following implication needs only the displayed
+input on $e$.
+
+\begin{proposition}\label{clocal}
+On the same interacting ground-state densities,
+\begin{equation}\label{corr}
+ \int n_Z e(n_Z)
+ =-\frac{2\gamma}{3}Z\log Z+
+ Z\left[e_\infty-\frac{\gamma}{3}\int\rho_\TF\log\rho_\TF\right]+o(Z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+After dividing by $Z$ and adding $(2\gamma/3)\log Z$, the integrand
+in $u$ coordinates is $\rho_h(e(Z^2\rho_h)+(2\gamma/3)\log Z)$.
+It converges in measure on compact annuli by Lemma~\ref{ann}. Its
+absolute value is bounded by
+\[
+ C\rho_h\big(1+\log_+\rho_h+
+                \min(2\log Z,\log_+(1/\rho_h))\big).
+\]
+The positive-density logarithm is uniformly integrable by the
+$L^{5/3}$ bound, and tight by interpolation with the mass. In fact
+on a tail of mass $T$ its integral is at most $C_\alpha T^{1-3\alpha/2}$
+for $0<\alpha<2/3$. On any
+bounded set the negative-density term is bounded. For tightness write
+$T(R)=\int_{|u|\ge R}\rho_h$. Test the Coulomb norm in \eqref{scott}
+against a smooth radial cutoff equal to one on the ball of radius $R/2$ and
+zero beyond $R$, and use equal total mass. It gives
+\[
+ T(R)\le C(R^{-3}+\sqrt{h R}),\qquad R\ge1 .
+\]
+For $R\le h^{-1/7}$ this is $O(R^{-3})$. In such an annulus where
+$\rho_h\ge R^{-6}$ the negative logarithm is at most $6\log R$.
+On the remaining part integrate the pointwise bound
+$6 R^{-6}\log R$ for $R\ge2$. The resulting bounds are dyadically
+summable. Beyond $h^{-1/7}$ use $2 T(h^{-1/7})\log Z=o(1)$.
+This justifies the limit, including the low-density tail.
+\end{proof}
+
+In particular the proposed logarithm for correlation follows for
+the \emph{local approximation} without replacing the input by an
+idealized Thomas--Fermi density. The difference between the exact
+correlation and this local expression remains undetermined by this
+argument. Any bounded per-particle addition leaves this logarithm
+unchanged. For example one can retain the PBEsol gradient correction
+$H$ to local correlation up to $H=1/2$ hartree and extend it by
+$1/2+\tfrac12\tanh(2H-1)$ above that threshold. This gives the
+same correlation gradient expansion, stays between zero and $H$ for
+positive $H$, and is bounded by one hartree. We use this convention
+to separate a proof about the high-density limit from any assumptions
+on shell gradients. The local PW92 correlation~\cite{pw} vanishes at
+low density as $O(n^{1/3})$ and has the logarithmic high-density
+form above, so the orbital lower bound after Proposition~\ref{bounds}
+applies.
+
+
+\begin{thebibliography}{20}
+\bibitem{arg} N. Argaman, J. Redd, A. C. Cancio and K. Burke,
+Leading correction to the local density approximation for exchange
+in large-$Z$ atoms, Phys. Rev. Lett. \textbf{129}, 153001 (2022).
+\bibitem{screen} Z. Wen, \emph{The exchange logarithm at the
+self-consistent density of a neutral Hartree atom}, companion
+research draft, available as \texttt{hartree.pdf}.
+\bibitem{gr} Z. Wen, \emph{What a bounded gradient approximation predicts
+on the densities of large neutral atoms},
+companion research draft, \texttt{gradient.pdf}.
+\bibitem{work} Z. Wen, \emph{Two atomic exchange coefficients
+under orbital variation for density averages with a gradient test},
+companion note, \texttt{working.pdf}.
+\bibitem{fp} Z. Wen, \emph{The linear term beyond local exchange
+in a neutral screened atom}, companion research draft,
+\texttt{finite.pdf}.
+\bibitem{ss} J. P. Solovej and W. L. Spitzer, A new coherent states
+approach to semiclassics which gives Scott's correction,
+\href{https://arxiv.org/abs/math-ph/0208044}{arXiv:math-ph/0208044}.
+\bibitem{ls} E. H. Lieb and B. Simon, The Thomas--Fermi theory
+of atoms, molecules and solids, Adv. Math. \textbf{23}, 22--116 (1977).
+\bibitem{lt} E. H. Lieb and W. Thirring, Bound for the kinetic energy
+of fermions which proves the stability of matter,
+Phys. Rev. Lett. \textbf{35}, 687--689 (1975).
+\bibitem{lo} E. H. Lieb and S. Oxford, Improved lower bound on the
+indirect Coulomb energy, Int. J. Quantum Chem. \textbf{19}, 427--439 (1981).
+\bibitem{sim} B. Simon, \emph{Functional Integration and Quantum Physics},
+2nd ed., AMS Chelsea (2005).
+\bibitem{gt} D. Gilbarg and N. S. Trudinger, \emph{Elliptic Partial
+Differential Equations of Second Order}, 2nd ed., Springer (1983).
+\bibitem{burke} K. Burke, A. Cancio, T. Gould and S. Pittalis,
+Locality of correlation in density functional theory,
+J. Chem. Phys. \textbf{145}, 054112 (2016).
+\bibitem{pw} J. P. Perdew and Y. Wang, Accurate and simple analytic
+representation of the electron-gas correlation energy,
+Phys. Rev. B \textbf{45}, 13244--13249 (1992).
+\bibitem{pbesol} J. P. Perdew et al., Restoring the density-gradient
+expansion for exchange in solids and surfaces,
+Phys. Rev. Lett. \textbf{100}, 136406 (2008).
+\input{qiu_refs}
+\end{thebibliography}
+\end{document}
+

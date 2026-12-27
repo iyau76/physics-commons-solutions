@@ -1,0 +1,143 @@
+
+\section{A local subtraction for each angular momentum}\label{sec:bessel}
+
+The constant in \eqref{ordinary} compares two regularizations of
+a logarithm. It does not tell us how much of the correction comes
+from the spherically symmetric fluctuation. A recent independent
+numerical calculation \cite{pc} subtracts the uniform response
+with spherical Bessel weights. Here we show why this prescription
+has exactly the same finite part. The check matters because the
+individual local and orbital sums both diverge.
+
+Let $j_l^{\rm sph}$ be the spherical Bessel function, and retain
+$j(b)$ for the velocity average in Section~\ref{sec:match}.
+Write $\langle\cdot\rangle$ for averaging with $n(x)\dd x$ and
+$a=r k_s$. Assign the straight-motion energy to the angular channels
+by
+\begin{align}
+ D(z)&=\frac{12}{\pi^3} z^3\int_0^\infty
+                       \LLL(j(b)/z^2)\dd b,\nonumber\\
+ b_l^{\rm loc}&=(2l+1)\left\langle
+        \int_0^\infty D(z)\,j_l^{\rm sph}(az)^2\dd z
+        \right\rangle .\label{localbessel}
+\end{align}
+The weights are the squared spherical components of a plane
+wave. They sum to one at every $az$.
+
+\begin{proposition}\label{localseries}
+The correction is $\diff=\sum_{l\ge0}(b_l-b_l^{\rm loc})$.
+For $l\ge1$ the local contribution has the decomposition
+\begin{equation}\label{bres}
+ b_l^{\rm loc}=-\gamma\left(\frac1l+\frac1{l+1}\right)+d_l,
+ \qquad 0\le d_l=O((l+1)^{-3}).
+\end{equation}
+More precisely, put
+\[
+ c_k=\frac{12\langle a^{2k}\rangle}{\pi^3(k+2)}
+ \int_0^\infty j(b)^{k+2}\dd b\,
+ \frac{\pi\Gamma(2k+2)}{2^{2k+3}\Gamma(k+3/2)^2}.
+\]
+For $L\ge3$, any consecutive partial sums through orders
+$1\le k<L$ in the following alternating expression bracket
+$\sum_{l\ge L}d_l$.
+\begin{equation}\label{flatmoments}
+ \sum_k\frac{(-1)^{k+1}c_k}{2k}
+ \left(\frac{\Gamma(L-k)}{\Gamma(L+k)}
+       +\frac{\Gamma(L+1-k)}{\Gamma(L+1+k)}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The part of $D$ quadratic in the response is $-2\gamma/z$.
+The remainder $D+2\gamma/z$ is nonnegative and bounded
+by the integrated cubic. For all $x\ge0$ successive finite
+Taylor sums for $\log(1+x)$ bound it on opposite sides,
+as follows by integrating the finite geometric identity
+for $(1+x)^{-1}$. Thus we may bound the integral term by
+term up to the first nonintegrable moment. In this range
+the Weber--Schafheitlin integral \cite{weber} gives
+\[
+ \int_0^\infty j_l^{\rm sph}(u)^2\frac{\dd u}{u^{2k+1}}
+ =\frac{\pi\Gamma(2k+2)}{2^{2k+3}\Gamma(k+3/2)^2}
+             \frac{\Gamma(l-k)}{\Gamma(l+k+2)},\qquad 0\le k<l .
+\]
+At $k=0$ it gives the rational subtraction in \eqref{bres}.
+For $k=1$ and $l\ge2$ it gives the claimed decay since $a$
+is bounded. The remaining $l=1$ integral is finite by splitting
+at $az=1$ and using $|D|\le2\gamma/z$.
+For $k\ge1$ split $2l+1=(l+k+1)+(l-k)$ and telescope in $l$.
+This proves \eqref{flatmoments}, without assuming a convergent
+power series inside the original integral.
+
+The monopole needs its own subtraction at zero. By positivity
+of the remainders, summing all of them first gives
+\begin{align*}
+ b_0^{\rm loc}+\sum_{l\ge1}d_l
+ &=\left\langle\int_0^\infty
+   \left[D(z)+\frac{2\gamma}{z}
+       \big(1-j_0^{\rm sph}(az)^2\big)\right]\dd z\right\rangle\\
+ &=B_0+2\gamma\left(\langle\log a\rangle+\log2-\tfrac32+\gamma_{\rm E}\right).
+\end{align*}
+Indeed the sharp cutoff at $z=1$ gives $B_0$. For the remaining
+term use
+\[
+ \frac{\sin^2 u}{u^2}=\int_0^2(1-v/2)\cos(vu)\dd v,\qquad
+ \int_0^\infty[\one_{u<1}-\cos(vu)]\frac{\dd u}u
+              =\gamma_{\rm E}+\log v\quad(v>0).
+\]
+The last identity follows from the cosine integral. With an upper
+cutoff at least one, the integral is bounded by $C+|\log v|$ for
+$0<v\le2$, by splitting at $1/v$. This also justifies taking
+the limit under the $v$ integral. The radial average is finite
+by the Thomas--Fermi tails.
+Finally the sum of $2\gamma/(l+1/2)$ after subtraction of the
+positive rational weights in \eqref{bres} for $l\ge1$ is
+$\gamma(4\log2+1)$, including $l=0$.
+Consequently
+\[
+ \sum_{l\ge0}\left(b_l^{\rm loc}+\frac{2\gamma}{l+1/2}\right)
+       = C_{\rm ang}+2\gamma(2\log2+\gamma_{\rm E}/2).
+\]
+Subtract this equality in \eqref{ordinary}. The estimate of
+\cite{part} also gives absolute convergence of the new series.
+\end{proof}
+
+\paragraph{Comparison on the neutral shell.}
+Table~\ref{channels} compares the first few differences with a
+separate calculation that uses a sine basis in log radius
+\cite{pc}. We use linear finite elements
+in log radius, interpolate the values including their phases
+linearly in orbital time, and integrate the damped propagation
+around the full orbit. For this first comparison we extrapolate from log spacings $0.025$,
+$0.0125$, $0.00625$ by cancelling terms of degree two and three
+in the spacing. For the local subtraction, the frequency is
+integrated first in \eqref{localbessel}. The direct monopole
+is $-52.213$ millihartree, while the orbital contribution
+is $-15.352$ millihartree. The independent sum of positive
+remainders with \eqref{flatmoments} reproduces the local
+monopole to $2\times10^{-8}$ millihartree on the finer grid.
+This last check concerns only the local integral.
+\begin{table}[ht]
+\centering
+\caption{Classical correction to the locally uniform ring
+energy, in millihartree per electron. Both columns use the
+same angular cutoff in the last row.}\label{channels}
+\begin{tabular}{lrr}
+\toprule
+Angular momenta & Orbit cells & Sine basis \cite{pc}\\
+\midrule
+$0$ &36.861 &36.827\\
+$1$ &1.207 &1.163\\
+$2$ &2.944 &2.916\\
+$3$ &0.365 &0.345\\
+$0$ through $15$ &42.586 &42.468\\
+\bottomrule
+\end{tabular}
+\end{table}
+The partial sum through $23$ gives $42.657$ millihartree,
+to which one adds $B_{\rm loc}=-4.762$ millihartree to obtain
+the partial estimate of $B_{\rm match}$. The monopole accounts
+for about $86\%$ of the reported partial correction through
+$l=15$ in both calculations.
+The discrepancy at the same cutoff already exceeds several
+individual high angular terms. Neither calculation gives a
+certified numerical accuracy for the full orbital sum.

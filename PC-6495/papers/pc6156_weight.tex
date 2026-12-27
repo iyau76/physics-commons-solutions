@@ -1,0 +1,83 @@
+\section{The smooth charge average of PC-006156}\label{bumpsector}
+
+The exchange-hole residual is a difference of two energies at the
+same density. The weight in Physics Commons problem
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-006156}{PC-006156}
+acts on nuclear charge, after this subtraction. Define
+\[
+ w(t)=
+ \begin{cases}
+ \exp\!\big[-1/((t-1)(2-t))\big],&1<t<2,\\
+ 0,&\text{otherwise},
+ \end{cases}
+\]
+and write
+\[
+ S_p=\sum_{Z\ge1}w(Z/M)Z^p,\quad
+ T_1=\sum_{Z\ge1}w(Z/M)Z\log Z .
+\]
+All sums here are over integers and $M$ tends to infinity.
+
+\begin{lemma}[Preservation of the linear remainder]\label{bump}
+If $D_Z=aZ\log Z+bZ+o(Z)$, then
+\begin{equation}\label{weighted}
+ \sum_{Z\ge1}w(Z/M)D_Z=aT_1+bS_1+o(S_1),\qquad
+ \frac{\sum_{Z\ge1}w(Z/M)D_Z}{S_1}
+   =a\log M+b+a\,c_w+o(1),
+\end{equation}
+where $c_w=\int_1^2tw(t)\log t\,dt/\int_1^2tw(t)\,dt$.
+A uniform remainder for a family of densities remains uniform.
+\end{lemma}
+\begin{proof}
+For $R_Z=D_Z-aZ\log Z-bZ$, positivity gives
+\[
+ \frac{|\sum_Z w(Z/M)R_Z|}{S_1}
+  \le\sup_{M<Z<2M}\frac{|R_Z|}{Z} .
+\]
+The right side tends to zero, also with the supremum over
+admissible densities inside the interval. For the second formula
+split $\log Z=\log M+\log(Z/M)$ and take Riemann sums.
+Indeed, writing $I_p=\int_1^2t^pw(t)\,dt$, one has for every $N$
+\[
+ S_p=M^{p+1}(I_p+O_N(M^{-N})),\qquad
+ T_1-S_1\log M=M^2(I_1 c_w+O_N(M^{-N})).
+\]
+Both follow by Poisson summation and integration by parts for the
+smooth zero extensions. The first inequality also transfers the
+one-term expansion with $o(Z\log Z)$ into a remainder $o(T_1)$.
+\end{proof}
+
+For $D_Z=E_x[n_Z]-E_x^{\rm LDA}[n_Z]$ the two-term comparison gives,
+under its stated hypotheses,
+\[
+ \boxed{\displaystyle \sum_Z w(Z/M)D_Z
+     =-\frac{17}{108\pi^2}T_1-\frac{C_*}{\pi^2}S_1+o(S_1).}
+\]
+There is no $S_{4/3}$ term in this difference. A fit in $\log M$
+shifts the intercept by $-17c_w/(108\pi^2)$, about $-0.006535$
+hartree. The prescribed sums themselves have no such shift.
+In particular a slope of $-1/(4\pi^2)$ leaves
+$5T_1/(54\pi^2)+O(S_1)$ after subtraction, which is larger than
+any fixed multiple of $S_1$.
+
+The file \texttt{code/pc6156\_weight.py} checks the moments using
+ball arithmetic. It integrates on $[1+\delta,2-\delta]$ for
+$\delta=1/160$ and $1/188$. Each omitted interval contributes at
+most $\delta e^{-1/\delta}\sup|f|$ to the integral of $fw$.
+It obtains $I_1=0.01054478760991448\ldots$ and
+$c_w=0.4097297100081707\ldots$, with a separate check of
+$2S_1=3MS_0$ for integral $M$ by reflection. These are checks
+of the weight and its normalization. The atomic remainder is
+an analytic input.
+
+For \emph{absolute} exchange the last section of the companion
+\emph{The logarithmic exchange correction at the interacting
+density of a neutral atom} excludes a $Z^{4/3}$ term pointwise.
+With $A_{\rm x}$ the Dirac integral of the neutral Thomas--Fermi
+density of mass one, the same supremum argument gives
+\[
+ \sum_Z w(Z/M)E_{\rm x}[n_Z]=-A_{\rm x}S_{5/3}+o(S_{4/3}).
+\]
+To reach $o(S_1)$ in this last formula one still needs the smaller
+terms in Dirac exchange at the actual densities. The weighted
+residual alone determines only differences of coefficients.

@@ -29,7 +29,7 @@ with:
 ## Directory Contents
 
 - [`submission/SOLUTION.md`](submission/SOLUTION.md): Human-readable master mathematical guide with cross-paper proof architecture, unified notation/gauge conversion table, physical motivation, comparison against `#5632` and Qiu (2026), and embedded figures.
-- [`papers/`](papers/): Complete 345-page transitive closure of 19 zero-warning compiled PDFs + full LaTeX sources (`transfer.pdf`, `finite.pdf`, `scott.pdf`, `neutral.pdf`, `profile.pdf`, `hartree.pdf`, `screen.pdf`, `frontier.pdf`, `shell.pdf`, `weight.pdf`, `order.pdf`, `bridge.pdf`, `scalar.pdf`, `correlation.pdf`, `logcorr.pdf`, `matching.pdf`, `main.pdf`, `design.pdf`, `represent.pdf`).
+- [`papers/`](papers/): Complete transitive closure of 24 zero-warning compiled PDFs + full LaTeX sources (`transfer.pdf`, `finite.pdf`, `scott.pdf`, `neutral.pdf`, `profile.pdf`, `hartree.pdf`, `screen.pdf`, `frontier.pdf`, `shell.pdf`, `weight.pdf`, `order.pdf`, `bridge.pdf`, `scalar.pdf`, `correlation.pdf`, `logcorr.pdf`, `matching.pdf`, `partial.pdf`, `main.pdf`, `diagonal.pdf`, `design.pdf`, `gradient.pdf`, `working.pdf`, `minimum.pdf`, `represent.pdf`).
 - [`figures/`](figures/): Publication-grade vector PDFs and PNGs (`pc7045_overview`, `matching`, `probes`, `profile`, `hartree`, `screen`, `bohr`).
 - [`code/`](code/) & [`results/`](results/): Outward-rounded `Arb` core enclosure scripts, classical Fermi-surface travel-time finite-part integrators, radial rHF and full spherical HF solvers, and 29 benchmark JSON/CSV datasets up to $Z = 191{,}102{,}774$.
 - [`verify.py`](verify.py) & [`verify.sh`](verify.sh): Deterministic 7-stage offline verification program (~4 s on one CPU core).

@@ -1,0 +1,364 @@
+\section{The finite term of the mesh error}\label{meshfinite}
+
+The coefficient of $d^2\log(1/d)$ does not by itself justify
+extrapolation in $d^2$. The bounded term left after division by
+$d^2$ could, for example, depend on where a turning point falls
+within its cell. Two different limiting calculations determine
+this term. At fixed frequency the exact orbit operator enters,
+with the screening denominator intact. At frequencies of order
+$1/d$ the trajectory is locally straight, but the linear
+element can no longer be replaced by its Taylor expansion.
+
+We keep $l$ fixed. Let $P_{d,I}$ impose the mesh on $I$ with
+the exterior free, and use $\delta_P$ as in \eqref{loss}.
+The endpoints of $I=I_d$ tend to the two infinities as
+$d\to0$, with the full line permitted. Put
+\[
+ N_I=\int_{\log |x|\in I} n(x)\dd x,\qquad
+ a_*=\pi\gamma/3,\qquad
+ D_l(d,I)=\frac{\nu}{\pi}\int_0^\infty\delta_{P_{d,I}}(t)\dd t.
+\]
+Thus $D_l$ excludes the additional cost $\mathcal R_{l,d,I}$
+of imposing the two exterior conditions.
+
+\begin{theorem}\label{meshconst}
+For every sequence of the above meshes, regardless of their origin,
+\begin{equation}\label{twoerrors}
+ D_l(d,I)=\frac{\gamma\nu}{3}N_I d^2\log(1/d)
+             +d^2 F_l+o_l(d^2).
+\end{equation}
+The same coefficient $F_l$ works for all these sequences. It is
+the sum of two convergent integrals,
+\begin{align}
+ \frac{\pi}{\nu} F_l
+ &=\int_0^\infty\left(A_l(t)-\frac{a_*}t\one_{t>1}\right)\dd t
+   +\int_0^\infty\left(H(u)-\frac{a_*}u\one_{u<1}\right)\dd u ,
+       \label{finiteformula}\\
+ A_l(t)&=\tfrac1{12}
+ \left\|\partial_s^2 T^{-1}\rho_t T^{-1/2}
+                       (1+K_t)^{-1/2}\right\|_{\rm HS}^2 .\nonumber
+\end{align}
+The second integrand uses a common function for all $l$.
+For $-\pi<\theta<\pi$ put $z_j=\theta+2\pi j$,
+$w_j=4\sin^2(\theta/2)/z_j^2$ and
+\[
+ a_j(s,\theta,u)=\frac{m(s)}{z_j^2}\,
+                      j_{\rm gas}\left(\frac{u}{\omega(s)|z_j|}\right),
+ \qquad j_{\rm gas}(v)=1-v\arctan(1/v).
+\]
+Here $j_{\rm gas}$ is the angular average in \eqref{symbol}
+with no energy cutoff.
+The $w_j$ are the \emph{stiffness-normalized} weights at zero
+scaled mass, summing to one. Then
+\begin{equation}\label{highalias}
+ H(u)=\frac1{4\pi}\int_\RR\int_{-\pi}^{\pi}
+   \left[\sum_{j\in\mathbb Z}a_j^2-
+                    \left(\sum_{j\in\mathbb Z} w_j a_j\right)^2\right]
+                \dd\theta\dd s .
+\end{equation}
+The difference in brackets is integrated together.
+\end{theorem}
+
+\begin{proof}
+At fixed $t>0$ write $Q=1-P_{d,I}$ and
+$W=K_t^{1/2}QK_t^{1/2}$. The nonzero eigenvalues of
+$P_{d,I}K_tP_{d,I}$ equal those of $K_t-W$. Integrate the
+derivative of the logarithmic trace on this segment. Since
+$x/(1+x)=1-(1+x)^{-1}$, the resolvent identity on positive
+operators gives
+\[
+ \left|\delta_{P_{d,I}}(t)-
+ \|QK_t(1+K_t)^{-1/2}\|_{\rm HS}^2\right|
+ \le\tfrac12\|W\|_{\rm HS}^2
+ =\tfrac12\|QK_tQ\|_{\rm HS}^2 .
+\]
+Finite-rank approximation suffices for this identity.
+By \eqref{cell}, the right side divided by $d^2$ is bounded by
+$C_l\|\rho_t T^{-1/2}Q\|_{\rm HS}^2$, which tends to zero.
+Indeed $\|Q T^{-1/2}\|\le C_l d$ and $T^{-1/2}$ has dense range,
+so $Q$ tends strongly to zero. Also \eqref{ui} gives a
+Hilbert--Schmidt operator on its left. Now \eqref{cell}
+and \eqref{cellsharp} imply for every $f\in L^2$
+\[
+ d^{-2}\|QT^{-1/2} f\|^2\ \longrightarrow\
+                 \tfrac1{12}\|\partial_s^2 T^{-1}f\|^2.
+\]
+First take smooth $f$, then use the uniform bound by $C_l\|f\|^2$.
+Summing on the columns of $\rho_t T^{-1/2}(1+K_t)^{-1/2}$
+proves convergence of $d^{-2}\delta_{P_{d,I}}(t)$ to $A_l(t)$.
+
+\paragraph{The mesh scale.}
+Fix $u>0$ and set $t=u/d$. We claim
+\begin{equation}\label{meshscale}
+ d^{-3}\delta_{P_{d,I}}(u/d)\ \longrightarrow\ H(u).
+\end{equation}
+By \eqref{loss}, $\|K_t\|\to0$ and \eqref{ui}, it suffices
+to study $\|QK_t\|_{\rm HS}^2-\tfrac12\|QK_tQ\|_{\rm HS}^2$.
+In both norms we may first replace $K_t$ by
+$K_t^\chi=T^{-1/2}\rho_t\chi T^{-1/2}$ with $\chi$ a finite
+sum of the smooth patches. The omitted part in the norms,
+divided by $d^{3/2}$, is bounded by
+\[
+ C_l u^{-1/2}\sum_{i\ {\rm omitted}}
+                      \left(\sup_{t>0}t\|U_i\|_{\rm HS}^2\right)^{1/2}.
+\]
+This tends to zero uniformly in $d$ by \eqref{ui}.
+For the moment take the full-line mesh.
+
+Use the convention
+$\mathrm{Op}_d(a)e_{z/d}=e_{z/d}\,a(s,z)$.
+For fixed $\chi$ we have
+\begin{align}
+ d^{-3/2}\|K_t^\chi-d^2\mathrm{Op}_d(a^\chi)\|_{\rm HS}&\longrightarrow0,
+       \label{meshps}\\
+ a^\chi(s,z)&=\frac{\chi(s)m(s)}{z^2}
+                 j_{\rm gas}\left(\frac{u}{\omega(s)|z|}\right).
+                 \nonumber
+\end{align}
+To verify this in Fourier columns, the square in \eqref{meshps}
+is the integral in $\dd z$ of the squared norm of the column
+difference after division by $d^2$. For $z\ne0$ apply
+\eqref{symbolflight} with $z/u$ there in place of $z$. To
+pass this limit through the left factor $d^{-1}T^{-1/2}$,
+one needs control near zero output momentum. For clarity,
+truncate \eqref{oneflight} smoothly to $|v|<2d^{-1/4}$,
+retaining $|v|\le d^{-1/4}$. The omitted $L^2$ norm is
+$O_\chi(e^{-d^{-1/4}})$ by the bound on $B^*$.
+On the retained region all trajectories meeting the support
+stay in a fixed enlargement. After removing $e_{z/d}$, the
+output of $\rho_t\chi$ on this wave has uniformly bounded
+$H^2$ norm for fixed $u,z,\chi$. In fact the first two $s$
+derivatives of $s_{v/t}-s$ are $O_\chi(|v|/t)$ by smooth
+dependence of the flow, so the differentiated amplitude is
+bounded by a polynomial in $|v|$ times the exponential weight.
+On the Fourier tail of this amplitude above $|z|/(2d)$ the
+factor $O_l(d^{-1})$ therefore costs only $O_{z,\chi,u,l}(d)$.
+Below this threshold the multiplier after conjugation tends
+strongly to $1/|z|$ and is bounded by $2/|z|$. The right
+factor supplies the other $1/|z|$. This proves column convergence.
+For a retained patch and $t\ge\nu\omega_i$ the two-leg
+proof of \eqref{ki} gives
+\[
+ \|T^{-1/2}\rho_t\chi_i e_\xi\|
+ \le C_l m_i(\omega_i/t)\min(1,(\nu+|\xi|)\omega_i/t).
+\]
+Putting $\xi=z/d$ and multiplying by
+$d^{-2}(\nu^2+\xi^2)^{-1/2}$ bounds the divided column by
+$C_{\chi,u,l}\min(1,|z|^{-1})$ for all sufficiently small $d$.
+This square-integrable bound gives \eqref{meshps}.
+
+\paragraph{Aliasing of the projected columns.}
+In Fourier variables group frequencies $(\theta+2\pi j)/d$
+on a single fiber $\ell^2(\mathbb Z)$. The full-line element
+projection has rank one on each fiber. By the hat transform used
+in \eqref{aliasP}, the squared components of its unit vector are
+\[
+ w_{dj}=
+ \frac{(z_j^2+\nu^2d^2)\sinc^4(z_j/2)}
+      {\sum_k(z_k^2+\nu^2d^2)\sinc^4(z_k/2)}.
+\]
+We use $\sinc x=\sin(x)/x$. For almost every $\theta$ they tend to $w_j$. The phases due to a
+grid translation can be removed by translating the symbol through
+a distance at most $d$, which changes it by $o(1)$ in $L^2$.
+
+For a real symbol $a$ of compact spatial support in $L^2(\dd s\dd z)$,
+put $M=\mathrm{Op}_d(a)$. Then
+\begin{align*}
+ d\|M\|_{\rm HS}^2
+   &=\int\!\!\int |a(s,z)|^2\,\frac{\dd z\dd s}{2\pi},\\
+ d\|P_{d,\RR}MP_{d,\RR}\|_{\rm HS}^2
+   &\longrightarrow \int_\RR\int_{-\pi}^\pi
+      \left|\sum_jw_j a(s,z_j)\right|^2\frac{\dd\theta\dd s}{2\pi}.
+\end{align*}
+Here are details of the second assertion. First approximate $a$
+by smooth symbols supported in finitely many zones, a positive
+distance from their edges and centers. Between two fibers the kernel
+with outgoing index $j$ and incoming index $k$ is
+\[
+ (2\pi d)^{-1}\int e^{\ii(\theta'-\theta+2\pi(k-j))s/d}
+                          a(s,\theta'+2\pi k)\dd s .
+\]
+There are only finitely many incoming indices $k$. Since $\theta'$
+stays away from the two edges, for $j\ne k$ the absolute phase
+coefficient before division by $d$ is bounded below by
+$c(1+|j-k|)$. Integration by parts gives arbitrarily high
+powers of $d$ and summable decay in $j$. For $j=k$ put
+$\theta'=\theta+dy$ and apply dominated convergence in $\theta,y$
+after the two projections, using rapid Fourier decay in $y$.
+The incoming and outgoing unit-vector
+components then multiply to $w_j$. Parseval in $y$ gives the
+asserted result. The same kernel formula with the two fibers
+interchanged gives $d^{1/2}\|M-M^*\|_{\rm HS}\to0$.
+The first identity and the contraction bounds extend both limits
+by density. In particular the two off-diagonal blocks with respect
+to $P_{d,\RR}$ have the same leading squared norm. Hence the
+quadratic loss equals half the difference of the two squared norms
+at leading order. Applying these formulas to \eqref{meshps} gives
+\eqref{highalias} with a factor $\chi(s)^2$.
+
+We justify passage from the full-line mesh to the moving interval.
+Extend the lattice of $I$ through both endpoint nodes and write
+$Q_\infty=1-P_{d,\RR}$. Then $Q\le Q_\infty$. The squared
+norm of the difference on a vector is the difference of the
+squared norms. Thus \eqref{cell} implies
+\[
+ \|(Q_\infty-Q)T^{-1/2}f\|^2
+ \le C_l d^2\|\partial_s^2 T^{-1}f\|_{L^2(I^c)}^2
+                  +C_l d^4\|f\|^2.
+\]
+For a retained column $f=\rho_t\chi e_{z/d}$ with $z\ne0$,
+the first norm tends to zero. Indeed $f$ approaches a compactly
+supported oscillatory function by \eqref{symbolflight};
+$\partial_s^2 T^{-1}=-1+\nu^2 T^{-1}$, and the second multiplier
+on that function tends to zero in norm. After inclusion of the right
+factor $T^{-1/2}$, the column argument with \eqref{onecolumn}
+gives $d^{-3/2}\|(Q_\infty-Q)K_t^\chi\|_{\rm HS}\to0$.
+The same holds on the right by \eqref{meshps} and the adjoint
+estimate. This proves the claim on each finite set of patches.
+Finally take increasing cutoffs to one. The integrand of
+\eqref{highalias} is nonnegative by Jensen's inequality, and
+the uniform patch bound above controls its integral. This proves
+\eqref{meshscale}.
+
+\paragraph{Matching the frequency ranges.}
+For $u\ge1$ one has
+$d^{-3}\delta_{P_{d,I}}(u/d)\le C_l u^{-2}$ uniformly for small $d$.
+To see this, the squared contribution of $QK_i$ in these units
+is at most $C_l m_i/u$ where $\omega_i>u$, by \eqref{ui} and
+\eqref{cell}. Elsewhere it is at most
+$C_l m_i^2\omega_i^3/u^3$ by \eqref{ki}, with $\nu d\le1$.
+The square roots sum to $O_l(u^{-1})$ by the two geometric tails.
+For $t<1$ the integrable majorant of \eqref{ui} after
+\eqref{cell} was given in the proof of Theorem~\ref{curvemesh}.
+
+Between these ranges, \eqref{middlefreq}, \eqref{doubleq}
+and \eqref{loss} give, for some $\eta>0$,
+\[
+ \left|t d^{-2}\delta_{P_{d,I}}(t)-a_*N_I\right|
+                  \le C_l(t^{-1}+td)^\eta,\qquad 1\le t\le 1/d.
+\]
+Subtract $a_*N_I$ on this interval with measure $\dd t/t$.
+Up to $d^{-1/2}$ the right side is bounded by $C_l t^{-\eta}$.
+Above $d^{-1/2}$ it is bounded by $C_l u^\eta$ with $u=td$.
+Dominated convergence, first in $t$ and then in $u$, proves
+\eqref{finiteformula} and \eqref{twoerrors}.
+\end{proof}
+
+\subsection{Time interpolation at finite order}
+
+We give the corresponding finite coefficient for a family of
+turning-point meshes. Continue the radial knots to both turns,
+including virtual knots where the potential has a harmonic
+continuation. Between consecutive knots subdivide into
+$\max(1,\lceil\Delta\phi/(\sigma d)\rceil)$ equal parts of the
+turning-point angle $\alpha$ defined by
+$s=s_-+(s_+-s_-)\sin^2(\alpha/2)$. Here $s_\pm$ are the log
+radii of the two turns, $\Delta\phi$ is the positive swept angle
+on the segment and $\sigma>0$ is fixed. Repeat the subdivision
+on any remaining piece with swept angle greater than $\sigma d$,
+again in equal parts of $\alpha$. On any branch requiring a further
+split the length in $\alpha$ at least halves. Absolute continuity
+of the swept angle in $\alpha$ then implies termination on every
+nonradial, noncircular orbit. It implies \eqref{timesteps} with
+$C_{\rm step}=1+\sigma$. The limiting formula is unchanged if
+the threshold is multiplied by $1+o(1)$.
+
+Away from turns let $v_s=\dot s$, $v_\phi=|\dot\phi|$ and
+\[
+ n_\sigma=\max\{1,\lceil v_\phi/(\sigma|v_s|)\rceil\}.
+\]
+Define the shell signal $L_\sigma a$ initially for smooth $a$ by
+\begin{equation}\label{timeweak}
+ L_\sigma a=
+ \frac{\partial_\tau^2(Ba)-v_s^2 B(a'')}
+                 {12 n_\sigma^2 v_s^2}.
+\end{equation}
+The differentiation in $\tau$ follows the trajectory. The
+subtraction removes the second radial derivative, since on a
+linear element that derivative vanishes identically. The remaining
+coefficients are bounded after division by $n_\sigma^2 v_s^2$:
+$v_s^2+v_\phi^2=\omega^2$ and
+$n_\sigma^2 v_s^2\ge\omega^2/(1+\sigma^2)$. Thus the numerator
+has the bound used in \eqref{interp}, before time integration, and
+$L_\sigma$ extends to a bounded map from the $T$-norm space to
+the shell. The exceptional sets of turns and integer thresholds
+have zero shell measure.
+
+\begin{proposition}\label{timeconst}
+Use the two exterior conditions and the above time mesh with
+both ends tending to infinity in log distance. With exact angular
+momentum and frequency integration, the change due to time
+interpolation is $d^2 J_{l,\sigma}+o_l(d^2)$, where
+\begin{equation}\label{timec}
+ J_{l,\sigma}=-\frac{2\nu}{\pi}
+  \operatorname{Re}\int_0^\infty
+    \Tr\left[K_t(1+K_t)^{-1} V^*R_t L_\sigma T^{-1/2}\right]\dd t,
+     \qquad V=BT^{-1/2}.
+\end{equation}
+Here the trace is in the $L^2(\dd s)$ representation.
+\end{proposition}
+\begin{proof}
+Extend $V_0,V_1$ of Proposition~\ref{timeprop} by zero on
+the orthogonal complement of the element space, and compose them
+with $T^{-1/2}$. Denote the resulting maps by $V_{0d},V_{1d}$.
+Then $d^{-2}(V_{1d}-V_{0d})$ tends in the weak operator topology
+to $L_\sigma T^{-1/2}$. Indeed \eqref{interp} gives a uniform bound.
+For smooth potentials of compact support we may replace the
+orthogonal projection by nodal interpolation since their difference
+in the $T$ norm tends to zero. Test against smooth signals supported
+in compact regions away from turns and subdivision thresholds.
+There the radial velocity does not vanish, and the mesh uses
+exactly $n_\sigma$ subintervals for small $d$. Indeed an initial
+sweep in units of $\sigma d$ is $v_\phi/(\sigma|v_s|)+O(d)$.
+After equal subdivision in $\alpha$ each subsweep differs from
+the initial sweep divided by $n_\sigma$ by $O(d)$ in these units.
+The local positive margin to the next integer precludes any
+further split. Each subinterval has duration
+$d/(n_\sigma |v_s|)+O(d^2)$ by the change of variables.
+For a signal $f$ smooth within such a cell of duration $b$,
+the interpolant minus the signal at elapsed time $x$ is
+$x(b-x)f''(0)/2+O(b^3)$. Its mean is $b^2 f''(0)/12+O(b^3)$.
+The derivatives here stay bounded on each compact test region,
+since the nodal slopes of the potential converge uniformly to $a'$.
+Use finitely many flow boxes on the test support. In each,
+the invariant measure separates into flight time and transverse
+measure. Replacing the test signal by its left endpoint value
+on each cell costs $O(d)$ after division by $d^2$. The end cells
+cut by a box have total relative length $O(d)$ there. Integration
+first in time and then transversally proves \eqref{timeweak}. Density gives the asserted
+weak convergence on the full space.
+
+For fixed $t>0$, $R_t^{1/2}V_{ud}$, with
+$V_{ud}=(1-u)V_{0d}+u V_{1d}$, tends to $R_t^{1/2}V$ in
+Hilbert--Schmidt norm. This holds for the exact map by strong
+convergence of the projections and the trace estimate
+\eqref{interptrace}, whose proof applies also to $V$ itself.
+For the difference, on each fixed patch the operator norm tends
+to zero by \eqref{interp} applied with the cutoff. The $C_i/j$
+singular-value bound in the proof of \eqref{interptrace}
+then gives Hilbert--Schmidt convergence there. The remaining
+patches have uniformly summable norms at fixed $t$.
+Consequently $K_{ud}=V_{ud}^*R_t V_{ud}$ converges in trace norm,
+as does $K_{ud}(1+K_{ud})^{-1}$. In the trace derivative the
+other factor $V_{ud}^* R_t d^{-2}(V_{1d}-V_{0d})$ converges in
+the weak operator topology by strong convergence on its test leg.
+This suffices by finite-rank approximation of the trace-class factor.
+The derivative divided by $d^2$ is dominated by an integrable
+multiple of the right side of \eqref{interptrace} to power $3/2$.
+Integrating it over $u\in[0,1]$ and $t>0$ proves \eqref{timec}.
+\end{proof}
+
+\paragraph{A two-mesh limit.}
+For instance take $S_\pm=2\log(1/d)$ rounded outwards and the
+same subdivision rule at both resolutions. By \eqref{robin},
+the exterior error is $o_l(d^2)$, and $1-N_I=O(d^3)$.
+If $\widetilde b_l(d)$ includes the above time interpolation,
+then
+\[
+ \frac{4\widetilde b_l(d)-\widetilde b_l(2d)}3
+            -\frac{4\gamma\nu\log2}{9}d^2=b_l+o_l(d^2).
+\]
+This statement uses the continuum distribution of trajectories.
+It gives neither a third-order error bound nor a rate for replacing
+that distribution by a fixed set of quadrature nodes.
+

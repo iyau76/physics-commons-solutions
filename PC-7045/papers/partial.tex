@@ -1,0 +1,667 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\kw}{k}
+\newcommand{\Eav}{\mathbb E}
+\newcommand{\mcal}{\mathfrak m}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\bt}{b_l}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\Tresp}{\mathsf T}
+\title{The angular tail of the classical atomic ring energy}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+The zero-energy Thomas--Fermi shell gives a classical response in
+which electrons return to the same radius many times. Its ring
+energy at high angular momentum has a universal harmonic divergence.
+We estimate the individual partial waves, including all returns.
+In a unit-mass neutral field the contribution of degree $l$, summed
+over magnetic indices, is
+$-2(1-\log 2)/(\pi^2(l+1/2))+O((l+1/2)^{-9/4})$.
+Thus subtraction of the leading term gives an absolutely convergent
+series. The estimate concerns an integral over the classical flow.
+Identifying its finite part in the interacting quantum atom requires
+a separate many-body comparison.
+\end{abstract}
+
+\section{The angular momentum of a density fluctuation}
+Consider the central potential $V(r)<0$ of the neutral unit-charge
+Thomas--Fermi atom. Let $p(r)=\sqrt{-2V(r)}$ and
+$n(r)=p(r)^3/(3\pi^2)$, so $\int_{\RR^3} n=1$.
+Classical motion at energy zero has invariant measure
+\[
+ d\mcal=\frac{p(|X|)}{\pi^2}\,dX\,\frac{d\omega}{4\pi},
+ \qquad \dot X=p(|X|)\omega,\qquad \ddot X=-\nabla V.
+\]
+Here $\omega$ is a unit vector and the measure includes two
+spin states. Write $e^{isD}f(z)=f(z_s)$ on $L^2(d\mcal)$ for
+transport by time $s$ with $z=(X,\omega)$. Except on a set of
+measure zero the motion stays in a compact annulus. Write $C$
+for the operator with kernel $|X-X'|^{-1}$ in this measure.
+It vanishes on functions with zero velocity average.
+
+Fix a real spherical harmonic $Y$ of degree $l$ and norm one
+in surface measure. Put $k=l+1/2$. In the Coulomb expansion
+the part with this harmonic has kernel
+\begin{equation}\label{kernel}
+ C_Y(z,z')=\frac{2\pi}{k\sqrt{r r'}}\,
+       e^{-k|\log(r'/r)|}Y(\widehat X)Y(\widehat X'),
+ \qquad r=|X|,\quad r'=|X'|.
+\end{equation}
+Use $f_t(\nu)=\nu^2/(t^2+\nu^2)$, with $t>0$ an imaginary
+frequency, and put
+\begin{equation}\label{bl}
+ \Tresp_l(t)=f_t(D)^{1/2} C_Y f_t(D)^{1/2},\qquad
+ \bt=\frac{2k}{2\pi}\int_0^\infty
+   \Tr\{\log(1+\Tresp_l(t))-\Tresp_l(t)\}\,dt.
+\end{equation}
+All directions of the magnetic index give identical traces.
+Indeed the spatial compression of a function of $D$ commutes
+with rotations and is scalar on the harmonic index, with a
+radial operator as coefficient. Distinct harmonics therefore
+contribute additively. The variable $l$ labels the perturbation
+of the density, even when the classical particles carrying it
+have almost radial orbits.
+
+\begin{theorem}\label{theorem}
+For the shell above the integrals \eqref{bl} are finite and
+\[
+ b_l=-\frac{2\gamma_{\rm g}}{l+1/2}+O((l+1/2)^{-9/4}),
+ \qquad \gamma_{\rm g}=\frac{1-\log 2}{\pi^2}.
+\]
+In particular the sum of absolute values after adding
+$2\gamma_{\rm g}/(l+1/2)$, over $l\ge L$, is $O(L^{-5/4})$.
+\end{theorem}
+
+This gives a rate for the angular prescription in~\cite{matching}.
+No numerical value for the implicit constant is needed for
+convergence. In particular an extrapolation from a finite
+number of low partial waves remains a numerical estimate.
+
+\section{Time scales and one orbital bound}
+Use $x=\log r$ and define
+\[
+ w(x)=r\sqrt{p(r)},\qquad q(x)=p(r)/r,\qquad
+ U(x)=(rp(r))^2,\qquad d(x)=(\log(rp(r)))'.
+\]
+A prime here denotes the logarithmic radial derivative.
+The speed $q$ measures how rapidly the electron can move in $x$.
+The combinations that enter the estimates are
+\begin{equation}\label{weights}
+ \sup w<\infty,\qquad
+ \int_\RR w^4q\,dx=\int_\RR (rp)^3\,dx=\frac{3\pi}{4}.
+\end{equation}
+Near zero $p\asymp r^{-1/2}$ and at infinity $p\asymp r^{-2}$.
+In particular logarithmic derivatives of $w,q$ of every fixed
+positive order are bounded. The function $U$ increases to one
+nondegenerate maximum and then decreases.
+
+For clarity, these facts follow from the radial Thomas--Fermi
+equation and the Sommerfeld limit~\cite{sol}. Write $\varphi=-rV$,
+so $\varphi_{rr}=a r^{-1/2}\varphi^{3/2}$ with $a>0$.
+For $y=r^3\varphi/(12/a)^2$ one has
+$y''-7y'=12(y^{3/2}-y)$, $y(-\infty)=0$, $y(+\infty)=1$.
+The maximum principle gives $0<y<1$ and
+$(e^{-7x}y')'<0$ gives $y'>0$. Integration from infinity
+shows $y'\to0$ there. The function $v=-(\log\varphi)'$ runs
+from zero to three with $0<v<3$, using radial convexity and
+$y'>0$. It obeys
+$v'=v+v^2-a r^{3/2}\sqrt\varphi$.
+At a zero of $v'$ one has
+$v''=-(a/2)(3-v)r^{3/2}\sqrt\varphi<0$.
+Every crossing is therefore from positive to negative.
+Once decreasing, $v<3$ could never approach three.
+Hence $v'>0$. Now $2d=1-v$, proving the assertion on $U$
+and the derivative bounds by the same equations.
+
+Write $u\in[-1,1]$ for the cosine of the initial angle of velocity
+to the radius and $\eta=\sqrt{1-u^2}$. Let $\phi_s$ be the positive
+angle traversed in the orbital plane from time zero to time $s$.
+With $J=rp(r)\eta$ conserved, the equations are
+\begin{equation}\label{motion}
+ \dot x=q(x)u,\qquad \dot u=q(x)d(x)(1-u^2),\qquad
+ \dot\phi=J/r_s^2,\qquad r_s=e^{x_s}.
+\end{equation}
+The first two equations use the current angle and log radius.
+
+\begin{lemma}\label{return}
+For every fixed $c>0$, uniformly in the initial point with
+$\eta>0$ and every $S\ge c$,
+\[
+ \frac1S\int_0^S
+ \sqrt{\frac{r}{r_{v/q(x)}}}\,
+       |P_l(\cos\phi_{v/q(x)})|\,dv
+ \le C_c(k\eta)^{-1/4}.
+\]
+\end{lemma}
+\begin{proof}
+The essential point is that the fourth power of the radial
+weight is exactly the change of variable to the orbital angle,
+up to a factor $1/\eta$. To use this observation we first
+bound the number of turns. The angle per radial period and
+the radial period itself are
+\[
+ \Phi_J=2J\int_{U>J^2}\frac{dx}{\sqrt{U-J^2}},
+ \qquad T_J=2\int_{U>J^2}\frac{r^2\,dx}{\sqrt{U-J^2}} .
+\]
+One has $\Phi_J\le C$ and $T_J q(x)\ge c_0>0$ at any point
+on this orbit. Near the top this follows by a smooth quadratic
+coordinate at the maximum. On compact interior ranges the
+two simple roots give continuity. As $J\downarrow0$, in either
+tail of $U$ change variables to $U/J^2$, using
+$|U'|\ge c U$ there. This bounds the angle by a constant
+times $1+\int_1^\infty dz/(z\sqrt{z-1})$.
+On the outer branch with $2J^2<U<3J^2$ the radius is comparable
+to $J^{-1}$, giving $T_J\ge c J^{-3}$. Everywhere on that
+orbit $r\le C/J$ and hence $q(x)\ge cJ^3$ for small $J$.
+Thus $\phi_{S/q(x)}\le C(1+S)$. Circular orbits also satisfy
+this bound directly.
+
+The elementary estimate
+$|P_l(\cos\theta)|\le C(1+k|\sin\theta|)^{-1/2}$
+is recalled below. Its fourth power integrates to at most $C/k$
+over a full turn. By H\"older's inequality and \eqref{motion},
+the fourth power of the claimed average is at most
+\[
+ \frac{1}{S\eta}\int_0^{\phi_{S/q(x)}}
+               |P_l(\cos\theta)|^4\,d\theta\le \frac{C_c}{k\eta}.
+\]
+This accounts for arbitrarily many radial returns.
+\end{proof}
+
+For $0\le\theta\le\pi/2$ we will also need
+\begin{equation}\label{bessel}
+ |P_l(\cos\theta)-J_0(k\theta)|
+     \le C\theta^2(1+k\theta)^{-1/2},\qquad
+ |J_0^{(j)}(z)|\le C(1+|z|)^{-1/2}\quad(0\le j\le 2).
+\end{equation}
+Here $J_0$ is the Bessel function of order zero. To verify both
+bounds, scale the Mehler--Dirichlet integral~\cite{dlmf} to
+$0<t<1$. The integrand for the polynomial is
+\[
+ \frac{2\cos(k\theta t)}{\pi\sqrt{1-t^2}}\,
+ \left(\frac{\theta^2(1-t^2)}
+ {2(\cos(\theta t)-\cos\theta)}\right)^{1/2}.
+\]
+The last factor differs from one by $O(\theta^2)$ in $C^1[0,1]$
+by the product formula for the difference of cosines.
+Replacing that factor by one gives the integral for $J_0$.
+For $k\theta\ge2$, separate the last interval of length
+$(k\theta)^{-1}$ and integrate by parts once on the rest.
+This proves \eqref{bessel}, also with the factors $t,t^2$
+from differentiating the Bessel integral. Reflection and
+periodicity give the polynomial bound used in Lemma~\ref{return}.
+
+\section{The quadratic part as a two-time integral}
+Set $F=(\pi k/2)C_Y$, viewed as a kernel in two copies of the
+shell variables. Let $D_1,D_2$ be the corresponding transport
+generators. Initially take smooth radial cutoffs at both ends of
+both variables in the nonnegative quadratic form
+\begin{equation}\label{H}
+ \hh(F)=\left\langle F,
+       \frac{|D_1||D_2|}{|D_1|+|D_2|} F\right\rangle
+   =\frac2\pi\int_0^\infty
+     \langle F,f_t(D_1) f_t(D_2) F\rangle\,dt .
+\end{equation}
+The quotient is zero at the joint origin. Integrating the two
+scalar rational functions proves the equality. The quadratic
+term in \eqref{bl} is consequently
+\begin{equation}\label{quad}
+ b_l^{(2)}=-\frac{1}{\pi^2 k}\hh(F).
+\end{equation}
+Indeed the integrated squared Hilbert--Schmidt norm of $\Tresp_l$
+is $(2/(\pi k))^2(\pi/2)\hh(F)$. The factors on the two sides
+of the kernel are real operators since $f_t$ is even.
+
+We justify these identities at the noncompact ends. After the
+isometry from the radial measure to $dx$ the nonzero block of
+$C_Y$ has kernel $2w(x)w(y)e^{-k|x-y|}/(\pi k)$, where
+$y=\log r'$. Thus $\|C_Y\|\le C/k^2$.
+In contrast its square need not be trace class. Take a smooth
+partition into unit intervals in $x$ with bounded derivatives,
+and write $F_j$ for the piece centered at integer $j$. For all
+sufficiently large $k$,
+\begin{equation}\label{near}
+ \|F_j\|_2^2\le C w(j)^4/k,\qquad
+ \|D_1F_j\|_2^2\le C k q(j)^2 w(j)^4 .
+\end{equation}
+Here $\|\cdot\|_2$ is the two-shell norm. Indeed one integrates
+$w(x)^2w(y)^2 e^{-2k|x-y|}$, and one derivative costs at most
+$C k q(j)$ in norm by \eqref{motion} and
+$\int|\nabla_{\mathbb S^2}Y|^2=l(l+1)$, with $\mathbb S^2$ the unit sphere.
+The estimates use bounded logarithmic derivatives to compare
+the weights. For the finitely many smaller $k$ the integral
+in $y$ of $w(y)^2e^{-2k|x-y|}$ is $O_k(\min(1,e^{x/2}))$.
+The same derivative argument applies with this factor.
+
+Since $\hh(F_j)\le\|F_j\|_2\|D_1F_j\|_2$, the series
+$\sum_j\hh(F_j)^{1/2}$ converges, uniformly for large $k$.
+In fact $w^4q$ decays exponentially at both ends. For small
+$k$ use also $w^2q=rp^2=O(1)$ as $x\to-\infty$.
+Consequently bounded smooth truncations in both log radii,
+tending to one with uniformly bounded derivatives, converge
+in the seminorm of \eqref{H} by dominated convergence on
+each piece. The corresponding operators converge strongly
+at each $t$ and in the integrated Hilbert--Schmidt norm.
+For a difference $B$ of cutoffs applied to $F$, monotonicity
+$f_s\ge f_t$ for $s\le t$ gives
+\[
+ \|(f_t(D_1)f_t(D_2))^{1/2} B\|_2^2\le \pi\hh(B)/(2t).
+\]
+This gives convergence also in Hilbert--Schmidt norm at every
+positive frequency, justifying \eqref{quad}. The scalar inequalities for $s\ge0$,
+\[
+ 0\le \log(1+s)-s+s^2/2\le s^3/3,\quad
+ 0\le s-\log(1+s)\le s^2/2,
+\]
+give finiteness and $b_l=b_l^{(2)}+O(k^{-3})$.
+
+For the remaining calculation, in the first argument of
+$\hh(F,F)$ insert a smooth even factor $\chi(y-x)$, one
+for $|y-x|\le 1/2$ and zero for $|y-x|\ge1$. This costs
+$O(e^{-c_1 k})$, by \eqref{near} on the complementary kernel
+and Cauchy--Schwarz. There is no such factor on the transported
+kernel. The spectral identity
+\[
+ f_t(D)=\int_0^\infty t e^{-ts}(1-\cos(sD))\,ds
+\]
+turns the polarized expression into
+\begin{equation}\label{timerep}
+ \frac4\pi\int_0^\infty\!\!\int_0^\infty
+  \frac{\langle\chi F,(1-\cos(sD_1))(1-\cos(s'D_2))F\rangle}
+       {(s+s')^3}\,ds\,ds'.
+\end{equation}
+This follows from positivity for the quadratic form and then
+polarization. Cauchy--Schwarz on the positive square roots,
+then on the time integrals, bounds the integral of the absolute
+polarized matrix element by the product of the two seminorms.
+Even for a single fixed harmonic the two signs
+of each time give the same angular average, by velocity reversal.
+
+\paragraph{Rescaling at the starting radius.}
+Introduce
+\[
+ \zeta=k(y-x),\qquad a=kq(x)s,\qquad b=kq(x)s',
+ \qquad K(z)=e^{-|z|}.
+\]
+The first trajectory starts at $x$ with cosine $u$, the second
+at $y=x+\zeta/k$ with cosine $v$. The two cosines are independent
+and uniform on $[-1,1]$. Let
+\[
+ \delta_1=k(x_s-x),\quad \delta_2=k(y_{s'}-y),\qquad
+ M_i=e^{-\delta_i/(2k)}P_l(\cos\phi_i)
+\]
+where $\phi_i$ is the angle of the corresponding trajectory.
+Averaging $Y(\widehat X_s)$ over the initial velocity azimuth
+gives $P_l(\cos\phi_1)Y(\widehat X)$. This is the spherical
+harmonic addition formula, which also applies to the second
+trajectory. Define
+\begin{align}
+ G_k(a,b;x)
+ &=\int_\RR\chi(\zeta/k)K(\zeta)\,
+   \frac{w(x+\zeta/k)^2}{w(x)^2}
+   \Eav\big[M_1 M_2 K(\zeta+\delta_2-\delta_1)\big]\,d\zeta,
+                                                   \label{Gk}\\
+ \Delta G(a,b)&=G(0,0)-G(a,0)-G(0,b)+G(a,b).\nonumber
+\end{align}
+For instance at $b=0$ one sets $\delta_2=0$, $M_2=1$.
+Since $dy=d\zeta/k$ and the rescaled time measure gains
+$kq(x)$, \eqref{timerep} becomes
+\begin{equation}\label{Hscaled}
+ \frac4\pi\int_\RR w(x)^4 q(x)\,dx
+       \int_{(0,\infty)^2}\frac{\Delta G_k(a,b;x)}
+                                 {(a+b)^3}\,da\,db .
+\end{equation}
+For a direct justification one may first restrict the initial
+$x$ to finitely many of the intervals in \eqref{near}.
+For such a restriction the first argument is square integrable
+and compact in both log radii. In a compact time range away
+from the coordinate axes the second argument can be truncated
+beyond the radii reached in that time at the outer end.
+At the inner end $r_s\ge J^2/2$ since $-V(r)\le 1/r$,
+so the absolute radial weight is bounded on these initial
+annuli by $C(1-u^2)^{-1/2}$ and likewise for $v$.
+This suffices for dominated convergence. Time truncations can
+be removed in \eqref{timerep} by the positive spectral formula.
+On the spatial side the uniform estimates below give absolute
+integrability after grouping the four terms, allowing the
+initial intervals to exhaust the real line.
+
+The straight-line expression, denoted $G_0$ below, uses no
+cutoff or weight ratio. It makes the replacements
+\begin{equation}\label{G0}
+  \delta_1=au,\quad\delta_2=bv,\qquad
+  M_1=J_0(a\sqrt{1-u^2}),\quad M_2=J_0(b\sqrt{1-v^2}).
+\end{equation}
+It is independent of $x$. We prove the uniform bound
+\begin{equation}\label{goal}
+ \int_{(0,\infty)^2}
+    \frac{|\Delta G_k(a,b;x)-\Delta G_0(a,b)|}{(a+b)^3}\,da\,db
+      \le C k^{-5/4}.
+\end{equation}
+
+
+\section{Quantitative comparison with straight motion}
+Take a sufficiently small fixed $c_2>0$. It separates flights
+that may return from flights on which the equations in log
+radius can be expanded uniformly.
+
+\subsection{Long flights}
+For $\max(a,b)\ge c_2 k$ group times in squares $[0,2A]^2$
+minus $[0,A]^2$, starting at $A=c_2 k$ and doubling.
+The absolute average over the whole larger square of each
+of the three shifted terms of $G_k$ is at most $C k^{-1/4}$.
+Indeed for a shifted leg use Lemma~\ref{return}, with the
+time measured at its own initial radius. The two time units
+have bounded ratio on the support of $\chi$.
+The weights $\eta^{-1/4}$ are integrable in the initial cosines.
+For both legs shifted, drop the last $K\le1$ and average the
+two times independently. The same estimate for $G_0$ follows
+at once from \eqref{bessel}. For the unshifted term the difference
+$G_k(0,0;x)-G_0(0,0)$ is $O(k^{-2})$ since the term linear
+in $\zeta$ integrates to zero. Thus this part of \eqref{goal}
+is bounded by $C\sum_A k^{-1/4}/A=O(k^{-5/4})$.
+
+\subsection{Local equations and a radial overlap estimate}
+Assume now $A=\max(a,b)\le c_2 k$. We give details of the
+approximation to second order since a first-order bound loses
+a power even after averaging the two directions.
+Introduce a real parameter $\epsilon$ with $|\epsilon|\le 1/k$.
+The two starting points are $x_i=x+\epsilon z_i$, where
+$z_1=0,z_2=\zeta$. The elapsed times are $\epsilon a_i/q(x)$,
+where $a_1=a$, $a_2=b$. Use the signed angle for negative
+time. Set
+\[
+ \delta_i(\epsilon)=\frac{x_i(\epsilon a_i/q(x))-x_i}{\epsilon},
+ \qquad
+ \psi_i(\epsilon)=\frac{\phi_i(\epsilon a_i/q(x))}{\epsilon}.
+\]
+Here $x_i(t)$ is the evolved log radius from $x_i$.
+At zero use continuous extension, giving $a_i u_i$ and
+$a_i\eta_i$, with $u_1=u,u_2=v$, $\eta_i=\sqrt{1-u_i^2}$.
+Write
+\[
+ N_i=e^{-\epsilon\delta_i/2} J_0(\psi_i),
+ \qquad D_{ab}=\zeta+\delta_2-\delta_1 .
+\]
+Let $G(\epsilon;a,b)$ be \eqref{Gk} with these displacements,
+$N_i$ for $M_i$, and $w(x+\epsilon\zeta)$ in the numerator,
+keeping $\chi(\zeta/k)$ fixed. Thus $G(0;a,b)$ still has a
+spatial cutoff. The true $G_k$ corresponds to $\epsilon=1/k$
+with the Legendre factors restored.
+
+All local estimates are uniform for $|\zeta|\le k$. With
+$B_i=|z_i|+a_i$ and $j=0,1,2$ we have
+\begin{align}
+ |\partial_\epsilon^j\delta_i|&\le C a_i B_i^j,\qquad
+ |\partial_\epsilon^j\psi_i|\le C a_i\eta_i B_i^j,\qquad
+ \psi_i\asymp a_i\eta_i,                                      \label{ODEbound}\\
+ \partial_{u_i}\delta_i&\asymp a_i\quad (a_i>0),\qquad
+ |\partial_\zeta \delta_2|\le C |\epsilon|b\le 1/2.             \label{ODEjac}
+\end{align}
+For $j=0$ the factor $B_i^0$ is one.
+To see this, use the time variable $q(x_i)t$. The rescaled
+radius equation involves $q(x_i+z)/q(x_i)$ at displacement $z$.
+It and the equation for the current radial cosine have bounded
+derivatives for bounded $z$, uniformly in $x_i$.
+The angle equation in these units is
+$d\phi/d(q(x_i)t)=\eta_i e^{-2z}$. Its factor $\eta_i$ is
+constant along this evolution. The displacement divided by
+rescaled time is $u_i+O(|q(x_i)t|)$ in $C^1$ of the initial
+cosine. The angle divided by rescaled time and by $\eta_i$
+is $1+O(|q(x_i)t|)$. These quotients are smooth with bounded
+derivatives through the orders used here, by their time-integral
+formulas. Substitute $q(x_i)t=\epsilon a_i q(x_i)/q(x)$,
+choosing $c_2$ small enough for both time units. This proves
+\eqref{ODEbound}--\eqref{ODEjac}.
+
+For any fixed nonnegative integer $m$ let $B(a,u)=(1+a\sqrt{1-u^2})^{-1/2}$.
+We claim
+\begin{equation}\label{overlap}
+ \int_{|\zeta|\le k}\!\!\!(1+|\zeta|)^m K(\zeta)\,
+ \Eav\!\left[B(a,u)B(b,v)
+     \{K(D_{ab})+\delta_{\rm D}(D_{ab})\}\right]d\zeta
+   \le C_m(1+A)^{-3/2},
+\end{equation}
+where $\delta_{\rm D}$ is the unit point mass.
+Since $\partial_\zeta D_{ab}\in[1/2,3/2]$, integration in
+$\zeta$ first bounds the braces with their radial weight by
+\[
+ C_m\exp\{-c_3|\delta_2(\epsilon,0)-\delta_1(\epsilon)|\}.
+\]
+Here $\delta_2(\epsilon,0)$ denotes its value at $\zeta=0$.
+For $A\le1$ this suffices. If $a=A\ge1$ and $b$ is smaller
+than a sufficiently small fixed multiple of $a$, the exponential
+is exponentially small for $|u|>3/4$. On the rest
+$B(a,u)\le C a^{-1/2}$ and integration in $u$ gives another
+$C/a$ by \eqref{ODEjac}. This also covers $b=0$.
+The roles can be reversed at $\zeta=0$. If $a,b$ are comparable
+and large, push $B(a,u)\,du/2$ forward by $\delta_1$.
+Its density has $L^2$ norm $O(a^{-1})$, by \eqref{ODEjac}
+and $\int_{-1}^1 B(a,u)^2\,du\le C/a$. The other pushed
+density has norm $O(b^{-1})$. Convolution against the integrable
+exponential now gives $C/(ab)$, proving \eqref{overlap}.
+
+\subsection{Intermediate flights}
+In the local equations $G(\epsilon;a,b)$ is even in $\epsilon$.
+Indeed send $(\zeta,u,v)$ to $(-\zeta,-u,-v)$ while changing
+the sign of $\epsilon$. The starting radii and the final radii
+are unchanged by reversibility. The displacements and $D_{ab}$
+change sign and the two scaled angles are unchanged.
+By \eqref{bessel}--\eqref{ODEbound}, for $j\le2$,
+\[
+ |\partial_\epsilon^j N_i|
+    \le C(1+A+|\zeta|)^{2j} B(a_i,u_i).
+\]
+The error on restoring a Legendre factor at $\epsilon=1/k$ is
+at most $C(a_i/k)^2 B(a_i,u_i)$.
+Two derivatives on $K(D_{ab})$ use
+$|K'|\le K$ and $K''=K-2\delta_{\rm D}$ in distributions.
+Thus \eqref{overlap} bounds the second derivative of
+$G(\epsilon;a,b)$ by $C(1+A)^{5/2}$. The distributional
+calculation is justified by mollifying $K$ at the final
+argument. The estimate \eqref{overlap} is unchanged, up to
+a constant, for point masses translated by at most one.
+In particular the even second-difference estimate passes to
+the limit by uniform convergence of the mollified radial function.
+The same overlap bound without derivatives gives
+$|G|\le C(1+A)^{-3/2}$, also with the exact Legendre factors.
+Removing $\chi$ at zero costs $O(e^{-c_4k})$.
+Together these bounds give
+\begin{equation}\label{minbound}
+ |G_k(a,b;x)-G_0(a,b)|\le C\min\big\{
+    k^{-2}(1+A)^{5/2},\,(1+A)^{-3/2}\big\}.
+\end{equation}
+On $1\le\max(a,b)\le c_2 k$ the term shifted in both variables
+therefore costs at most
+\[
+ C k^{-2}\int_1^{\sqrt k} A^{1/2}\,dA+
+ C\int_{\sqrt k}^\infty A^{-7/2}\,dA=O(k^{-5/4}).
+\]
+For a single shift integrate first in the unused time, which
+costs at most $C/(1+a)^2$ for a shift by $a$ in this region.
+Use \eqref{minbound} at $b=0$ to obtain the same result.
+The constant term costs $O(k^{-2})$.
+
+
+\subsection{The time origin}
+For $A\le1$ we show
+\begin{equation}\label{origin}
+ |\Delta G_k(a,b;x)-\Delta G_0(a,b)|\le C k^{-2} A^2 .
+\end{equation}
+A bound on the four terms separately misses the cancellation
+at the time origin. For real $z=\zeta$ and $K_d=K(z+d)$,
+write their grouped integrand, apart from the initial weight,
+as
+\begin{align*}
+ &K_0-K_{-\delta_1}-K_{\delta_2}+K_{\delta_2-\delta_1}\\
+ &\quad +(N_1-1)(K_{\delta_2-\delta_1}-K_{-\delta_1})
+       +(N_2-1)(K_{\delta_2-\delta_1}-K_{\delta_2})
+       +(N_1-1)(N_2-1)K_{\delta_2-\delta_1}.
+\end{align*}
+The $\epsilon$ derivatives through order two, including order
+zero, of $N_i-1$ are $O(A)$ times a fixed polynomial in $|z|$.
+The same holds for $\delta_i$. Below, integrable polynomial
+factors are absorbed using $K(z)$.
+The first line is $O(A^2)$ away from $|z|\le C A$ by the
+ordinary second difference. Inside that interval it is $O(A)$
+by Lipschitz continuity. Upon one or two differentiations the
+terms with one differentiated displacement and a difference
+of $K'$ have the same integral bound: the difference of
+derivatives is $O(A)$ outside the interval and bounded inside.
+Two factors of differentiated displacements multiplying $K''$
+cost $O(A^2)$ after integration by \eqref{ODEjac}.
+In the second line every first difference of $K$ and each of
+its first two $\epsilon$ derivatives is $O(A)$ in weighted
+$L^1$, with point masses interpreted in total variation.
+These bounds also hold with fixed polynomial weights.
+Derivatives of the common weight ratio introduce only such
+weights. This verifies the second-difference bound
+$C k^{-2} A^2$ by evenness, with mollification of the cusp
+as before (for $A>0$ take the mollifier width below $A$).
+Restoring the polynomial factors via \eqref{bessel} and removing
+the cutoff at zero cost at most this much. This proves
+\eqref{origin}. The same grouping without differentiation
+gives $|\Delta G_k|+|\Delta G_0|\le C A^2$ here.
+Since $\int_0^1 A^2 A^{-2}\,dA$ is finite, \eqref{goal}
+follows.
+
+\section{Evaluation of the surviving term}
+It remains to evaluate \eqref{Hscaled} with $G_0$.
+The Fourier transform of $K$ is $2/(1+\xi^2)$ with the
+convention $e^{-i\xi z}$. After transforming in $\zeta$,
+the first shifted time has factor
+\[
+ \frac12\int_{-1}^1 e^{i\xi au}J_0(a\sqrt{1-u^2})\,du
+    =\Eav\cos\big(a\sqrt{1+\xi^2}\,U_1\big).
+\]
+Here $U_1$ is uniform on $[-1,1]$, since the left side is
+the spherical average of a plane wave with wave vector of
+length $a\sqrt{1+\xi^2}$. The second shift uses an independent
+$U_2$ and the same length per unit time. Grouping the four
+terms now gives the product of two nonnegative $1-\cos$
+factors. Use the scalar version of \eqref{H}--\eqref{timerep}
+and \eqref{weights} to obtain
+\begin{align*}
+ \hh(F)&=\frac{3\pi}{4}
+  \int_\RR\frac{4}{(1+\xi^2)^{3/2}}\frac{d\xi}{2\pi}
+       \int_0^1\!\!\int_0^1\frac{uv}{u+v}\,du\,dv+O(k^{-5/4})\\
+ &=\frac{3\pi}{4}\,\frac4\pi\,\frac{2(1-\log 2)}3
+       +O(k^{-5/4}).
+\end{align*}
+The last double integral follows by using $v=tu$ on $v<u$
+and reflecting. Equations \eqref{quad} and \eqref{goal}
+prove Theorem~\ref{theorem}.
+
+The angular harmonic divergence is therefore local even though
+the finite part includes orbits that wind through many periods.
+The proof uses the angular average to bound long flights and
+does not evaluate their first nonzero correction. In particular
+it leaves open whether the next term is of order $k^{-3}$ and
+whether its coefficient depends on the parity of $l$.
+
+\begin{thebibliography}{9}
+\bibitem{sol} J.\ P.\ Solovej, The ionization conjecture in
+Hartree--Fock theory, \emph{Ann. Math.} \textbf{158} (2003),
+509--576, \href{https://arxiv.org/abs/math-ph/0012026}{\S5}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/14.12.E1}{Eq.~14.12.1},
+Mehler--Dirichlet formula at order zero.
+\bibitem{matching} Z. Wen, \emph{A finite screening correction on
+the neutral Thomas--Fermi energy shell}, companion research draft
+(\texttt{matching.tex}), section on angular regularization.
+\end{thebibliography}
+\end{document}
+

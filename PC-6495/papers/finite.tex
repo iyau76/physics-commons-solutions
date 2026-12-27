@@ -1,0 +1,940 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\Flight}{\mathfrak F}
+\newcommand{\xx}{\mathfrak x}
+\newcommand{\ddx}{\frac{\dd x}{4\pi}}
+\newcommand{\sgl}{\mathfrak s}
+\newcommand{\eul}{\gamma_{\rm E}}
+\title{The linear term beyond local exchange\\in a neutral screened atom}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+After Dirac exchange at the occupied density has been subtracted,
+the order-$Z$ coefficient in a screened atom records classical
+motion over arbitrarily long times. We derive a finite-part
+integral for this coefficient, common to the prescribed neutral
+Thomas--Fermi field and the strictly negative spectral projector
+of the shifted self-consistent reduced Hartree--Fock operator.
+A local $|\nabla V|^2$ term cancels when the cutoff on pair distance
+is changed to one on travel time. The parabolic Kepler flight then
+allows an elementary evaluation of the nuclear logarithm.
+The argument uses quantitative shell estimates from companion
+papers. Its extension to the interacting density requires a further
+comparison of density matrices and of the pair term.
+\end{abstract}
+
+\section{A finite part on the Fermi surface}
+
+Use one spin and denote by $P$ the strictly negative projection of
+$A=-h^2\Delta/2+V_h$. Here $h=Z^{-1/3}$, and $V_h$ is either the
+neutral Thomas--Fermi potential $V$ or the self-consistent field
+including the chemical shift in \cite{hr}. The exchange residual
+in the exchange-hole convention \cite{sc} is
+\begin{equation}\label{def}
+ \cD_h(P,f)=\pi^2h^2\left[
+ \iint\frac{f(x)|P(x,y)|^2}{|x-y|}\dd x\dd y
+ -\frac34(3/\pi)^{1/3}\int f(x)(2P(x,x))^{4/3}\dd x\right].
+\end{equation}
+Thus there are two spin states in the atom. In physical units
+exchange minus local exchange equals $-Z\cD_h(P,1)/\pi^2$.
+The short-distance cancellation in \eqref{def} requires that
+the local term use the density of the same projector.
+
+Write $p=\sqrt{-2V}$ and $d=\Delta V$ on $r=|x|>0$.
+Launch the classical orbit at $x$ with momentum $pn$, where
+$n$ is uniform on the unit sphere. Write $X_\tau$ for its position
+at time $\tau$ and use angle brackets for averages over $n$.
+Put
+\begin{align}
+ \Flight(x)&=\lim_{\sigma\downarrow0}
+ \left\{
+ p\left\langle\int_{|\tau|>\sigma}
+   \frac{\dd\tau}{\tau^2|X_\tau-x|}\right\rangle
+ -\frac1{\sigma^2}-\frac{d}{9}\log\frac1\sigma\right\},
+ \label{flight}\\
+ \xx(x)&=\Flight(x)+\frac{d}{9}
+                  \big(\log(2p^2)+\eul-3\big),
+ \label{local}
+\end{align}
+where $\eul$ is Euler's constant. Interpret these functions
+locally in $L^1$ away from the nucleus, with the angular average
+taken before the small-time limit. In particular the return of
+one periodic ray causes no pointwise prescription in this formula.
+
+One atomic-scale number is required. Put
+$P_{\rm C}=\one_{-\Delta/2-1/r<0}$ on the whole space, filling
+all negative hydrogenic shells. Let $\zeta$ be a smooth decreasing
+cutoff equal to one near zero and zero outside a finite interval,
+and set $\kappa=7/24$. Define
+\begin{equation}\label{scott}
+ C_{\rm S}=\lim_{R\to\infty}\left[
+ \cD_1(P_{\rm C},\zeta(r/R))-\kappa\log R
+ -\kappa\int_0^\infty\frac{\zeta(r)-\one_{r<1}}r\dd r\right].
+\end{equation}
+
+\begin{theorem}\label{result}
+The limit \eqref{scott} exists and is independent of $\zeta$.
+In both screened fields,
+\begin{align}
+ \cD_h(P,1)&=\frac{17}{36}\log(1/h)+C_*+o(1),
+ \label{asym}\\
+ C_*&=C_{\rm S}+
+       \int_0^\infty\left[r^2\xx(r)-\frac{\kappa}r\one_{r<1}\right]\dd r .
+ \label{C}
+\end{align}
+At the lower endpoint the integral may equivalently be taken with
+smooth dilated cutoffs. The leading coefficient is the sum of
+$2\kappa$ from the nucleus and $-1/9$ from the smooth field.
+\end{theorem}
+
+A way to read the result is to vary the shape of the screening
+cloud. The integral of $d$ on the punctured space stays fixed by
+the total charge. The coefficient in \eqref{C} also samples the
+time between two close approaches to the same point. A local
+gradient integral alone does not appear in its derivation.
+
+\section{How much of a classical orbit contributes}
+
+We give the estimates on returns used below. They are also needed
+for absolute control of the time tails of \eqref{flight}. On a
+spatial annulus of radius $R$, measure length in $R$, momentum in
+$P_R=R^{-1/2}$ for $R\le1$ and $P_R=R^{-2}$ for $R\ge1$,
+and time in $R/P_R$. In these local units the speed and its
+reciprocal are bounded near the source, with uniform bounds
+on every fixed number of derivatives of the potential.
+Use $s$ for local time in this section and $d\Sigma$ for
+$\delta(|\xi|^2/2+V_{\rm loc})\dd x\dd\xi$ in local units.
+
+\begin{lemma}\label{return}
+Let $a_0>0$ be fixed and small. On the unit source annulus,
+the shell measure of initial data having a displacement
+at most $\rho$ at some $a_0\le |s|\le T$, $T\ge1$,
+is bounded by
+\begin{equation}\label{rare}
+ C(2+R+R^{-1}+T)^C\rho^\beta
+\end{equation}
+for some $\beta>0$. The time integral of $1/(s^2|X_s-x|)$
+over $|s|\ge T$, integrated over the source shell, is bounded by
+\begin{equation}\label{tail}
+ \frac C T\left(1+\log T+|\log R|\right).
+\end{equation}
+For $V=-1/r$ the same statements hold without dependence on $R$
+in the inner scaling.
+\end{lemma}
+\begin{proof}
+Use first the Thomas--Fermi field. Put $M=2+R+R^{-1}+T$.
+Discard angular momenta $J$ in intervals of width $v$ at zero
+and at the circular value, in original units. This costs
+$CM^C\sqrt v$ since the angular marginal has at worst an
+inverse square-root singularity at grazing incidence. The
+turning point factorization of \cite[\S2]{sh} bounds the
+coordinate maps, inverse maps, periods and reciprocal periods
+by polynomials in $M/v$. Write the radius as
+$a+(b-a)(1-\cos u)/2$, with $a,b$ the two turning radii.
+An angular variable in the orbital plane has differential
+$\phi'(u)\dd u$ with both $\phi'$ and its reciprocal polynomially
+bounded. Take $\phi(0)=0$. The advance per cycle is
+$\Theta(J)$.
+
+On any close return the final value of $u$ is within
+$C(M/v)^C\sqrt\rho$ of $u$ or $-u$ modulo $2\pi$.
+The first possibility requires
+$|k\Theta(J)-2\pi m|\le C(M/v)^C\sqrt\rho$ for an integer
+$k\ne0$. The case $k=0$ is excluded by the lower bound on
+time when the right side is sufficiently small, with a further
+polynomial factor if necessary. For the second possibility
+replace $k\Theta$ by $k\Theta-2\phi(u)$. Only polynomially many
+integers occur. The first set is small by the sublevel estimate
+for $\Theta$ in \cite{sh}, or the stronger action theorem of
+Fefferman and Seco \cite{fs}. The second is small by monotonicity
+in $u$. In $(J,u)$ the integrated shell measure has polynomially
+bounded density on the retained set, by the time differential
+at the turning radii. Taking $v=\rho^\nu$ with $\nu>0$ sufficiently
+small proves \eqref{rare}. The discarded sets can be enlarged and
+cut off smoothly at costs polynomial in $M/\rho$ in each fixed
+symbol seminorm. In particular, one can impose these same angular
+and azimuthal inequalities with doubled tolerance, using smooth
+cutoffs in the two signs of the radial phase.
+
+For the time tail, during any unit interval the total time inside
+a ball of radius $\rho$ about the source is $O(\rho)$. Indeed at
+each visit a velocity component is bounded away from zero and stays
+so over a fixed interval by the local force bound. A fixed finite
+subdivision suffices. Use the layer integral over radii on
+$T\le |s|\le 2T$. Each scale $\rho=2^{-j}$ costs at most
+$C/T$ times the measure of rays visiting that ball. Sum the lesser
+of the trivial measure and \eqref{rare}, and sum the time dyads.
+For the Coulomb problem at zero energy, the displacement for
+$|s|\ge a_0$ is bounded below by a constant times angular
+momentum whenever the orbit comes back to the source annulus,
+by the Runge--Lenz vector and monotonicity of $x\cdot\xi$
+as in \cite{sc}. This gives the same argument with no factor in $R$.
+\end{proof}
+\section{Recovering the finite part from quantum pairs}
+
+Use local annular units, keeping the letter $V$ for the local limiting
+potential. Put $\epsilon=h/(RP_R)$ and $\ell=1+\log(1/\epsilon)$.
+For a fixed smooth weight $f$ on the unit annulus we shall prove
+\begin{equation}\label{ring}
+ \cD_\epsilon(P,f)=
+ \int f\left[\frac{d}{9}\log(1/\epsilon)+\xx\right]\ddx+e .
+\end{equation}
+On $L^{-B}<R<L^B$, $L=1+\log(1/h)$, the error is
+$O(L^{-\infty})$ for every fixed $B$. On $R\le L^{-B}$,
+$\epsilon=o(1)$ with $B$ sufficiently large, we use the pure
+Coulomb potential on the right with error $O(\ell^{-2})$.
+The second form also holds for the pure Coulomb projector.
+This distinction avoids the need for uniform long-time
+asymptotics at a collision.
+
+\subsection{The separated kernel}
+
+First take a smooth potential, including a smooth comparison
+for the Hartree problem. Put $J_\epsilon=A_{\rm loc}/\epsilon$.
+For two rapidly decreasing spectral profiles $a,b$ and a smooth
+weight $W(x,y)$ the relevant trace formula is
+\begin{align}
+ &\epsilon^2\iint W(x,y)a(J_\epsilon)(x,y)b(J_\epsilon)(y,x)
+                      \dd x\dd y \notag\\
+ &\quad=\frac{1}{(2\pi)^4}\int
+   W(x,X_s)\widehat a(-s)\widehat b(s)\dd s\dd\Sigma
+                  +\text{error} ,\label{transition}
+\end{align}
+where $\widehat a(s)=\int e^{\ii su}a(u)\dd u$. The sign of $s$
+can be reversed by momentum reversal. This is the two-energy
+trace of \cite[\S5]{sh} divided by two for spin. In the ordinary
+range use any fixed polynomial in $L$ for supports, scales of
+differentiation and sizes, and any prescribed inverse polynomial
+accuracy. Expand $W$ in both spatial variables on a polynomial
+box and truncate at polynomial frequency. The error is controlled
+by localized Hilbert--Schmidt norms. Large target distances may be
+discarded for weights bounded by $C/|x-y|$ by the same row norms.
+There is a minor extension of the two-energy theorem here. Only
+the source $x$ need stay in a regular annulus. In particular the
+target $y$ may approach the nucleus. We give the reduction since the
+theorem itself is stated for two annular probes.
+
+After the spatial Fourier expansion take $W=f(x)u(y)$, where
+$\zeta=1$ on $\supp f$ is a regular annular cutoff. The trace is
+well defined by the two Hilbert--Schmidt factors
+$\zeta a(J_\epsilon)$ and $b(J_\epsilon)\zeta$, with $u$ acting
+between them. For a discarded angular multiplier $G$ on the first
+factor its absolute normalized contribution is at most
+\[
+ \|f\|_\infty\|u\|_\infty
+ \big(\epsilon^2\Tr\zeta |a|^2(J_\epsilon)G^2\zeta\big)^{1/2}
+ \big(\epsilon^2\Tr\zeta |b|^2(J_\epsilon)\zeta\big)^{1/2}.
+\]
+Both traces use only the source. The angular counting bound in
+\cite{sh} makes this as small as required. Interchanging the two
+profiles gives the same estimate for a cut on the other factor.
+Neither angular cutoff has to commute with $u$.
+
+On the retained part it suffices to localize the first factor.
+Cut the Fourier integral of $a$ at polynomial time, bounding the
+tail in the same squared row norm by rapid decay with spectral
+weights. Insert the smooth energy tube and good angular cutoff at
+the source. Propagation of this product puts its target in a
+polynomial annulus for the entire time interval. More precisely,
+if $\xi$ equals one on a slightly larger transported annulus, the
+kernel with $1-\xi$ at the target has Hilbert--Schmidt norm
+$O(\epsilon^N)$ for each prescribed $N$. Indeed the transported
+cutoff has error of arbitrary order in operator norm by the
+Heisenberg expansion of \cite[\S3]{sh}. Keep a second initial tube
+cutoff against $\zeta$, of Hilbert--Schmidt norm
+$O(\epsilon^{-3/2}L^C)$, to obtain the stated ideal norm. The
+short-time symbol error at the source is of arbitrary order in the
+same norm. Thus $u$ may be replaced by $\xi u$. Restoring the
+discarded angles with the same bound now gives two regular probes.
+The classical calculation loses only the discarded shell measure.
+In particular no derivatives of the potential at the nucleus enter.
+
+Profiles are fixed Schwartz functions at polynomial scales,
+their sums and products. A single jump is allowed by the thin
+window estimate of \cite[Theorem 1]{sh}. One may replace the step
+by $q(TJ_\epsilon)$ at large polynomial $T$, where
+$q(u)=\int_u^\infty\check\chi(v)\dd v$, with $\chi$ even, smooth,
+one near zero and supported in a short time interval. Use
+$\check\chi$ for the inverse Fourier transform. Away from zero
+the transform of this step is $\chi(s/T)/(\ii s)$.
+The normalized squared row error of the replacement is arbitrarily
+small in inverse polynomial units, using a still thinner step
+than the window to control the tails. On the classical side use
+Plancherel.
+
+In the inner range use $\ell$ as the polynomial parameter.
+For a prescribed inverse power of $\ell$ choose $B$ last. We
+recall why no uncontrolled rate is needed here. Truncate the
+Fourier profiles at a power of $\ell$, exclude angular momenta
+smaller than an inverse power at the source and use an inverse
+polynomial energy tube. On a time window $W_0$ the discarded
+normalized mass of a sharp step smoothed at width $W_0^{-1}$ is
+$O(W_0^{-1})$, and a cap of size $\eta\ge W_0^{-1}$ costs
+$O(\eta^2)$ for a fixed Schwartz envelope \cite[shrinking annuli]{sc}.
+For polynomial scales sum unit spectral windows, then choose $\eta$
+and $W_0$ to compensate the polynomial loss. All retained windows
+fit inside a tube of width $O(W_0^{-4})$ in the local energy
+variable, since $\epsilon$ is exponentially small in $\ell$.
+Enlarge $W_0$ as needed after choosing the time interval and cap.
+The escape estimates require only $R\le W_0^{-10}$ with $W_0$
+polynomial in $\ell$. This shorter window is admissible in the
+shrinking-annulus argument of \cite{sc}. Indeed, for
+$W_0=\ell^M$ and $R\le L^{-B}$ with $\ell\le C L$, increase $B$
+so $R\le W_0^{-10}$ and all finitely many $R^\nu W_0^C$ losses
+are below the required inverse power. At each fixed order
+$\epsilon W_0^C$ is smaller than any inverse power of $W_0$ as
+$\ell$ increases. No lower bound on the time window used in
+\cite{sc} beyond the chosen accuracy is needed.
+In the trace calculation the phase boxes and
+the Heisenberg expansion cost fixed powers of $W_0$, since the
+integral of $r^{-3/2}$ along retained rays is $O(\log W_0)$.
+The smooth field differs from $-1/r$ there by $O(R)$ times
+polynomial losses. Integrating the difference of vector fields
+against the derivative of the parabolic flow therefore allows
+replacement by that flow. To spell out the time reduction,
+write the two times as $s$ and $v-s$. Move the intermediate
+multiplier along the retained flow for time $s$. In the trace
+at total time $v$, remove all but a fixed short interval
+about zero. The escape estimate for $x\cdot\xi$ separates
+the initial and final phase boxes outside that interval by
+at least an inverse polynomial. Integrations by parts there
+cost only polynomial factors at each fixed order, even after
+the Fourier expansion of the weight. On the short interval
+stationary phase in total time and normal energy sets $v=0$
+in the leading symbol. It gives the product
+$\widehat a(-s)\widehat b(s)$ in \eqref{transition}.
+Thus the order is to fix the Fourier accuracy and time
+interval, discard a sufficiently small cap, enlarge $W_0$
+to bound both narrow-strip errors and finally choose $B$.
+The errors of the short-time trace and
+propagation are $O((\epsilon^\nu+R^\nu)\ell^C)$ for some fixed
+$\nu>0$ besides the chosen cap, step and truncation errors.
+This proves \eqref{transition} with the indicated precision.
+
+Below, negligible errors can be made smaller than any required
+inverse polynomial, choosing $B$ last in the inner case.
+Above an inverse polynomial separation $\delta$ the squared
+projector in \eqref{def} therefore has classical limit
+\begin{equation}\label{long}
+ \int f(x)\,p(x)
+ \left\langle\int_{\RR}
+        \frac{\theta(|X_s-x|)}{s^2|X_s-x|}\dd s
+ \right\rangle\ddx
+\end{equation}
+up to negligible error, with a smooth separation cutoff $\theta$
+away from zero on that scale. Indeed subtract a step with time
+support $\ll\delta$ from the sharp projector. The subtracted step
+has negligible kernel there by the short-time parametrix
+of \cite[\S2]{sc}, with polynomial losses from its shrinking
+time support. Equivalently insert a fixed energy cutoff about
+the surface, propagate for these short times with disjoint
+endpoint cutoffs, and treat smooth low energies by elliptic
+localization. The remaining difference is rapidly decreasing
+with a single jump. Its transform on the support of the integrand
+has modulus $1/|s|$. The factor before angular integration is
+$\pi^2/(2\pi)^4$. The large-distance row estimate for $1/t$,
+$t=|x-y|$, follows by subtracting a fixed short step with a
+remainder of bounded normalized squared rows. The classical
+bound uses the same exclusion of short times.
+
+
+\subsection{The singular region}
+
+Let $Q=q(J_\epsilon)$ with fixed short time cutoff $\chi$,
+and $A_1=P-Q$. Choose a fixed smooth weight
+$w(x,y)=(f(x)+f(y))\theta_0(t)/2$ near $t=0$, with direct
+travel times on its support less than half the plateau of $\chi$.
+The near-diagonal linear term in replacing $Q$ by $P$ is negligible
+after subtracting the variation of the local energy. We explain
+this precision since merely bounding $A_1$ by the size of a unit
+spectral window would lose a logarithm.
+
+First apply the distributional identity of \cite[\S3]{sc},
+\begin{equation}\label{id}
+ \frac{w Q}{t}-\frac{f(x)p(x)}{\pi\epsilon}\delta(x-y)
+   =A_{{\rm loc},y}D_\epsilon(x,y)+R_\epsilon(x,y).
+\end{equation}
+The kernel $D_\epsilon=-w\sin(\phi/\epsilon)/(2\pi^2\epsilon^2t^2)$
+uses the direct action $\phi$. On each distance dyad above
+$\epsilon$, and on the ball below it, the operators
+$\epsilon D_\epsilon,R_\epsilon$ have norm $O(1)$.
+Move the derivative onto $A_1$ before cutting either kernel in
+distance. The resulting pairings use $J_\epsilon^j A_1$ for
+$j=0,1$.
+
+For any prescribed accuracy there is a distance
+$\delta$ of inverse polynomial size on which both pairings are
+negligible, and the normalized quadratic exchange of $A_1$
+on $t<2\delta$ is negligible too. To see this, replace $P$ in
+$A_1$ by $q(TJ_\epsilon)$ at sufficiently large polynomial $T$.
+More explicitly, set $E=P-q(TJ_\epsilon)$ and let $\zeta$ be
+a fixed spatial cutoff containing both endpoints on this patch.
+Writing $K=L$ in the ordinary range and $K=\ell$ in the inner
+range, we have, for $j=0,1$ and any prescribed $m$,
+\begin{equation}\label{jump-cost}
+ \epsilon^2\left(\|\zeta J_\epsilon^j E\zeta\|_1+
+              \|J_\epsilon^j E\zeta\|_{\rm HS}^2\right)
+       \le C_m K^{-m}.
+\end{equation}
+Indeed the first norm is bounded by the localized trace of
+$|J_\epsilon|^j|E|$ by polar factorization. The second term is
+the localized trace of $|J_\epsilon|^{2j}|E|^2$. Inside
+$|J_\epsilon|\le K^{-a}$ apply the thin-window bound with $a$
+large enough for $m$. Outside it both multipliers are bounded by
+$C_N (T K^{-a})^{-N}(1+|J_\epsilon|)^{-6}$, for $T\ge K^a$,
+by using six extra powers of decay. The weighted local trace bound
+and a larger exponent in $T$ give \eqref{jump-cost}. The inner
+window $W_0$ is chosen after $a,T$ as above. Choose the smallness
+exponents to absorb the logarithmic number of distance dyads.
+The transform of $q(T\cdot)-q$ vanishes on the short plateau.
+By Lemma~\ref{return} the data possibly returning within
+$4\delta$ over the retained time window have arbitrarily small
+measure when $\delta$ is sufficiently small. A smooth source
+phase cutoff to these data has negligible normalized squared
+column mass for a fixed Schwartz envelope by the short-time
+trace with its symbol squared. The localized trace norm costs
+the square root of this estimate by factorization. For the
+complement, enlarge the bad set slightly, take a sufficiently
+thin inverse polynomial energy tube, and propagate on boxes
+as in \cite[\S3]{sh}. The kernel at $t<2\delta$ is then
+$O(\epsilon^N)$ for any required fixed $N$, by disjoint
+supports and interior elliptic estimates. The same proof works
+on the shrinking annuli by the cap separation of \cite{sc}.
+The $L^2$ ball estimate of \cite[\S3]{sc} applied to the
+other columns gives the small quadratic cost per dyad for
+$t\ge\epsilon$. On $t<\rho\epsilon$ the full bound
+$|A_1(x,y)|\le C\epsilon^{-2}$ costs $O(\rho^2)$, and on
+$\rho\epsilon<t<\epsilon$ we use the ball of radius $\epsilon$.
+In fact for any column error $F$ retained in these bounds,
+\[
+ \epsilon^2\int\!\!\int_{\rho\epsilon<|x-y|<\epsilon}
+      \frac{|(F\zeta)(y,x)|^2}{|x-y|}\dd y\dd x
+ \le \frac{C\epsilon^2}{\rho}
+     \big(\|F\zeta\|_{\rm HS}^2+
+          \|J_\epsilon F\zeta\|_{\rm HS}^2\big).
+\]
+This uses $1/t\le 1/(\rho\epsilon)$ on the indicated interval.
+For a phase restriction at the source in place of a spectral
+error, the two column estimates follow from the same short-time
+trace with profiles weighted by $1$ and $J_\epsilon^2$. For an error $O(\ell^{-m})$ choose
+$\rho=\ell^{-m-1}$ first. In the normalized column and trace
+estimates demand errors below $\ell^{-2m-4}$, using the quantitative
+cap, window and good-kernel bounds of the shrinking-annulus
+lemma in \cite{sc}. This absorbs both $1/\rho$ and the
+$O(\ell)$ dyads. This proves
+the assertions and also makes
+$\epsilon^2\int_{\supp f}|A_1(x,x)|\dd x$ negligible, by the
+same trace norm bounds and pointwise good kernel estimate.
+Since $Q(x,x)\asymp\epsilon^{-3}$, the quadratic Taylor error
+in the normalized Dirac term is bounded by a constant times
+\[
+  \epsilon^4\int_{\supp f}|A_1(x,x)|^2\dd x
+       \le C\epsilon^2\int_{\supp f}|A_1(x,x)|\dd x.
+\]
+Here we used $|A_1(x,x)|\le C\epsilon^{-2}$. Its linear
+coefficient can be taken at the flat diagonal with the same
+precision.
+
+On the rest of the support of $w$, now cutting off smoothly below
+$\delta$, both linear pairings are negligible by a separate use of
+\eqref{transition}. Here is a way to avoid a long-time parametrix
+at a caustic. Each kernel to be tested is a sum of direct waves
+$\epsilon^{-1}e^{\pm\ii\phi/\epsilon}a_\pm(x,y)$ up to a remainder
+$O(1)$ times polynomial losses. Use a spectral profile whose
+transform equals one on the corresponding signed travel times
+and vanishes off a slightly larger interval strictly inside
+the plateau, avoiding zero. Short-time stationary phase gives
+this profile kernel with just the indicated wave and a nonzero
+leading amplitude, bounded below by an inverse polynomial
+by the direct mixed determinant. Divide $a_\pm$ by that amplitude
+in the weight of \eqref{transition}. The scaled Hilbert--Schmidt
+error in the replacement is $O(\epsilon)$ times polynomial losses.
+The Fourier support is disjoint from that of $u^j(\one_{u<0}-q(u))$,
+so the leading pairing is zero. The desired accuracy in this
+\emph{second} application of spectral approximation is chosen after
+$\delta$ and can use a much longer time cutoff.
+
+Finally the quadratic term on $w$ uses
+$|1-\chi(s)|^2/s^2$ in \eqref{transition}. No trajectory on this
+spatial support has a short travel time in the transition region
+of $\chi$. Thus this adds precisely the missing long times to the
+squared short-time kernel. Restoring $t<2\delta$ in this classical
+contribution costs a negligible amount by the proof of
+Lemma~\ref{return}, taking the time tail first and decreasing
+$\delta$ as necessary. The same estimates hold with $f(x)$ in
+place of the symmetric weight by time reversal and invariance
+of shell measure.
+
+
+\subsection{Evaluating the finite part at the diagonal}
+
+We give the details of the conversion from chord length to time.
+An error in this conversion can leave a spurious gradient square
+even on an exactly Coulombic annulus. In the short wave use
+the chord midpoint $X$, direction $n$, $t=\epsilon u$ and
+$z=pu$. Evaluate fields at $X$ and set
+\[
+ F(u)=\frac{\sin z-z\cos z}{u^3},\quad
+ g=\frac{|\nabla V|^2}{p^2},\quad b=V_{nn},\qquad
+ F_2(u)=-\frac{2d+g}{24p}\cos z-\frac{g+b}{24}u\sin z .
+\]
+In the normalization $2\pi^2\epsilon^3$ the kernel $Q$ has expansion
+$F+\epsilon^2 F_2+O(\epsilon^3(1+u)^C)$ by the microscopic
+formula of \cite{sc}. At each $X$ subtract the full flat kernel
+square, whose integral equals the local term at the flat density.
+The correction at bounded $u$, in units $\dd X/(4\pi)$, is
+\begin{equation}\label{micro}
+ \left\langle\int
+ \left[8ufF F_2+\tfrac12 u^3 f_{nn}F^2\right]\dd u\right\rangle
+                       -4pfF_2(0) .
+\end{equation}
+The second integrand comes from the symmetric weight and the last
+term from the variation of the Dirac energy.
+
+Use a smooth cutoff equal to one for $u\le U$ and zero for
+$u\ge2U$, with $U=\epsilon^{-\nu}$ for sufficiently small fixed
+$\nu>0$. We record constants with the cutoff moment
+$\int (\zeta(v)-\one_{v<1})\dd v/v$ removed from the logarithm.
+Put $H(z)=(\sin z-z\cos z)/z^3$ and
+$D_U=\log(2pU)+\eul$. The integrals in the following display
+use this convention, including smooth averaging of endpoint
+oscillations:
+\begin{align*}
+ \int z H(z)\cos z\dd z&=1-\tfrac12 D_U+O(1/U),\\
+ \int z^2 H(z)\sin z\dd z&=\tfrac12 D_U-\tfrac14+O(1/U),\\
+ \int z^3 H(z)^2\dd z&=\tfrac12 D_U-\tfrac12+O(1/U).
+\end{align*}
+For instance the first integrand equals
+$-(\sin z\cos z/z)'-\sin^2z/z$. The second has the term
+$-\sin z\cos z$, responsible for $-1/4$, and the third is
+$-(\sin^2z/z^2)'/2$ minus the first. Thus \eqref{micro} equals
+\begin{equation}\label{const1}
+ \left(\frac{5fd}{18}+\frac{p^2\Delta f}{12}\right)D_U
+   + f\left(-\frac{11d}{36}-\frac{g}{12}\right)
+                    -\frac{p^2\Delta f}{12}
+\end{equation}
+up to negligible error. Integrate the derivatives of $f$ by
+parts with $\Delta(p^2 D_U)=-2d(D_U+1/2)+2g$. Per unit $f$ this
+gives
+\begin{equation}\label{const2}
+            \frac d9D_U-\frac{2d}{9}+\frac{g}{12}.
+\end{equation}
+
+We justify matching this expression to \eqref{long} with a lower
+chord cutoff $t_0=\epsilon U$. In their overlap, the leading
+squared short wave averaged in phase equals the short portion of
+\eqref{long}, with the factor $\chi(s)^2$. This follows directly
+by applying \eqref{transition} on any fixed chord interval away
+from zero to the difference of the short step and a still
+shorter one, and by stationary phase on the same interval.
+It is an identity of the smooth leading measures on $t>0$
+for the given potential, so it extends down to $t_0$.
+For a direct verification write $S(s,x,y)$ for the action at
+fixed time, $D_s^2=|\det(-S_{xy})|$, and let $J_s$ be the
+Jacobian of $(s,n)\mapsto X_s$. At fixed time
+$\dd y=D_s^{-2}p\,\dd E\dd\Omega_n$ with $E$ the initial energy.
+At fixed endpoints $E=-S_s$, so $J_s=p|S_{ss}|/D_s^2$ on the
+energy shell. The classical density before the Coulomb factor
+and $1/(16\pi^2)$ is therefore
+$p\sum_s\chi(s)^2/(s^2J_s)=2a^2/t^4$ on the two short branches,
+using the direct amplitude $a$ of \cite{sc}. For clarity, the same local
+identity for the auxiliary field only uses the short branches:
+the map $(s,\xi)\mapsto y$ with energy fixed has nonsingular
+Jacobian there. In the ordinary range the auxiliary field and
+its needed derivatives are power close to those of the limiting
+field, in the inner range they are $O(R)$ close. Comparison of
+the mean measures must be done \emph{after} subtraction of the
+corresponding flat means. Their remaining worst singularity
+is $1/t$, so comparison loses at most $O(\ell)$.
+
+Here are the uniform errors in the matching. The microscopic
+remainder costs $O(\epsilon(1+U)^C)$. Beyond $t_0$, use the
+direct wave of \cite{sc}. In units $\dd X/(4\pi)$ the mean
+leading contribution is $2a^2\dd t/t^3$ in the angle average,
+with $a=p+O(t^2)$ the direct amplitude. The sine square and
+second-order amplitude terms after flat subtraction cost
+$C\epsilon^2\int_{t_0}^\infty t^{-3}\dd t=O(U^{-2})$ on the
+small fixed patch. For the oscillating terms change variables
+to $\phi/p=t+O(t^3)$ before subtracting. The resulting differences,
+including the changed cutoff, are symbols bounded by $C/t$
+with the same bound on scaled derivatives. Integration by parts
+costs $O(U^{-1})$. Thus only the smooth mean requires matching.
+One may calculate it with a sharp lower chord cutoff since the
+smoothing moment contributes the opposite of that in
+\eqref{const1}. Indeed the residual mean has coefficient
+$5fd/18+p^2\Delta f/12$ at $1/t$, and the $t^{-3}$ term
+was subtracted on both sides.
+
+It remains to express the mean after subtraction of the flat
+tail $p^2/t_0^2$ in time variables. Now $x$ is the initial
+position. For $s>0$ small,
+\[
+ |X_{\pm s}-x|=ps(1\mp a_1 s+b_1s^2+O(s^3)),\quad
+ a_1=\frac{V_n}{2p},\qquad
+ b_1=\frac{|\nabla V|^2-V_n^2}{8p^2}-\frac{V_{nn}}6 .
+\]
+The coefficient of $1/s$ after both signs and angular averaging
+is $2\langle a_1^2-b_1\rangle=d/9$. This proves the local
+existence of \eqref{flight} together with Lemma~\ref{return}.
+For $v=t_0/p$ the two direct lower endpoints are
+$v\pm a_1v^2+(2a_1^2-b_1)v^3+O(v^4)$.
+Integrating $s^{-3}\pm a_1s^{-2}$ from these endpoints to $v$
+adds
+\[
+             \langle 2b_1-3a_1^2\rangle=-g/12-d/9.
+\]
+Only the short passage needs this correction. Other passages
+within $t_0$ have negligible integrated contribution by
+Lemma~\ref{return}. The outer finite part is therefore
+$\Flight+(d/9)\log(p/t_0)-g/12-d/9$. Adding \eqref{const2}
+cancels $g$ and gives \eqref{ring}.
+
+For the actual Hartree field we use the local smooth comparison
+of \cite[\S5]{hr}. Its error in the normalized difference is
+bounded by $C\ell(\sqrt m+m+\epsilon^{\nu_0})$ for some $\nu_0>0$,
+where $m$ is the sum of the normalized local masses of the two
+spectral projectors in the comparison window. Here we use the
+sharp-strip version: in the near-block proof of the transfer
+estimate only these two strip masses enter. One can also keep the
+Lorentzian majorant of that paper, taking its width a much smaller
+inverse polynomial than the strip width. Up to a local unit band
+the complement costs the squared ratio of the widths, and beyond
+that band the ordinary dyadic spectral bound suffices. In the ordinary
+range distinguish the actual near-block width
+$u=\epsilon^{1+\kappa/2}$ of \cite{hr} from the wider interval
+of width $\epsilon L^{-D}$ used to bound its mass. The latter
+contains the former for any fixed $D$ when $h$ is small.
+The far blocks still start at $u$. Their estimates lose only polynomial
+factors against a power of $\epsilon$, and both masses are
+negligible by \cite{sh}. The comparison is made on a larger
+polynomial annulus containing the trajectories retained above.
+Near the nucleus use the corresponding bound of \cite{hr} with
+window width $\epsilon/W_0$, so
+$m\le C(W_0^{-1}+W_0^2\epsilon^{\nu_1})$ for some $\nu_1>0$.
+Take $W_0$ a sufficiently large fixed power of $\ell$ and $B$
+sufficiently large. The construction on enlarged annuli and
+the propagation estimates use finitely many derivatives before
+these choices. The short-wave, cap and central-window estimates
+then give the error claimed in \eqref{ring}.
+
+
+\section{An elementary parabolic integral}
+
+For $V=-1/r$ the ordinary Laplacian $d$ vanishes away from zero.
+We evaluate $\Flight$ at radius one. With $x$ a unit vector and
+$z=x\cdot n$ the cosine of the launch angle, the orbit is
+\begin{align*}
+ X_\tau-x&=2vn+(2zn-x)v^2,\qquad
+ |X_\tau|=1+2zv+v^2,\\
+ \tau&=\sqrt2 v(1+zv+v^2/3).
+\end{align*}
+These identities follow by differentiation using
+$\dd\tau/\dd v=\sqrt2 |X_\tau|$. Both signs of time contribute
+equally after averaging. Hence
+\begin{equation}\label{par}
+ \Flight(1)=\int_0^\infty\frac{\langle K(v,z)\rangle-1}{v^3}\dd v,
+ \quad K(v,z)=\frac{1+2zv+v^2}
+ {(1+zv+v^2/3)^2\sqrt{1+zv+v^2/4}} .
+\end{equation}
+In fact $K=1-zv/2+(5/24-5z^2/8)v^2+O(v^3)$.
+Changing the lower time cutoff $\sigma$ to $v=\sigma/\sqrt2$
+gives an odd divergent term and a finite shift of mean
+$\langle 1/3-z^2\rangle=0$. The leading integral gives
+$1/\sigma^2$, as required.
+
+To perform \eqref{par}, use $y=1/v$ and
+$u=\sqrt{y^2+zy+1/4}$. The integral of the first term up to
+$y=D$ becomes
+\[
+ \int_0^D\int_{|y-1/2|}^{y+1/2}
+ \frac{y^3(2u^2-y^2+1/2)}{(u^2+1/12)^2}\dd u\dd y .
+\]
+Reverse integration. For $0<u<D-1/2$, integrating in $y$
+from $|u-1/2|$ to $u+1/2$ gives $u+8u/(12u^2+1)^2$.
+For $u=D+w$ with $-1/2\le w\le1/2$ the upper limit is $D$,
+and the result is
+$D(1/2-w)-(w-1/2)^2/2+O(1/D)$.
+Thus after subtracting $D^2/2$ the constant is
+\[
+                \frac18+\frac13-\frac16=\frac7{24}.
+\]
+Parabolic scaling gives $\xx(r)=\kappa/r^3$.
+In particular the nuclear coefficient here does not use a
+closed-shell calculation or a turning-surface correction.
+
+\section{Summation and the quantum core}
+\begin{proof}[Proof of Theorem~\ref{result}]
+With $P_{\rm C}$ and a large radius $S$ use \eqref{ring} in
+units of $S$, with parameter $\epsilon=S^{-1/2}$. Applied to
+$-r\zeta'(r)$ this says that the derivative of the first term
+of \eqref{scott} with respect to $\log R$ is
+$\kappa+O((1+\log R)^{-2})$. The residual on a fixed ball is
+finite by local elliptic regularity and the projector row identity.
+Thus \eqref{scott} converges, and applying \eqref{ring} to a
+difference of cutoffs proves independence.
+
+The classical integral converges at infinity. In local units
+$\Flight$ on an annulus is bounded in integrated absolute value
+by $C(1+|\log R|)$ by Lemma~\ref{return} and the direct Taylor
+expansion. The same is true for $\xx$. To see the conversion,
+write $T_R=R/P_R$. In local units $p_{\rm loc}=p/P_R$,
+$d_{\rm loc}=T_R^2 d$ and
+\begin{equation}\label{scale}
+ \Flight_{\rm loc}=T_R^2\left(\Flight-\tfrac d9\log T_R\right),
+ \qquad
+ \xx_{\rm loc}=T_R^2\left(\xx-\tfrac d9\log(RP_R)\right).
+\end{equation}
+The annular weight is $h^2/(R\epsilon^2)=RP_R^2$, of order
+$R^{-3}$ at infinity. At zero the local flight differs in
+integrated absolute value from the parabolic flight by $O(R^\nu)$
+for some $\nu>0$. For detail, truncate at time $R^{-\alpha}$
+with $\alpha>0$ small. The tail costs
+$O(R^\alpha(1+|\log R|))$. At nonshort times omit close
+approaches within $R^{\alpha/2}$ using parabolic separation for
+both flows, valid since the time is below the escape window.
+The cost is $O(R^\alpha)$ by the cap measure and the layer
+estimate in Lemma~\ref{return}. On the remaining rays exclude
+also angular momenta below $R^\alpha$ at cost $O(R^{3\alpha/2})$
+for this truncated kernel. The smooth displacement kernel with
+this cutoff changes by $O(R^{1-C\alpha})$ by the variation
+estimate for escape. On the short interval the Taylor-subtracted
+integrand changes by $O(R)$ by smooth dependence of the local
+orbit. This proves the claim on decreasing $\alpha$.
+Here $d_{\rm loc}=O(R^{3/2})$ by the Thomas--Fermi equation.
+It follows from \eqref{scale} that \eqref{C} converges absolutely
+after the displayed subtraction.
+
+We still have to compare the core of the screened projector to
+$P_{\rm C}$ on a growing ball. In Scott coordinates $x=h^2z$,
+$h^2 A=H_{\rm C}+O(h^2)$ in bounded perturbation norm,
+where $H_{\rm C}=-\Delta_z/2-1/|z|$. The normalization of
+\eqref{def} becomes that of $\cD_1$. Both spectra have a common
+lower bound, and the occupied projectors have uniformly bounded
+evaluation norms by Hardy and the $H^2$ embedding. Smooth both
+steps at width $\delta=h^{1/2}$. The evaluation norm of the
+difference between each step and its smoothing is $O(\delta^{1/4})$
+by the core commutator of \cite[\S4]{sh}. For the smooth steps
+the operator norm difference is $O(h^2/\delta)$ by Fourier
+inversion of their derivatives and Duhamel. Their $L^2\to H^2$
+norms are bounded by graph norm equivalence. Interpolation thus
+gives a positive power of $h$ in evaluation norm for the
+difference of the two projectors. This controls the diagonal as
+well, by taking the squared norms of projector rows. For the
+exchange use Cauchy--Schwarz against each row divided by the
+distance to its source, bounded in $L^2$ by Hardy and the uniform
+$H^1$ bound of occupied rows. This proves $o(1)$ for the residual
+difference even on a ball of any fixed polynomial radius in $L$.
+
+Take the core cutoff at $R_0=h^2 L^B$ in scaled coordinates,
+with $B$ large, and use a smooth dyadic partition outside it.
+The growing core just evaluated gives
+\[
+ C_{\rm S}+\kappa\left[\log(R_0/h^2)+
+                   \int(\zeta(r)-\one_{r<1})\dd r/r\right]+o(1).
+\]
+Up to radius $L^{-B}$ use the parabolic formula with errors
+$O(\ell^{-2})$. Their sum is $O(1/\log L)$ because $\ell$
+starts at order $\log L$ and increases by a fixed step.
+Replacing the parabolic expression by the screened one there
+costs $o(1)$ by the preceding classical estimates, including
+the bound $O(L R^{3/2})$ for the logarithmic integrals.
+Thereafter use the ordinary formula up to $L^B$, with summable
+errors. Cutoffs straddling the endpoints may be handled by
+overlapping the two ranges with slightly changed exponents.
+The omitted quantum tail is $O(L^{1-3B})+o(1)$ by the exterior
+estimates of \cite{sc,hr}. Converting units with \eqref{scale},
+the remaining expression outside the core is
+\[
+ \int (1-\zeta(r/R_0))\left[\frac d9\log(1/h)+\xx\right]\ddx+o(1).
+\]
+Since $\int_{r>0} d\ddx=-1$, addition cancels the cutoff terms
+and proves \eqref{asym}--\eqref{C}.
+\end{proof}
+
+
+\appendix
+\section{Computing the Scott constant from a radial integral}
+
+In the Bohr calculation \cite{bh}, $n_D$ denotes the finite part
+for the quantum Coulomb projector with exchange weighted at
+$(|x|+|y|)/2$. To use the same integral here put
+\begin{equation}\label{offset}
+ H_*=\int_0^\infty
+ \frac{\langle K(v,z)\log(1+zv+v^2/2)\rangle
+                        -(v^2/6)\one_{v<1}}{v^3}\dd v .
+\end{equation}
+Then
+\begin{equation}\label{cross}
+ C_{\rm S}=n_D+H_*+\frac{\log(4\sqrt2)+\eul-3/2}{6}.
+\end{equation}
+
+Indeed choose $f=\zeta$ in coordinates scaled by $R$ and
+$\epsilon=R^{-1/2}$. Write $j_f=-\int f'(r)\log r\dd r$.
+The local term cancels in the difference of conventions.
+The symmetric weight difference on a chord is
+$t^2 f''(r)(\hat X\cdot n)^2/8+O(t^4)$ at the midpoint, where
+$\hat X=X/|X|$. At small chord length it is supported on a
+regular annulus. The same matching as in \eqref{micro}, now
+only the third integral, gives the microscopic term
+\[
+ \int_0^\infty \frac{r f''(r)}6
+ \left(\log(2pU)+\eul-1\right)\dd r
+       =\frac{\log(2\sqrt2 U)+\eul-1-(1+j_f)/2}{6}.
+\]
+For separated chords the flow formula also applies to this
+difference. To check localization, at least one endpoint lies
+in a bounded ball. The part where the smaller radius is below
+$c$ and the weight differs has distance bounded away from zero.
+Each source annulus of radius $b<c$, $b\gg\epsilon^2$, costs
+$O(b)$ by the normalized large-distance row bound in its local
+units. The remaining central ball costs $O(\epsilon^2)$ by
+the row identity in Scott coordinates. The classical estimate
+follows by the same change of units and the short-time exclusion.
+Thus one may remove an additional compact annular cutoff in the
+separated formula. Smooth weighting at the diagonal is allowed
+in the preceding estimates since \eqref{id} holds for each
+smooth symmetric weight.
+
+In the parabolic parametrization the classical term has integrand
+\[
+ \frac{\dd r}{r}\frac{\dd v}{v^3}
+ \left\langle K(v,z)[f(r)-f((1+zv+v^2/2)r)]\right\rangle ,
+\]
+with chord cutoff $2rv\sqrt{1+zv+v^2/4}>t_0$.
+Before angular averaging the numerator starts with $-rf'zv$,
+and the mean coefficient of $v^2$ is
+$A(r)=-rf'/3-r^2f''/6$. First use the cutoff $v>t_0/(2r)$.
+Subtract $A(r)v^2\one_{v<1}$ to integrate in $r$ first.
+For a positive scale $b$, the integral of $f(r)-f(br)$ against
+$\dd r/r$ is $\log b$. The subtracted expression gives $H_*$
+by $\int A(r)\dd r/r=1/6$. These operations are integrable
+after angular averaging, using smoothness on the support of
+the derivatives at small $v$, the locally integrable square
+root at $z=-1,v=2$ and the decay at infinity. Restoring $A$
+adds
+\[
+ \int A(r)\log(2r/t_0)\dd r/r
+     =(\log(2/t_0)+j_f-1)/6.
+\]
+Changing back to the chord cutoff contributes $1/6$ because
+the lower endpoint moves from $u=t_0/(2r)$ to
+$u-zu^2/2+O(u^3)$ and $-\int f'=1$. This calculation only
+uses the direct passage. The other short chords give a
+vanishing error by Lemma~\ref{return}. Adding the microscopic
+term gives $H_*+(\log(4\sqrt2)+\eul-3/2)/6+(\log R+j_f)/12$.
+The radial finite part subtracts $5(\log R+j_f)/24$ and the
+one here subtracts $7(\log R+j_f)/24$. This proves
+\eqref{cross}.
+
+\input{kepler}
+\input{finite_data}
+\begin{thebibliography}{9}
+\bibitem{fs} C. Fefferman and L. Seco, Aperiodicity of the
+Hamiltonian flow in the Thomas--Fermi potential, Rev. Mat.
+Iberoam. \textbf{9} (1993), 409--551,
+\href{https://doi.org/10.4171/RMI/142}{Theorem 1.1}.
+\bibitem{sc} Z. Wen, \emph{Exchange in a screened field},
+companion draft \texttt{screen.pdf}.
+\bibitem{hr} Z. Wen, \emph{Neutral Hartree atoms},
+companion draft \texttt{hartree.pdf}.
+\bibitem{sh} Z. Wen, \emph{The thin spectral layer of a neutral
+atom and its particle--hole content}, companion draft \texttt{shell.pdf}.
+\bibitem{cs} Z. Wen, Coulomb projector constants,
+companion draft \texttt{scott.pdf}, appendix on the radial certificate.
+\bibitem{bh} Z. Wen, Bohr atom calculation, companion draft
+\texttt{main.pdf}, section \emph{Matching the constants}.
+\end{thebibliography}
+\end{document}
+

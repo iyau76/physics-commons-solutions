@@ -1,0 +1,572 @@
+
+\section{From smooth fields to the actual Hartree sea}
+Return to the field of \eqref{eq:projector}. On a fixed
+annulus or in the rescaled units $(d,p(d)^2)$ of
+Section~\ref{loc} let $\epsilon=h/(dp(d))$. In the next
+two lemmas $P$ denotes the Hartree matrix for one spin,
+as in \eqref{eq:projector}. The Poisson equation uses this
+matrix including the top-level filling.
+\subsection{Smoothing only the oscillating part}\label{sec:smooth}
+On a fixed allowed annulus, in the local units of the preceding
+section or of the inner problem, write $A=-\epsilon^2\Delta/2+V$,
+$V< -c<0$, and let $P$ be a filled step as in
+\eqref{eq:projector}. The radial equation has the form
+\begin{equation}\label{eq:localP}
+ \Delta V=-4\pi b\, 2\epsilon^3P(x,x),\qquad 0\le b\le C .
+\end{equation}
+Here $b=1$ in the fixed and outer units. In the inner units
+of length $d\le1$ and energy $d^{-1}$ one has $b=d^{3/2}$.
+Suppose that $V$ is uniformly bounded in $C^1$ on a fixed
+enlargement. The first consequence of \eqref{eq:coarse} and radial
+symmetry is a uniform $C^{1,1}$ bound. Our aim is to approximate
+$V$ in $C^1$ with error smaller than $\epsilon$, using only a
+finite number of bounded derivatives in the approximation.
+
+\begin{lemma}[Local diagonal]\label{lem:boot}
+For every fixed $\eta>0$, uniformly in the above family and with
+arbitrary partial filling at zero,
+\begin{equation}\label{eq:diag}
+ 2\epsilon^3 P(x,x)=g(V(x))+O_\eta(\epsilon^{1-\eta}),
+ \qquad g(v)=(-2v)^{3/2}/(3\pi^2) .
+\end{equation}
+Consequently for any fixed sufficiently large integer $M$ there
+are smooth radial fields $V_0$ on smaller annuli such that
+\begin{align}
+ \|V_0\|_{C^M}&\le C_M,\label{eq:smooth}\\
+ \|V_0-V\|_{C^1}+\epsilon\|V_0-V\|_{C^2}
+   &\le C_M b\,\epsilon^{1+\nu_0},\qquad \nu_0>0 .
+                                                        \label{eq:small}
+\end{align}
+The $C^2$ norm may be interpreted using weak derivatives. The
+construction works on overlapping annuli with a bounded-overlap
+partition.
+\end{lemma}
+
+\begin{proof}
+The useful gain comes from matching both the value and the
+field at the center of a short radial interval. Suppose the
+right side of \eqref{eq:diag} has been obtained with an error
+$O(\epsilon^s)$, starting with $s=0$. At $x$ solve the smooth
+radial initial-value problem $\Delta v=-4\pi b\,g(v)$ with the
+same value and radial derivative as $V$ at $|x|$. It exists
+on a fixed interval, with all fixed derivatives controlled.
+Integration of the equation for $V-v$ there gives, for small
+fixed or shrinking $l$,
+\begin{equation}\label{eq:ode}
+ \sup_{|y-x|\le 2l}|V(y)-v(y)|\le C b\,\epsilon^s l^2 .
+\end{equation}
+Extend $v$ to all space from an interval of fixed width. All fixed
+derivative bounds for this extension are independent of the
+shrinking comparison radius.
+Choose $l=\epsilon^{(1-s)/3}$ up to a small constant, set
+$u=(2+s)/3$ and let $\tau=\epsilon^{u-\delta}$ for fixed
+$0<\delta<u$. Thus $\epsilon/l=O(\epsilon^u)$ and the comparison
+error in \eqref{eq:ode} is $O(\epsilon^u)$. We justify that the
+error on the diagonal, after multiplication by $\epsilon^3$,
+is $O(\tau(1+|\log\tau|))$.
+
+Write $B=-\epsilon^2\Delta/2+v$, and $R_A(z)=(A-z)^{-1}$,
+with analogous notation for $B$. Compare the spectral interval
+$[-M_0,0]$ on a rectangular contour of height one at either
+side of the real axis. The left endpoint $-M_0$ is below
+the entire spectrum of $B$ by at least one and is in the deep
+negative range for \eqref{eq:coarse} at $x$. For $z$ on the
+two vertical lines with $t=|\operatorname{Im}z|\in[\tau,1]$,
+\begin{equation}
+ \|R_B(z)\delta_x\|_2^2\le C\epsilon^{-3}/t .
+\end{equation}
+At the right endpoint, use the short-time bound
+$C\epsilon^{-2}$ for every interval of width $\epsilon$ with
+center in a fixed $[-c_0,c_0]$ about zero. This is uniform by
+the positive lower bound on the local speed, also for the shifted
+energies. Summing with the resolvent weights gives the displayed
+bound. Use \eqref{eq:coarse} farther away. At the left endpoint
+one has a fixed gap for $B$. The estimate holds also on the horizontal lines
+with $t=1$.
+
+Let $\chi$ be one on the ball of radius $l$ about $x$ and
+supported in the ball of radius $2l$. Then
+\begin{equation}\label{eq:res}
+ (R_A-\chi R_B)\delta_x
+ =-R_A\big[\chi(V-v)+[-\epsilon^2\Delta/2,\chi]\big]R_B\delta_x .
+\end{equation}
+In the norm of the bracket applied to $R_B\delta_x$, the first
+term costs $C\epsilon^u$ times the preceding vector bound, and
+the second costs
+$C_j(\epsilon/l)(\epsilon/(lt))^j$ times the same bound.
+Indeed between the source and the commutator one can insert
+$j$ nested cutoffs. For each one, the resolvent identity for
+a cutoff vanishing at the source gains $\epsilon/(lt)$
+by the $L^2$ resolvent bound and the interior energy estimate
+for $\epsilon\nabla$ on the next annulus, where the equation
+is homogeneous. All cutoff derivatives scale with $l^{-1}$.
+This argument works also when the exterior of $A$ has a very
+deep negative spectrum. Using $\|R_A\|\le1/t$ in \eqref{eq:res}
+first bounds $\|R_A\delta_x\|_2$ by $C\epsilon^{-3/2}/\sqrt t$.
+Using that bound on the left factor next gives
+\begin{equation}
+ |(R_A-R_B)(z;x,x)|\le C\epsilon^{-3}\epsilon^u/t .
+\end{equation}
+The difference is defined by the pairing in \eqref{eq:res},
+or by a limit of mollified point masses. The individual resolvent
+diagonals are not needed.
+
+For precision, omit the two vertical segments $|\operatorname{Im}z|<\tau$
+from the contour for both operators. The resulting scalar multiplier
+differs from the interval indicator by at most a constant times
+$\min(1,\tau/\operatorname{dist}(E,\{-M_0,0\}))$ at bounded
+energies, by integration of the omitted segments. For $|E|>2M_0+2$
+the bound is $C\tau/E^2$, since the omitted segments have opposite
+orientations and equal lengths. These estimates include arbitrary
+endpoint filling. Each interval of radius $t$ about the endpoints
+has diagonal mass at most $C\epsilon^{-3}t$ for $\tau\le t\le1$,
+by the resolvent vector bounds. Summing dyadically and using
+\eqref{eq:coarse} for the rest bounds the normalized truncation
+error by $C\tau(1+|\log\tau|)$. The deep tail below $-M_0$ is
+negligible, as proved with \eqref{eq:coarse}. Integrating the
+resolvent difference on the retained contour proves the comparison.
+For $B$ the ordinary short-time local Weyl law has error
+$O(\epsilon)$ on this scale. The leading term is the same by
+the initial condition. We have therefore improved $s$ to
+any fixed $s'<(2+s)/3$. Finitely many iterations, with a nested
+choice of patches, give \eqref{eq:diag}.
+
+On an interval of fixed small length \eqref{eq:ode} now gives
+$V=v+e$ with $\|e\|_{C^2}\le C_\eta b\,\epsilon^{1-\eta}$,
+using the differential equation for the two derivatives.
+Mollify only $e$, in the radial variable at width $\epsilon^\sigma$.
+The error in $C^1$ is $O(b\,\epsilon^{1-\eta+\sigma})$ and the
+$M$th derivative of the smoothed remainder is
+$O(b\,\epsilon^{1-\eta-(M-2)\sigma})$. Choose
+$0<\eta<\sigma<1/(2M)$ and $\nu_0=\sigma-\eta$.
+Patching these local approximations proves both conclusions.
+\end{proof}
+
+
+
+From now on use the strictly negative step of this operator,
+$P=\Id_{A<0}$. Its exchange-hole functional is
+$\cD_\epsilon(P,f)=\cD_\epsilon^S(P,f)$ from \eqref{eq:def}
+without the separation cutoff. Write $\cX_\epsilon(P,f)$ for
+the scaled double integral in that difference. We first
+record what the local smoothing gives for the actual sharp
+operator, independently of any long-time hypotheses.
+\section{A local comparison of sharp occupied spaces}\label{sec:compare}
+A small change of the potential can move whole subshells across the
+chemical potential. An estimate based on the distance to the nearest
+eigenvalue would fail precisely in the open-shell case. We isolate
+a strip about zero, treating its local mass and all rotations outside
+the strip by different arguments.
+
+Write $B=-\epsilon^2\Delta/2+V_0$ and $A=B+R$, where $R$ is real,
+supported in a slightly enlarged annular region $\Omega$, and
+\begin{equation}\label{eq:Rsize}
+ \|R\|_\infty+\|\nabla R\|_\infty+\epsilon\|\Delta R\|_\infty
+                          \le C\epsilon^{1+\nu_0}.
+\end{equation}
+Take $P=\Id_{A<0}$, $P_0=\Id_{B<0}$.
+For now all patches are fixed, $V_0$ is smooth to the required
+finite order on an enlargement of $\Omega$, and the energy is
+regular there. In applications we obtain these conditions by cutting
+off $V-V_0$ smoothly inside the region of control and keeping the
+original field outside. The resulting $B$ may be rough in the
+transition to the exterior. The following arguments need only
+\eqref{eq:bands} and the derivative estimate below on all of
+$\Omega$. One may arrange these by first building a smooth comparison
+on a larger patch and using the resolvent comparison in
+\eqref{eq:bands} for both fields in the transition region.
+
+For a spatial cutoff $\chi$ on this region one has
+\begin{equation}\label{eq:bands}
+ \|\chi\Id_{|B|\le v}\|_{\HS}^2+
+ \|\chi\Id_{|A|\le v}\|_{\HS}^2\le C\epsilon^{-3}v,\qquad
+                                      \epsilon\le v\le1 .
+\end{equation}
+These estimates also hold with $A,B$ replaced by $A-e,B-e$
+for a center $e$ in a fixed compact interval of regular local
+energies. In fact the squared norm of $(B-e-\ii v)^{-1}\delta_x$
+is at most $C\epsilon^{-3}/v$ by the short-time unit-band
+estimate for $B$ at the shifted center, summing concentric bands
+with the squared resolvent weight.
+The other resolvent vector norm is at most twice as large by
+\eqref{eq:Rsize}. This gives the pointwise estimate as well.
+For negative energies below $-1$ and for bounded positive
+energies the local mass is $O(\epsilon^{-3})$. For positive
+energies up to $J\ge1$ it is $O(\epsilon^{-3}J^{3/2})$.
+In each of these bounds we can apply $\epsilon\nabla$ on the
+output in the local Hilbert--Schmidt estimate, at a cost of
+$C(1+J_+)^{1/2}$ in the norm, with a slightly larger cutoff.
+Indeed, integrate the localized energy identity over the spectral
+resolution up to energy $J$ or in the indicated interval. The
+derivative of the spatial cutoff adds $O(\epsilon^2)$ times the
+local mass on its support. For pointwise use in the transition
+region, extend a smooth local comparison by the original field
+using a second cutoff, chosen identically one on a larger
+neighborhood. Its potential differs globally from either field
+by $O(\epsilon^{1+\nu_0})$. This proves the preceding local
+resolvent bound without assuming smoothness in the transition.
+
+
+To obtain the differentiated pointwise estimate needed in
+Lemma~\ref{current}, use a ball of radius $\epsilon$ in
+these local units. If $u$ belongs to $|A|\le v\le1$,
+both $u$ and $Au$ have pointwise absolute values at most
+$C\epsilon^{-3/2}\max(v,\epsilon)^{1/2}\|u\|_2$ there,
+by the undifferentiated bound. Interior first derivative
+estimates for the rescaled Laplacian give the same bound
+on $\epsilon\nabla u$ at the center. On the entire lower
+band $A\le C$ use the coarse bound, summing the deep
+negative tail as in \eqref{eq:coarse}, with one additional
+energy factor for $Au$. Also the cutoff commutator in
+Section~\ref{loc} follows by the argument of
+\eqref{crossing} with $a\asymp R$ and one fixed smooth
+cutoff. That argument uses only spectral diagonals and
+their derivatives. In the rest of this subsection write
+$H=A$ and $H_0=B$ in annular units, $M=\epsilon^{-3}$
+and $L_R=1+|\log\epsilon|$.
+\paragraph{A band tested in a ball.}
+In the regular range a vector of spectral width $\epsilon$ has
+squared mass at most $C d$ times its squared norm in a ball of
+radius $d\in[\epsilon,1]$ based in the patch. More precisely for
+$|e|\le 2c$ and $v$ with local source $f=(H-e)v$, the bound is
+\[
+ C d\left(\|\chi_1 v\|^2+\epsilon^{-2}\|\chi_1 f\|^2\right)
+\]
+with a fixed larger cutoff $\chi_1$. Indeed first multiply by
+an intermediate cutoff. Integration by parts against a squared
+cutoff bounds the resulting commutator by
+$C\epsilon(\|\chi_1 v\|+\|\chi_1 f\|)$, and replacing the
+potential by the smooth one costs $O(\epsilon^{1+\nu_0})$.
+Now use Lemma~\ref{lem:quad} at energy $e$.
+Inside the ball of radius $\epsilon$ the integral of $|v|^2/t$,
+$t$ the distance from its center, is at most $C$ times the
+parenthesis. Bound the mass on the ball of radius $3\epsilon$
+by the last estimate, use the interior energy identity at scale
+$\epsilon$ and then Hardy on a cutoff of that ball.
+Thus the integral with weight $1/t$ on the patch costs at most
+$C L_R$ times the parenthesis (for centers outside the patch
+use a slight enlargement or the crude distance bound).
+For a spectral band of width $u$ within the regular range, subdivision
+into $O(1+u/\epsilon)$ pieces and Cauchy--Schwarz give the global-norm
+version with this extra factor.
+\subsection{Factorization for the sharp sea}
+Still in annular units put $v_P=(3n_P/\pi)^{1/3}$, including
+both spins in $n_P$. The exchange kernel acts diagonally in spin.
+The localized first variation is
+\[
+ B_{\rm x}=\chi\left(\frac{P(x,y)}{|x-y|}-v_P(x)\delta(x-y)\right)\chi.
+\]
+Here the first term denotes division of the spatial kernel.
+\begin{lemma}\label{factor}
+There are properly localized operators $\Dloc=\Dloc^*$ and
+$\Rloc$ such that
+\begin{equation}
+ B_{\rm x}=\Dloc H+\Rloc=H\Dloc+\Rloc^*,\qquad
+ \epsilon\|\Dloc\|+\|\Rloc\|\le C L_R,\qquad \|B_{\rm x}\|\le C/\epsilon .
+\end{equation}
+Both $\Dloc$ and $\Rloc$ are unchanged by multiplication
+on both sides by a common enlarged spatial cutoff. All products
+with $H$ can first be read on its domain.
+\end{lemma}
+\begin{proof}
+For the smooth comparison $H_0$ and the short-time approximation
+to its negative projector $P_0$, the first identity with the flat
+diagonal $p_0/(\pi\epsilon)$ follows from Lemma~\ref{lem:operator}. The sine of the short symmetric action in that
+lemma gives a symmetric $\Dloc$. Use a symmetric near-diagonal
+cutoff. The rest of the localized Coulomb kernel is bounded in
+operator norm by a constant: a smooth weight away from the
+diagonal is an absolutely summable series of products of two
+bounded functions on a box (Fourier series after cutoff).
+Changing $\Dloc H_0$ to $\Dloc H$ costs $O(\epsilon^{\nu_0} L_R)$.
+
+Here are details of the sharp cutoff transfer. For projections
+$S,T$ of $H$ or $H_0$ onto regular bands of widths $u,v\ge\epsilon$
+and a bounded operator $J$, write $K(SJT)$ for the localized
+kernel of $SJT$ divided by the distance, including the two
+spatial cutoffs. Then
+\begin{equation}\label{mult}
+ \|K(SJT)\|\le C L_R\epsilon^{-1}\sqrt{uv}\,\|J\|.
+\end{equation}
+Use the positive probe representation of \eqref{probe}
+at all scales $a$. At any center the two factors
+$\|Sg\chi f\|,\|Tg\chi f'\|$ are bounded by the corresponding
+norms of $g\chi f,g\chi f'$ times the concentration factors
+of the bands on their support. For example the squared factor
+for $S$ is bounded by
+\[
+ C\min(1, a u/\epsilon, a^3 M u)
+\]
+by the ball estimate for $a\ge\epsilon$ and the local diagonal
+for smaller $a$ (for $a\gtrsim1$ use one). The centers touching
+a cutoff have the needed estimates in a fixed enlargement for
+small $a$. Integrate in the center by Cauchy--Schwarz, then
+integrate $\dd a/a^2$ using the third bound below $\epsilon$,
+the second up to one and the first afterwards. This proves
+\eqref{mult}. If just one leg is in the whole negative sea, its
+factor $\min(1,C(a/\epsilon)^{3/2})$ alone gives $C/\epsilon$.
+This proves the last bound of the lemma for $P$, with the local
+diagonal bound for $v_P$. These estimates also apply to a smooth
+weight multiplying the kernel by the Fourier argument just given.
+
+The difference between $P_0$ and its short-time approximation
+is a spectral multiplier bounded by $C_N(1+|H_0|/\epsilon)^{-N}$.
+Apply \eqref{mult} on the central band and regular dyadic bands.
+Outside them use the crude diagonal bound $CM(1+v)^{3/2}$ up
+to positive energy $v$, which follows from the rescaled interior
+$H^2$ estimate on balls of radius $\epsilon/\sqrt{1+v}$ on
+each band and summation. More explicitly the high positive
+bands, $v\gg1$, give a Coulomb operator bound proportional to
+\[
+ \int_0^\infty\min(1,C a^3\epsilon^{-3}v^{3/2})
+              \frac{\dd a}{a^2}\le C'\sqrt v/\epsilon .
+\]
+After multiplication by $C_N(\epsilon/v)^N$ the dyadic sum
+converges. The resulting operator error is $O(L_R)$ and the
+pointwise diagonal error $O(M\epsilon)$.
+
+Finally expand
+$P-P_0=P(1-P_0)-(1-P)P_0$ into opposite spectral blocks
+with lowest width $\epsilon$. If two bands have widths $u,v$
+in the regular range, their projection product has norm at most
+\[
+ C\min(1,\epsilon^{1+\nu_0}/\max(u,v))
+\]
+except for two central bands where we use one. This follows from
+the spectral separation and $\|H-H_0\|\le C\epsilon^{1+\nu_0}$
+by the Sylvester integral. Insert this product as $J$ in
+\eqref{mult} and sum. The extra $O(L_R)$ band count is absorbed
+by $\epsilon^{\nu_0}$. Outside the regular range group the entire
+negative spectrum against a high positive dyadic band, or a
+deep negative band against the remaining bounded positive part.
+Use $C/\epsilon$ from the negative leg, with the separation
+factor above. For diagonals use the product of square roots of
+the two local diagonals instead of \eqref{mult}. At positive
+energy $v\gg1$ the extra factor $v^{3/4}$ against $v^{-1}$ is
+summable. Altogether the diagonal error is $O(M\epsilon)$.
+Thus $v_P-p_0/(\pi\epsilon)=O(1)$ and the lemma follows.
+\end{proof}
+
+This finishes the proof of the factorization, the local
+density estimate with its $O(M\epsilon)$ remainder, and
+the ball estimates used in Part~\ref{part:many}.
+\subsection{Transferring the exchange residual}
+Return to the notation $A=B+R$, with $B$ the comparison
+Hamiltonian.
+Set $u=\epsilon^{1+\nu_0/2}$, $J_A=\Id_{|A|\le u}$,
+$J_B=\Id_{|B|\le u}$, and split
+\begin{equation}
+ P-P_0=L+F,\qquad L=J_A(P-P_0)J_B .
+\end{equation}
+Here $\|\cdot\|_1$ below is the trace norm. The following bound
+is global, although the perturbation is compactly supported:
+\begin{lemma}\label{lem:far}
+For some $\nu_1>0$,
+\begin{align}
+ \epsilon^2\left(\|F\|_1+\epsilon^{-1}\|BF\|_1+
+                    \epsilon^{-1}\|FB\|_1\right)
+                      &\le C\epsilon^{\nu_1},\label{eq:F1}\\
+ \epsilon^2\left(\|F\|_{\HS}^2+\epsilon^{-2}\|BF\|_{\HS}^2\right)
+                      &\le C\epsilon^{\nu_1}.\label{eq:F2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Decompose $P-P_0=P(1-P_0)-(1-P)P_0$ into blocks for $A$ on
+the left and $B$ on the right. Keep the signs indicated in
+each product, allowing either sign for a zero eigenvalue.
+The factors on the two sides are spectral restrictions with
+possible contractions on a zero eigenspace. Use one interval
+of absolute energies $\le u$, dyadic intervals up to one,
+all negative energies below $-1$ as a single interval, and
+positive dyadic intervals beyond one. Subdivide at $\epsilon$
+if necessary. The omitted near-near blocks are exactly $L$.
+
+For a retained product $S T$ of left and right spectral
+restrictions the spectra have opposite signs with gap at least
+$c v$, where $v$ is the larger of their two sizes, using size
+one for the deep negative interval. We have
+\[
+ A S T-S T B=S R T .
+\]
+For separated spectra the inverse of this Sylvester map on
+each Schatten class costs at most $C/v$, by integrating
+the two decaying semigroups on either side of the block.
+The same bound holds in operator norm. Applying the map a
+second time uses the localized factor
+\begin{equation}\label{eq:comm}
+ AR-RB=-\epsilon^2\nabla R\cdot\nabla
+        -(\epsilon^2/2)\Delta R+R^2.
+\end{equation}
+All these identities can be read on spectral vectors of bounded
+energy and then passed to the limit. The commutator has size
+$O(\epsilon^{2+\nu_0})$ with one scaled derivative on the input.
+
+For $u\le v\le\epsilon$, the trace norm of $SRT$ is at most
+$C\epsilon^{-2}\epsilon^{1+\nu_0}$ by factoring through the
+two localized Hilbert--Schmidt norms in \eqref{eq:bands}.
+After division by $v$ its contribution to \eqref{eq:F1} is
+$O(\epsilon^{\nu_0/2})$. Multiplying by $A$ on the left
+or $B$ on the right costs at most $Cv$ here.
+
+For $\epsilon\le v\le1$, put the derivative in \eqref{eq:comm}
+on either bounded-energy side. The product of the local
+Hilbert--Schmidt bounds is at most $C\epsilon^{-3}v$.
+After two inversions
+\begin{equation}
+ \|ST\|_1\le C\epsilon^{-3}v\epsilon^{2+\nu_0}/v^2 .
+\end{equation}
+The weighted trace estimate follows.
+
+For an unbounded negative interval the weight is placed
+\emph{inside} the double inversion. In fact the integral for the
+inverse squared has a factor $t$, and insertion of either energy
+in the two semigroups costs at most $C/t$ after retaining
+$e^{-cvt/2}$. Thus the weighted inverse costs $C/v$. This also
+treats $v>1$, with the derivative in \eqref{eq:comm} placed
+by integration by parts on the negative side. The product of
+local Hilbert--Schmidt bounds now costs
+$C\epsilon^{-3}v^{3/4}$, giving
+$C\epsilon^{\nu_0} v^{-1/4}$ in \eqref{eq:F1} after weighting.
+The series converges. The logarithmic number of small dyadic
+intervals is absorbed by decreasing $\nu_1$.
+
+For the Hilbert--Schmidt conclusion we can either use the spectral
+integral or operator norms. On the negative side the scaled first
+derivative after localization has bounded operator norm. For $-M_0\le A\le0$ on a band one uses
+$\|Au\|\le M_0\|u\|$ in the interior energy estimate. For the
+deep negative bands use the localized energy identity in the
+spectral trace together with the deep-band bounds of
+\eqref{eq:coarse}. The gradient Hilbert--Schmidt norm is then
+$O_j(\epsilon^j M^{-j})$ on each band $[-2M,-M]$ for all fixed $j$.
+Sum over these bands. The argument for $B$ is identical.
+Thus for $v\ge\epsilon$ the double inversion gives
+$\|AST\|+\|STB\|\le C\epsilon^{2+\nu_0}/v$. For $v\le\epsilon$
+one inversion of $SRT$ and bounded energy weights give
+$C\epsilon^{1+\nu_0}$. Hence $\|AF\|+\|FB\|=O(\epsilon)$ and
+$\|F\|\le4$ directly. In all estimates $BF=AF-RF$ obeys the
+same bounds. The inequality $\|D\|_{\HS}^2\le\|D\|\|D\|_1$
+proves \eqref{eq:F2}. All weighted identities can first be
+used on bounded spectral intervals. Absolute summability of
+both trace-norm series and closedness of the Hamiltonians give
+the limit.
+\end{proof}
+
+Fix a slightly enlarged spatial cutoff $\chi$ around the test and
+the near-diagonal arguments and define
+\begin{equation}\label{eq:mass}
+ m=\epsilon^2\Tr\chi\,
+       \frac{u^2}{B^2+u^2}\,\chi .
+\end{equation}
+The choice of cutoff can be enlarged a fixed amount whenever
+used below. Resolvent comparison at $\ii u$ shows
+$\epsilon^2\Tr\chi J_A\chi+\epsilon^2\Tr\chi J_B\chi\le C m$.
+In particular $m=O(1)$ without a nonreturn hypothesis. With
+the nonreturn property of the limiting regular field we have
+$m=o(1)$ by first taking a fixed narrow interval
+$|B|\le\epsilon/T$ in the long-time local trace estimate
+of Section~\ref{sec:remove} and then increasing $T$. Explicitly, on its
+complement up to $\epsilon$ the bound is $O(T^2 u^2/\epsilon^2)$
+times the scaled unit-window mass. Beyond $\epsilon$ sum
+\eqref{eq:bands} dyadically and use \eqref{eq:coarse} at infinity.
+In the inner comparison of Section~\ref{sec:core} with growing time
+$D_*=\min(d^{-\alpha},\epsilon^{-\alpha})$ the same proof gives
+\begin{equation}\label{eq:massD}
+ m\le C\big(D_*^{-1}+D_*^2\epsilon^{\nu_0}\big)
+\end{equation}
+from the positive spectral majorant used there for an interval
+of width $\epsilon/D_*$. This follows directly from the proof of Lemma~\ref{lem:W},
+which bounds the trace of the whole majorant. This argument uses the bound on the
+majorant itself, including any eigenspace exactly at zero.
+
+The near block satisfies
+\begin{align}
+ \epsilon^2\big(\|\chi L\chi\|_1+
+           \epsilon^{-1}\|\chi B L\chi\|_1\big)&\le C m,\\
+ \epsilon^2\big(\|L\chi\|_{\HS}^2+
+            \epsilon^{-2}\|B L\chi\|_{\HS}^2\big)&\le C m .
+\end{align}
+For the first line the localized left factor
+$\chi A J_A$ has Hilbert--Schmidt norm at most
+$u\|\chi J_A\|_{\HS}$, and $\chi R J_A$ costs at most
+$\|R\|_\infty\|\chi J_A\|_{\HS}$. For the second line use
+the operator bound on $B J_A$. The two estimates also hold
+after reversal of the block with the roles of the two cutoffs
+interchanged.
+
+
+\begin{proposition}[Transfer of the residual]\label{prop:transfer}
+For the above localized perturbation, writing
+$e=m+\epsilon^{\nu_1}$ and $\ell=1+|\log\epsilon|$,
+\begin{align}
+ |\cD_\epsilon(P,f)-\cD_\epsilon(P_0,f)|
+         &\le C\ell(\sqrt e+e), \label{eq:comparison}\\
+ \cX_\epsilon(\Id_{A=0},|f|)&\le C\ell m .
+                                                        \label{eq:ghost}
+\end{align}
+\end{proposition}
+\begin{proof}
+Put $D=P-P_0$. We record explicitly the diagonal estimate used in
+the nonlinear terms. For $y$ in the patch,
+\[
+ |u_1(y)|^2\le C\epsilon^{-2}
+       \big(\|u_1\|^2+\|B u_1/\epsilon\|^2\big)
+\]
+by Cauchy--Schwarz with the resolvent vector at $\ii\epsilon$.
+Hermitian symmetry puts the entire exchange weight $|f|$
+on the source variable. Take $\chi=1$ on that support, with
+a fixed enlargement of the patch for the output, so every
+output at distance at most $\epsilon$ lies in the enlarged patch.
+Apply this bound to the columns of $D\chi$ and integrate in the
+source variable, using Lemma~\ref{lem:far} and the near-block bounds.
+It gives
+\[
+ \epsilon^4\int_{\rm patch}|D(x,x)|^2\dd x\le C e .
+\]
+It also bounds $\cX_\epsilon(D,|f|)$ on $|x-y|\le\epsilon$
+by $C e$, since the integral of the Coulomb weight in the ball
+is $2\pi\epsilon^2$. On larger scales use the quasimode ball
+inequality from Lemma~\ref{lem:quad} on the same columns. Each dyadic
+shell to fixed distance costs $C e$ and the remaining integral
+costs $C e$ by the ordinary Hilbert--Schmidt bound. This proves
+$\cX_\epsilon(D,|f|)\le C\ell e$. Applying the same argument to
+$E_0=\Id_{A=0}$ gives \eqref{eq:ghost}. Indeed $AE_0=0$,
+$BE_0=-RE_0$, and $\epsilon^2\|E_0\chi\|_{\HS}^2\le C m$.
+Thus $\|R\|_\infty=o(\epsilon)$ gives the same weighted
+column bound.
+
+Expand the local energy about $P_0$. The diagonal there is
+bounded below by $c\epsilon^{-3}$. For $a>0$, $b\ge0$,
+the Taylor remainder of $b^{4/3}$ about $a$ is bounded by
+$C a^{-2/3}(b-a)^2$. Thus the scaled remainder costs $C e$.
+Replacing the first derivative by its local phase-space value
+changes it by $O(1)$ before multiplying by $\epsilon^2$ and
+integrating against $D(x,x)$. This costs at most $C e$ by
+the localized trace norm. In the exchange cross term discard
+fixed positive separations at cost $C\sqrt e$ and replace
+$P_0$ by $Q$ at cost $C\ell\sqrt e$, using Section~\ref{sec:inputs}
+and Cauchy--Schwarz. The remaining linear difference is controlled
+by the decomposition in that section. Both terms together cost
+\[
+ C\ell\epsilon^2\left(\|\chi D\chi\|_1+
+        \epsilon^{-1}\|\chi B D\chi\|_1\right)\le C\ell e .
+\]
+This use of the distributional identity is legitimate by local
+Sobolev approximation. In particular the columns have local
+$H^2$ control and the diagonal pairing is the trace against a
+bounded multiplier. Indeed one can average the kernel in the
+output variable against a spatial approximate identity. Local
+$H^2$ evaluation gives convergence column by column and domination
+in the integrated pairing. Strong convergence also gives convergence
+of the traces against local trace-class operators. The $1/t$
+singularity of the short-time primitive is locally square
+integrable and its point-mass term acts continuously on $H^2$. This proves \eqref{eq:comparison}.
+\end{proof}
+
+All these estimates allow uniform powers of an auxiliary parameter
+$D_*\ge1$ in \eqref{eq:Rsize} and the integrated band bounds on
+the support of $R$. In Lemma~\ref{lem:far} these give only fixed
+polynomial factors, absorbable into $\epsilon^{\nu_1}$ after
+decreasing the time exponent. In particular the band estimates
+are needed on the entire perturbation region for the far blocks,
+but \eqref{eq:mass} and the constants in the column estimates
+are local to the fixed test patch.

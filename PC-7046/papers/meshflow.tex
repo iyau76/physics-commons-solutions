@@ -1,0 +1,374 @@
+\section{Radial resolution along the actual trajectories}\label{flowmesh}
+
+The preceding symbol uses translations along the radius. An orbit
+in the atom has two radial turning points, and its speed as a function
+of $\log r$ vanishes there. To identify the coefficient without a
+translation assumption, we estimate the \emph{loss of Dirichlet
+energy in a projected potential}. This lets us keep the frequency
+integral intact. The logarithm comes from frequencies tending to
+infinity but small compared with $1/d$. Over the corresponding short
+flight times the displacement depends, to first order, only on the
+instantaneous velocity. We integrate over all velocity directions
+before making any division by the radial speed.
+
+For fixed $l$, let $b_l(d,I)$ be the value of $b_l$ obtained by
+restricting radial potentials $a$ to be continuous piecewise linear
+on the uniform grid of spacing $d$ in $I=[-S_-,S_+]$, with harmonic
+continuation on both sides. Here $S_\pm\ge1$ and the endpoints are
+nodes. Harmonic continuation means the minimum Dirichlet norm extension,
+proportional to $\exp(-\nu\,{\rm dist}(s,I))$ for $s=\log r$ outside
+$I$, where $\nu=l+1/2$. Write $b_l(0,I)$ for the analogous restriction
+with no mesh in the interval. For $I=\mathbb R$ only the mesh is
+imposed. In all of these definitions we still integrate the orbits,
+angular momenta and frequencies exactly.
+
+\begin{theorem}\label{curvemesh}
+In the neutral Thomas--Fermi field,
+\begin{align}
+ 0\le b_l(0,I)-b_l
+    &\le \frac{C}{\nu}\left[(1+S_-)e^{-3S_-/2}
+                                    +e^{-3S_+}\right],\label{robin}\\
+ b_l(d,I)-b_l
+    &=\frac{\gamma\nu}{3}\,d^2\log(1/d)
+           \int_{\log|x|\in I}n(x)\dd x
+      +O_l(d^2)+\mathcal R_{l,d,I},\label{curvelog}
+\end{align}
+where $0\le\mathcal R_{l,d,I}$ obeys the right side of
+\eqref{robin} and the $O_l$ constant is uniform in the interval and
+the origin of the mesh. The constant in \eqref{robin} is independent
+of $l$. In particular, on the whole line the logarithm has exactly
+the coefficient in Proposition~\ref{p1model}.
+\end{theorem}
+
+The distinction between \eqref{robin} and \eqref{curvelog} is useful
+for numerical checks. A fixed box, however finely subdivided, still
+excludes all variations supported outside the box and vanishing at its
+ends. For a joint limit one can take $S_-=S_+=2\log(1/d)$, rounding
+out to mesh nodes. No claim on a joint limit with growing $l$ is
+needed for the logarithmic coefficient.
+
+\subsection{A localization estimate on the logarithmic line}
+
+We first derive a Hilbert--Schmidt estimate with both a spatial and a
+frequency parameter. Let $T=-\partial_s^2+\nu^2$ and put
+\[
+ B a=\sqrt{4\pi}\,r^{-1/2}a(s)Y_{lm}(\widehat x),\quad
+ \rho_t=B^*\frac{D^2}{D^2+t^2}B,\qquad K_t=T^{-1/2}\rho_t T^{-1/2}.
+\]
+Here $B$ maps $L^2(\dd s)$ into the shell space of \eqref{measure};
+$D$ differentiates along the full trajectory, up to a factor of $\ii$.
+The operator $K_t$ acts on $L^2(\dd s)$, in which a physical test
+potential $B a$ is represented by $T^{1/2}a$. In particular $b_l$
+is $\nu/\pi$ times the integral of $\Tr\LLL(K_t)$. The two local
+weights which determine our estimates are
+\[
+ m(s)=4r^2p/\pi,\qquad \omega(s)=p/r .
+\]
+In this subsection $m(s)$ denotes a weight, independent of the
+magnetic index. Direct angular integration gives
+\begin{align}
+ \|B a\|^2&=\int m(s)|a|^2\dd s,\nonumber\\
+ \|DB a\|^2&=\tfrac13\int m(s)\omega(s)^2
+       \left(|a'-a/2|^2+l(l+1)|a|^2\right)\dd s .\label{flowweights}
+\end{align}
+The second formula is initially for smooth compact support.
+The weight $m$ is bounded. More importantly, its derivative along
+a trajectory is bounded in absolute value since
+$|\partial_s m|\le C m$ and $m\omega\le C$.
+
+Use a smooth partition of unity $\chi_i$ on intervals
+$|s-i|\le1$ for $i\in\mathbb Z$, with uniformly bounded derivatives.
+Write $m_i=m(i)$, $\omega_i=\omega(i)$. These are comparable with the
+corresponding functions on any fixed enlargement. Put
+\[
+ U_i=\rho_t\chi_i T^{-1/2},\qquad K_i=T^{-1/2}U_i .
+\]
+We claim the following bounds, uniform in $\nu\ge1/2$:
+\begin{align}
+ \|U_i\|_{\rm HS}^2&\le C m_i\min(1,m_i+1/t)
+                 \min(1/\nu,\omega_i/t),\label{ui}\\
+ \|K_i\|_{\rm HS}^2&\le C m_i^2(\omega_i/t)^3
+                           \quad(t\ge\nu\omega_i).\label{ki}
+\end{align}
+
+To prove \eqref{ui}, resolve the input on plane waves
+$e_\xi(s)=e^{\ii\xi s}/\sqrt{2\pi}$. Write $U(\tau)$ for transport
+by flight time $\tau$. The exact identity
+\begin{equation}\label{oneflight}
+ \frac{D^2}{D^2+t^2}
+   =\frac12\int_{\mathbb R} e^{-|v|}\,[1-U(v/t)]\dd v
+\end{equation}
+bounds the shell norm on $B\chi_i e_\xi$ by
+$C\sqrt{m_i}\min(1,(\nu+|\xi|)\omega_i/t)$.
+Indeed the same bound before integration uses $|v|/t$ in place
+of $1/t$, by \eqref{flowweights}. The two transported terms have
+support where $m\le C\min(1,m_i+|v|/t)$. Applying $B^*$ on this
+support costs at most the square root of this last bound. Hence
+\begin{equation}\label{onecolumn}
+ \|\rho_t\chi_i e_\xi\|\le
+ C\sqrt{m_i\min(1,m_i+1/t)}
+       \min(1,(\nu+|\xi|)\omega_i/t).
+\end{equation}
+Square and integrate with $\dd\xi/(\nu^2+\xi^2)$ to get \eqref{ui}.
+
+For \eqref{ki}, pair the output against $a$ with $\|T^{1/2}a\|=1$.
+Multiply $a$ by a smooth cutoff equal to one for $|s-i|\le2$,
+vanishing for $|s-i|\ge3$. On this part apply the square root of
+the multiplier in \eqref{oneflight} to both legs.
+On the test leg it costs at most $C\sqrt{m_i}\omega_i/t$ by
+\eqref{flowweights}. The other leg costs at most
+$C\sqrt{m_i}\min(1,(\nu+|\xi|)\omega_i/t)$.
+For the complementary test there is a flight time separation of
+at least $c/\omega_i$ because $|\dot s|\le\omega(s)$.
+Only the translated term in \eqref{oneflight} enters. Its integral
+in this pairing is bounded by
+\[
+ \frac{C}{\nu}\int_{|v|\ge ct/\omega_i}e^{-|v|}
+              \sqrt{m_i\min(1,m_i+|v|/t)}\dd v
+     \le \frac{C m_i}{\nu}e^{-c't/\omega_i}.
+\]
+For the last inequality use $\min(1,1/\omega_i)\le C m_i$ and
+$t\ge\nu\omega_i$. The exponential fits the product of the
+two leg bounds since $\nu\ge1/2$. Integration in $\xi$ as above
+proves \eqref{ki}.
+
+On the nuclear side $m_i\asymp e^{3i/2}$ and
+$\omega_i\asymp e^{-3i/2}$. On the exterior side
+$m_i\asymp1$ and $\omega_i\asymp e^{-3i}$. Integrate
+$\nu^{-2}$ times \eqref{ui} up to $\nu\omega_i$, and
+\eqref{ki} thereafter. This gives
+\begin{equation}\label{taili}
+ \int_0^\infty\|K_i\|_{\rm HS}^2\dd t\le\frac{C}{\nu^2}
+ \begin{cases}
+  (1+|i|)e^{3i/2},&i\le0,\\
+  e^{-3i},&i>0 .
+ \end{cases}
+\end{equation}
+Indeed, below $\nu\omega_i$ the nuclear terms are bounded by
+$C m_i\nu^{-3}[1+\log_+(\nu\omega_i)+m_i\nu\omega_i]$.
+Here $\nu^{-1}\log_+\nu$ is bounded. The sum of $K_i$ equals
+$K_t$ by strong convergence of the partition. By \eqref{ui}
+it converges absolutely in Hilbert--Schmidt norm at every $t>0$,
+and \eqref{taili} gives absolute convergence in
+$L^2(\dd t;{\rm HS})$ since the square roots are summable.
+The same summability holds
+of the square roots of the bounds for
+$\sup_{t>0}t\|U_i\|_{\rm HS}^2$, which are respectively
+$C e^{3i/2}$ and $C e^{-3i}$ by \eqref{ui}. No assumption on
+nonresonance of the radial periods has entered the proof.
+
+
+\subsection{Loss under compression and the two ends of the field}
+
+For an orthogonal projection $P$ on the $L^2(\dd s)$ representation
+of the potentials put $Q=1-P$, and abbreviate $K=K_t$. Define
+\[
+ \delta_P(t)=\Tr\LLL(PKP)-\Tr\LLL(K),\quad
+ L_P(t)=\|QK\|_{\rm HS}^2-\tfrac12\|QKQ\|_{\rm HS}^2.
+\]
+Then
+\begin{equation}\label{loss}
+ \frac{L_P(t)}{1+\|K\|}\le\delta_P(t)\le L_P(t)
+                   \le\|QK\|_{\rm HS}^2.
+\end{equation}
+In fact, all the ordered eigenvalues decrease under compression
+by the minimum principle. On $[0,\|K\|]$ the derivative of
+$-\LLL(x)$ is $x/(1+x)$, sandwiched between $x/(1+\|K\|)$ and
+$x$. The difference of the two traces of the half square is
+exactly $L_P(t)$. This proves \eqref{loss} even when $K$ is only
+Hilbert--Schmidt.
+
+First impose the mesh only on $I$, leaving the exterior free.
+In this subspace the orthogonal complement of the harmonic extensions
+consists of the exterior functions with zero boundary values,
+represented as $T^{1/2}a$. The same description holds if there
+is no mesh in $I$. Write $Q_{\rm out}$ for this exterior projection.
+The possible additional loss from imposing harmonic continuation
+is bounded by $\|KQ_{\rm out}\|_{\rm HS}^2$ by \eqref{loss}.
+Since $K_i Q_{\rm out}=0$ for patches entirely inside $I$,
+\eqref{taili} and the triangle inequality in $L^2(\dd t;{\rm HS})$
+give precisely \eqref{robin}, after multiplication by $\nu/\pi$.
+This proves also the asserted bound on $\mathcal R_{l,d,I}$.
+
+\subsection{The error of a linear potential over one cell}
+
+Let $P$ now impose only the mesh on $I$.
+For $f\in L^2$ write $u=T^{-1}f$. On each cell let $\Pi u'$
+be the average of $u'$ on that cell. Then
+\begin{equation}\label{cell}
+ \|(1-\Pi)u'\|_{L^2(I)}^2
+ \ \le\ \|Q T^{-1/2}f\|^2
+ \ \le\ (1+\nu^2d^2/\pi^2)\|(1-\Pi)u'\|_{L^2(I)}^2.
+\end{equation}
+Indeed the middle expression is the best squared $T$-form error
+for $u$. Discarding its mass term gives the lower bound.
+For the upper bound use nodal interpolation, preserving $u$
+outside $I$. The difference vanishes at the cell endpoints, so
+its mass is bounded by the interval Poincar\'e inequality.
+In particular
+$\|QT^{-1/2}\|\le C_l d$ by the same inequality for mean-zero
+derivatives and $\|u''\|\le\|f\|$.
+
+The coefficient in \eqref{cell} can be read off from an affine
+derivative. If $u\in H^3$,
+\begin{equation}\label{cellsharp}
+ \left|\|(1-\Pi)u'\|_{L^2(I)}-
+         \frac{d}{\sqrt{12}}\|u''\|_{L^2(I)}\right|
+          \le C d^2\|u'''\|_{L^2(I)} .
+\end{equation}
+Subtract on each cell the affine function with mean $\Pi u'$
+and slope $\Pi u''$. Its mean-zero part has norm
+$d\|\Pi u''\|/\sqrt{12}$ on the cell, and two applications
+of Poincar\'e bound the residual. This proof is insensitive
+to the endpoints of $I$.
+
+\subsection{Frequencies between the orbital and mesh scales}
+
+We show that, for $1\le t\le1/d$, there exists $\eta>0$ such that
+\begin{align}
+ \frac{t}{d^2}\|QK_t\|_{\rm HS}^2
+   &=\frac1{12}\int_I\int_{\mathbb R}
+       m(s)^2 j\left(\frac1{\omega(s)|z|}\right)^2
+                   \frac{\dd z\dd s}{2\pi z^2}
+        +O_l\!\left((t^{-1}+td)^\eta\right),\label{middlefreq}\\
+ \frac{t}{d^2}\|QK_tQ\|_{\rm HS}^2
+   &=O_l\!\left((t^{-1}+td)^\eta\right).\label{doubleq}
+\end{align}
+The reason for the first identity is that an input wave with
+$\xi=tz$ moves an order-one fraction of a wavelength during
+a flight of duration $1/t$. The displacement as a number of
+wavelengths has a limit. That limit retains the angular
+distribution of velocities.
+
+Here are details of the cutoffs and their removal. On a finite
+collection of patches let $\chi$ be their sum. In the
+Fourier integral for $\|QT^{-1/2}\rho_t\chi T^{-1/2}\|_{\rm HS}^2$
+make the substitution $\xi=tz$. After multiplication by $t/d^2$
+the integrand becomes
+\begin{equation}\label{column}
+ \frac{\|d^{-1}QT^{-1/2}\rho_t\chi e_{tz}\|^2}
+                       {z^2+\nu^2/t^2}.
+\end{equation}
+For fixed nonzero $z$, the short-flight limit in $L^2(\dd s)$ is
+\begin{equation}\label{symbolflight}
+ \rho_t\chi e_{tz}=
+     e_{tz}\,m(s)\chi(s)\,j\left(\frac1{\omega(s)|z|}\right)+o(1).
+\end{equation}
+Indeed, use \eqref{oneflight}. In the transported wave the
+phase change tends to $zv\,\omega(s)\cos\vartheta$, where
+$\vartheta$ is the angle of the velocity to the radius. The
+remaining amplitude and angular harmonic tend to their initial
+values. Integration in $v$ first gives
+$1-(1+z^2\omega(s)^2\cos^2\vartheta)^{-1}$ for the difference
+in \eqref{oneflight}. Averaging over velocity directions proves
+\eqref{symbolflight}. The angular harmonic in the position
+variable has norm one.
+
+For a smooth amplitude $g$ of compact support take $f=e_{tz}g$.
+Then $u''=-f+\nu^2T^{-1}f$ with
+$\|T^{-1}f\|\le C_l(1+|tz|)^{-1}\|g\|_{H^1}$, by splitting the
+Fourier transform at $|tz|/2$. Also $\|u'''\|\le\|f'\|$.
+Consequently \eqref{cell}--\eqref{cellsharp} give
+\[
+ \left|d^{-1}\|QT^{-1/2}f\|-\|g\|_{L^2(I)}/\sqrt{24\pi}\right|
+ \le C_l\|g\|_{H^1}\big((1+|tz|)^{-1}+d(1+|tz|)\big).
+\]
+Together with \eqref{symbolflight} this gives the principal
+integral in \eqref{middlefreq}.
+
+For precision, let $M\ge2$, keep $|i|\le\log M$ and then
+$M^{-b}\le |z|\le M^b$ for a sufficiently large fixed $b$.
+The omitted spatial terms in the square root of the scaled
+trace cost $O_l(M^{-c})$ for some $c>0$ by the bounds on
+$t\|U_i\|_{\rm HS}^2$ and \eqref{cell}.
+On the retained patches \eqref{onecolumn} bounds
+\eqref{column} by $C_l M^{C_0}\min(1,|z|^{-2})$ with $C_0$
+independent of $b$. This gives a power error at both omitted
+ends of $z$. The same bounds apply to the limiting integral.
+
+All remaining errors in the scaled trace are bounded by
+\[
+ C_l\big(M^{-c}+M^{C_1}(t^{-1}+td)\big)
+\]
+for some fixed $C_1$. To see the rate in \eqref{symbolflight},
+discard $|v|>M$ by the exponential weight. For $t$ larger
+than a fixed power of $M$ the remaining paths meeting the
+support stay between radii $(C M)^{-1}$ and $CM$.
+The bounds on the first two time derivatives of the log radius,
+the first derivatives of the amplitude and the derivatives
+of the field there grow at most polynomially in $M$.
+Taylor's formula for the phase therefore costs $O_l(M^{C}/t)$,
+including the factor $t|z|$, and the amplitude costs the same.
+This gives the stated $L^2$ estimate after applying $B^*$.
+The $H^1$ norm of the limiting amplitude in \eqref{symbolflight},
+the inverse of the retained $|z|$ and the integration length
+are all polynomially bounded. This proves the rate claim.
+Choose $M$ as a sufficiently small negative power of
+$t^{-1}+td$, using a constant bound when this quantity is
+not small. This proves \eqref{middlefreq}.
+
+For \eqref{doubleq}, split on the right at $|\xi|=tM^b$.
+The high part of $QK_t$ has the same power-small tail by
+\eqref{column}. For the low part use
+\[
+ \|\mathbf1_{|\xi|\le tM^b} Q\|
+   \le (\nu+tM^b)\|T^{-1/2}Q\|\le C_l d(1+tM^b).
+\]
+This proves \eqref{doubleq} by the same choice of $M$.
+Finally $\|K_t\|=O_l(t^{-1/2})$ by \eqref{ui} and summation.
+Thus replacing $L_P$ by $\delta_P$ in \eqref{loss} costs only
+a power error in this range.
+
+\subsection{Integration and coefficient}
+
+For completeness, the omitted frequencies have total cost
+$O_l(d^2)$. Below $1$, apply \eqref{cell} to the estimate
+\eqref{ui}. Its integral over this interval is
+$O_l(m_i)$ on the nuclear side and
+$O_l((1+i)e^{-3i})$ on the exterior side. For $t>1/d$, use
+$\|QK_i\|_{\rm HS}^2\le C_l d^2\|U_i\|_{\rm HS}^2$ up to
+$\max(1,\omega_i)/d$ and \eqref{ki} above that point, taking
+$d\nu<1$. The integral is at most
+$C_l d^2(1+|i|)e^{3i/2}$ on the nuclear side and
+$C_l d^2 e^{-3i}$ on the exterior side. For example in the
+nuclear integral of \eqref{ui} use $1/\nu$ up to
+$\nu\omega_i$ and $\omega_i/t$ thereafter. The term with
+$1/t^2$ above $\max(1/d,\nu\omega_i)$ then integrates to
+at most $C_l m_i$. Equivalently one can use the uniform
+bound for $t\|U_i\|_{\rm HS}^2$ on the interval of ratio
+$\omega_i$ when $\omega_i>1$. In each case sum the square
+roots before squaring.
+
+In \eqref{middlefreq} the integral in $z$ gives
+$\omega(s)(1-\log2)/3$, including its factor $1/(2\pi)$.
+Since $m^2\omega=16r^3 p^3/\pi^2$ and
+$4r^3p^3\dd s/(3\pi)$ is the radial probability measure,
+the leading term there equals
+$(\pi\gamma/3)\int_{\log |x|\in I} n(x)\dd x$.
+The error integrates to $O_l(d^2)$ since
+$\int_1^{1/d}(t^{-1}+td)^\eta \dd t/t$ is bounded.
+Multiplying by $\nu/\pi$ proves \eqref{curvelog}.
+\hfill$\square$
+
+In particular the mesh loss integrated only up to $T_0\ge1$
+has $\log\min(T_0,1/d)$ in place of $\log(1/d)$ in
+\eqref{curvelog}, with the same uniform $O_l(d^2)$ remainder,
+as follows by integrating \eqref{middlefreq} to the smaller
+endpoint. Thus the loss at fixed frequency cutoff is only
+$O_{l,T_0}(d^2)$. This observation concerns the loss of radial
+resolution, with exterior functions still unrestricted.
+For a fixed interval the harmonic projection with mesh converges
+strongly to the harmonic projection without mesh by density of
+piecewise linear interpolation. Dominated convergence using
+\eqref{taili} then gives $\mathcal R_{l,d,I}\to b_l(0,I)-b_l$.
+
+The absolute high-frequency tail of $b_l$, also for any
+compression, is $O_l(1/T_0)$. To check this, split the patches
+at $\nu\omega_i=T_0$. Above that scale on the nuclear side,
+integrate $\nu^{-2}$ times \eqref{ui} from $T_0$ to
+$\nu\omega_i$ and then \eqref{ki}. This costs at most
+$C_l m_i(1+\log(\nu\omega_i/T_0))$. On the other patches use
+$C m_i^2\omega_i^3/T_0^2$ by \eqref{ki}. The square roots sum
+to $O_l(T_0^{-1/2})$ by geometric summation. A bounded range of
+$T_0$ is already covered by \eqref{taili}.
+

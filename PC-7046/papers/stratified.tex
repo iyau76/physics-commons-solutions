@@ -1,0 +1,327 @@
+\section{A joint orbit and mesh limit}\label{sec:strata}
+
+Sampling an orbit changes a whole operator. Substituting a
+random sum into the logarithm therefore leaves a bias even
+when the operator itself has the correct mean. We give a
+positive rule that controls this bias and the sample-to-sample
+fluctuation separately. It also gives a test of deterministic
+orbit tables by measuring their first and second variations.
+The theorem concerns the rule below, not Gauss quadrature.
+
+Divide $[0,J_c]$ by the points
+\[
+ a_i=J_c\sin^2\left(\frac{i\pi}{2N}\right),\qquad
+ w_i=a_i-a_{i-1},\qquad h_J=N^{-1}.
+\]
+Independently choose one uniform $j_i$ from each open interval
+$(a_{i-1},a_i)$ and use mass $w_i$ there. The grading shortens the
+intervals where the period is large or the two turns are close.
+In this section $\Phi(X)$ denotes the functional
+$(\nu/\pi)\int_0^\infty\Tr\LLL(X(t))\dd t$,
+and $\|X\|_{\mathcal V}^2=(\nu/\pi)\int_0^\infty
+\|X(t)\|_{\rm HS}^2\dd t$. All the operators use the same potential
+space, extended by zero on its orthogonal complement. Initially use
+the exact time signals. Put $H=\int K_J\dd J$ and
+$H_N=\sum_i w_i K_{j_i}$ with $K_J$ as in \eqref{traceJ}.
+
+\begin{lemma}\label{trajectoryproduct}
+Make just the signal change of Section~\ref{raysec}, after clock
+and twist have been identified. Pair its change of response
+$D_s(t)$ with a test orbit of angular momentum $z$, using the
+same potential space. Then
+\begin{equation}\label{scalardiff}
+ \int_0^\infty|\Tr(K_z(t)D_s(t))|\dd t
+ \le C_l\sqrt{Jz}\,\epsilon(1+|\log\kappa_z|).
+\end{equation}
+This also holds if the test orbit is either of the signals
+compared, with its matched clock and phase.
+\end{lemma}
+
+\begin{proof}
+Two refinements of the separate Lipschitz estimates are useful.
+First, put $\dd\lambda_z=z\sqrt\omega\,\dd\tau/r$ on an orbit.
+For any radial interval $U$ of log length $b$,
+\begin{equation}\label{rconcentration}
+ \lambda_z\{s\in U\}\le C\sqrt z\min(1,\sqrt{b/\kappa_z}).
+\end{equation}
+Indeed on a monotone arc the density is
+$zQ^{1/4}\dd s/\sqrt{Q-z^2}$. At an end of the radial line,
+substitution of $Q/z^2$ bounds the integral over log length
+$b\le1$ by $C\sqrt{zb}$, including the square-root singularity
+at one. On a compact interval use \eqref{anomaly}: the mass is
+at most $Cz$ times the length in anomaly, bounded by
+$C\min(1,\sqrt{b/\kappa_z})$. Use \eqref{Jsize} for larger $b$.
+
+Second, the uniform element kernel has, off the knots,
+\begin{equation}\label{mixedG}
+ |\partial_s\partial_{s'}G(s,s')|\le
+     C_l(1+d^{-1}\one_{|s-s'|\le d}).
+\end{equation}
+Differentiate the tridiagonal equation in the source location.
+Inside the element the resulting load is a pair of opposite
+charges of size $1/d$ at adjacent nodes. For an edge outside
+that cell, sum from the boundary on the unloaded side. The
+boundary term and the sum of the mass terms are bounded by
+the exponential form of \eqref{Grepro}, now for the first
+derivative. The slope on the source cell is bounded by
+$C_l/d$ by the same bound on the values. Exponential continuation
+gives the exterior cases. This proves \eqref{mixedG}, also in
+the integrated rectangle difference since the kernel is a sum
+of continuous piecewise linear products in the interior.
+
+Use the increment representation of the product as in
+\eqref{doubleflight}. For a flight pair of lengths $v/t,v'/t$
+in time, write $A=\min(|v|\omega,|v'|\omega')$ and
+$B_0=\max(|v|\omega,|v'|\omega')$, evaluated at the initial
+points. Put $g=(rr')^{-1/2}$. Each two-flight scalar product
+has magnitude at most $C_l g\min(1,A/t)$, and its change at
+most $C_l g\min(\epsilon,A/t)$, with the endpoint convention
+below. The difference of squares is bounded by the product
+of these bounds up to a constant.
+
+For $t<C B_0$, use the endpoints with the smaller radius on
+each flight to define $g,A,B_0$. These maximize both the
+amplitude and $\omega$ since $p$ is decreasing. The endpoint
+bounds of Section~\ref{raysec} apply with these choices, and
+the condition on $t$ is preserved. Sum over the four possible
+choices, translating the time variables to the chosen endpoints
+at fixed $v,v',t$ before integrating in $t$. The cost in
+frequency, apart from the factor $C_l g^2$, is at most
+\[
+ C\epsilon A(1+\log(B_0/A))\le C'\epsilon\sqrt{A B_0}.
+\]
+This convention is needed only for this first range.
+For $t\ge C B_0$ with the original endpoints and sufficiently
+large $C$, both flights are short. The portion with $t>A/\epsilon$
+costs at most $\epsilon A$ by integrating $(A/t)^2$.
+
+In the remaining range put $b=B_0/t$, so $\epsilon\le b$.
+The change of the two-flight scalar product is bounded by
+\begin{equation}\label{shortincrement}
+ C_l g\,\epsilon\left(
+ b+\min(1,b/d)\one_{|s-s'|\le C'(d+b)}\right).
+\end{equation}
+In fact we can take the first flight difference as a sum of
+two endpoint values. At each, the displacement due to changing
+the signal is $O(\epsilon)$, and the test flight changes $s'$
+by $O(b)$. Apply \eqref{mixedG} to this rectangle. The factors
+in the signal other than the kernel change by relative size
+$O_l(\epsilon)$ on the changed leg and $O_l(b)$ on the test leg,
+or by these amounts in absolute value for the phases.
+The test flight remains short also in a matched clock.
+Bound the rectangle also by $C_l\epsilon$ using \eqref{Grepro}.
+This proves \eqref{shortincrement}.
+
+Divide the range into $2^{-k-1}< b\le2^{-k}$ with $k\ge0$.
+Multiplication by the other scalar product and integration in
+$t$ gives the bound \eqref{shortincrement} times $C_l g A$
+per band. Use $A\le\sqrt{|vv'|\omega\omega'}$ in that bound.
+After integration in the test orbit the indicator term costs,
+in units of $C_l\sqrt z$,
+\[
+ \min(1,2^{-k}/d)\min(1,\sqrt{(d+2^{-k})/\kappa_z})
+          \le C\min(1,\sqrt{2^{-k}/\kappa_z})
+\]
+by \eqref{rconcentration}. Summing over $k$ costs at most
+$C(1+|\log\kappa_z|)$. The other orbit has total $\lambda_J$
+mass at most $C\sqrt J$. Integrate the two exponential
+weights in $v,v'$ to conclude. A matched test clock has a
+comparable time element and speed bound, so its radial mass
+obeys the same estimate with the angular momentum of that orbit.
+\end{proof}
+
+\begin{theorem}\label{stratarule}
+Uniformly in the radial resolution and box, for fixed $l$,
+\begin{align}
+ \mathbb E\|H_N-H\|_{\mathcal V}^2&\le C_l N^{-2},\label{biasHS}\\
+ 0\le\Phi(H)-\mathbb E\Phi(H_N)
+   &\le\tfrac12\mathbb E\|H_N-H\|_{\mathcal V}^2,\label{bias}\\
+ \mathbb E|\Phi(H_N)-\Phi(H)|&\le C_l N^{-3/2}.
+ \label{rateMC}
+\end{align}
+Take the moving box and time rule of the two-mesh limit following
+Proposition~\ref{timeconst}. If $N^{-3/2}=o(d^2)$,
+that limit holds in mean absolute error also with these sampled
+trajectories. The two resolutions need not be independent.
+\end{theorem}
+
+\begin{proof}
+For the exact time signal the central estimate is
+\begin{equation}\label{trajdiff}
+ \|K_j-K_J\|_{\mathcal V}^2\le C_l J\epsilon(1+|\log\kappa_J|),\qquad
+       \epsilon=|j-J|/(J\kappa_J),
+\end{equation}
+under the small-change conditions in Section~\ref{raysec}.
+The clock change has cost $C_l J\epsilon^2$ here. Indeed a
+relative form change $-\epsilon A\le D\le\epsilon A$ with $A\ge0$
+gives $\|D\|_{\rm HS}\le\epsilon\Tr A$ by factoring through
+$A^{1/2}$. Use \eqref{traceJ}. For the twist change the
+Hilbert--Schmidt norm is bounded by
+$C_l J^{-1}\min(1,\epsilon/(T_Jt))$ by the shifted Fourier
+multipliers in \eqref{twistcost}. Its square integrates to
+$O_l(J\epsilon)$ since $T_J\asymp J^{-3}$.
+For the change of signal use Lemma~\ref{trajectoryproduct}
+with each signal in turn as test. The difference of these
+two pairings is the squared Hilbert--Schmidt norm of $D_s(t)$,
+and $\kappa_j\asymp\kappa_J$ on the strata retained below.
+This proves \eqref{trajdiff} whenever $|j-J|\le c(J_c-J)$
+as in the small-change conditions.
+
+Discard a fixed number of strata at either end for this comparison.
+On every other stratum the small-change conditions hold for
+any two points of it, and
+\[
+ w_i\le C h_J\sqrt J\kappa_J,\qquad
+ \epsilon\le C h_J/\sqrt J .
+\]
+Both statements follow by differentiating the sine squared and
+using comparability with the midpoint. The discarded strata have
+width $O(h_J^2)$ and the squared norms there are bounded by
+$C_l$ by \eqref{traceJ}. Independence and centering in the
+Hilbert space $\mathcal V$ give
+\[
+ \mathbb E\|H_N-H\|_{\mathcal V}^2
+   =\tfrac12\sum_i w_i^2\,
+           \mathbb E\|K_{j_i}-K_{j'_i}\|_{\mathcal V}^2
+   \le C_l\left(h_J^4+h_J^2\sum_i w_i\right)
+   \le C_l' h_J^2 ,
+\]
+where $j'_i$ is an independent copy. In the sum with the
+angular logarithm one uses
+$w_i(1+|\log\kappa_J|)\le C h_J$
+on each retained stratum and $\sum_i w_i=J_c$. For positive $X,Y$,
+\begin{equation}\label{tangentcap}
+ 0\le \Phi(X)+D\Phi_X(Y-X)-\Phi(Y)
+              \le\tfrac12\|Y-X\|_{\mathcal V}^2 .
+\end{equation}
+The second derivative along the segment $Z=X+s(Y-X)$
+is minus the squared $\mathcal V$ norm of
+$(1+Z)^{-1/2}(Y-X)(1+Z)^{-1/2}$. This proves \eqref{bias}.
+
+For the fluctuation it remains to control the scalar
+$D\Phi_H(H_N-H)$. Pair the signal change
+with $H$ by integrating \eqref{scalardiff} in the test variable.
+For the part $H-H(1+H)^{-1}$ the argument after
+\eqref{Mjpoint} applies unchanged, with Lebesgue test measure.
+Together they cost $O_l(\epsilon)$. For the twist change,
+pair directly with the positive contraction $H(1+H)^{-1}$.
+In the shifted Fourier basis the trace norm of the difference
+is bounded by the sum of the absolute multiplier changes times
+the squared norms of the corresponding rows of the signal map.
+For each row
+\[
+ \int_0^\infty\left|
+ \frac{a^2}{a^2+t^2}-\frac{b^2}{b^2+t^2}\right|\dd t
+        =\frac\pi2\big||a|-|b|\big|.
+\]
+Thus the cost is at most $C_l\epsilon/(J T_J)$ without the
+logarithm in \eqref{twistcost}. The clock change costs
+$O_l(\epsilon\sqrt J)$ as before. On multiplication by $w_i$,
+the scalar oscillation on each stratum is at most $C_l h_J^2$,
+including the end strata by Cauchy--Schwarz. Summing variances
+of the independent scalar terms gives \eqref{rateMC} with
+\eqref{tangentcap}.
+
+\paragraph{Interpolation with a changing orbit measure.}
+We show that the interpolation coefficient in \eqref{timec}
+converges for \emph{all} choices of points inside these strata
+if $h_J\le d^{4/3}$, as holds eventually under the hypothesis.
+The estimates \eqref{biasHS}--\eqref{rateMC} will then be needed
+only for the exact time signals.
+
+Omit first the nodes below $J_*=d^{5/3}$. Their weight is at
+most $C(J_*+h_J^2)$, hence omitting them in either energy costs
+$O_l(d^{5/2})$ by \eqref{traceJ}. A stratum meeting $[0,b]$ has
+width at most $C(h_J\sqrt b+h_J^2)$. Apply the proof of
+\eqref{cellJ} to a cell where the largest $Q$ is $Q_d$.
+For any superlevel interval below $\sqrt{Q_d}$ the excess
+mass is now at most $C(h_J Q_d^{1/4}+h_J^2)$, due only to the
+two endpoint strata. On the compact part of the radial line
+this gives $O(d)$ for the entire cell mass. Away from the
+maximum of $Q$ the excess is bounded by
+\[
+ C r_d\sqrt d\,(h_J Q_d^{1/4}+h_J^2)
+   \le C'\sqrt d\left(h_J/\sqrt{J_*}+h_J^2/J_*\right)
+   \le C''d ,
+\]
+using $r_d\sqrt{Q_d}\le C$ and $\sqrt{Q_d}\ge J_*$ whenever
+the retained mass is nonzero. The inverse inequality following
+\eqref{cellJ} now gives
+$\|V_{1d}-V_{0d}\|\le C_l d^2$ in the sampled shell norm.
+
+We detail the limit because the signal spaces now change with
+the samples. At fixed $t>0$ use the same expression as in the
+proof of Proposition~\ref{timeconst}, with mixtures on the
+sampled orbits. The two operators
+\[
+ V_{ud}^*R_t V_{ud},\qquad
+ V_{ud}^*R_t d^{-2}(V_{1d}-V_{0d})
+\]
+act on one fixed radial space. They converge respectively in
+trace norm and weak operator topology to $K_t$ and
+$V^*R_t L_\sigma T^{-1/2}$.
+
+Indeed on a compact subinterval of $(0,J_c)$, identify the
+periods using the anomaly and the square root of the clock
+Jacobian. For any sequence of nodes tending to an interior $J$,
+the exact single-orbit sampling maps converge in Hilbert--Schmidt
+norm. Point evaluation in the full $T$ norm varies continuously
+in the dual norm, the element projections converge strongly, and
+the time and phase factors converge uniformly by \eqref{anomaly}.
+Time interpolation preserves this convergence by the short-cell
+modulus used for \eqref{traceJ}. The multiplier $R_t$ varies
+strongly after identification, by its twisted Fourier representation
+in normalized time and continuity of the changes of variable.
+This proves trace-norm convergence on the compact interval by
+Riemann summation.
+
+For the second operator test on smooth nodally interpolated
+potentials, permissible by the uniform bound on the scaled
+difference. On the same convergent sequence of nodes the scaled
+signal error has the weak limit \eqref{timeweak}. To see this,
+exclude small neighborhoods in anomaly of the turns and of the
+integer thresholds on the limiting orbit. These sets of exceptional
+points have measure zero since
+$v_\phi/|v_s|=J/\sqrt{Q-J^2}$ is strictly monotone on each
+part separated by the maximum of $Q$. On the remaining compact
+arcs the cell-mean computation is uniform. The scaled error on
+a smooth interpolated potential is bounded on the entire compact
+family by the pointwise second derivative estimate and
+\eqref{timesteps}. Thus the excluded arcs can be restored.
+Pairing with the strongly convergent first signal proves weak
+convergence of the product under Riemann summation.
+In both arguments one may take subsequences of nodes in a
+compact interval to obtain the required uniformity.
+
+The discarded ends of the compact interval have arbitrarily
+small total trace at fixed $t$ by \eqref{Mjpoint}, uniformly
+as $N$ grows. For the product with the scaled error, use
+Cauchy--Schwarz with the bounded error and the square root of
+this trace. This proves the two convergence statements.
+For passage through the $t$ integral, the $3/2$ power of the
+mixed trace is uniformly integrable including both frequency
+ends. In fact by \eqref{traceJ} and Minkowski the $L^{3/2}$
+norm from a set of orbits is bounded by a constant times its
+total weight. On compact orbit intervals the traces are bounded
+by $C\min(1,1/t)$. These estimates apply also to $V_{ud}$ by
+convexity of the squared signal norm.
+Consequently the integrated derivative has the same limit
+\eqref{timec} for every sequence of sample choices. This proves
+the time assertion. Applying \eqref{rateMC} at both resolutions
+now proves the two-mesh conclusion.
+\end{proof}
+
+A useful consequence at a fixed radial and time discretization
+is available without an asymptotic limit. If $G$ is a deterministic
+approximation to the response $H$ and $Y$ is an independent positive
+orbit sum with $\mathbb E Y=H$, then
+\[
+ \mathbb E\left[D\Phi_G(Y-G)-\tfrac12\|Y-G\|_{\mathcal V}^2\right]
+ \le\Phi(H)-\Phi(G)\le\mathbb E D\Phi_G(Y-G).
+\]
+This follows from \eqref{tangentcap} and Jensen's inequality.
+Here $H$ must use exactly the same interpolation law as the
+samples, with cell boundaries decided on each orbit separately.
+A positive frequency sum can replace the frequency integral
+in this inequality. The brackets concern expectations. Sample
+averages of their endpoints require statistical error estimates.

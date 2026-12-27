@@ -1,0 +1,373 @@
+\section{The radial pair law through linear logarithmic order}
+A perturbation that vanishes to fourth order at equal radii
+removes the singular direct-wave contribution. One can then
+measure an entire distribution of classical trajectories, without
+subtracting any microscopic constant. For the second moment a
+single subtraction suffices. We derive the common formula.
+
+For a smooth even real function $\Phi$ on $\RR$, with $\Phi(0)=0$
+and polynomial growth of the function and each derivative, put
+\[
+ s=\log(|y|/|x|),\qquad
+ M_h(\Phi)=-\pi^2h^2 I_{\Phi(s)},\qquad a=\Phi''(0).
+\]
+Although this includes unbounded tests, $\Phi(s)/|x-y|$ is
+bounded in absolute value by $C_\Phi(1/|x|+1/|y|)$. All terms
+are finite by Hardy's inequality at fixed particle number.
+Define the even function $H$ on the punctured line by
+\begin{align}
+ z&=\tanh(|s|/4),\qquad
+ H(s)=\frac{F(1/(2z))-F(z/2)}{32\cosh^4(s/2)},\label{kernel}\\
+ F(u)&=\frac{8u^3}3+\frac{14u}3+\frac{2u}{9(u^2+1/12)}
+                   +\frac{8\sqrt{12}}9\arctan(\sqrt{12}u).\nonumber
+\end{align}
+At zero $H(s)=2/(3|s|^3)+\pi\sqrt3/36+O(|s|)$.
+At infinity $H(s)=O(e^{-5|s|/2})$. Write
+\begin{align}
+ B(\Phi)&=\lim_{\eta\downarrow0}\left[
+ \int_{|s|>\eta}\Phi(s)H(s)\dd s-\frac{2a}3\log(1/\eta)\right]
+ +\frac{2a}9+\frac{2a}3
+ \left(\frac32\log 2+\gamma_{\rm E}-1\right),\label{bphi}\\
+ b_{\TF}&=\tfrac13\int_0^\infty\left(p(r)^2-
+                        \frac2r\one_{r<1}\right)\dd r .\label{btf}
+\end{align}
+Here $\gamma_{\rm E}$ is Euler's constant. The subtraction at
+$r=1$ fixes the radius convention of \eqref{def}.
+
+\begin{theorem}[Radial pair law]\label{radial}
+For the selected ensemble of Section~1,
+\begin{equation}\label{mom}
+ M_h(\Phi)=\frac{2a}3 L^2+
+             \big[2 B(\Phi)+a b_{\TF}\big]L+o(L).
+\end{equation}
+In particular, at each fixed frequency the full coefficient of
+$L$ in \eqref{four} is $17/36-2B(1-\cos(\xi\,\cdot))-\xi^2 b_\TF$.
+For $\Phi=s^{2j}/(2j)!$ with $j\ge2$ the coefficient in
+\eqref{mom} is simply $2\int\Phi H$. These statements about
+moments follow by testing directly, without differentiating an
+asymptotic error.
+\end{theorem}
+
+\subsection{Two moment bounds for the reduction}
+For the cumulant, integrate against a radial probe as before,
+now with the two-position factor $\Phi(s)$. For ordinary
+centers the argument of $\Phi$ and its scaled derivatives are
+bounded. A double Fourier expansion on the two copies of the
+unit ball and \eqref{packet} suffice. At a central probe,
+decompose both positions into the annuli used in \eqref{dyad},
+with indices $j,k$. For a fixed pair of indices the two-position
+weight is smooth with bounded derivatives in units of the
+probe radius on these cutoffs. Thus its contribution is
+$o(h^{-2}L)$ by the same expansion. For a summable majorant
+expand instead in the \emph{separate annular units}. The
+derivative bounds now grow at most as a fixed polynomial
+in $1+|j-k|$, for each prescribed derivative order. The
+estimate \eqref{dyad} applied to the two sets of cutoff
+trigonometric functions costs at most a polynomial in their
+frequencies, independent of $j,k$. After Cauchy--Schwarz
+and summation over the frequencies, the bound is
+\[
+ C (1+|j-k|)^m 2^{-(j+k)/2} h^{-2}(1+L)
+\]
+for some fixed $m$. The majorant is summable. For each fixed $h$, the integrability of
+$|K(x,y)|\,|\Phi(s)|/|x-y|$ follows from the inverse-radius
+bound above and the one-particle marginal. Thus the probe and
+annulus integrations are legitimate. This proves
+$I_{\Phi(s)}+X_{\Phi(s)}(\gamma)=o(h^{-2}L)$.
+
+For the one-body comparison we need
+\begin{align}
+ \int |x|^{-1} n_{D^2}(x)\dd x&=o(h^{-2}L),\label{smallD}\\
+ \iint |P(x,y)|_{\HS}^2\,
+ \frac{\Phi(s)^2}{|x-y|^2(|x|^{-1}+|y|^{-1})}\dd x\dd y
+       &=O(h^{-2}L).\label{largeP}
+\end{align}
+To see \eqref{smallD} use the localized squared mass estimate
+of \emph{Neutral}, in its notation $CRh^{-2}(a_R+b_R)$.
+In fact with $\kappa$ fixed,
+$\sum_R a_R=O(1)$ by the two geometric estimates for $m_R$
+on the inside and $R^{-3}$ summability on the outside.
+Also $\sum_R b_R\le C_\kappa G$. The exterior uses the total count.
+For the innermost ball use $D^2\le2(\gamma+P)$ and the localized
+Hardy bound already used in \eqref{dyad}.
+For \eqref{largeP} take $r=|x|\le |y|$ by symmetry. At comparable
+radii the weight is bounded by $C|x-y|^2/r^3$, and otherwise
+by $C/r$. On an annulus $r\asymp R$, the integral is bounded by
+$CM_R\eps_R/R$ by the squared commutators. In detail, take a
+cutoff equal to one on the annulus and supported on a fixed
+enlargement, together with its three products by the coordinates
+divided by $R$. The sum of squared differences controls
+$\min(1,|x-y|^2/R^2)$ there. At the two ends use
+$C/r$ and the same trace and Hardy bounds. This proves
+\eqref{largeP}. The quadratic difference is bounded by
+\eqref{smallD} and the cross term by the geometric mean
+of the two bounds. We have therefore proved
+\begin{equation}\label{transferPhi}
+             M_h(\Phi)=\pi^2h^2 X_{\Phi(s)}(P)+o(L).
+\end{equation}
+
+
+\subsection{The distribution of the radius reached on a parabola}
+At a point on the unit sphere launch a zero-energy trajectory
+in $-1/r$ in a uniform direction, with initial radial cosine
+$w$. In the parabolic parameter $v>0$ the endpoint has
+radius $R'=1+2wv+v^2$ and its distance from the initial
+point is $2v\sqrt{1+wv+v^2/4}$. Including both signs of time,
+the classical measure per unit logarithmic launch radius from
+\emph{Neutral} is
+\begin{equation}\label{parabola}
+ \frac{\dd v}{v^3}\,\frac{\dd w}{2}\,
+ K_0(v,w),\qquad
+ K_0(v,w)=\frac{R'}{(1+wv+v^2/3)^2\sqrt{1+wv+v^2/4}},
+ \quad -1<w<1 .
+\end{equation}
+This measure is used away from zero separation. To push it
+forward set $y=1/v$ and $u=\sqrt{y^2+wy+1/4}$.
+The measure and domain become
+\[
+ \frac{y^3(2u^2-y^2+1/2)}{(u^2+1/12)^2}\dd y\dd u,\qquad
+                     |y-1/2|\le u\le y+1/2.
+\]
+Since $e^s=R'$, one has $y^2=(2u^2+1/2)/(1+e^s)$.
+At fixed $u$, $|\partial_s y|=ye^s/(2(1+e^s))$.
+Substitution gives
+\[
+ \frac{\dd s}{32\cosh^4(s/2)}
+ \int_{z/2}^{1/(2z)}
+       \frac{(2u^2+1/2)^3}{(u^2+1/12)^2}\dd u .
+\]
+The integral is the difference of the primitives in
+\eqref{kernel}. This proves the formula and the stated
+asymptotics follow by expansion.
+
+\paragraph{A check on the nuclear finite part.}
+The finite part with a cutoff on $s$ differs from that with
+a cutoff in time. In fact
+\begin{equation}\label{radfp}
+  \lim_{\eta\downarrow0}\left(
+      \int_{|s|>\eta}H(s)\dd s-\frac2{3\eta^2}\right)
+       =-\frac1{36}.
+\end{equation}
+For a direct evaluation set $q=e^{-\eta/2}$. An antiderivative
+identity, verified by differentiation with zero boundary
+value at $q=0$, is
+\begin{align*}
+ \int_\eta^\infty H(s)\dd s
+ &=\frac{2q(q^8+q^6+8q^4+q^2+1)}{9(1-q^2)^2(1+q^2)^3}\\
+ &\quad+\frac{2\sqrt{3}}{27}
+       \frac{(q^2-1)(q^4+4q^2+1)}{(1+q^2)^3}
+       \arctan\!\left(\frac{\sqrt{3}q}{1-q^2}\right).
+\end{align*}
+The rational term is $1/(3\eta^2)-1/72+O(\eta^2)$
+and the second term tends to zero.
+
+Here is the exact change of finite part. Initially for real
+$\lambda>2$, insert $|s|^\lambda$ in \eqref{parabola}.
+On the radial side the continuation to $\lambda=0$ is
+\eqref{radfp}, by subtracting $2/(3|s|^3)$ near zero.
+On the orbit side near $v=0$ expand the averaged factor
+\[
+ A(v,\lambda)=\tfrac12\int_{-1}^1
+ K_0(v,w)\left|\frac{\log R'}v\right|^\lambda\dd w .
+\]
+The constant term is $2^\lambda/(1+\lambda)$.
+For the quadratic coefficient change variables to
+$t=(\log R')/(2v)$, whose endpoints are
+$\log(1\pm v)/v$. The transformed density without the
+power of $2|t|$ or the factor $1/2$ is
+\[
+ 1+\tfrac32tv+(\tfrac{11}{24}-t^2/8)v^2+O(v^3).
+\]
+Expanding the endpoints as well gives zero linear term and
+\[
+ A_2(\lambda)=2^\lambda\left[
+ \frac{11}{24(1+\lambda)}-\frac1{8(3+\lambda)}
+ +\frac13-\frac34+\frac{\lambda}8\right].
+\]
+This expansion under the integral is uniform for $\lambda$
+in a complex neighborhood of zero since the only singular
+weight is $|t|^\lambda$ at a fixed interior point. Away
+from $v=0$ the zero of $\log R'$ has nonzero $w$ derivative,
+and the square-root singularity at $(v,w)=(2,-1)$ is
+integrable even with a small negative power of $|s|$, by
+H\"older's inequality. The endpoints at $R'=0$ and infinity
+are harmless by the explicit weight in \eqref{parabola}.
+This justifies continuation by integration after subtraction.
+In the integral with $\dd v\,v^{\lambda-3}$, the quadratic
+term leaves $A_2'(0)=-23/72$ since $A_2(0)=0$.
+All other terms at zero give the finite part with a lower
+cutoff in $v$, subtracting $1/(2v_{\min}^2)$. This last
+finite part equals the time finite part of \emph{Neutral}:
+the bounded correction on changing the time cutoff has mean
+$\langle 1/3-w^2\rangle=0$. Thus \eqref{radfp} gives the
+time finite part $-1/36+23/72=7/24$, independently of the
+polynomial integration used there.
+
+
+\subsection{Matching a quadratic zero}
+We prove \eqref{mom}. In contrast to the energy itself, a
+quadratic zero in $s$ leaves just a logarithmic divergence in
+the integral at equal positions. Its coefficient and finite
+part have to be matched in the same coordinate. We give the
+details to specify the two constants added in \eqref{bphi}.
+
+Use the partition by the \emph{initial} radius in \eqref{point}
+and work in rescaled units on an annulus of radius $R$.
+The factor multiplying the normalized unit-annulus calculation
+is $Rp_R^2$. Let $p_0$ denote the rescaled smooth comparison
+momentum. On each such annulus subtract the local term
+\begin{equation}\label{subtract}
+ a\int b(x)\frac{p_0(x)^2}{3|x|^2}
+             \log(1/\eps_R)\frac{\dd x}{4\pi},
+\end{equation}
+where $b$ is the test of the initial point in annular units.
+The residual is bounded uniformly on both inner and exterior
+annuli (before the outside factor $Rp_R^2$) for the part
+with comparable radii. On inner annuli with all ratios, for
+$R,\eps_R\to0$ it tends to
+\begin{equation}\label{unitlim}
+ \int_0^\infty\bar b(r)
+      \left(B(\Phi)+\frac a3\log r\right)\frac{\dd r}r .
+\end{equation}
+
+To verify this assertion near the diagonal, take
+$t=|x-y|<\delta |x|$ in the rescaled variable and then
+$\delta\downarrow0$. Use the same bound
+$\epsilon^2\|\chi(P-Q_0)\chi\|_{\HS}^2=O(1)$ as in the proof
+of \eqref{metric}, with $\epsilon=\eps_R$. The wave replacement
+now costs at most
+$C\sqrt\delta$ uniformly. In fact on a shell $t\asymp d$,
+the normalized square of the direct kernel integrated with
+weight $t$ is $O(1)$, including below $\eps_R$. The same
+square for the difference from the direct kernel is $O(d)$
+by its local Hilbert--Schmidt estimate. The whole weight
+$|\Phi(s)|/t$ is bounded by $Ct$ here. Cauchy--Schwarz on
+each shell and geometric summation give the bound.
+
+Replace $\Phi(s)$ by $a t^2(\widehat x\cdot n')^2/(2|x|^2)$
+at cost $O(\delta)$, where $n'$ is the chord direction.
+For this term the integrated direct square may be calculated
+using the flat kernel at the initial point. To see this,
+split at $t=D\eps_R$. On the smaller interval the microscopic
+wave tends to the flat kernel in the variable $t/\eps_R$ for
+fixed $D$. On the larger interval the terms carrying $\eps_R/t$
+cost $O(1/D)$, and the doubled phase costs the same by
+nonstationary integration along the chord. The leading smooth
+amplitude differs from the flat amplitude by $O(t)$, with
+total error $O(\delta)$. Let $D$ tend to infinity after
+$\eps_R\to0$. The resulting local expression against
+$b(x)\dd x/(4\pi)$ is
+\begin{equation}\label{flat2}
+ \frac{a p_0(x)^2}{3|x|^2}
+ \left[\log\frac{p_0(x)\delta |x|}{\eps_R}
+                +\gamma_{\rm E}+\log 2-1\right].
+\end{equation}
+Here we used the elementary integral
+\[
+ 2\int_0^D\frac{(\sin t-t\cos t)^2}{t^3}\dd t
+       =\log D+\gamma_{\rm E}+\log2-1+o(1).
+\]
+Indeed the left side equals $\int_0^D(1-\cos(2t))\dd t/t$
+minus $\sin^2 D$ and minus $(\sin D/D-\cos D)^2$.
+
+For fixed $\delta$ the remaining integral on compact sets
+away from zero separation converges in the joint nuclear limit
+to the classical measure in \eqref{parabola}. Here are the
+details on uniformity. In the annular units the local
+Hilbert--Schmidt square of the difference between the actual
+projector and the smooth comparison, times $\eps_R^2$, is
+$O(R^\beta+\eps_R^\beta)$ by the narrow-window and far-block
+estimates of \emph{Neutral}. The square of either projector
+away from the diagonal with the same normalization is bounded
+by the commutator estimate. In the smooth comparison keep
+first a fixed time cutoff and a compact range of angular
+momenta away from zero. The trajectories converge there to
+the Kepler trajectories. The separated exchange measure in
+the parabolic calculation of \emph{Neutral} applies on each
+such range. The error of time truncation in normalized
+squared norm is bounded by $C/T$ in the limit at time $T$,
+by the same nonreturn estimate. The excluded angular measure
+can be sent to zero first, at fixed $T$ after the joint nuclear limit, and
+then $T$ sent to infinity. Kepler trajectories of positive
+angular momentum do not return to the initial point and
+the separation boundary has zero orbit measure, since the
+chord increases strictly in $w$ for each $v>0$. This also
+justifies the sharp fixed separation cutoff by approximation.
+
+For very different radii no compact endpoint restriction
+is needed. At radii $R\ll T$ the unscaled contribution per
+dyadic pair, including the prefactor $\pi^2 h^2$, is at most
+\[
+ C\,Rp_R^2(R/T)(1+\log(T/R))^m
+\]
+for some $m$, by the commutator at the smaller radius.
+This applies in either order of the radii. Before the annular limit take
+both endpoints within the annular range. The two discarded end
+regions cost $O(1)$ in total. Their exclusion does not change
+the joint limit on any fixed compact range of ratios, since
+$h^2/R=\eps_R^2\to0$ on the inner side. For pairs
+with smaller radius below $C_0h^2$ or both radii beyond
+$h^{-1/2}$ use the Hardy or trace bound with inverse smaller
+radius. For a larger radius beyond $h^{-1/2}$ use the
+displayed geometric estimate with the smaller cutoff still
+in range. These bounds give uniform control of the omitted
+ratios on inner annuli and a summable bound on pairs with
+widely differing radii involving the exterior $r>1$.
+The limiting orbit integrals have integrable tails by
+\eqref{kernel}. These arguments also bound the far part for
+fixed $\delta$ without taking a classical limit.
+
+At unit radius the exterior integral uses the cutoff on
+\emph{chord} $>\delta$, whereas \eqref{bphi} uses $|s|>\delta$.
+Their difference tends to
+\[
+        2a\int_0^1 w^2\log(1/w)\dd w=2a/9.
+\]
+Indeed for small $v$ the integrand of \eqref{parabola}
+multiplied by $\Phi$ is
+$(2aw^2/v+O(1))\dd v\dd w/2$, and the chord is
+$2v(1+O(v))$. For a direct justification in the directions
+near $w=0$, use the preceding variable
+$t=(\log R')/(2v)$. The second cutoff is exactly
+$2v|t|>\delta$ and the leading density is $2a t^2/v$.
+The change of endpoints and of the smooth density contributes
+$O(v_0)$ on $0<v<v_0$, uniformly in $\delta$.
+Pass first to the limit in $\delta$ and then in $v_0$.
+All later passages are integrable and contribute zero to
+the difference. Under dilation to initial radius $r$ the
+criterion on the chord is $\delta r$, and the Kepler measure
+has the same normalization per $\dd r/r$.
+In \eqref{flat2} the limiting $p_0(x)|x|$ is $\sqrt{2r}$.
+Combining the two terms after \eqref{subtract} cancels
+$\log\delta$ and proves \eqref{unitlim}. The estimates also
+give boundedness of the subtracted residual on inner annuli
+for fixed $\delta$, independently of $R$ and $\eps_R$.
+On exterior annuli only comparable radii are included in this
+normalized bound. Pairs of separated radii involving the exterior
+are summed directly by the estimate above.
+
+For summation, return to the original units and replace the
+local logarithm by $\log(rp_R/h)$, now with $r$ the original
+radius. On exterior annuli this adds the local logarithm of
+the rescaled radius. On the nuclear side $p_R=R^{-1/2}$, and
+we use $\log(\sqrt r/h)$ in place of $\log(rp_R/h)$. The
+change from $\log(1/\eps_R)$ there is $\tfrac12\log(r/R)$.
+This absorbs exactly the term $(a/3)\log(r/R)$ of
+\eqref{unitlim} when its radius is written as $r/R$. On exterior
+annuli any bounded change per annulus in the logarithm costs
+$O(1)$ after summation. Replace the smooth squared momentum
+by $p^2$ as in \eqref{metric}, now at cost $o(L)$. Indeed
+its relative error is $O(R+\eps_R^\beta)$ on small inner
+annuli, and the sum of $R(1+|\log\eps_R|)$ up to $\delta$
+is $O(\delta(1+L))$, with fixed annuli handled by convergence.
+The inner bounded remainders with joint limit sum to
+$2L B(\Phi)+o(L)$, by the same Ces\`aro argument as in
+\eqref{point}. The local terms sum to
+\[
+ \frac a3\int_{h^2}^1 p(r)^2\log(\sqrt r/h)\dd r
+  +\frac{aL}3\int_1^\infty p(r)^2\dd r+o(L)
+   =\frac{2a}3 L^2+a b_{\TF}L+o(L).
+\]
+Here the exterior nonlogarithmic integral involving
+$p^2|\log r|$ is finite. This proves \eqref{mom}.
+

@@ -1,0 +1,823 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\title{Two atomic exchange coefficients under orbital variation\\
+for density averages with a gradient test}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Proof draft for independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+A density average can distinguish a Coulomb core from a slowly
+varying electron gas even where both have small reduced gradients.
+When the average amplifies high densities, an orbital variation
+can also create a small peak far from the nucleus. We estimate
+how strongly such a peak can affect exchange in the rest of the
+atom. The key estimate combines a bound on the mass of the peak
+in a regularized eighth moment with the volume of the set of
+observation points that can resolve it. Subject to explicit
+unit-band estimates for the reduced Hartree--Fock atom, the
+result gives a prescribed $Z\log Z$ correction and a convergent
+formula for the linear term, uniformly on competitive orbital
+states. We allow broken spatial symmetry and two independent
+spin populations. The exchange functionals include those used
+in the molecular and periodic tests of \cite{design}.
+\end{abstract}
+
+\section{Exchange averaged at two lengths}
+Write $k=(3\pi^2 m)^{1/3}$ and $s=|\nabla m|/(2km)$ where the
+density $m$ is positive. For $j=2,3$ use the operator
+\begin{equation}
+ W_j^\alpha f(x)=\frac{\alpha(x)^3}{\pi^2}
+       \int\frac{f(y)}{(1+\alpha(x)^2 |x-y|^2)^j}\dd y.
+\end{equation}
+The inverse length is fixed by the density at $x$ throughout
+the integral. Write $W_j=W_j^k$. Since $W_2 1=1$, a uniform
+density has $M=B=1$ in the following definitions.
+\begin{equation}\label{av}
+ M=\frac{W_2m}{m},\qquad
+ S=\left(\frac{2mM}{1+M}\right)^8,\qquad
+ B=\frac{W_2 S}{m^8},\qquad a=\frac{W_3 S}{W_2 S}.
+\end{equation}
+At $m=0$ define $S$ and the exchange integrand to be zero.
+The denominator $1+M$ is important. The kinetic energy controls
+$m$ in $L^3$, whereas the bare eighth power can have infinite
+mass. H\"older's inequality gives
+\begin{equation}\label{holder}
+ W_2m\le C k\|m\|_3,\qquad
+ S\le C\min(m^8,\|m\|_3^8 m^{8/3}).
+\end{equation}
+At a large distance $r$ from a concentrated source, the ratio $a$
+measures $(1+k^2 r^2)^{-1}$. This interpretation can fail at one
+nucleus of a molecule when another nucleus dominates the moment.
+The reduced gradient supplies a local test of the inferred
+distance. A second test measures how much charge is gained by
+increasing the averaging length in the surrounding material.
+
+Here are the specific formulas. Put $\kappa=0.804$,
+$\mu=10/81$, $\zeta=(1-a)/a$, and
+\begin{align}
+ q&=\frac{W_2^{k/(4\pi)}m}{W_2^{k/(2\pi)}m},&
+ \lambda&=\frac{(1-q)_+^4}{(1-q)_+^4+q^4},&
+ W&=\exp[-(4\pi^2/\zeta)^2],\nonumber\\
+ G_p&=\frac{(B^{1/8}-1)_+^4}{1+(B^{1/8}-1)_+^4}
+                 \frac{1}{1+(p\,s^4 \zeta)^2},&
+ T_\eta&=\frac{\eta a}{1-a+\eta a/\kappa},&
+ T_{\eta,t}&=\frac{T_\eta+\kappa t a^2 W}{1+t a^2 W}.
+ \label{gates}
+\end{align}
+Here $\eta>0$, $p,t\ge0$ are fixed, and $W=0$ at $a=1$.
+We use $L_\nu(s)=\nu s^2/(1+\nu s^2/\kappa)$ with two
+coefficients, $\mu$ and
+$\mu_v=\mu+(1/3-\mu)s^8/(16+s^8)$. Set
+$\omega=G_p W$ and $\omega_b=G_p/3+2\omega/3$. Our two
+interpolations are
+\begin{align}
+ F_{p,t}={}&1+\lambda[(1-\omega)L_{\mu_v}+\omega T_{\eta,t}]
+          +(1-\lambda)[(1-\omega_b)L_\mu+\omega_b T_{\eta,t}],
+ \label{family}\\
+ F={}&\theta(q) F_{0,0}+(1-\theta(q))F_{p,t} .
+ \label{mix}
+\end{align}
+Each line uses the same $\eta$. We allow any continuous
+$\theta:[1/8,2]\to[0,1]$ since pointwise kernel comparison puts
+$q$ in this interval. In the examples $p=4$ and $\theta$ is
+zero, one, $1/2$, or $(1-\lambda)^4/2$. This last choice gives
+full weight to the gradient test up to an error of order
+$(1-\lambda)^4$ in a localized cloud. It tends to an equal
+mixture when $q$ approaches one. The two terms are evaluated
+at the same trial density. In a self-consistent calculation the
+derivative of the mixing function contributes to the potential.
+
+For a density varying on length $1/\delta$ in a positive smooth
+periodic profile, $B=1+O(\delta)$ by the symmetrized convolution
+in \cite{design}. Thus $G_p=O(\delta^4)$ and
+$F=1+\mu s^2+O(\delta^4)$. The kernel comparisons also give
+$1\le F\le 1+\kappa$. All ratios are invariant under uniform
+coordinate scaling, with their arguments scaled accordingly.
+
+\section{The energy differences}
+Take a neutral atom of charge $N=Z$ in atomic units. Its
+orbital state is a positive contraction $D$ of trace $Z$ and
+finite kinetic energy, diagonal in a fixed spin basis. Write
+$m_\sigma=2n_{D,\sigma}$, $n=(m_\uparrow+m_\downarrow)/2$.
+With $J$ denoting the Coulomb energy including the factor
+$1/2$, define
+\begin{align}
+ E_{\rm H}(D)&=\Tr(-\Delta/2)D-Z\int n(x)/|x|\dd x+J(n),\nonumber\\
+ E_{\rm x,F}(D)&=-\tfrac12\sum_\sigma
+        \int\frac{k_{m_\sigma}^4}{4\pi^3}F[m_\sigma],&
+ E_{\rm x,D}(D)&=E_{\rm x,1}(D).
+\end{align}
+The letter D in the subscript denotes Dirac exchange. In the
+two total energies $E_1=E_{\rm H}+E_{\rm x,D}+E_{\rm c}$ and
+$E_F=E_{\rm H}+E_{\rm x,F}+E_{\rm c}$ allow the same correlation
+term, possibly zero, satisfying
+\begin{equation}\label{c}
+ |E_{\rm c}(D)|\le C\int n(1+\log(1+n)).
+\end{equation}
+For example this follows for a local per-particle energy with
+at most logarithmic high-density growth, uniformly in polarization,
+and a gradient correction bounded in magnitude by that local
+energy. For each fixed $Z$ both total energies are bounded below
+by the kinetic inequality and interpolation.
+
+Let $D_{\rm H}$ be the spin-balanced radial ensemble minimum of
+$E_{\rm H}$. Denote by $m_{\rm C}$ the spin-summed negative
+spectral density of $-\Delta/2-1/|z|$. Write $U$ for the positive
+unit neutral Thomas--Fermi potential, with $U(r)=r^{-1}+O(1)$
+at zero and $U(r)=O(r^{-4})$ at infinity.
+\begin{theorem}\label{th}
+Use the one-body estimates of Section~\ref{sec:inputs}.
+For any fixed $C_0$, suppose
+\begin{equation}\label{trial}
+ E_j(D)\le E_j(D_{\rm H})+C_0 Z\log Z
+ \quad\text{for at least one of }j=1,F .
+\end{equation}
+Then, uniformly over these states,
+\begin{align}
+ \frac{E_F(D)-E_1(D)}{Z}
+   &=-\frac1{\pi^2}\left(\frac{4\eta}{3}\log Z+C_F\right)+o(1),
+ \label{result}\\
+ C_F&=\int_0^\infty\left[r^2 k_{m_{\rm C}}^4(F[m_{\rm C}]-1)
+                      -\frac{2\eta\one_{r>1}}{r}\right]\dd r
+       +2\eta\int_0^\infty\left(U(u)-\frac{\one_{u<1}}u\right)\dd u .
+ \label{C}
+\end{align}
+The two integrals converge absolutely. Formula \eqref{result}
+also holds with $\inf E_F-\inf E_1$ in the numerator, minimizing
+over the same set containing $D_{\rm H}$ in both problems.
+\end{theorem}
+
+Indeed, taking $o(Z)$-minimizers of the two problems gives the
+two bounds on the difference of infima. This argument asks only
+for the infima. An iterative solution of the orbital equations
+would still have to meet \eqref{trial} to inherit the result.
+Choosing $\eta=3/16$ imposes $1/(4\pi^2)$ as the magnitude of
+the logarithmic coefficient. The choice $\eta=17/144$ imposes
+$17/(108\pi^2)$. This calculation does not select between the
+two physical hypotheses.
+
+\section{The energy available to a change of orbitals}\label{sec:inputs}
+Set $h=Z^{-1/3}$ and $L=1+\log(1/h)$. Use $x=x_{\rm phys}/h$
+and denote transported densities by $n_D(x)=h^3 n(hx)$,
+$\rho_D=h^3 n_D$, so $\int\rho_D=1$. In these coordinates
+the shifted Hartree Hamiltonian is
+\begin{align}
+ A&=-h^2\Delta/2+V,\qquad
+ V=-1/|x|+\rho_{\rm H}*|\cdot|^{-1}+\lambda_{\rm H},\nonumber\\
+ P&=\one_{A<0}\le D_{\rm H}\le\one_{A\le0},\qquad Q=1-P,\nonumber\\
+ Y&=P(1-D)P+QDQ,\qquad (D-P)^2\le Y,\qquad 0\le Y\le1,\\
+ G&=\Tr |A|Y,\qquad U_D=h^3 J(n_D-n_{\rm H}),\nonumber\\
+ G+U_D&=h^4(E_{\rm H}(D)-E_{\rm H}(D_{\rm H})).\label{budget}
+\end{align}
+The subscript H denotes $D_{\rm H}$. These formulas follow by
+expanding the Coulomb quadratic form and using equal trace.
+First we have only the rough estimate
+\begin{equation}\label{rough}
+ G+U_D\le C/h,\qquad \int \rho_D^{5/3}\le C .
+\end{equation}
+Indeed put $K=h^3\Tr(-h^2\Delta)D$. The fermionic kinetic
+inequality gives $\int\rho_D^{5/3}\le CK$. Splitting the
+attraction at $1/\sqrt K$ gives a bound $C\sqrt K$ after
+multiplying the physical energy by $h^7$. Exchange and correlation
+in these units cost at most $C(h^2\sqrt K+h^4)$ by interpolation.
+The Hartree state has bounded $K$ by comparison with electrons at
+infinity, so \eqref{trial} bounds $K$ for $D$ too. Equation
+\eqref{budget} now gives \eqref{rough}. More precisely
+$h^4|E_{\rm c}|\le Ch L$ by \eqref{c} and the $5/3$ bound.
+
+\paragraph{One-body inputs.}
+We specify the estimates used from the local comparison of
+\cite{hart,fr,grad,min}. The potential has $0\le\lambda_{\rm H}
+\le Ch^4$ and the normalized mass of $D_{\rm H}$ outside $R\ge1$
+is $O(R^{-3}+h^3)$. In shells $R<|x|<2R$ take
+\begin{align}
+ &C_1h^2\le R\le R_b=h^{-9/20},\qquad y=x/R,\nonumber\\
+ &p_R=R^{-1/2}\ \ (R\le1),\qquad p_R=R^{-2}\ \ (R>1),\qquad
+ \eps=h/(Rp_R),\qquad w_R=Rp_R^2 .\label{units}
+\end{align}
+The fixed constant $C_1$ can be made large. The bounds apply
+on fixed enlargements as well. We use the following facts.
+\begin{enumerate}
+\item The positive potential $-V(Ry)/p_R^2$ is bounded above
+and below with bounded first derivatives. On inner shells it
+is $1/|y|+O(R)$, and for fixed $R$ it tends to $U(Ry)/p_R^2$.
+\item In $y$ coordinates the spectral projection of $A/p_R^2$
+below one has diagonal at most $C\eps^{-3}$. The projection on
+$[-v,v]$ costs at most $C\eps^{-3}v$ for $\eps\le v\le1$.
+Both bounds hold also with one $\eps\nabla_y$ on each side.
+\item With $a_R=(-2V(Ry)/p_R^2)^{3/2}/(3\pi^2)$, the reference
+diagonal $f_0=\rho_P(Ry)/p_R^3$ satisfies
+$|f_0-a_R|\le C\eps$ and $|\nabla_y f_0|\le C$.
+\end{enumerate}
+Here only the reference field needs spectral analysis. We
+explain why the derivative estimates reach $R_b$. The local
+argument in \cite{fr} was used there on a shorter interval.
+As in \cite{grad}, it applies on every enlarged allowed annulus
+of \eqref{units}. Indeed, the exterior estimate of \cite{hart}
+requires $hR$ sufficiently small, and here $hR\le h^{11/20}$
+for $R\ge1$. The coefficient $R^2p_R$ in the scaled Poisson
+equation is at most one on both sides of $R=1$.
+
+In more detail, the local comparison of \cite{hart} gives the
+undifferentiated band bounds and a smooth comparison potential
+with uniform error $O(\eps^{1+\nu})$ for some fixed $\nu>0$,
+with the change cut off in a larger annulus. In wavelength
+coordinates the spectral equation for the evaluation vectors,
+coupled to Poisson's equation, gives the same band bounds with
+any fixed number of scaled derivatives \cite{fr}. The deep
+negative part is summable by the local forbidden-region
+estimate. For the sharp projector, keep the central pair of
+width $\eps$ on both sides. It costs $O(\eps)$ after normalization,
+including scaled derivatives. For separated pairs at widths
+$u,v$ up to order one, spectral separation and evaluation cost
+$C\eps^{1+\nu}\sqrt{\min(u,v)/\max(u,v)}$. At high positive energy
+$v\gg1$ the evaluation costs $v^{3/4}$ against the spectral
+denominator $v$. Sum \emph{before} differentiating, obtaining
+$O(\eps^{1+\nu}(1+|\log\eps|))$. By subtraction from the full
+difference and the central pair, this sum has bounded scaled
+derivatives of any fixed order. Interpolating with order
+$k>(1+\nu)/\nu$ gives $O(\eps)$ for the first scaled derivative.
+The smooth leading diagonal has this derivative bound by the local
+Weyl formula. This proves the required range of the third estimate.
+Only full bands of width $\eps$ enter here. No rate of classical
+nonreturn is required.
+
+\section{A bound on distant peaks}\label{sec:peaks}
+The first task is to show that an orbital state satisfying
+\eqref{rough} still has a single dominant source for \eqref{av}.
+We use Scott coordinates $z=x/h^2=Zx_{\rm phys}$, and denote
+by $m(z)$ either twice a spin density or the spin-summed density
+in these coordinates. A spin density means the diagonal
+of the corresponding spin compression. In particular
+$\int m\le2h^{-3}$. Write
+\[
+ A_{\rm C}=h^2 A=-\Delta_z/2+V_{\rm C},\qquad
+      -1/|z|\le V_{\rm C}\le Ch^6,\qquad
+ g_{\rm C}=h^2G\le Ch .
+\]
+Newton's theorem and neutrality give the upper potential bound.
+The perturbation from the Coulomb Hamiltonian is bounded by $Ch^2$
+since the normalized Hartree density is bounded in $L^{5/3}$
+and $L^1$.
+
+\begin{lemma}\label{source}
+Uniformly under \eqref{rough}, $m$ converges on every fixed
+Scott ball to $m_{\rm C}$ in $W^{1,1}$ and $L^3$, and
+$\|m\|_3\le C$ globally. The source splits as $S=S_0+S_1$
+with nonnegative terms satisfying
+\begin{align}
+ &S_0(z)\le C(1+|z|)^{-12},\qquad
+ \int_{|z|<1} S_0\ge c>0,\nonumber\\
+ &\int S_1\le\delta_h=C h^{-1/2}
+           \big(Lg_{\rm C}^{5/2}+h^{15/2}\big).\label{spikes}
+\end{align}
+\end{lemma}
+\begin{proof}
+We spell out a localized kinetic estimate used several times.
+Let $\chi$ be a spatial cutoff bounded by one with
+$|\nabla\chi|\le C\sqrt b$ and $|V_{\rm C}|\le Cb$ on its
+support. For the component of $\sqrt D$ in $A_{\rm C}\ge b$
+one has
+\begin{equation}\label{high}
+ \|\nabla(\chi\one_{A_{\rm C}\ge b}\sqrt D)\|_{\HS}^2
+       +b\|\one_{A_{\rm C}\ge b}\sqrt D\|_{\HS}^2
+         \le C g_{\rm C}.
+\end{equation}
+Indeed, split into spectral dyads of size $v\ge b$. For a
+vector $u_v$ in one such band the cutoff energy identity bounds
+$\|\chi\nabla u_v\|_2$ by $C\sqrt v\|u_v\|_2$. In the mixed
+gradient form for $v\le w$, integrate the two derivatives
+onto the lower vector. The terms with a differentiated cutoff
+are bounded by using a smooth larger cutoff satisfying the same
+conditions, with $\|\Delta\chi\|_\infty\le Cb$ for the cutoffs
+used here. The result is $Cv\|u_v\|\|u_w\|$. Division by
+$\sqrt{vw}$ leaves the summable ratio $\sqrt{v/w}$.
+Sum over dyads and over the columns of $\sqrt D$, using
+$\Tr A_{\rm C} Q D Q\le g_{\rm C}$. The same proof applies
+in shell coordinates with the gradient scaled by $\eps$,
+for either spectral sign and the corresponding absolute energy.
+
+\paragraph{The limit on a fixed ball.}
+The negative projection $P$ tends strongly to the negative
+hydrogenic projection $P_{\rm C}$ by norm resolvent convergence
+and absence of an eigenvalue at zero. The latter follows
+from the Coulomb virial identity. After a compact smooth
+cutoff on the left, convergence holds in Hilbert--Schmidt
+norm. In fact $\chi(1-\Delta_z)^{-1}$ is Hilbert--Schmidt
+and $(1-\Delta_z)P$ is uniformly bounded by Hardy's inequality
+and the spectral lower bound. Approximate the first factor
+by finite rank with smooth right vectors and transfer
+$1-\Delta_z$ to these vectors. The same reasoning applies
+to $A_{\rm C}P$ since the negative spectrum is bounded.
+The convergence of $\nabla\chi P$, where the derivative acts
+on the product, also holds in Hilbert--Schmidt norm. To see it,
+test the equation for $P-P_{\rm C}$ with the squared cutoff
+times that difference and sum over columns. The potential
+$1/|z|$ is infinitesimally form bounded, so one can absorb
+half the squared gradient. The localized source is bounded
+in Hilbert--Schmidt norm and the localized difference tends
+to zero.
+
+The projection on $|A_{\rm C}|\le\sqrt h$ tends strongly to
+zero, by the same spectral continuity. Its cutoffs have
+vanishing Hilbert--Schmidt norms through one derivative by
+the preceding proof. Outside this band $Y$ has compressed
+mass at most $g_{\rm C}/\sqrt h$ and kinetic trace
+$O(g_{\rm C}+g_{\rm C}/\sqrt h)$ by the form bound. Thus
+$\chi Y^{1/2}\to0$ in Hilbert--Schmidt norm into $H^1$.
+In particular both positive blocks, $P(1-D)P$ and $Q D Q$,
+have that property for their square roots. For the cross
+term $P D Q$ factor through $\sqrt D$. The cutoff of
+$P\sqrt D$ remains bounded into $H^1$ in this norm, and that
+of $Q\sqrt D$ tends to zero. Products of the rows converge
+in $W^{1,1}$ and $L^3$ by Cauchy--Schwarz and Sobolev. This
+proves the local assertion, including each spin block.
+
+
+\paragraph{A bound uniform in the radius.}
+Let $1\le r\le h^{-6}$ and $r<|z|<2r$. The projection on
+$A_{\rm C}\le 1/r$ has diagonal at most $Cr^{-3/2}$.
+For the negative spectrum, the proof in \cite{min} uses
+the kinetic inequality on balls of radius $\sqrt r$. In
+detail, on nested balls with radii between $\sqrt r$ and
+$2\sqrt r$ separated by $d\sqrt r$, the inner mass to power
+$5/3$ is bounded by $C d^{-2}$ times the outer mass. This
+follows from the localized eigenvalue equation, the kinetic
+inequality and H\"older. Iterating with gaps $2^{-j-1}\sqrt r$
+bounds the inner mass by a constant since $\Tr P\le Z$ for
+fixed $h$. The mean-value inequality for
+$-\Delta_z n_P\le(C/r)n_P$ gives the stated bound.
+For the positive band $[0,1/r]$, rescale the ball by $\sqrt r$.
+The local $H^2$ norm of any normalized spectral vector in
+the rescaled variable is bounded by the interior estimate,
+as $r\|A_{\rm C}u\|_2\le1$ and $r|V_{\rm C}|\le C$ there.
+The evaluation bound gives the same diagonal estimate. For
+bounded $r$ one uses the global graph bound below energy one.
+
+Split the columns of $\sqrt D$ at $1/r$. The first part of
+the density is bounded by this spectral diagonal. For the
+second part, \eqref{high} with a cutoff to a larger annulus
+and Sobolev give an $L^3$ norm at most $C g_{\rm C}$ on the
+shell. On a ball of fixed radius the same conclusion follows
+by splitting at one and using the global form estimate
+$-\Delta_z\le C(A_{\rm C}+C)$. Where
+$m>C_2(1+|z|)^{-3/2}$, for a sufficiently large fixed $C_2$,
+the inequality $|u+v|^2\le2(|u|^2+|v|^2)$ bounds $m$ by
+a constant times the second density.
+
+Beyond $h^{-6}$ the entire localized kinetic trace is at most
+$C(g_{\rm C}+h^3)$. For $P\sqrt D$ this follows by domination
+by $P$ and the localized eigenfunction identity with an enlarged
+exterior cutoff. For $0\le A_{\rm C}\le h^6$ the localized
+squared gradient operator is bounded by $Ch^6$, to be multiplied
+by $\Tr D=h^{-3}$. Above $h^6$ apply \eqref{high}.
+Writing $\mathcal B$ for the set exceeding the threshold
+$C_2(1+|z|)^{-3/2}$, the resulting estimate is
+\begin{equation}\label{m3}
+ \int_{\mathcal B}m^3\le C(Lg_{\rm C}^3+h^9).
+\end{equation}
+This proves the global $L^3$ assertion. Put $S_1=S\one_{\mathcal B}$.
+By \eqref{holder},
+$\int S_1\le C(\int_{\mathcal B}m^3)^{5/6}(\int m)^{1/6}$,
+which proves the upper bounds in \eqref{spikes}.
+
+On a fixed ball the ratios in \eqref{av} and \eqref{gates}
+converge in measure to their values on $m_{\rm C}$. Indeed, at
+almost every observation point on a pointwise convergent
+subsequence, $k$ has a finite positive limit by the hydrogenic
+$1s$ state. The kernels for $m$ have uniformly small $L^{3/2}$
+tails there. For $S$ first use \eqref{holder} and local
+$L^3$ convergence, which imply local uniform integrability,
+then use the upper bounds just proved for $S_0$ and $S_1$.
+The same comparisons apply to the longer lengths in $q$.
+As $m_{\rm C}$ is positive on the unit ball the limiting
+source has positive mass there. This proves the lower bound for
+$S_0$ and completes the proof.
+\end{proof}
+
+\section{Exchange on a shell}
+Put $r=R/h^2$ and write $z=r y$ in Scott coordinates with
+$1<|y|<2$. For either spin put
+\[
+ f(y)=\frac{2\rho_{D,\sigma}(Ry)}{p_R^3}
+      =\frac{m(ry)}{(h p_R)^3},\qquad
+ k(ry)=h p_R(3\pi^2 f(y))^{1/3},\qquad
+ s(ry)=\frac{\eps|\nabla_y f|}{2(3\pi^2 f)^{1/3}f}.
+\]
+Here $\rho_{D,\sigma}$ is the spin component of $\rho_D$.
+We abbreviate $k_f=(3\pi^2 f)^{1/3}$ and use
+\[
+ e_R=\eps^3 (1+|\log\eps|)^2 G/p_R^2 .
+\]
+
+\begin{lemma}\label{regular}
+There is a subset $\mathcal G$ of the unit shell on which
+$c\le f\le C$ and
+\begin{align}
+ \int_{\mathcal G^c}(1+f^{4/3})&\le C e_R,\nonumber\\
+ \int_{\mathcal G}|f-a_R|^2&\le C(\eps^2+e_R),\qquad
+ \int_{\mathcal G}(|\nabla f|-C_3)_+^2\le C e_R/\eps^2 .
+ \label{reg}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use the matrix in one spin block, with its diagonal multiplied
+by two. In unit coordinates density normalization multiplies
+this diagonal by $\eps^3$. Split the difference from $P$ into
+energy rectangles for $A/p_R^2$. This is the triangular estimate
+of \cite{grad}, with the central width enlarged to $\eps$.
+We include the details since the density need not be radial.
+
+Where both energies have modulus below $\eps$, pointwise
+Cauchy--Schwarz and the spectral inputs show that the
+normalized diagonal difference and its $\eps$-scaled
+derivative are $O(\eps)$. Together with $f_0$ call this part
+$f_{\rm low}$. It differs from $a_R$ by $O(\eps)$ and has
+bounded gradient. The compression of $D$ to energies above a
+fixed $b_0\in(0,1)$ has normalized density $q_+$. Its mass
+and localized kinetic trace with the scaled gradient cost
+$C\eps^3G/p_R^2$ by \eqref{high} in shell coordinates.
+The kinetic inequality and the square-root density inequality
+give
+\[
+ \int (q_++q_+^{5/3}+\eps^2|\nabla\sqrt{q_+}|^2)
+       \le C\eps^3G/p_R^2 .
+\]
+The remaining diagonal $d=f-f_{\rm low}-q_+$ satisfies
+$\int (|d|^2+\eps^2|\nabla d|^2)\le C e_R$. To see this,
+in the regular energy range put the larger modulus in a
+dyad of size $v\ge\eps$, grouping lower dyads on the other
+leg. Count equal dyads once. The first leg of $D-P$ has
+squared Hilbert--Schmidt norm $O(G/(p_R^2 v))$ by
+\eqref{budget}, also after a localized scaled derivative
+by the local equation. The opposite evaluation has squared
+norm $O(\eps^{-3}v)$ with or without the derivative.
+The squared integral after normalization is therefore at
+most $C\eps^3G/p_R^2$ per dyad. Outside this range, use the positive leg if one energy
+exceeds $b_0$ (the block where both do was removed in $q_+$).
+Otherwise use a leg below $-b_0$. In either case apply
+\eqref{high} to this leg for the columns of $D-P$ and bound
+the other evaluation by the diagonal for all energies below $b_0$. Summing square roots
+gives the stated logarithmic loss.
+
+Use $\mathcal G=\{|d|+q_+\le c_0\}$ for a small fixed $c_0$
+and take $C_1$ large in \eqref{units}. On its complement,
+$1+f^{4/3}\le C(|d|^2+q_++q_+^{5/3})$. On $\mathcal G$
+one can use $|\nabla q_+|^2\le4c_0|\nabla\sqrt{q_+}|^2$.
+These facts prove \eqref{reg}.
+\end{proof}
+
+
+\begin{lemma}\label{ratio}
+On $\mathcal G$ put $a_*=(1+k(ry)^2 r^2|y|^2)^{-1}$.
+Then
+\begin{align}
+ B&\ge c\eps^{-17},\qquad a\ge c\eps^2,\nonumber\\
+ \int_{\mathcal G}|a-a_*|
+     &\le C(\eps^2/r+\eps^{-1}\delta_h).\label{leak}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $K_j(y,u)=(1+k(ry)^2|ry-u|^2)^{-j}$. The denominator
+$\int K_2 S$ is at least $c\eps^4$ by the unit ball in
+Lemma~\ref{source}, since $k(ry)r\asymp\eps^{-1}$.
+As $m\asymp k^3$ and $k\asymp h p_R=w_R\eps\le\eps$
+up to constants, this proves the bound on $B$.
+For $|u|\le4r$, $K_3\ge c\eps^2 K_2$. The $K_2$ integral from
+outside $4r$ is at most $C\eps^4$ by the total source mass.
+The part inside is at least $c\eps^4$, proving the lower
+bound on $a$ even when a second peak is close to $ry$.
+
+To estimate the difference, use
+$K_3(y,0)=a_* K_2(y,0)$. On $|u|\le r/2$ the relative change
+of $K_j$ is at most $C|u|/r$. For $S_0$ the first moment is
+bounded, and outside this ball its mass is $O(r^{-9})$.
+After division by the lower bound on the denominator these
+two errors cost $C(\eps^2/r+\eps^{-4}r^{-9})$.
+Since $r\ge\eps^{-2}$ this suffices for the regular part.
+For $S_1$, a bound pointwise in $y$ would be costly.
+Instead, for each fixed source point $u$ use
+\[
+ \int_{\mathcal G} K_j(y,u)\dd y
+   \le\int_{\RR^3}(1+c\eps^{-2}|y-u/r|^2)^{-j}\dd y
+   \le C\eps^3.
+\]
+Division by $c\eps^4$ now costs only one inverse power
+of $\eps$. This proves \eqref{leak}.
+\end{proof}
+
+\begin{proposition}\label{inner}
+For the actual enhancement of \eqref{mix} in either spin block,
+\begin{equation}\label{uniform}
+ \int_{1<|y|<2}
+ \left| k_f^4(F-1)-\eta\eps^2
+               \frac{k_{a_R}^2}{|y|^2}\right|\dd y
+ \le C\left(\eps^3+e_R+\eps^{-1}\delta_h\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The contribution outside $\mathcal G$ is bounded by $C e_R$
+since $F$ is bounded. On $\mathcal G$ first suppose
+$|\nabla f|\le 2C_3+1$. Then $s=O(\eps)$ and $0\le \zeta\le
+C\eps^{-2}$ in the notation of \eqref{gates}. It follows that
+$1-G_p=O(\eps^{17/2}+\eps^4)$ and $1-W\le C a^2$.
+The identity $T_{\eta,t}=\eta a+O(a^2)$ gives
+\[
+ |F-1-\eta a_*|\le C(\eps^4+|a-a_*|)
+\]
+since $a_*=O(\eps^2)$ and $a^2\le a_*^2+2|a-a_*|$.
+On the remaining part of $\mathcal G$ use
+$F-1\le C(a+s^2)$ and
+$a\le C\eps^2+|a-a_*|$. There
+$1+|\nabla f|^2\le C(|\nabla f|-C_3)_+^2$.
+Thus \eqref{reg} and \eqref{leak} also control that part.
+Finally on $\mathcal G$,
+\[
+ k_f^4 a_*=\frac{\eps^2 k_f^2}{|y|^2}+O(\eps^4),\qquad
+ \eps^2\int_{\mathcal G}|k_f^2-k_{a_R}^2|
+       \le C\eps^2(\eps+\sqrt{e_R}) .
+\]
+Use $\eps^2\sqrt{e_R}\le(\eps^4+e_R)/2$ to finish.
+\end{proof}
+
+\section{Closing the variational estimate}
+The physical exchange correction divided by $Z$ has weight
+$w_R/\eps^2$ multiplying the integral of $k_f^4(F-1)/(4\pi^3)$
+in absolute value, for a single spin-scaled density.
+This follows from $r^3(h p_R)^4=w_R/\eps^2$.
+On dyadic shells the principal part of \eqref{uniform}
+costs $O(L)$ in total. The errors satisfy
+\begin{align}
+ \sum_R w_R\eps&\le C,\qquad
+ \sum_R w_R e_R/\eps^2\le C h^{1/10} L^2 G,\nonumber\\
+ \sum_R w_R \eps^{-3}\delta_h
+ &\le C h^{-3}\delta_h
+ \le C\left(h^{3/2}L G^{5/2}+h^4\right).\label{sum}
+\end{align}
+Indeed $w_R\eps/p_R^2=R\eps$, and the largest outer value
+is $h R_b^2=h^{1/10}$. Also $w_R\eps^{-3}/h^{-3}$ equals
+$R^{3/2}$ inside one and $R^{-6}$ outside. By \eqref{rough}
+the last bound of \eqref{sum} is $O(LG+h^4)$. After multiplication
+by $h$ to pass to the units of \eqref{budget}, this error can
+be absorbed into the cost $G$. This is why the volume estimate
+in \eqref{leak} is needed before improving \eqref{rough}.
+
+For completeness we give the rest of the absorption argument.
+For the spin-scaled Dirac integrand the Taylor error about
+$a_R$ costs at most $C(\eps^2+e_R)$ in unit coordinates by
+\eqref{reg} and the bounded second derivative on the regular
+set. The same estimates hold with $D_{\rm H}$, for which
+$G=U_D=0$. On summing in spin and subtracting, the first
+variation is against the total density difference. Introduce
+a smooth radial cutoff $\chi$ on the shell range, equal to
+one except in the two terminal shells. With
+$v=\chi\sqrt{-2V}/(\pi h)$ there and zero elsewhere, this
+term is bounded by
+\begin{equation}
+ h^3\left|\int v(n_D-n_{\rm H})\right|
+      \le C\sqrt{h L U_D}.
+\end{equation}
+Indeed $\int|\nabla(hv)|^2\le C\sum_R w_R\le C L$,
+and the dual norm is controlled by the Coulomb energy.
+
+On the inner terminal ball the integral of $m^{4/3}$ in
+Scott coordinates is bounded by Lemma~\ref{source}. On the
+outer terminal region the following estimates are useful.
+For an exterior cutoff $\chi_b$ at scale $R_b$, put
+$N_b=\Tr\chi_b^2 D$ and $K_b=\|h\nabla(\chi_b\sqrt D)\|_{\HS}^2$.
+One has
+\begin{align}
+ N_b&\le C(h^{-3}R_b^{-3}+h^{-3/2} R_b^{1/2}\sqrt{U_D}),\nonumber\\
+ K_b&\le C(G+R_b^{-4}h^{-2}(1+G)).
+ \label{tail}
+\end{align}
+The first line follows by testing the Coulomb norm with
+$1-\chi_b^2$, using equal masses and the Hartree tail.
+For the second, the number of particles in $Q$ equals
+$\Tr(P(1-D)P)+\Tr(D_{\rm H}-P)$. Holes below $-h^2$ cost
+$G/h^2$. In $[-h^2,0]$ use the unit-band bounds up to
+$R=h^{-1/3}$ and the mass of $D_{\rm H}$ beyond that point,
+also for its partially filled zero shell. More precisely
+the contribution from zero is only $D_{\rm H}-P$. The result
+is $O(h^{-2})$, since the bounds per shell are $Ch^{-2}R$
+inside one and $C(h^{-2}R^{-2}+h^{-1}R)$ outside one.
+On the fixed Scott ball the mass is bounded by the graph
+estimate. Thus $\Tr Q D Q\le C h^{-2}(1+G)$.
+The potential beyond the exterior cutoff is bounded in
+magnitude by $C R_b^{-4}$ by Newton's theorem and the Hartree
+tail. The localized equation bounds the $P$ contribution by
+$C R_b^{-4}$ times the enlarged Hartree mass, and the squared
+gradient operator on $0\le A\le R_b^{-4}$ by $C R_b^{-4}$.
+For the rest use the energy-weighted dyadic estimate
+\eqref{high} in $x$ coordinates. This proves \eqref{tail}.
+
+Kinetic interpolation then bounds the scaled exchange on
+the exterior by
+\[
+ C h^3\int(\chi_b^2 n_D)^{4/3}\le C h^2\sqrt{N_b K_b}
+      \le C h^{83/80}(1+G+U_D).
+\]
+Indeed $N_b\le Ch^{-69/40}(1+\sqrt{U_D})$ and
+$K_b\le Ch^{-1/5}(1+G)$. For the linear weight on the two
+terminal shells, the inner weight is bounded in Scott units.
+With a slightly larger cutoff the outer part costs at most
+$Ch^2 R_b^{-2}N_b\le Ch^{47/40}(1+\sqrt{U_D})$.
+Combining the estimates and \eqref{trial} gives
+\[
+ G+U_D\le ChL+C\sqrt{h L U_D}+o(1)(G+U_D).
+\]
+Here the multiplier of $G+U_D$ is bounded by
+$C(h^{11/10}L^2+hL+h^{83/80})$. Young's inequality therefore
+gives $G+U_D\le ChL$.
+In particular both terms of \eqref{sum} involving $G$ are
+now $o(1)$ in energy per electron.
+
+
+\section{Matching the two radial limits}
+\begin{proof}[Completion of the proof of Theorem~\ref{th}]
+On a fixed Scott ball the enhancement converges in measure by
+Lemma~\ref{source}. This includes the reduced gradient because
+$m_{\rm C}>0$ and the gradients converge in $L^1$. The integral
+of the correction converges by the $L^3$ bound. At the other end,
+after the improved estimate $G+U_D\le ChL$, \eqref{tail} makes
+the region beyond $R_b$ negligible in energy per electron.
+
+Between a fixed large Scott radius $S_*$ and the outer cutoff,
+the error of replacing the integrand by the principal expression
+in \eqref{uniform} is at most $C S_*^{-1/2}+o(1)$ in energy
+per electron. Indeed $\sum_{R\ge h^2 S_*}w_R\eps$ has this
+bound, and the other errors were estimated in \eqref{sum}.
+A partial terminal shell is harmless since \eqref{uniform}
+bounds the absolute difference. The principal expression is
+radial even if the trial density has no spatial symmetry.
+After the angular integral, and multiplying the positive
+exchange increment per electron by $\pi^2$, it is exactly
+\[
+                   2\eta\int_{h^2 S_*}^{R_b}(-V(u))\dd u .
+\]
+This follows from $w_R k_{a_R}^2=-2 R V(Ry)$.
+Subtract $2\eta/u$ below one and use the potential estimates
+of Section~\ref{sec:inputs}. The subtracted integral converges
+by dominated convergence. The removed term equals
+$2\eta\log(h^{-2}/S_*)$.
+
+To verify absolute convergence of the first integral in
+\eqref{C}, apply \eqref{uniform} on one shell
+$R=h^2 S_*$ and send $h$ to zero first. The bound for the
+integral of the absolute difference from $2\eta/r$ on
+$[S_*,2S_*]$ is $C S_*^{-1/2}$. This argument uses only the
+Hartree trial state if desired. Summing over $S_*$ dyadically
+justifies removing the inner cutoff. Since
+$2\eta\log h^{-2}=(4\eta/3)\log Z$, restoring the minus sign
+gives \eqref{result}.
+\end{proof}
+
+The argument after \eqref{sum} also proves the following useful
+version for states obtained by other means. Once
+$G+U_D\le ChL$ is known, \eqref{result} holds without
+\eqref{trial}. In particular one may use the excitation
+estimate of \cite{ne} for the true ground ensemble. The
+one-body estimates in Section~\ref{sec:inputs} and
+\eqref{rough} suffice to address the concentrated source even
+before this improved excitation estimate is available.
+
+\paragraph{Sensitivity of the linear coefficient.}
+The two contributions to \eqref{C} can be computed from the
+hydrogenic projector and the unit neutral Thomas--Fermi equation.
+For $\eta=17/144$, $p=4$, $t=59.03$ we get the following
+quadratures. The cutoff shown is the square root of the outer
+Scott radius. The tail correction retained for the $t$ term
+is $\kappa t(1-\theta(1))/S_*$.
+\begin{center}
+\begin{tabular}{r rrrr}
+\toprule
+$\sqrt{S_*}$ & $\theta=1$ & $\theta=0$ & $\theta=1/2$ &
+  $\theta=(1-\lambda)^4/2$\\
+\midrule
+48  & $-0.286596$ & 1.274005 & 0.493704 & 0.876551\\
+80  & $-0.286604$ & 1.273992 & 0.493694 & 0.876541\\
+136 & $-0.286606$ & 1.273989 & 0.493692 & 0.876539\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\theta(1)$ denotes the value at $q=1$.
+The last column uses the same parameters that define the
+molecular and periodic calculations. Changing $t$ to about
+$79.363$ in that column would move $C_F$ to about $1.274$.
+These data from \texttt{code/mix\_constant.py} illustrate a
+choice of the linear term. The rigorous specification is the
+integral \eqref{C}.
+
+\begin{thebibliography}{9}
+\bibitem{design} Z. Wen, \emph{Two moment ratios for separating
+the atomic exchange logarithm from the gradient expansion},
+companion \texttt{design.pdf}.
+\bibitem{hart} Z. Wen, \emph{The exchange logarithm at the
+self-consistent density of a neutral Hartree atom},
+companion \texttt{hartree.pdf}.
+\bibitem{fr} Z. Wen, \emph{The fractional kinetic shell of a
+neutral atom under a fixed-density constraint},
+companion \texttt{frontier.pdf}.
+\bibitem{grad} Z. Wen, \emph{What a bounded gradient approximation
+predicts on the densities of large neutral atoms},
+companion \texttt{gradient.pdf}.
+\bibitem{min} Z. Wen, \emph{Preserving the two atomic energy
+coefficients under orbital minimization},
+companion \texttt{minimum.pdf}.
+\bibitem{ne} Z. Wen, \emph{The logarithmic exchange correction at
+the interacting density of a neutral atom},
+companion \texttt{neutral.pdf}.
+\end{thebibliography}
+\end{document}
+

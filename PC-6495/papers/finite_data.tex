@@ -1,0 +1,125 @@
+\section{Independent numerical tests}\label{sec:checks}
+
+The logarithm grows so slowly that a regression can trade a
+sizable change in its coefficient against a change of the
+constant. We first compute \eqref{C} without any screened quantum
+spectra. We then subtract the predicted logarithm from those
+spectra and compare the residual, including its spatial distribution.
+
+\paragraph{Classical calculation.}
+The core integral is evaluated separately. The radial
+certificate in \cite{cs} gives
+\[
+ C_{\rm S}=0.0432013401546200056\ \pm 10^{-18}
+\]
+in the convention of \eqref{cross}. This interval applies only
+to the core. For the other term of \eqref{C} we integrate along zero-energy trajectories
+with angular momentum $j$. The two turning radii $r_-<r_+$
+solve $r^2p^2=j^2$. The change of variable
+\[
+ \log r(u)=\frac{\log r_++\log r_-}2
+        -\frac{\log r_+-\log r_-}2\cos u
+\]
+removes the square-root singularities at both ends. If $T$ is
+the radial period and $\Phi$ the angle gained in one period,
+a point after an extra $m$ periods has travel time $t+mT$ and
+angle $\varphi+m\Phi$. Thus the distance in \eqref{flight} is
+known without integrating a long initial-value problem.
+In the radial average the measure becomes
+$j\,\dd j\,\dd t_0/2$, where $t_0$ is the launch time along
+one radial period. This follows by changing polar angle to $j$
+on the two signs of radial velocity. The two time directions
+give equal contributions after this average.
+
+We stagger the launch and observation meshes by half a step in
+$u$. For a singular expansion $c_0 v^{-3}+c_1 v^{-2}+c_2/v$
+at separation $v=0^+$, the midpoint sum with spacing $b$
+contains additional terms
+$c_0\zeta(3,1/2)b^{-2}+c_1\zeta(2,1/2)b^{-1}
+-c_2(\log b+\psi(1/2))$ relative to the anomaly finite part.
+Here $\zeta$ is the Hurwitz zeta function and $\psi$ the
+digamma function. They follow by summing the three powers to
+a fixed upper endpoint. We subtract these terms and convert the
+finite part back to time as in Section~\ref{sec:kepler}.
+For the remaining periods, the omitted sum is estimated by a
+multiple of $\sum_{m>M}(m+1/2)^{-2}$ using the last half of
+the computed periods. This is a numerical extrapolation.
+We do not use an assumption of phase mixing in the proof.
+
+At the nuclear end, subtract the weight $e^{-(r/\delta)^2}$
+from the desired weight $f_R=e^{-(r/R)^2}$. Restore the constant
+$C_{\rm S}+\kappa(\log\delta-\eul/2)$ and then integrate the
+next two terms of \eqref{secondtf} against the removed weight.
+For example the first term adds $9A\delta\sqrt\pi/80$.
+The following check uses  $3517$ equally spaced midpoint values
+of $j$, $2452$ source nodes for the first $11$ periods and
+$812$ thereafter through $m=90$. The displayed digits are
+intended to show the changes under refinement.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\delta$ & Parabolic & Plus $Ar$ term & Through $r^{3/2}$\\
+\midrule
+$0.0001$&1.274070&1.274106&1.274106\\
+$0.001$ &1.273413&1.273771&1.273764\\
+$0.003$ &1.272702&1.273775&1.273734\\
+$0.010$ &1.270391&1.273967&1.273666\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\delta=0.003$ a different calculation with $1600$
+momenta and $1080$ source nodes for the first nine periods
+gives $1.274566$ after both corrections. With $2750$ momenta,
+$2024$ initial nodes and $680$ nodes for $11\le m\le75$, the
+result is $1.274186$. The very small
+cutoffs are more sensitive to the momentum mesh.
+These tests give $C_*\simeq1.274$, without a rigorous
+enclosure of the last digits.
+
+\paragraph{Quantum calculation.}
+The prescribed TF field is sampled on a logarithmic radial
+mesh. We compute each negative radial level separately and
+evaluate the Fock integral by angular momentum decomposition.
+At $k=h^{-1}=258$ there are $53040$ occupied radial levels
+including different angular momenta, with $17173764$ electrons
+after multiplicities. The two terms of \eqref{def} before
+subtraction are $145081.44044$ and $145077.55169$.
+At $k=96,192$, increasing the mesh density by $18\%,12\%$
+respectively changes the difference by less than
+$5\times10^{-11}$. These are discretization checks at fixed
+$k$. The fitted slopes of the total against $\log k$ are
+$0.50173$, $0.48823$ and $0.48230$ for the samples starting
+at $k=16,48,142$ through $258$, compared with $17/36=0.47222\ldots$.
+The residual at $258$ is $1.26652$.
+
+For the self-consistent calculation we use a rationally mapped
+Legendre grid, occupy degenerate radial levels by their
+self-consistent fractional occupations and compute the Fock
+square of this one-body matrix. This is a check on the
+mean-field limit. The matrix includes partially occupied
+levels, so at finite $k$ it differs from the strict projector
+in \eqref{def}. The maximum change of the total in ten mesh
+checks was $0.00034$. With $10^6$ electrons the computed
+$\cD_h$ is $3.42504$, or $1.25037$ after logarithmic
+subtraction. At $k=160$ ($4\,096\,000$ electrons) it is
+$3.65833$, leaving $1.26172$ compared with the independent
+estimate $1.27373$. The oscillations with shell filling persist
+well above the mesh differences.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.99\linewidth]{figures/matching.pdf}
+\caption{The order-$Z$ term tested at two resolutions.
+\textbf{a}, Residuals in the prescribed and self-consistent
+fields. The dashed line is evaluated without either sequence.
+\textbf{b}, Differences after also subtracting the classical
+and nuclear constant for each Gaussian $f_R$. Here
+$B_R=7/12+\int f_R d\,\ddx/9$ on the punctured space, and
+$C_R$ uses $f_R\xx$ in \eqref{C}. Errors are largest for
+windows that include the spatially extended outer orbits.
+The number in each legend entry is $k=1/h$.}
+\end{figure}
+The orbital and classical calculations are assembled by
+\texttt{code/combined.py}. All fit ranges, cutoffs and mesh
+comparisons are tabulated separately.
+

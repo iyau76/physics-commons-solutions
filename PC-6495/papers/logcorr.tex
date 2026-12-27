@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\title{The correlation logarithm of a neutral atom\\at its interacting density}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the leading nonrelativistic large-charge correlation
+energy defined by the ensemble constrained search. In the interior
+of the logarithmic range of transfers, the probability of even
+one excitation at the transfer energy tends to zero. We use this
+to extract a four-excitation vacuum amplitude with an energy
+denominator. The cost available to pay for it is the kinetic
+excess at fixed density. A localized positive contraction, constructed
+using the first variation of the kinetic minimum, compares this
+excess to the excitation energy on compact annuli. On the other
+side, a trial state in a high-energy Fock factor leaves a
+low-energy ensemble free to account for shell filling. The local
+second-order direct term gives the Gell-Mann--Brueckner logarithm.
+The same coefficient results from subtracting the exact ground
+energy from the unrestricted determinant minimum. The argument
+concerns the leading logarithm alone. The linear term
+also probes wavelengths on the scale of the whole atom.
+\end{abstract}
+
+\section{Definitions and proof strategy}
+For $Z=N$ use the nonrelativistic point nucleus, two spin states,
+an infinitely heavy nucleus and atomic units. Take any rotationally
+and spin averaged ground state at full interaction. Its spatial
+density in physical coordinates is $n_Z$. For a density of this
+mass let $F_\lambda[n]$ denote the fixed-$N$ ensemble infimum
+of kinetic energy plus $\lambda$ times electron pair repulsion.
+The physical correlation energy is
+\[
+ E_c[n]=F_1[n]-F_0[n]-\partial_+ F_0[n].
+\]
+The derivative is the least pair expectation among the kinetic
+minimizers. This follows by compactness at fixed density and
+lower semicontinuity, as reviewed in \cite{hr}.
+\begin{theorem}\label{goal}
+Under the companion estimates specified below,
+\begin{equation}\label{eqgoal}
+ E_c[n_Z]=-\frac{2(1-\log 2)}{3\pi^2}Z\log Z+o(Z\log Z).
+\end{equation}
+\end{theorem}
+The prediction goes back to the high-density gas and its local
+application to the scaled atom~\cite{gb,burke}. A local-density
+calculation using the true density is given in \cite{dens}.
+For the many-body problem the high-density limit in a homogeneous
+box alone does not justify a replacement of the constrained
+search by that integral. The long-wavelength end and the fixed
+density in the reference kinetic minimization require separate
+arguments. In particular, the single-excitation energy at a
+reference potential is generally not available in its entirety as
+a correlation gain. Related homogeneous approaches, including
+bosonic estimates and the use of cubic derivatives of the pair
+source, are described in \cite{chn,cmz}.
+
+\paragraph{Normalization.}
+Use the notation of \cite{ord}. Lengths are measured in
+$Z^{-1/3}$ bohr, energies in $Z^{4/3}$ hartree. Write
+$h=Z^{-1/3}$, $L=1+|\log h|$, and
+\begin{align*}
+ T&=-h^2\Delta/2-1/r,\qquad
+ J(n)=\tfrac12\iint n(x)n(y)|x-y|^{-1}\dd x\dd y,\\
+ X(B)&=\tfrac12\iint|B(x,y)|_{\HS}^2 |x-y|^{-1}\dd x\dd y,
+ \qquad \mathcal E(B)=\Tr TB+h^3 J(n_B).
+\end{align*}
+The spin trace is included and densities integrate to the trace.
+Let $F$ be a radial Hartree minimizer at trace $h^{-3}$,
+$A=T+h^3 n_F*|\cdot|^{-1}+\lambda$ its shifted operator,
+$P=\one_{A<0}$, $Q=1-P$. Then $F-P$ is supported at zero energy.
+Write $\Psi$ for a purification of the true ground state with
+matrix $\gamma$. Let $\gamma_0$ realize the exchange derivative,
+with the same spatial density $n$ in these units. We use the
+one-body matrix of its rotational, spin and real average. Set
+\begin{gather*}
+ D_B=B-P,\qquad G_B=\Tr A(B-F)
+ =\Tr |A|\big(P(1-B)P+QBQ\big),\\
+ G=G_\gamma,\qquad G_0=G_{\gamma_0},\qquad \money=G-G_0 .
+\end{gather*}
+In the physical factor $\money$ measures the excess kinetic energy
+in the state constrained to have the exact density.
+The reference Fock operator $K_P$ has kernel $P(x,y)/|x-y|$.
+For the true pair expectation less $J(n)$ denote the difference
+by $I$, before multiplying by $h^3$. Our companion inputs are
+\begin{align}
+ &G_0\le G,\qquad G+h^3J(n-n_F)\le ChL, \label{budget}\\
+ &h^3\Tr K_P(\gamma-\gamma_0)=o(hL),\qquad
+ h^3 X(D_\gamma)+h^3 X(D_{\gamma_0})=o(hL).\label{linear}
+\end{align}
+These are the logarithmic budget of \cite{ord} and the linear
+and quadratic comparisons of \cite{bridge} at the same density.
+From \cite{front} we need radial transport and the stress
+comparison, but we will not use its counting or covariance
+arguments. In particular the value of the atomic exchange
+coefficient is not used. We show within the proof that
+\begin{equation}\label{exchange}
+ h^4\partial_+F_0[n_Z]=h^3(J(n)-X(\gamma_0))+o(hL).
+\end{equation}
+It follows, using \eqref{linear}, that
+\begin{equation}\label{basic}
+ h^4 E_c[n_Z]=\money+h^3\big(I+X(P)+\Tr K_P D_\gamma\big)+o(hL).
+\end{equation}
+All local spectral inputs below refer to $A$, except where the
+local kinetic multiplier is explicitly introduced. They are
+specified in \cite{ord,hr,bridge}. In particular on fixed compact
+annuli the multiplication potential converges to the neutral
+Thomas--Fermi potential $V_{\tf}<0$, is uniformly bounded with
+one derivative, and admits a comparison with a smooth potential
+to $O(h^{1+\kappa})$ in sup norm, for some $\kappa>0$.
+The comparison has uniformly bounded derivatives to arbitrarily
+large fixed finite order, chosen before $\kappa$.
+
+
+\paragraph{Four excitations.}
+Use the particle--hole representation relative to $P$. Its
+one-excitation space and excitation energy are
+\[
+ \exc=Q\mathcal H\oplus\overline{P\mathcal H},\qquad
+ \ee=A_Q\oplus\overline{-A_P},\qquad
+ \tauF_j=\sum_{i=1}^j\ee_i\quad\text{on }\bigwedge^j\exc,
+\]
+where $\mathcal H$ is the one-electron space. Write $c$ for
+excitation annihilators. A hole annihilator is an electron
+creator in the negative sea. The excitation vacuum is $\Vac$.
+Use unit norm exterior products for orthonormal factors. For a
+four-vector $S$, $\ann(S)$ is the annihilation polynomial whose
+adjoint on the vacuum gives $S$. We use it on spectral windows
+bounded away from zero, or as a quadratic form on the finite
+physical particle sector. The spin and excitation charges of the
+two holes and two particles are retained throughout.
+
+Fix a radial smooth weight $0\le w\le1$ supported in a compact
+annulus. Use the real nonnegative smooth probes
+$g(x)=g_0((x-y)/a)$ and $\dd\mu=c_{g_0}\dd y\,\dd a/a^5$ of
+\cite{ord}, normalized so $\int g(x)g(x')\dd\mu=1/|x-x'|$.
+Take $0<d<1/4$ and define
+\begin{equation}\label{window}
+ t=h/a,\qquad h^{1-d}\le t\le h^d .
+\end{equation}
+Let $0\le f\le1$ be smooth, supported in $[1/(2B),2B]$ and one
+on $[1/B,B]$ for large fixed $B$. Define
+\begin{equation}\label{source}
+ Y_g=\dG\big(f(-A/t)g f(A/t)\big),\qquad
+ S=\frac{h^3}{2}\int_{\eqref{window}}w(y)(Y_g^*)^2\Vac\dd\mu,
+ \qquad \Vs=\langle S,\tauF_4^{-1}S\rangle .
+\end{equation}
+The definition uses a genuine four-vector, including both
+antisymmetrizations. Put $\Theta=\tauF_4^{-1}S$.
+We write $o_*(hL)$ when, given any tolerance, the limsup after
+division by $hL$ can be made smaller than that tolerance in
+absolute value by suitable auxiliary cutoffs. The compact annulus
+is first exhausted, its auxiliary constants kept fixed before
+decreasing $d$ and increasing $B$. All such parameters are
+independent of $h$ in a limsup.
+
+The proof has four parts. The many-body lower comparison is
+\begin{equation}\label{mapone}
+ h^3\big(I+X(P)+\Tr K_P D_\gamma\big)
+ \ge 2\Re\langle\ann(S)\rangle_\Psi-o_*(hL).
+\end{equation}
+The fixed-density comparison and the local evaluation are
+\begin{align}
+ |\langle\ann(S)\rangle_\Psi|&\le
+                 \sqrt{\Vs\money}+o(hL),\label{maptwo}\\
+ \Vs&=\frac{2(1-\log 2)}{\pi^2}hL+o_*(hL).\label{mapthree}
+\end{align}
+The trial state gives
+\begin{equation}\label{mapfour}
+ h^4 E_c[n_Z]\le -\Vs+o_*(hL).
+\end{equation}
+Together with \eqref{basic}, the first two inequalities give the
+reverse bound by completing one scalar square. The square is
+sharp because the cost in \eqref{maptwo} is $\money$, not $G$.
+We explain both the available kinetic cost and the trial state
+in detail.
+\input{quartets}
+\input{damp}
+\input{flat}
+\subsection{Exchange from the vanishing kinetic excess}
+We can now justify \eqref{exchange} by a second application of
+the lower bound. This also explains why one can avoid a theorem
+counting fractional orbitals. Let $\Psi_0$ be a purification of
+the averaged ensemble realizing the right derivative, and put
+$I_0=h\partial_+F_0[n_Z]-J(n)$. Its spatial density is exactly
+$n$, its one-body matrix is $\gamma_0$, and $G_0\le ChL$.
+The estimates up to \eqref{mapone} only use this density upper
+bound, trace, and excitation budget. In particular they do not
+use energy minimality at interaction one. Equations
+\eqref{support}--\eqref{release} apply to $\Psi_0$ with
+$\money=0$. All vacuum estimates and the replacement
+\eqref{replace} still apply, since they use $G_0\le ChL$
+before invoking the release. Therefore
+\[
+ h^3(I_0+X(P)+\Tr K_P D_{\gamma_0})
+ \ge 2\Re\langle\ann(S)\rangle_{\Psi_0}-o_*(hL)
+ \ge -o_*(hL).
+\]
+Remove the cutoffs. For the upper bound, round the occupations
+of $\gamma_0$ at fixed electron number as in \cite{varpaper}.
+The mean matrix and hence the density and kinetic minimum are
+unchanged. The pair covariances of the occupations are nonpositive
+and the direct minus exchange matrix element of each orbital
+pair is nonnegative. The least possible pair expectation thus
+satisfies $I_0\le-X(\gamma_0)$. Expansion of the square and
+\eqref{linear} prove \eqref{exchange}. In particular this
+argument controls even the interaction of a coherent superposition
+in a degenerate shell.
+\input{trial}
+\section{The coefficient}
+Equations~\eqref{basic} and \eqref{mapone}--\eqref{mapfour} give
+$h^4 E_c[n_Z]=-\Vs+o_*(hL)$. Remove the cutoffs and use
+$h^{-3}=Z$ and $L=1+\frac13\log Z$ to obtain \eqref{eqgoal}.
+This proves the stated logarithmic result under the inputs.
+The omitted soft transfers and the crossed second-order
+contraction can contribute to order $Z$. Neither the logarithmic
+upper bound nor the limit here identifies the coefficient at
+that order.
+\input{consequences}
+\begin{thebibliography}{20}
+\bibitem{ls} E. H. Lieb and B. Simon, The Hartree--Fock theory
+for Coulomb systems, Commun. Math. Phys. \textbf{53}, 185--194
+(1977), \href{https://math.caltech.edu/SimonPapers/55.pdf}{Theorem 2.4}.
+\bibitem{varpaper} Z. Wen, \emph{A particle--hole variance
+estimate}, companion draft \texttt{correlation.pdf}.
+\bibitem{gb} M. Gell-Mann and K. A. Brueckner, Correlation energy
+of an electron gas at high density, Phys. Rev. \textbf{106},
+364--368 (1957).
+\bibitem{burke} K. Burke, A. Cancio, T. Gould and S. Pittalis,
+Locality of correlation in density functional theory,
+J. Chem. Phys. \textbf{145}, 054112 (2016).
+\bibitem{chn} M. R. Christiansen, C. Hainzl and P. T. Nam,
+The correlation energy of the electron gas in the mean-field regime,
+\href{https://arxiv.org/abs/2405.01386}{arXiv:2405.01386}.
+\bibitem{cmz} Y. Chen, Y. Ma and Z. Zhao, The Gell-Mann--Brueckner
+formula through constant order for Coulomb jellium in the
+thermodynamic limit, \href{https://arxiv.org/abs/2612.34140}{arXiv:2612.34140}.
+\bibitem{dens} Z. Wen, \emph{Two moment ratios}, companion draft
+\texttt{design.pdf}.
+\bibitem{sc} Z. Wen, \emph{Exchange in a screened field},
+companion draft \texttt{screen.pdf}.
+\bibitem{hr} Z. Wen, \emph{Neutral Hartree atoms}, companion draft
+\texttt{hartree.pdf}.
+\bibitem{bridge} Z. Wen, \emph{Transfer of the Fock logarithm},
+companion draft \texttt{bridge.pdf}.
+\bibitem{front} Z. Wen, \emph{Fractional orbitals of a radial
+kinetic minimizer}, companion draft \texttt{frontier.pdf}.
+\bibitem{rep} Z. Wen, \emph{A local Kohn--Sham potential for
+the spherical ground-state density of a Coulomb atom},
+\texttt{represent.pdf}, proposition on excitation cost.
+\bibitem{ord} Z. Wen, \emph{A logarithmic upper bound for the
+magnitude of atomic correlation energy}, companion draft
+\texttt{order.pdf}.
+\end{thebibliography}
+\end{document}
+

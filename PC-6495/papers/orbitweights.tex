@@ -1,0 +1,404 @@
+\section{Replacing the angular momentum integral by a positive sum}
+\label{raysec}
+
+A turning point is an integrable singularity of the time spent per
+unit radius. Moving even one such singularity destroys most estimates
+based on a pointwise comparison of radial weights. There are two
+ways to avoid this difficulty. For the exact time signal one can
+match the turning points of two orbits and compare the work done on
+potentials along them. For the time interpolation error one only
+needs to know how much weight falls in a whole radial cell. We use
+both observations to obtain an error estimate uniform in the number
+of radial unknowns.
+
+Write $J_c=\max rp$. Let $\mu$ be a positive quadrature measure on
+$(0,J_c)$ with the same mass as Lebesgue measure. Assume that a map
+$J\mapsto j(J)$ pushes $\dd J$ to $\mu$ and satisfies
+$|j(J)-J|\le\Delta$ almost everywhere. For a finite sum this is
+checked by cutting $[0,J_c]$ at cumulative weights in increasing
+order of the nodes, then comparing each node with the two ends of
+its interval. In particular, the weight of any interval of length
+$L$ is at most $L+2\Delta$. Denote by $b_l(d,I;\mu)$ the result of
+this quadrature in \eqref{orbit}, with the radial restriction of
+Theorem~\ref{curvemesh}. The time signal may be exact or interpolated
+as in Proposition~\ref{timeprop}. We still integrate over all
+frequencies.
+
+\begin{theorem}\label{rayrule}
+For each fixed $l$, uniformly in the radial interval, for
+$0<\Delta,d<1/2$,
+\begin{equation}\label{rayest}
+ |b_l(d,I;\mu)-b_l(d,I)|
+       \le C_l\{d^2+\Delta\log(e/\Delta)\}.
+\end{equation}
+With exact time signals the $d^2$ on the right can be omitted.
+In particular $\Delta\le d^2/\log(e/d)$ suffices to retain
+\eqref{curvelog} with an $O_l(d^2)$ residual besides the Robin
+term. This is a sufficient refinement rule. It does not give a
+precision estimate for a particular finite table from its number
+of nodes alone.
+\end{theorem}
+
+\subsection{Coordinates at the two turns}
+
+For $s=\log r$ set $Q(s)=r^2p^2$, and write $s_c$ for its maximizer.
+Use $u=\operatorname{sgn}(s-s_c)\sqrt{1-Q(s)/J_c^2}$ as radial
+coordinate, with inverse $s=S(u)$, $-1<u<1$. Then
+\begin{equation}\label{turnbounds}
+ S'(u)\asymp(1-u^2)^{-1},\qquad
+ |(\log S')'(u)|\le C(1-u^2)^{-1}.
+\end{equation}
+Indeed the maximum is quadratic. To check this last assertion,
+put $\eta=-\partial_s\log p$, $a=4r^2p/(3\pi)$.
+The radial Thomas--Fermi equation gives
+$\eta'=2\eta^2-\eta-a$, $a'=(2-\eta)a$.
+The endpoint limits of $\eta$ are $1/2$ and $2$. If $\eta=1$
+with $\eta'\le0$, then $a\ge1$. In case of equality
+$\eta''=-a<0$. In either case the solution enters $\eta<1$
+with $a$ strictly increasing. It cannot cross back up, since
+at such a crossing $\eta'=1-a<0$. This contradicts the outer
+limit. Thus every crossing has positive derivative, proving
+uniqueness and nondegeneracy. The limits of
+$\partial_s\log Q$ at the two ends are $1$ and $-2$, and its
+derivative is bounded by the same radial equations. These facts
+give \eqref{turnbounds} by differentiation.
+For $0<J<J_c$ take $\kappa_J=\sqrt{1-J^2/J_c^2}$ and
+$u=-\kappa_J\cos\theta$. Here $\theta$ is a new anomaly, increasing
+from $0$ to $2\pi$ in a period. The actual time $\tau$ and azimuth
+$\phi$ satisfy
+\begin{equation}\label{anomaly}
+ \frac{\dd\tau}{\dd\theta}=\frac{r^2 S'(u)}{J_c},
+ \qquad
+ \frac{\dd\phi}{\dd\theta}=\frac{J S'(u)}{J_c}.
+\end{equation}
+In particular the total angle is bounded uniformly, since
+$\int_0^{2\pi}(1-\kappa_J^2\cos^2\theta)^{-1}\dd\theta=2\pi J_c/J$.
+
+Here are the size estimates used below. The notation $\oint$
+denotes one full period. For $0<J<J_c$,
+\begin{align}
+ T_J&\asymp J^{-3},\qquad J\oint\frac{\dd\tau}{r}\le C/J,
+       \nonumber\\
+ J\oint\omega^{1/2}\frac{\dd\tau}{r}&\le C\sqrt J,\qquad
+ J\oint\omega^{2/3}\frac{\dd\tau}{r}\le C .\label{Jsize}
+\end{align}
+On bounded $s$-intervals the two joining turns give a uniformly
+bounded time by \eqref{anomaly}. At the two ends use
+$\dd\tau=r^2|\dd s|/\sqrt{Q-J^2}$ and
+$|\dd s|\asymp|\dd Q|/Q$. The inner radius is comparable with
+$Q$, the outer with $Q^{-1/2}$, and $\omega=\sqrt Q/r^2$.
+For example the half power has integrand proportional to
+$J Q^{1/4}|\dd s|/\sqrt{Q-J^2}$, giving the stated bound
+after $Q=J^2 x$. The outer end gives the lower bound for $T_J$
+at small $J$, and \eqref{anomaly} gives it elsewhere.
+
+\subsection{A single trajectory in the potential norm}
+
+Use the norm $\|a\|_T$ of Proposition~\ref{timeprop}, with
+reproducing kernel $G(s,s')$ of its radial element space.
+We need
+\begin{equation}\label{Grepro}
+  |G|+|\partial_sG|+|\partial_{s'}G|\le C_l
+\end{equation}
+almost everywhere, uniformly in the mesh and box. Evaluation is
+bounded by the one-dimensional Sobolev inequality. For the
+derivatives we prove the stronger bound in which the right side of
+\eqref{Grepro} is multiplied by $e^{-c_l|s-s'|}$.
+Fix $s'$ inside the box. Let $g_i$ be the nodal values of the
+representer and $A$ the stiffness plus mass matrix, including
+the boundary terms $\nu$ from both continuations. The load $Ag$
+is supported on the nodes of one cell, with nonnegative entries
+of sum one. Use the weights $w_i=\exp(c_l|s_i-s'|)$, first capped
+at any fixed height. The tridiagonal identity
+\[
+ (wg)^* A(wg)=\sum_i w_i^2g_i(Ag)_i-
+          \sum_i A_{i,i+1}(w_{i+1}-w_i)^2g_i g_{i+1}
+\]
+bounds the left side by $C_l+C_l c_l^2 d\sum_i |w_i g_i|^2$,
+since $|A_{i,i+1}|\le C_l/d$. The last term is absorbed for
+small $c_l$ by the mass matrix. Sobolev evaluation gives the
+claimed exponential bound for the values. Sum the nodal
+equations from either boundary up to an edge on that side of
+the load. The slope there is bounded by the sum of the boundary
+term and the mass contributions on that side, and hence has the
+same exponential bound by a geometric sum. At the loaded cell
+include the bounded load. In the exterior use the exponential
+continuation in either argument. The proof works also on the
+full line, by capping the weights and summing from infinity.
+
+For a given Fourier label $q$ in \eqref{orbit}, the signal on a
+period is
+\[
+  f_J(\tau)=r^{-1/2}e^{\ii q\phi}a(s).
+\]
+It extends with twist $e^{2\pi\ii q\alpha_J}$. Write $R_t$ for
+$D^2/(D^2+t^2)$ on this twisted circle. Define $K_J(t)$ by
+summing the forms $(2J/\pi)c_{lq}\langle f_J,R_t f_J\rangle$
+over $q$, using actual time measure. This includes the $4\pi$
+from the normalization in \eqref{flowweights}. Put
+\begin{equation}\label{Mjt}
+ M_J(t)=J\oint\min(1,\omega/t)\frac{\dd\tau}{r}.
+\end{equation}
+For either time prescription,
+\begin{equation}\label{traceJ}
+ \Tr K_J(t)\le C_l M_J(t),\qquad
+ \|M_J\|_{L^2(\dd t)}\le C\sqrt J,\qquad
+ \|M_J\|_{L^{3/2}(\dd t)}\le C .
+\end{equation}
+The last two bounds follow by Minkowski and \eqref{Jsize}.
+For the first, the form of $R_t$ is
+\[
+ \frac14\int_{\mathbb R}e^{-|v|}
+    \oint |f_J(\tau+v/t)-f_J(\tau)|^2\dd\tau\dd v .
+\]
+By the fundamental theorem of calculus the increment squared of
+point evaluation in the dual potential norm is at most the
+distance in $s$. For $|\sigma|\omega(\tau)\le c$ the radii along
+a time interval of length $|\sigma|$ are comparable, since
+$|\dot s|\le\omega$ and $|\partial_s\log\omega|\le C$.
+The squared norm of the signal increment is therefore at most
+$C_l r^{-1}|\sigma|\omega$ there. This bound holds also for
+linear interpolation. On a single cell the fraction of the
+cell times its square-root modulus is bounded by the square-root
+modulus of the shorter interval. For distinct cells insert the
+two intervening end nodes, retaining the exact signal between
+them. The small adjacent enlargements preserve comparability
+by \eqref{timesteps}. For general $\sigma$ a bound is
+\[
+ C_l\sum_{\tau'=\tau,\tau+\sigma}
+      r(\tau')^{-1}\min(1,|\sigma|\omega(\tau')).
+\]
+Indeed if neither end has a small flight one simply uses the two
+evaluation norms. Integration, translating time on the second
+term, proves \eqref{traceJ}.
+
+For any mixture of these operators with bounded positive total
+weight, write $H_t$ for the mixture and $F_t=H_t(1+H_t)^{-1}$.
+In comparing two such mixtures, interpolate linearly between them
+in the operator argument of $\Tr\LLL$. Its derivative pairs their
+difference with $-F_t$. The inequalities
+$0\le F_t\le H_t$ and $F_t\le1$, with \eqref{traceJ}, justify
+integration of the derivative. In particular adding or removing
+a set of trajectories costs at most $C_l$ times the integral of
+$\sqrt J$ against their weights.
+
+
+\subsection{Comparison at fixed anomaly}
+
+For $|J-j|\le\Delta$ suppose first that
+$\epsilon=\Delta/(J\kappa_J)$ is sufficiently small and
+$\Delta\le c(J_c-J)$. By \eqref{turnbounds}--\eqref{anomaly} the
+changes in $s$, $\log(\dd\tau/\dd\theta)$ and $\phi$ at fixed
+anomaly are bounded by $C\epsilon$ throughout the period.
+In fact
+\[
+ \frac{|\partial_J u|}{1-u^2}\le C/(J\kappa_J),
+\]
+and the estimate for $\phi$ follows by integrating the relative
+estimate for its derivative. To compare the operators there are
+three changes to make, concerning respectively the rate of the
+clock, the twist at the join and the signal itself.
+
+Start with the orbit $j$ and express its period using the old
+time coordinate of $J$. Replacing the new time element by the
+old one, retaining the signal and its twist, costs a relative
+$O_l(\epsilon)$ in the response in quadratic form order. Indeed
+\[
+ \langle f,R_t f\rangle
+  =\inf_g\oint\left(|f-g|^2+t^{-2}|\partial_\tau g|^2\right)\dd\tau
+\]
+with $g$ subject to the twist. The two terms acquire reciprocal
+factors within $1+O(\epsilon)$, and $j/J$ is in the same range.
+By \eqref{traceJ}, upon pairing with $F_t$ and integrating,
+the cost is at most $C_l\epsilon\sqrt J$.
+
+Transfer the twist to the old one by multiplying the new signal
+by $\exp(2\pi\ii q(\alpha_J-\alpha_j)\tau/T_J)$.
+The operator in this gauge has a frequency shift of magnitude
+at most $C_l\epsilon/T_J$. Removing the shift in the scalar
+multiplier costs at most $C_l\min(1,\epsilon/(tT_J))$ in operator
+norm, even for a mode of zero frequency. The unfiltered signal
+map, with its square-root weight, has squared Hilbert--Schmidt
+norm at most $C_l/J$ by \eqref{Jsize}. Since
+$\|F_t\|\le\min(1,C_l/\sqrt t)$ by monotonicity and the $L^2$
+bound \eqref{traceJ}, the integrated cost of changing the twist is
+at most
+\begin{equation}\label{twistcost}
+ C_l\epsilon J^2(1+|\log J|+|\log\epsilon|).
+\end{equation}
+Indeed with $\rho=\epsilon/T_J\le1$ the integral of
+$\min(1,\rho/t)\min(1,t^{-1/2})$ is
+$\rho(3+\log(1/\rho))$. The bound on $F_t$ concerns the mixture
+between the original two endpoints. No spectral gap for the twisted derivative is used.
+
+It remains to vary the signal, with a common clock and twist.
+The two signals have the same bounds \eqref{traceJ} relative to
+$M_J$. In particular the extra gauge has time derivative bounded
+by $C_l/T_J\le C_l\omega$ everywhere, since on the orbit
+$r\le C/J$ and $\omega=\sqrt Q/r^2$. Let $L_J(t)$ denote the
+response of the \emph{difference of the signals} with the common
+$R_t$. If $M(t)$ is the mixture of \eqref{Mjt} with the same
+weights as $H_t$, then for either of the two signals, with
+response $K(t)$, we have
+\begin{align}
+ \Tr(F_t K(t))&\le C_l M_J(t)M(t),\nonumber\\
+ \Tr(F_t L_J(t))&\le C_l\epsilon^2
+                               M_J(\epsilon t) M(\epsilon t).
+ \label{doubleflight}
+\end{align}
+
+For the second estimate replace $F_t$ by $H_t$ and consider one
+test orbit of angular momentum $z$. The trace product, by the
+increment formula for $R_t$ on each orbit, integrates the square
+of the scalar product of two increments of evaluation vectors.
+The scalar product before differencing is $G(s,s')$ times two
+phases and $(rr')^{-1/2}$. Dividing out this size factor, the
+change due to replacing the first signal is bounded by
+$C_l\epsilon$ by \eqref{Grepro}. This bound holds throughout the
+two extended periods, since the signals now have the same twist.
+An increment on the first orbit of length $|v|/t$ also bounds
+the result by $C_l |v|\omega/t$, when this number is small,
+by the separate Lipschitz bounds in \eqref{Grepro}. The same
+holds on the test orbit with $|v'|\omega'/t$. More explicitly,
+the square is bounded by $C_l$ times the sum over the two
+endpoints on each of the two orbits of
+\[
+ \frac{1}{rr'}\,\min(\epsilon,|v|\omega/t,|v'|\omega'/t)^2 .
+\]
+To see the endpoint convention, if a flight is short at either
+end its radii and speeds are comparable throughout. For a flight
+long at both ends take the sum of the separate endpoint estimates
+and use cancellation only in the other variable. Use
+$\min(\epsilon,a,b)^2\le
+\epsilon^2\min(1,a/\epsilon)\min(1,b/\epsilon)$ and integrate
+the two independent flights. This proves the second estimate.
+The first follows in the same way with unit bound, or directly
+from the traces in \eqref{traceJ}.
+
+For the leading quadratic trace, take the difference of the
+two squared scalar products \emph{before} integrating the two
+flights. In the same notation the bound on each endpoint term
+now contains
+\[
+       \min(1,A/t)\min(\epsilon,A/t),\qquad
+       A=\min(|v|\omega,|v'|\omega').
+\]
+Its integral in $t$ is $A\epsilon(2+\log(1/\epsilon))$.
+Using $A\le\sqrt{|vv'|\omega\omega'}$ and \eqref{Jsize} gives
+an integrated bound $C_l\sqrt J\epsilon\log(e/\epsilon)$ for
+the change paired with $H_t$.
+
+We give the details for the remaining part $H_t-F_t$. The
+quadrature may first be restricted to $J\ge\Delta$ on both
+sides of the transport, discarding also any partner of an
+excluded point. This costs $O_l(\Delta^{3/2})$ by \eqref{traceJ}.
+For either remaining measure $\sigma$, each unit log interval
+$U$ has
+\begin{equation}\label{localJ}
+ \int\dd\sigma(z)\ z\oint\mathbf1_U\,\frac{\dd\tau}{r}\le C.
+\end{equation}
+In fact, with $r_U=\sup_U r$, $Q_U=\sup_U Q$, a single orbit
+contributes at most $C r_U\mathbf1_{z\le\sqrt{Q_U}}$.
+This follows near the maximum by \eqref{anomaly}, and at either
+end by integrating $z|\dd Q|/(Q\sqrt{Q-z^2})$. The angular
+mass is at most $\sqrt{Q_U}+2\Delta$, and when nonzero
+$\sqrt{Q_U}\ge\Delta$. Now $r_U\sqrt{Q_U}$ is bounded.
+
+By \eqref{localJ} and exponential decay in \eqref{Grepro},
+\[
+   \Tr(H_t L_J(t))\le C_l\epsilon^2/J.
+\]
+For this estimate omit $R_t$ in both positive forms. Each squared
+pairing has the factor $C_l\epsilon^2 e^{-c_l|s-s'|}/(rr')$
+by the change at fixed anomaly with the common twist. Sum first
+over the unit intervals of the test trajectory and then use
+\eqref{Jsize} for the changed trajectory. Also
+\begin{equation}\label{Mjpoint}
+ M_J(t)\le C J(t^{-1/3}+t^{-2/3}).
+\end{equation}
+To check it split the integral into the compact region and two
+tails as in \eqref{Jsize}. After removing $J$, the inner tail
+is bounded by the integral of
+$\min(1,C Q^{-3/2}/t)\dd Q/\sqrt{Q-J^2}$, and the outer by
+$\min(Q^{-3/2},C/t)\dd Q/\sqrt{Q-J^2}$. Replace $Q$ in the
+decreasing factors by $Q-J^2$ and integrate to infinity.
+
+Finally $H_t-F_t\le\min(1,\|H_t\|)H_t$,
+$\|H_t\|\le C_l t^{-2/3}$ by \eqref{traceJ}, and
+$M(t)\le C t^{-1/2}$ by the same bounds and monotonicity.
+Apply Cauchy--Schwarz to the signals in the pairing with $H_t-F_t$.
+By the first line of \eqref{doubleflight} and the preceding
+bounds, the integrated change is at most
+\[
+ C_l\epsilon\int_0^\infty
+  \min(1,t^{-2/3})\sqrt{(t^{-1/3}+t^{-2/3})t^{-1/2}}\dd t
+ \le C_l'\epsilon .
+\]
+In particular the integrand is $O(t^{-13/12})$ at infinity.
+This use of an additional response factor avoids taking a
+square-root modulus of continuity for a single evaluation vector.
+
+Integrate these comparisons over $J$. The ranges $J<C\Delta$
+and $J_c-J<C\Delta$ together cost $O_l(\Delta)$ by
+\eqref{traceJ}; the assumptions used to compare the two
+orbits hold on the rest for large enough $C$. The only singular
+weight needed for the leading comparison is
+$1/(\sqrt J\kappa_J)$, which is integrable. Together with
+\eqref{twistcost} this gives the exact time claim.
+
+\subsection{Cell weights for interpolated time signals}
+
+
+It remains to compare time prescriptions on the discrete
+trajectories. Discard $J<J_*=\Delta^{2/3}$ temporarily,
+at cost $O_l(\Delta)$ by \eqref{traceJ}. We claim that on each
+radial cell $C_d$ of length $d$, including cells on either
+continuation,
+\begin{equation}\label{cellJ}
+ \int_{J\ge J_*}\dd\mu(J)\, J\oint\mathbf1_{C_d}\frac{\dd\tau}{r}
+       \le C(d+\Delta+\Delta\sqrt d/J_*).
+\end{equation}
+For the proof, split a cell at $s_c$ if necessary and use
+$v=|u|$ on each part, say $a\le v\le b$. Write $Q_d,r_d$
+for the suprema on the cell. By \eqref{turnbounds} the weight
+on one trajectory is at most
+\[
+  \frac{C r_d}{\sqrt{Q_d}}\,
+       L(\kappa_J),\qquad
+  L(k)=\int_a^b \frac{\mathbf1_{v<k}\dd v}{\sqrt{k^2-v^2}},
+  \qquad b-a\le C Q_d d .
+\]
+Here $J\le\sqrt{Q_d}$ whenever the weight is nonzero.
+As a function of $k$, $L$ increases up to $b$ and then decreases,
+as one sees by integrating the arcsine. Its supremum is at most
+$\pi/2$, and at most $C\sqrt{Q_d d}$ if $a\ge1/2$.
+Every superlevel set in $J$ is an interval. Thus integrating
+against $\mu$ costs at most the Lebesgue integral plus $2\Delta$
+times the supremum. The Lebesgue integral of $L(\kappa_J)$ is
+$\pi J_c(b-a)/2$ by reversing the integrations.
+Use $r_d\sqrt{Q_d}\le C$ for the first term. For the excess
+use bounded $r_d/\sqrt{Q_d}$ in the compact part, and
+$r_d\le C/J_*$ on the occupied end cells. This proves
+\eqref{cellJ}.
+
+Repeat the local second derivative estimate of
+Proposition~\ref{timeprop}. For each linear radial cell the
+supremum of $|a|^2+|a'|^2$ is bounded by $C/d$ times its cell
+integral. The same holds on the exponential continuations
+with a constant depending on $l$. Hence in the new shell norm
+\[
+  \|V_1-V_0\|\le C_l d^2
+       \left(1+\Delta/d+\Delta^{1/3}/\sqrt d\right)^{1/2}
+       \le C_l'(d^2+\Delta).
+\]
+For the last inequality one can separate $\Delta\le d^2$ and
+$\Delta>d^2$. The integrated $3/2$ power of the trace in the
+last step of Proposition~\ref{timeprop} stays bounded by
+\eqref{traceJ}, also for a convex combination of the signal maps
+by the squared norm inequality. Restoring the discarded orbits
+proves \eqref{rayest}.\hfill$\square$
+
+The proof uses the actual orbital clock. Errors from calculating
+its time and angle nodes numerically are separate from replacing
+the angular momentum integral by a sum.
+

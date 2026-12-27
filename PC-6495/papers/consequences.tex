@@ -1,0 +1,135 @@
+\section{Kinetic and pair parts, and the minimum over determinants}
+The same source controls two separations of the energy which are
+a priori different. The first keeps the exact density and separates
+kinetic and pair contributions. The second varies the orbitals of
+a determinant without any density constraint.
+
+\begin{corollary}\label{consequences}
+Let $c=2(1-\log 2)/(3\pi^2)$, and let $T_Z,W_Z$ be the kinetic
+and electron pair expectations in the interacting ground ensemble,
+in physical units. With the inputs to Theorem~\ref{goal},
+\begin{align}
+ T_Z-F_0[n_Z]&=c Z\log Z+o(Z\log Z),\\
+ W_Z-\partial_+F_0[n_Z]&=-2c Z\log Z+o(Z\log Z),\\
+ E_{\rm HF}(Z)-E_Z&=c Z\log Z+o(Z\log Z).
+\end{align}
+Here $E_{\rm HF}$ minimizes over all Slater determinants of
+orthonormal spinors. If $n_{\rm HF}$ is the spherical average
+of the density of any such minimizer, then in physical coordinates
+$J(n_{\rm HF}-n_Z)=o(Z\log Z)$.
+\end{corollary}
+\begin{proof}
+By \eqref{basic}, \eqref{mapone}, \eqref{maptwo} and
+\eqref{mapfour},
+\[
+ (\sqrt{\money}-\sqrt{\Vs})^2=o_*(hL).
+\]
+The first conclusion follows. Subtract it from \eqref{eqgoal}
+to obtain the second. This avoids differentiating an asymptotic
+formula in a coupling constant.
+
+For the determinant problem work in scaled units and introduce
+\[
+ \mathcal R(B)=\mathcal E(B)-h^3
+        (X(P)+\Tr K_P D_B),\qquad
+ H=h^4 E_{\rm HF}(Z).
+\]
+For every contraction of trace $Z$, rounding occupations gives
+$H\le\mathcal E(B)-h^3 X(B)\le\mathcal R(B)$.
+In particular
+\begin{equation}\label{rhfupper}
+ H\le\mathcal R(\gamma_0)
+       =E_{\rm gs}+\Vs+o_*(hL).
+\end{equation}
+To show the converse we need a lower estimate on the determinant,
+since it could in principle lower its energy by relaxing its density.
+
+Let $\Pi$ be a minimizing rank-$Z$ projection. Its existence and
+the Hartree--Fock equations with nonpositive orbital energies
+follow from Lieb and Simon~\cite{ls}. Denote by $\bar\Pi$ its
+rotation, spin and real average, and by $\Phi$ the corresponding
+mixture of determinants, with purification understood. This
+averaging leaves the actual many-body energy $H$ unchanged.
+In particular it does not replace the interaction by the Hartree
+and Fock energies of $\bar\Pi$. We claim that \eqref{budget}
+and \eqref{mapone} apply to this state with $\gamma=\bar\Pi$.
+
+Here are the checks on this use of the companion estimates.
+By orbital dilation the minimizing determinant satisfies the
+virial identity, so its total kinetic energy is $O(h^{-3})$
+in scaled units. Its energy lies between $E_{\rm gs}$ and
+$\mathcal E(F)-h^3 X(F)$. Hence the Scott-scale upper bound (also immediate from \eqref{rhfupper} and
+$\Vs=O(hL)$), the kinetic inequality and the indirect Coulomb lower bound
+used in the moving-annulus proof of \cite{dens} apply also to
+$\Phi$. The remaining input there is the density subsolution.
+In the scaled coordinates, summing the orbital equations against
+the orbitals gives
+\[
+ -h^2\Delta n_\Pi\le 4 n_\Pi/|x|.
+\]
+Indeed the numerator of the direct minus exchange contribution
+under the integral at $x$ is
+$n_\Pi(x)n_\Pi(y)-|\Pi(x,y)|_{\HS}^2\ge0$.
+The orbital energies are nonpositive, and the gradient square
+has favorable sign. The identity holds weakly, also after
+spherical averaging. For fixed $Z$ the orbitals are in $H^2$,
+by the equation, Hardy and the bounds on each of the finitely
+many direct and transition potentials by translated Hardy and
+Cauchy--Schwarz. This proves the same spherical density bound
+as in \cite{dens}. In particular the initial Hartree excitation
+estimate is $G_{\bar\Pi}=O(h^{-1})$ as in \cite{varpaper}. Indeed $H\ge\mathcal E(F)+
+G_{\bar\Pi}+h^3J(n_{\bar\Pi}-n_F)-Ch^{-1}$ by the indirect
+energy bound on each determinant and convexity of $J$.
+Both the preliminary variance bound there and the improved
+bound of \cite{ord} use the upper estimate
+$H\le\mathcal E(F)-h^3X(F)$, with the rest of their lower
+bounds applying to any state with the indicated budgets and
+density bound. This gives $G_{\bar\Pi}+h^3J(n_{\bar\Pi}-n_F)
+=O(hL)$ and proves the claim. Each individual rotated determinant
+has the same excitation cost $G_{\bar\Pi}$ since $A$ is invariant.
+
+The distinction from an interacting state now occurs in the
+four-excitation expectation. All legs of $S$ have energy above
+$\tau$. In a determinant the only pairings in the expectation of
+two particle and two hole annihilators are the two alternating
+products of the off-diagonal covariance
+$C=J_>Q\Pi P J_>$. They obey
+\[
+ \|C\|_{\HS}^2\le G_{\bar\Pi}/\tau,\qquad
+ \||A|^{1/2}C\|_{\HS}^2+\|C|A|^{1/2}\|_{\HS}^2
+ \le G_{\bar\Pi}.
+\]
+They follow from $D_\Pi^2\le Q\Pi Q+P(1-\Pi)P$.
+View $C$ as a two-excitation vector in the particle and
+conjugate hole spaces. By the determinant rule the functional on
+four-vectors is represented by the antisymmetrization of its
+tensor square with a fixed normalization factor. Its
+$\tauF_4^{1/2}$ norm is at most
+$C_1\sqrt{G_{\bar\Pi}}\sqrt{G_{\bar\Pi}/\tau}$, since
+antisymmetrization commutes with the sum of energies.
+Cauchy--Schwarz against $\tauF_4^{-1/2}S$, then averaging, gives
+\[
+ |\langle\ann(S)\rangle_{\Phi}|
+ \le C_1\sqrt{\Vs G_{\bar\Pi}}\sqrt{G_{\bar\Pi}/\tau}=o(hL).
+\]
+Consequently \eqref{mapone} gives
+$H\ge\mathcal R(\bar\Pi)-o_*(hL)$.
+
+Use the trial construction starting from $\bar\Pi$ instead of
+$\gamma_0$. It uses only the radial symmetry, the budgets and
+the one-body bounds just checked. In \eqref{base} the first
+upper bound can always be taken to be $\mathcal R(\bar\Pi)$
+by retaining the sign of the quadratic exchange square for
+the prepared matrix. We therefore obtain
+$E_{\rm gs}\le\mathcal R(\bar\Pi)-\Vs+o_*(hL)
+\le H-\Vs+o_*(hL)$. Together with \eqref{rhfupper} this gives
+the determinant assertion. Finally,
+\[
+ H\le\mathcal R((\bar\Pi+\gamma_0)/2)
+ =\tfrac12(\mathcal R(\bar\Pi)+\mathcal R(\gamma_0))
+       -\tfrac{h^3}4 J(n_{\bar\Pi}-n).
+\]
+Both terms inside the parentheses equal $H+o(hL)$ after removing
+the cutoffs. This proves the Coulomb assertion on rescaling.
+\end{proof}
+

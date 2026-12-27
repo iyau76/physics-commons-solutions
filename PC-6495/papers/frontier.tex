@@ -1,0 +1,970 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\HHs}{H^1_\epsilon}
+\newcommand{\Hneg}{H^{-1}_\epsilon}
+\newcommand{\St}{\mathsf S}
+\newcommand{\lgc}{\mathfrak c}
+\newcommand{\rad}{\mathcal R}
+\title{The fractional kinetic shell of a neutral atom\\under a fixed-density constraint}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+The exchange obtained from the right derivative of the ensemble
+universal functional may differ from the Fock square of a one-body
+kinetic minimizer. This difference can have logarithmic size for
+an atom with an unscreened Coulomb field. Here we study why the
+fractional shell is smaller at the density of an interacting neutral
+atom. Density-preserving variations give a common local equation
+for all fractional orbitals on the punctured radial half-line.
+The kinetic stress compares its coefficients to those of the
+neutral Hartree operator. An angular count and a narrow spectral
+window then control the full fractional projector, without a
+lower bound on the distance of fractional occupations from zero
+and one. We give the details conditional on the companion
+one-body and excitation estimates.
+\end{abstract}
+
+\section{The question}
+Use atomic units and the scaling and hypotheses of
+\cite{variance,bridge}. Let $h=Z^{-1/3}$, $L=1+|\log h|$.
+The comparison operator $A=-h^2\Delta/2+V_H$ in Thomas--Fermi
+coordinates has its Hartree chemical potential subtracted, with
+$P=\Id_{A<0}$. The spin-inclusive density integrates to $Z$.
+At the rotationally averaged, spin-unpolarized true neutral-atom
+density take an ensemble realizing the right derivative at zero
+coupling in the constrained search. Average over rotations, spin
+rotations and complex conjugation. Neither the density nor the two
+minimized expectation values change. Write $\gamma$ for the resulting
+one-body matrix on two-spinors and put
+\[
+ S=\Id_{0<\gamma<1},\qquad D=\gamma-P,\qquad
+ G=\Tr |A|\big((1-P)\gamma(1-P)+P(1-\gamma)P\big)\le CL .
+\]
+Use $n_B$ for the spin-traced diagonal and $X$ for the positive
+Fock square in scaled coordinates, including $1/2$.
+Our claim is
+\begin{theorem}\label{main}
+Assume the spectral, density and energy estimates specified below.
+Then the physical ensemble exchange at this density satisfies
+\[
+ E_x[n]=-h^{-1}X(\gamma)+o(h^{-3}L).
+\]
+In conjunction with the asymptotic in \cite{bridge} this gives
+\begin{equation}\label{log}
+ E_x[n]-E_x^{\mathrm{LDA}}[n]
+   =-\frac{17}{108\pi^2} Z\log Z+o(Z\log Z).
+\end{equation}
+\end{theorem}
+
+There is a reason to retain the entire fractional projection.
+A spin-degenerate Fermi shell at half filling can be filled with
+parallel spins and then spin averaged. If $S$ includes both spins,
+the exchange gain over the Fock square of the average is $X(S)/4$
+with unchanged spatial density. Even small nonintegral occupations
+can matter: the relative phase between two determinants differing
+by a double excitation changes pair energy at first order in an
+amplitude, occupations only at second order.
+
+We first derive the local equation and the ordering inequalities
+directly from kinetic minimality. This avoids assuming that a
+global local potential in a specified function class represents
+the density. We then compare on successively larger annuli.
+All small constants in width exponents may be decreased, once,
+before taking limits.
+
+\section{Variations on an annulus}
+For this section use the original scaled length variable. The
+spherical density $n=n_\gamma$ is strictly positive and smooth
+on $r>0$ by \cite{pos,analytic}. The ground eigenspace is finite
+dimensional for the bound neutral atom. Write the radial stress
+tensor as
+\[
+ \tau_{ij}=h^2\Re\sum_a f_a\,\partial_i u_a^*\partial_j u_a ,
+ \qquad \gamma=\sum_a f_a |u_a\rangle\langle u_a|.
+\]
+Its radial and single transverse entries are $\tau_r,\tau_t$.
+All identities involving their derivatives may be taken weakly.
+The derivative of kinetic energy under the unitary push-forward
+of orbitals by $x\mapsto x+t\xi(x)$ is
+\[
+ -\int \tau_{ij}\partial_i\xi_j+
+              \frac{h^2}4\int n\Delta\operatorname{div}\xi.
+\]
+Here $\xi$ is smooth, radial and compactly supported away from zero,
+and repeated spatial indices are summed. The first term comes from
+the inverse derivative in the transformed gradient and the second
+from the Jacobian to the power $-1/2$. Define a radial
+$V_s\in L^1_{\rm loc}(0,\infty)$, initially up to a constant, by
+\begin{equation}\label{stress}
+ n V_s' =-(\tau_r'+2(\tau_r-\tau_t)/r)+\tfrac{h^2}4(\Delta n)' .
+\end{equation}
+The push-forward derivative above is then $-\int n\,\xi\cdot\nabla V_s$.
+An antiderivative exists locally as an integrable function by
+integrating the $\tau_r'$ term by parts.
+
+Consider one of the paths below, differentiable in kinetic-weighted
+trace norm (conjugate by $(1-\Delta)^{1/2}$), starting at
+$\gamma$ with unchanged trace and compactly supported density
+change. Average it first over rotations and spin. Suppose the
+density variation has an expansion $t f+o(t)$ in radial $H^1$ on
+a compact subinterval of $(0,\infty)$, and kinetic energy is
+continuous along the path with convergence of the stress in $L^1$.
+We use finite-rank variations of finite kinetic energy and smooth
+multiplications, for which these conditions hold. Restore the
+prescribed density exactly by matching cumulative radial masses.
+The correcting map equals the identity off the interval and has
+first velocity $\xi$ with $\operatorname{div}(n\xi)=f$. For
+example its radial coordinate is obtained by applying the
+inverse of the unperturbed cumulative mass to the perturbed
+one. This gives the expansion of the map in $H^2$, hence $C^1$,
+on the interval. In the kinetic formula the Jacobian gradient
+is paired with the derivative of the density, in $L^2$, and its
+square has size $O(t^2)$ in $L^1$. The other differentiated
+coefficients converge uniformly, so the same first variation
+holds by approximation. The correcting energy derivative is
+$\int V_s f$. It follows that
+\begin{equation}\label{path}
+ \Tr H_s\dot\gamma\ge0,\qquad H_s=-h^2\Delta/2+V_s ,
+\end{equation}
+for right variations, with equality for two-sided ones. Only
+local form pairings are used in this notation. Rotation averaging
+does not change the pairing.
+
+\paragraph{Fractional orbitals.}
+If $S=0$ the result follows immediately. Otherwise choose any
+finite list of orthonormal fractional eigenvectors $u_j$ and
+smooth compact test spinors $v_j$ on punctured space.
+The first variation $\sum_j(|u_j\rangle\langle v_j|+
+|v_j\rangle\langle u_j|)$ is admissible in both signs if
+its trace is zero. To check the endpoints of the Pauli interval,
+choose $d>0$ below both occupation margins in this list. Let
+$B_t=1-Ct^2\zeta^2$ where $\zeta=1$ on the test supports and has
+compact support in an annulus. Use the path
+\[
+ B_t\left(\gamma-d\sum_j |u_j\rangle\langle u_j|\right) B_t
+  +d\sum_j|B_tu_j+t v_j/d\rangle\langle B_tu_j+t v_j/d| .
+\]
+It is positive. The complement is positive by Young's inequality:
+$B_t(1-\gamma)B_t$ supplies the fractional margins and $1-B_t^2$
+absorbs the remaining $O(t^2)\sum |v_j\rangle\langle v_j|$
+for large fixed $C$. To fix the trace exactly add a compact
+test with nonzero real overlap to one $v_j$ with coefficient
+$O(t)$ by the implicit function theorem applied after division
+by $t$. The density change is compact, with the required regularity
+by one-dimensional Sobolev on the annulus (in angular $L^2$
+for the orbitals). This also works if other compact perturbations
+are included at first order by convex combination. Equality in
+\eqref{path} on the trace-zero hyperplane supplies a \emph{single}
+additive constant in $V_s$ for which
+\begin{equation}\label{frac}
+ H_s u=0\quad\text{on punctured space for every fractional orbital }u .
+\end{equation}
+Indeed the linear functional annihilating that hyperplane is
+proportional to the trace, and the same test with nonzero trace
+can be used in every list. Testing with imaginary multiples gives
+the complex identities.
+
+
+\paragraph{Locating the additive constant.}
+For $K=|v\rangle\langle v|$, $v$ a normalized smooth compact
+test as above, the contractions
+\[
+ (1-tK)^{1/2}\gamma(1-tK)^{1/2}+j t K,\qquad j=0,1 ,
+\]
+give paths for $t\ge0$. Their trace changes can be cancelled
+by a fractional variation. For each $j$ separately average its path
+with a fractional path whose trace change is opposite, tuning
+the latter exactly as in the preceding paragraph. That
+variation has zero $H_s$ derivative. Consequently
+\begin{equation}\label{sign}
+ \Re\langle \gamma v,H_s v\rangle\le0,\qquad
+ \Re\langle (1-\gamma)v,H_s v\rangle\ge0 .
+\end{equation}
+The paths need only have common trace after combination.
+Neither a statement about a self-adjoint extension at zero nor
+a spectral filling assumption for $H_s$ enters \eqref{sign}.
+
+\paragraph{Angular rank.}
+By symmetry the radial block $\gamma_l$ has multiplicity
+$2(2l+1)$ on the reduced radial space $L^2(\dd r)$. Equation
+\eqref{frac} implies that its fractional part has rank at most
+one in that space. The Wronskian of two solutions is constant,
+and it vanishes since both reduced functions and their derivatives
+are square integrable at infinity. Uniqueness of the initial
+value problem for locally integrable coefficients then gives
+dependence. For consecutive angular momenta,
+\begin{equation}\label{order}
+ \operatorname{rank}\gamma_{l+1}\le\dim\ker(1-\gamma_l).
+\end{equation}
+Otherwise a finite linear combination of positively occupied
+radial functions at $l+1$ lies perpendicular to the full space
+at $l$. Move a small amount of that radial rank-one density to
+$l$, dividing by the respective multiplicities. The upper bound
+at $l$ holds since the remaining compact operator has norm
+strictly below one. The density is unchanged and centrifugal
+energy strictly decreases. This proves \eqref{order}.
+In particular $S$ has finite rank. More precisely, for the set
+$I$ of fractional angular momenta the count at lower $l$ gives
+$\sum_{j\in I}(j+1)^2\le C Z$. Thus $|I|\le C Z^{1/3}$
+and $\operatorname{rank} S\le C Z^{2/3}$ by Cauchy--Schwarz.
+These facts alone allow a full hydrogenic shell at the scale
+of the proposed correction.
+
+
+\section{Quantitative information on the kinetic stress}
+Use the scales of \cite{bridge}. In a dyadic annulus $r\asymp R$,
+measure lengths in units of $R$, energies in units of $p^2$,
+and divide densities and stresses in these units by $M$, where
+\[
+ p=R^{-1/2}\ (R\le1),\quad p=R^{-2}\ (R\ge1),\quad
+ \epsilon=h/(Rp),\quad M=\epsilon^{-3},\quad w_R=R p^2 .
+\]
+The new radial variable is written $r$ again. In these units the
+operators have kinetic part $-\epsilon^2\Delta/2$ and
+$H=A/p^2$ denotes the rescaled reference. All estimates allow
+fixed enlargements of annuli. For now take
+\begin{equation}\label{range}
+ C_0 h^2\le R\le h^{-13/50}
+\end{equation}
+with $C_0$ large. We will separate this range into
+$R\le h^{-1/100}$ and the remaining outer part.
+Write $V$ for the potential of $H$ and $V_*$ for that of
+$H_s/p^2$. Use $\varrho,\varrho_0$ and $t,t_0$ for normalized
+densities and stresses of $\gamma,P$. Thus the angular components
+of $t$ contain the factor $\epsilon^2/M$ in front of the product
+of orbital derivatives.
+
+\paragraph{Inputs from the reference.}
+We need the local estimates of \cite{hr,bridge} in the following
+form. The smooth comparison $V_0$ has bounded derivatives to
+any fixed required order, $V_0\asymp-1$ in the sense
+$c\le -V_0\le C$, and $|V-V_0|\le C\epsilon^{1+\kappa}$ with
+$\kappa>0$. The local spectral diagonal in any regular interval
+of width $u\ge\epsilon$ near zero is bounded by $CMu$.
+For the entire spectrum below a fixed constant it is bounded
+by $CM$. These estimates include an $\epsilon$-derivative on
+each side of the kernel on the diagonal, and any fixed number
+if needed. The precise small window we use is
+\[
+ u_*=\epsilon^{1+\sigma},\qquad
+ \Tr\chi\Id_{|H|\le u_*}\chi=M\epsilon m_R .
+\]
+Here $\chi$ may be any fixed larger cutoff and
+$0<\sigma<\min(\kappa/2,1/2000)$ is fixed. Then
+$m_R\le C$, $m_R=o(1)$ on fixed annuli and
+$m_R\le C(R^\beta+\epsilon^\beta)$ on inner annuli, for
+some $\beta>0$. Enlarging the cutoff in this bound also
+controls the local integrated kinetic trace on the window.
+
+We give some details on differentiated bounds, to avoid a
+regularity assumption on the unknown kinetic multiplier.
+Only the \emph{reference} is differentiated. On the wavelength
+scale its coefficients have uniform bounds to any fixed order.
+Indeed the potential is bounded on the annulus, the occupied
+diagonal is bounded in units of $M$, and the radial Poisson
+equation has a bounded coefficient in front of this diagonal:
+$R^2 p$ is bounded. Interior elliptic estimates in balls of
+radius $\epsilon$ and the radial Poisson equation bootstrap
+these bounds together. In detail, in a bounded spectral range,
+the field of evaluation vectors obeys the same scaled equation
+with the spectral variable acting as a bounded multiplication
+operator in the spectral representation. Interior estimates
+for these Hilbert-space-valued functions first give $H^2$,
+then higher Sobolev bounds using products and the equation for
+the potential. For the occupied diagonal one takes the squared
+norm of the evaluation vector. The very negative tail is harmless:
+on an enlarged allowed patch a spectral band at energy $-v$,
+$v\gg1$, is elliptic with a positive barrier comparable to $v$.
+Testing the eigenvalue equation with squared cutoffs gives a
+factor $C\epsilon^2/v$ in squared mass at each nested cutoff.
+The starting integrated bound is $CM$. Rescaling the interior
+estimates by $\epsilon/\sqrt v$ gives arbitrary polynomial decay
+in $v$ and $\epsilon$ after sufficiently many cutoffs.
+This argument at each bootstrap step also applies to partial
+occupations at zero. It gives the asserted differentiated bounds
+for bounded spectral ranges since the undifferentiated estimates
+hold on enlargements. The same local gradient operator bounds on
+a bounded band follow by the energy identity. On the entire
+negative spectrum use the deep tail estimate just given.
+
+We will use
+\begin{equation}\label{refdens}
+ \varrho_0\asymp1,\qquad
+ \|\epsilon\varrho_0'\|_\infty+
+ \|\epsilon^2\varrho_0''\|_\infty\le C\epsilon .
+\end{equation}
+To see the precision here, repeat the sharp projector comparison
+in \cite{bridge}, normalizing the diagonal by $M$. For this
+comparison cut the potential difference off inside the larger
+region of control as in \cite{hr}, so the global difference is
+$O(\epsilon^{1+\kappa})$ and the auxiliary potential is smooth
+near our test. A globally smooth bounded extension used later
+for local elliptic estimates need not have this property. The two central
+bands of width $\epsilon$ together contribute $O(\epsilon)$
+also with scaled derivatives by the preceding estimates.
+For two separated regular blocks indexed by widths $u,v$
+use the Sylvester norm bound between the two point evaluation
+vectors. The normalized cost is
+$C\epsilon^{1+\kappa}\sqrt{\min(u,v)/\max(u,v)}$.
+For $v\gg1$ on the positive leg use $v^{3/4}$ from the point
+evaluation and $1/v$ from separation, with the whole negative
+leg. All separated blocks therefore have undifferentiated sum
+$O(\epsilon^{1+\kappa}(1+|\log\epsilon|))$. Their sum has
+bounded scaled derivatives to arbitrary fixed order by subtraction
+from the full difference. Here the order of \emph{scaled} derivatives is independent
+of the fixed number of ordinary derivatives used when choosing
+$\kappa$. Indeed in the smoothing construction of \cite{hr}
+the smooth field is locally $v+e*\eta_{\epsilon^\xi}$, with $v$
+smooth to all fixed orders, $\|e\|_{C^2}\le C\epsilon^{1-\eta}$
+and $0<\eta<\xi<1$. Its smoothed remainder after $j\ge2$
+scaled derivatives costs $C_j\epsilon^{1-\eta+j-\xi(j-2)}$.
+Thus interpolation in the wavelength coordinate with arbitrarily
+large fixed upper order gives $O(\epsilon)$ through three scaled
+derivatives without changing $\kappa$.
+For the smooth comparison itself, the usual local leading
+Weyl formula with the same derivatives follows by the short-time
+smooth approximation of \cite{screen}. The local Fourier
+parametrix differentiated on the two sides inserts bounded
+momentum polynomials in the leading integral, with $O(\epsilon)$
+error after normalization. Differentiation along the diagonal
+cancels the opposite momentum factors. The step error uses
+the differentiated unit-window bound. This proves \eqref{refdens}.
+
+\paragraph{Density and stress differences.}
+Put $\delta=1/250$, $\omega=\epsilon^{3/2-\delta}(1+R^2)$.
+On these annuli
+\[
+ \frac{G(1+|\log\epsilon|)^2}{p^2 M\,\epsilon^\sigma}
+ \le C\omega^2 .
+\]
+For $R<1$ use $R L\le C(1+|\log\epsilon|)$ and for $R\ge1$
+use $L\le C(1+|\log\epsilon|)$. We use the following description
+of scalar functions on the unit annulus:
+\begin{align}
+ \mathcal A:\ &\|f\|_\infty\le C\epsilon,\quad
+                   \|f\|_1\le C\epsilon m_R ,\\
+ \mathcal B:\ &\|f\|_2\le C\omega,\qquad
+ \mathcal C:\ \|f\|_1\le C\omega^2 .
+\end{align}
+These norms can use $\dd r$ or volume on the fixed annulus.
+Sums of classes mean decompositions into a bounded number
+of the indicated terms with constants independent of scale.
+Writing $d=\varrho-\varrho_0$, we claim
+\begin{equation}\label{classes}
+ d,\ \epsilon d'\in\mathcal A+\mathcal B,\qquad
+ t-t_0\in\mathcal A+\mathcal B+\mathcal C .
+\end{equation}
+For the block of $D$ with both legs in the small window,
+Cauchy--Schwarz on the evaluation vectors gives the first class,
+using the width-$\epsilon$ pointwise bound and the integrated
+small mass. This applies as well to the stresses. In the other
+bounded blocks use a dyadic leg at distance $u\ge u_*$ and all
+energies of absolute value at most $2u$ on the other side, as
+in the triangular estimate of \cite{bridge}. The latter has
+diagonal bounded by $CM\max(u,\epsilon)$, including the scaled
+derivatives. On the former leg the squared Hilbert--Schmidt
+norm of the projected $D$, also with a localized scaled gradient,
+is at most $CG/(p^2u)$. The squared $L^2$ cost after normalization
+is $C\max(u,\epsilon)G/(Mp^2u)$. This gives the second class
+after summation.
+
+
+For blocks with one unbounded positive leg and the other below
+a fixed positive threshold, use the full latter diagonal bound
+and one energy estimate on the former. In particular, if
+$Q_b=\Id_{H\ge b}$ for fixed small $b>0$, then for
+$U=Q_b D$ or $Q_b\gamma^{1/2}$,
+\begin{equation}\label{Qhi}
+ \|\chi U\|_{\HS}^2+\|\epsilon\nabla(\chi U)\|_{\HS}^2
+                  \le CG/p^2 .
+\end{equation}
+Indeed the localized kinetic energy is the real part of the
+pairing with $\chi^2 H$ up to bounded mass terms. On the positive
+subspace use a quadratic form bound for the localized gradient.
+One proof is to take a smooth cutoff $\zeta$ around the patch.
+For $u=Q_b u$ the commutator of $H$ with $\zeta$ couples positive
+and negative energies. Equivalently one can estimate the gradient
+of the sum of dyadic pieces by almost orthogonality, as follows.
+For pieces $u_v,u_w$ with $w\ge v\ge b$,
+integrate the derivatives onto the lower band:
+\[
+ |\langle\epsilon\nabla(\chi u_v),\epsilon\nabla(\chi u_w)\rangle|
+ \le C_b v\|u_v\|\|u_w\|.
+\]
+Use the equation on the patch and the single-band gradient
+bound for the cutoff derivatives. The geometric factor
+$\sqrt{v/w}$ after taking out the two energy weights is summable.
+This proves \eqref{Qhi} and also applies to high negative bands,
+where only the absolute energy is used. For a high negative
+leg against a bounded-upper-energy leg, use the full latter
+diagonal again.
+
+The double high positive square contributes to $\mathcal C$ in
+the stress. Its normalized density $q$ has
+$\int q+\int|\epsilon(\sqrt q)'|^2\le C\omega^2$ by \eqref{Qhi}
+and Cauchy--Schwarz. Thus $\sup q\le C\omega^2/\epsilon=o(1)$
+by the one-dimensional Sobolev inequality, using radiality.
+This places $q,\epsilon q'$ in $\mathcal B$. This completes
+\eqref{classes}. In particular on a smaller interval,
+\begin{equation}\label{close}
+ \|d\|_\infty\le C(\epsilon+\omega/\sqrt\epsilon)=o(1)
+\end{equation}
+as $\epsilon\to0$ in \eqref{range}: integrate over a segment of
+length $\epsilon$ and use both bounds for $d,\epsilon d'$.
+The normalized density is consequently bounded above and below.
+We also need the rough bound
+\begin{equation}\label{subsol}
+ \|\epsilon\varrho'\|_\infty\le C(1+R^{3/2}).
+\end{equation}
+The atomic density subsolution from \cite{dens} gives
+$-\epsilon^2\Delta\varrho\le C w_R^{-1}\varrho$ here.
+Integrate the one-sided derivative inequality for $r^2\varrho'$
+forward for positive slope and backward for negative slope over
+a length comparable to $\epsilon\sqrt{w_R}$. The bounded
+oscillation of $\varrho$ proves \eqref{subsol}.
+
+\section{The equation seen by a fractional orbital}
+The kinetic stress of a positive density can be split off exactly.
+For $z=\log\varrho$ put
+\[
+ q=\frac{\epsilon^2}{2}\frac{\Delta\sqrt\varrho}{\sqrt\varrho},
+ \qquad s=t_r-\frac{\epsilon^2}{4}\varrho(z')^2 .
+\]
+Write subscript zero for the same expressions for the reference.
+Then $\varrho(V_*-q)'=-s'-2(s-t_t)/r$ by \eqref{stress}.
+The reference has the identical equation with $V$, either by
+its eigenfunctions or by transport stationarity. In
+\eqref{refdens} the same argument gives the estimate through
+three scaled derivatives, so $(V-q_0)'$ is bounded.
+Subtracting and integrating once gives, with a constant $c_R$,
+\begin{align}
+ V_*-V={}&-c_R+q-q_0-\frac{s-s_0}{\varrho}+f ,\label{diff}\\
+ f'={}&-\frac{(s-s_0)\varrho'}{\varrho^2}
+ -\frac{2(s-s_0-t_t+t_{0,t})}{r\varrho}
+ -\frac{d(V-q_0)'}{\varrho}.
+\end{align}
+The primitive $f$ may start at a fixed point in the unit annulus.
+In particular $s-s_0\in\mathcal A+\mathcal B+\mathcal C$.
+For its product with $\varrho'$ use \eqref{refdens} and
+\eqref{classes} on the first two terms and \eqref{subsol} on
+the third. We obtain
+\begin{equation}\label{fcost}
+ \|f\|_\infty\le C F_R,\qquad
+ F_R=\epsilon m_R+\omega+(1+R^{3/2})\omega^2/\epsilon .
+\end{equation}
+For example the $\mathcal A$--$\mathcal A$ product costs
+$C\epsilon m_R$ after division by $\epsilon$.
+
+Thus with $b=\epsilon(z'-z_0')/4$ we have
+\begin{equation}\label{rough}
+ V_*-V+c_R=\epsilon b'+a,\quad
+ b\in\mathcal A+\mathcal B,\quad
+ a\in\mathcal A+\mathcal B+\mathcal C+O(F_R).
+\end{equation}
+The last summand denotes a uniform bound. Define $\HHs$ by
+the norm squared $\|u\|^2+\|\epsilon\nabla u\|^2$, with dual
+$\Hneg$. On a fixed annulus the form norm in \eqref{rough}
+from $\HHs$ to $\Hneg$ is bounded by
+\[
+ C\epsilon J_R,\qquad J_R=1+
+     \omega/\epsilon^{3/2}+(1+R^{3/2})\omega^2/\epsilon^2 .
+\]
+Indeed the $L^\infty_r L^2_\Omega$ norm of a test costs
+$C\epsilon^{-1/2}$ in $\HHs$. Integrate the derivative term by
+parts. Uniformly in \eqref{range}, $\epsilon J_R$ tends to zero
+with a positive power of $\epsilon$. For the largest allowed
+$R$, $\epsilon=h^{37/50}$, and the powers of $h$ in the last
+two errors of $\epsilon J_R$ are at least
+$(37/50)(1-\delta)-26/50$ and
+$(37/50)(2-2\delta)-(13/50)(11/2)$, both positive.
+
+\paragraph{Size of $c_R$.}
+We claim $|c_R|\le C\epsilon^{\delta_1}$ for some $\delta_1>0$.
+This is a local consequence of \eqref{sign}. Here are details.
+Use normalized packets of spatial size $\sqrt\epsilon$ with
+compact smooth envelope and carrier momentum $\xi$ in scaled
+units. With centers on a fixed interior patch, select those
+with $|\xi|^2/2+V(x)$ in $[\theta,2\theta]$, and separately
+in $[-2\theta,-\theta]$, where $\theta=\epsilon^{1/1000}$.
+Each family has phase volume comparable to $\theta$.
+On such a packet $v$, $\|(H-e)v\|\le C\sqrt\epsilon$, taking
+$e$ the central classical energy. Thus the wrong-sign spectral
+weight in norm is $O(\sqrt\epsilon/\theta)$. The exact packet
+resolution of the identity by Fourier inversion bounds the
+mean of $\|Dv\|^2$ in either family (the integrated rank-one
+operator against ordinary phase volume is bounded by
+$(2\pi\epsilon)^3\chi^2$ where $\chi=1$ on the packet supports) by
+$C(\epsilon+\omega^2/\epsilon)/\theta$ using the local count
+of \cite{bridge}. The mean of
+$\|\chi\gamma v\|_{\HHs}^2$ is at most $C/\theta$ by the
+density and stress bounds, for a fixed cutoff on the support:
+apply the resolution with $\gamma^2\le\gamma$.
+Therefore one packet in each family obeys both bounds up to
+an absolute factor. For the negative family
+$\langle v,\gamma v\rangle\ge1/2$ for small $\epsilon$,
+and for the positive family the same holds for $1-\gamma$.
+Insert the packets in \eqref{sign}. The rough form costs
+$C\epsilon J_R/\sqrt\theta=o(\theta)$, so the two inequalities
+give $|c_R|\le C\theta$.
+
+
+Note also that on overlapping annuli
+\begin{equation}\label{overlap}
+ |p(R)^2 c_R-p(2R)^2c_{2R}|\le C p(R)^2(F_R+F_{2R}).
+\end{equation}
+Test \eqref{rough} against a fixed smooth normalized bump on the
+overlap, integrating $b'$ by parts. The bounds for $a,b$ in
+$L^1$ suffice here.
+For $R\le h^{-1/100}$, $F_R\le
+C\epsilon(m_R+\epsilon^{1/4})$ and $J_R\le C\epsilon^{-1/25}$.
+Consequently in a fixed compact set of positive radii the
+physical shifts differ by $o(h)$.
+
+\section{An estimate for the whole fractional space}
+Use $S$ also for the operator whose columns are a fixed
+orthonormal basis of its range. The two conventions have the
+same localized Hilbert--Schmidt norms. Put $N_R=\sqrt{M\epsilon}
+=\epsilon^{-1}$. The local energy identity in \eqref{frac},
+with \eqref{rough} absorbed using $\epsilon J_R=o(1)$, gives
+\begin{equation}\label{basic}
+ \|\chi S\|_{L^2\to\HHs}\le C,\qquad
+ \|\chi S\|_{\HS(\HHs)}\le C N_R.
+\end{equation}
+Here the Hilbert--Schmidt norm means the sum of squared
+column norms followed by a square root. For the second assertion
+the angular count suffices. For a normalized orbital of angular
+momentum $l$ the cutoff energy controls
+$\epsilon^2 l(l+1)$ times its mass on the smaller patch by a
+constant times its mass on the larger one. Iterate with nested
+radial cutoffs to get $C_j(1+\epsilon l)^{-2j}$ for the squared
+local energy norm. Sum with multiplicity $2(2l+1)$ and at most
+one radial mode. If $\epsilon l$ exceeds a sufficiently large
+fixed constant, the angular potential itself absorbs the
+bounded zeroth-order terms. The only right side left is the
+cutoff error $C\epsilon^2$ times the enlarged mass. Thus that
+part even satisfies $C_j\epsilon^{2j}(1+\epsilon l)^{-2j}$
+after iteration, changing fixed constants or the number of
+cutoffs. The same arguments on a fixed annulus of relative
+thickness use constants independent of the physical radius.
+
+To remove the derivative of $b$, work on this annulus with
+\[
+ Y=\sqrt{\varrho_0/\varrho}\, S.
+\]
+This multiplier and its reciprocal are uniformly bounded by
+\eqref{close}; $Y$ satisfies \eqref{basic} because the scaled
+logarithmic derivative costs $O(\epsilon+\omega/\sqrt\epsilon)$
+as a multiplier from $\HHs$ to $L^2$. In fact it is the same
+multiplier in overlapping annuli. With
+$B=(z-z_0)/2$, $\epsilon B'=2b$, substitution into
+\eqref{diff} gives
+\begin{equation}\label{transformed}
+ (H-c_R)Y=2 b\,\epsilon\partial_r Y+
+ \left(\frac{s-s_0}{\varrho}-f-\epsilon b z_0'\right)Y .
+\end{equation}
+All formulas hold locally in distributions, or by first using
+the ordinary radial equation for each column. We use the
+$\Hneg$ norm to allow the $L^1$ stress error.
+
+On fixed enlargements \eqref{transformed} and \eqref{basic}
+give a first bound $C\epsilon J_R N_R$ for the
+$\HS(\Hneg)$ norm of the right side with a cutoff.
+For the derivative term use the radial test trace for the
+$\mathcal B$ part rather than differentiating its coefficient.
+This bound includes a cutoff commutator on the left if desired.
+It admits an important improvement on the inner and fixed shells.
+
+\begin{lemma}\label{improve}
+For $R\le h^{-1/100}$ within \eqref{range}, with any fixed cutoff
+on the annulus, one has
+\[
+ \|\chi (H-c_R)Y\|_{\HS(\Hneg)}
+        \le C\epsilon N_R (m_R^{1/3}+\epsilon^\nu)
+\]
+for some $\nu>0$. The estimate concerns the source before
+commuting the cutoff.
+\end{lemma}
+\begin{proof}
+For local estimates extend the smooth comparison field on a
+larger fixed annulus to a bounded smooth field on space. Call
+the resulting operator $H_0$. On the patch its difference
+from $H$ is $O(\epsilon^{1+\kappa})$. Use an intermediate
+cutoff $\zeta=1$ on the support of $\chi$. In the following
+argument the Hilbert scales through one derivative for $H_0$
+and for the free operator are equivalent with uniform constants.
+With any $1\le T\le\epsilon^{-1/4}$, decompose $\zeta Y$ by
+the spectral window $|H_0-c_R|\le T\epsilon$ and its complement.
+The second part has $\HS(\HHs)$ norm at most $C N_R J_R/T$.
+Indeed apply $H_0-c_R$ in the negative norm including the cutoff
+commutator, then use the spectral theorem. Indeed the truncated inverse
+from $\Hneg$ to $\HHs$ costs at most
+$C(1+(T\epsilon)^{-1})$ on this bounded extension. For high
+energies it gains both derivatives at bounded cost. The first part
+and its scaled gradient have pointwise column norm at most
+$C N_R\sqrt T$ by the regular diagonal estimate and the operator
+norm bound for $\zeta Y$.
+
+Treat first the $\mathcal B$ terms of \eqref{transformed}, taking
+$T=\epsilon^{-1/4}$. On the window their cost divided by $N_R$
+is at most $C\sqrt T\,\omega$. On its complement the same cost
+in negative norm is at most $C\omega J_R/(\sqrt\epsilon T)$.
+Both are $O(\epsilon^{1+\nu})$ since here
+$\omega\le C\epsilon^{3/2-1/25}$, $J_R\le C\epsilon^{-1/25}$.
+The $\mathcal C$ term costs $C\omega^2/\epsilon$ directly by
+the trace on both factors. The uniform term costs $CF_R$.
+Using just the supremum bound on $\mathcal A$ now gives
+$C\epsilon N_R$ in total, and the same reasoning holds on a
+fixed enlargement. Hence the complementary estimate above
+improves to $C N_R/T$. Finally the $\mathcal A$ terms cost
+$C\epsilon N_R(\sqrt{T m_R}+1/T)$ using their $L^2$ norms
+on the window. Choose $T$ comparable to $m_R^{-1/3}$ clipped
+to the indicated interval. This proves the lemma.
+\end{proof}
+
+
+\section{Why a fractional shell cannot fill the local spectral window}
+We now prove, for fixed $\chi$, that
+\begin{equation}\label{fractionalmass}
+ s_R=N_R^{-2}\|\chi S\|_{\HS}^2
+ =\begin{cases}
+ o(1)&\text{at each fixed }R,\\
+ O(R^\alpha+\epsilon^\alpha)&R\ll1
+ \end{cases}
+\end{equation}
+for some $\alpha>0$. The left side is also uniformly bounded
+throughout \eqref{range}. The useful observation is that in a
+radial problem one can cut off the quasimodes near both endpoints
+of the half-line. At the inner cutoff angular momentum excludes
+all but a small number of channels. At the far cutoff an orbital
+has small physical momentum and the commutator becomes cheap.
+
+We state explicitly the short spectral input here. On a fixed
+annulus let $H_0$ agree with a smooth comparison throughout a
+larger region and consider $E=o(1)$. For large fixed $T$ we use
+\begin{equation}\label{m0}
+ \limsup_{h\to0} N_R^{-2}
+ \Tr\chi\Id_{|H_0-E|\le\epsilon/T}\chi\le C/T
+\end{equation}
+with a comparison region allowed to depend on $T$.
+This is the positive spectral majorant argument of
+\cite{screen,hr} before comparison of sharp projectors. For each
+fixed time remove an arbitrarily small angular set containing
+the returning rays and near collisions. On the rest there is a
+positive separation from the starting base point after a fixed
+short time. The lost local spectral trace divided by $N_R^2$
+can be taken smaller than $1/T$ by the unit-window estimate
+with a smooth symbol cutoff. These estimates hold for $E=o(1)$
+by compactness on the retained rays. The short-time term is
+$O(1/T)$. The smooth comparison is only needed on an enlargement
+containing the retained tubes. One may take a bounded smooth
+extension through both ends.
+
+For $R\ll1$ we use the same bound without a limit for
+$T=\min(R^{-\alpha},\epsilon^{-\alpha})$ with $\alpha$ sufficiently
+small, and $E=O(\epsilon^{\delta_1})$. In the nuclear propagation
+argument of \cite{screen,hr}, the momentum shell is now at
+energy $E$ rather than zero. In the notation of the nuclear
+propagation proof the energy cutoff is $\beta(T^4(H_0-E))$.
+Take $\alpha<\delta_1/4$ so $|E|T^4=o(1)$, then decrease it
+to cover the other losses. The bound on the perturbation of
+the Coulomb field in the energy equation becomes $O(R+|E|)$;
+the positive-order derivative bounds do not change. In
+particular $(R+|E|)T^C=o(1)$ for each of the finitely many
+required losses after decreasing $\alpha$. The dilation and
+Runge--Lenz estimates, short-time term and discarded angular cap
+give $C/T$ as before. In particular the moving nuclear window
+lemma in \cite{hr} proves this bound with $\delta=\delta_1$,
+including the energy localization and polynomial losses.
+We take the comparison on an enlargement
+containing both the tube and the cutoffs below. The approximation
+to the true potential on each dyadic annulus has the same
+$O(\epsilon_{\rm local}^{1+\kappa})$ error in its own units.
+
+\paragraph{The global test with two cutoffs.}
+For fixed $R$ use the global Thomas--Fermi coordinates with
+$h$ as semiclassical parameter (equivalently rescale by fixed
+$R$). For the nuclear regime use the unit coordinates of the
+central annulus $R$ and parameter $\epsilon$. Set the inner
+cutoff radius to $d=T^{-1}$ and the outer to $D_0=T^2$ in
+the chosen coordinates. Take the product $\zeta$ of these
+two radial cutoffs, one between $2d$ and $D_0$, zero below
+$d$ and above $2D_0$, with standard rescaled derivatives.
+In the fixed-radius case take $T$ large compared to the given
+patch and first send $h$ to zero. In the nuclear case choose
+$\alpha$ small enough that the whole support stays in the
+inner regime.
+
+Discard for now the angular momenta with
+$\epsilon(l+1)\le C_1\sqrt d$, using $h$ in place of $\epsilon$
+in the global case. Their contribution to $s_R$ is at most
+$C d$ by the angular rank and the $L^2$ normalization, where
+the constant can depend on the fixed annulus. Denote the
+remaining columns of $Y$ by $Y_>$. Choose the constant $C_1$
+large enough to give the angular barrier on the support of the
+inner commutator. Use the spectral center $E=c_R$ in local units,
+or $p(R)^2 c_R$ in global coordinates. We claim
+\begin{equation}\label{near}
+ \limsup \ N_R^{-1}
+ \big\|\Id_{|H_0-E|>\epsilon/T}\zeta Y_>\big\|_{\HS}
+ \le C/T ,
+\end{equation}
+where for the growing $T$ case the inequality holds directly
+for the norm without the limsup. The fixed-radius statement
+uses the global $h$ for the spectral width.
+
+Indeed commute $H_0-E$ through $\zeta$. The source on each
+patch away from the commutator is controlled by
+Lemma~\ref{improve}, the smooth potential error and
+\eqref{overlap} to replace each additive constant by the one
+at the central patch. For fixed $T$ there are finitely many
+patches and the negative-norm cost is $o(\epsilon N_R)$.
+For growing $T$ it is at most
+\[
+ C T^C\epsilon N_R (R^\eta+\epsilon^\eta)
+\]
+for some $\eta>0$ independent of the choice of small growth
+exponent. To see this, on an annulus of relative radius $s$
+in $[d/2,4D_0]$, the local energy factor is $1/s$,
+the parameter is $\epsilon/\sqrt s$ and the column normalization
+is $N_R\sqrt s$. Changing negative norms costs only factors
+bounded by powers of $s+s^{-1}$. Telescope \eqref{overlap}
+and use the inner estimate for $m_{sR}$ on each annulus.
+There are $O(1+\log T)$ terms. To apply the spectrally truncated
+inverse to this source, use duality. On $L^2$ the norm of the
+inverse is at most $T/\epsilon$, and on any test patch its
+output has $\HHs$ norm at most $C T^C/\epsilon$ by the local
+energy estimate. Indeed $(H_0-E)$ of this output has bounded
+$L^2$ norm, and the potential and cutoff derivatives on the
+patch cost fixed powers of $T$. Thus the source part of
+\eqref{near} is negligible after decreasing $\alpha$.
+
+For the commutators use only the $L^2$ inverse bound. The inner
+commutator divided by $\epsilon N_R$ costs at most
+$C_j d^{-1}(\epsilon/\sqrt d)^j$ by \eqref{basic} with the
+angular barrier. For fixed $T$ this tends to zero, and for
+growing $T$ it can be made $O(T^{-3})$. At $D_0$ the cost
+after the same division is at most $C D_0^{-1}$ in the nuclear
+case: the derivative of the cutoff costs $D_0^{-1}$, the
+momentum $D_0^{-1/2}$ and the column factor $D_0^{1/2}$.
+In the fixed-radius case it costs $C_R D_0^{-4}$ by the outer
+scales $p=D_0^{-2}$ and $N_{D_0}=h^{-1}/D_0$. These bounds
+include the Laplacian of the cutoff. Multiplication by $T$
+proves \eqref{near}.
+
+The remaining near spectral piece restricted by $\chi$ has
+squared Hilbert--Schmidt norm at most $C N_R^2/T$ by
+\eqref{m0} since $\|\zeta Y_>\|_{\rm op}\le C$. The multiplier
+from $Y$ back to $S$ is bounded on the patch. Restoring the
+discarded angular channels gives \eqref{fractionalmass}, by
+letting $T$ increase after the fixed-radius limit or taking
+its specified growing value.
+
+
+\section{Integrated exchange of the interior fractional space}
+Let $\mathcal Q$ be the row integral of \cite{bridge}, with the
+first variable restricted to the patch by multiplication.
+All kernel columns now use the original second spatial argument:
+$Y(x,y)=\sqrt{\varrho_0(x)/\varrho(x)}\,S(x,y)$. This changes
+none of the preceding column norms. We show
+\begin{equation}\label{interior}
+ h^2\sum_{R\ {\rm in}\ \eqref{range}}\mathcal Q(\chi_R S)=o(L)
+\end{equation}
+in global coordinates. On a unit annulus use the smooth local
+extension of $H_0$ in Lemma~\ref{improve}. For $Z_1=\chi Y$,
+\[
+ \|Z_1\|_{\HS}\le C N_R,\quad
+ \|(H_0-c_R) Z_1\|_{\HS(\Hneg)}
+              \le C\epsilon N_R J_R .
+\]
+On $R\le h^{-1/100}$ replace $J_R$ by one and the first bound
+by $CN_R\sqrt{s_R}$, using a fixed enlarged cutoff.
+
+For a piece in the regular band of width and distance
+$t\epsilon$ from $c_R$, $t\ge1$, the squared mass is therefore
+bounded by $C N_R^2\min(1,J_R^2/t^2)$; include the innermost
+window at $t=1$. The row integral on a slightly smaller patch
+costs at most $C(1+|\log\epsilon|)t$ times this mass by the
+local ball estimate of \cite{bridge}. Use a cutoff equal to
+one on the desired patch when defining $Z_1$. Outside the
+regular energy neighborhood the full $\HS(\HHs)$ norm is
+at most $C\epsilon N_R J_R$, giving row integral
+$C\epsilon N_R^2 J_R^2$ by Hardy. This is at most $C N_R^2 J_R$
+since $\epsilon J_R$ is bounded. Adding square roots over
+dyadic $t$ gives in annular units
+\[
+ \mathcal Q(\chi S)\le C(1+|\log\epsilon|)N_R^2 J_R .
+\]
+On the improved range sum $t\min(s_R,1/t^2)$ after taking
+square roots, and retain the factor $\epsilon$ in the high
+piece. The bound there is
+$C(1+|\log\epsilon|)N_R^2(\sqrt{s_R}+\epsilon)$.
+We used only boundedness of the final multiplier from $Y$ to
+$S$ in the row integral.
+
+The prefactor after restoring units is $h^2N_R^2/R=w_R$.
+The improved range now sums by \eqref{fractionalmass} as for
+the mass estimate of \cite{bridge}. On the rest,
+$h^{-1/100}\le R\le h^{-13/50}$, sum
+\[
+ w_R J_R\le C(R^{-3}+\epsilon^{-\delta}/R+
+                   \epsilon^{1-2\delta} R^{5/2}).
+\]
+All three sums tend to zero by geometric summation. This proves
+\eqref{interior}.
+
+\section{Localization of the covariance}
+Let $\gamma_f=S\gamma S$. The fully occupied orbitals factor
+out of each state in the ensemble support and the empty ones
+are absent. Thus the difference between the pair energy and
+the direct-minus-exchange contraction at $\gamma$ is exactly
+the analogous difference on the fractional space. Bound its
+possible negative part using the smooth positive probes
+$g=g_0((x-y)/a)$ of \cite{variance} with measure
+$C\dd y\,\dd a/a^5$. For each probe the deficit, in twice
+the pair energy, is
+\[
+ (\Tr\gamma_f g)^2-\Tr\gamma_f g\gamma_f g
+         -\Big\langle\sum_{i\ne j}g_i g_j\Big\rangle_f .
+\]
+It is bounded above by each of the following quantities:
+\begin{equation}\label{probe}
+ (\Tr\gamma_f g)^2,\qquad
+ \Tr\gamma_f g Sg,\qquad
+ \Tr\gamma_f g^2 .
+\end{equation}
+Indeed the first bound is positivity on distinct particles.
+For the second use nonnegative variance of the second quantization
+of $SgS$ and restore the self contraction. The third follows by
+$S\le1$. The second can also be bounded by $\Tr SgSg$.
+
+For probes with $|y|\le8a$ the third bound integrates to at
+most $C\int n_{\gamma_f}(x)/|x|\dd x$. Its product with $h^2$
+is $o(L)$. On the inner ball of radius $C_0h^2$ use the true
+density bound $C h^{-6}$, on the annuli of \eqref{range}
+use $\gamma_f\le S$ and sum $w_R s_R$, and beyond these
+annuli use the total rank bound $C h^{-2}$.
+For $|y|>8a$ the support stays at comparable radii.
+The second bound on the interior annuli now costs at most
+the left side of \eqref{interior} times a constant, enlarged by
+fixed factors, since the integrand of $\Tr SgSg$ is pointwise
+nonnegative in the two spatial variables.
+
+On any remaining group of centers in a dyadic annulus, combining
+the first and third estimates of \eqref{probe} costs at most
+$C\int n_{\gamma_f}^{4/3}$ on a fixed enlargement. Indeed use
+the Hardy--Littlewood maximal function $m(y)$ of the restricted
+density and integrate
+$\min(a^6 m(y)^2,a^3m(y))$ against $\dd a/a^5$, then use the
+strong $L^{4/3}$ maximal inequality. This also works on the
+whole innermost or outermost group at once. The scaled cost on
+the inner ball is $O(1)$. On $|x|\gtrsim h^{-9/20}$ it is
+$o(L)$ even for $n_\gamma$, by the exterior argument of
+\cite{bridge}.
+
+It remains to justify the intermediate exterior bound for
+$h^{-13/50}\lesssim R\lesssim h^{-9/20}$. In annular units
+split $\gamma_f^{1/2}$ on the left into energies of $H$ below
+a fixed upper threshold and above it. The high positive part
+has the same estimate as in the exterior proof of \cite{bridge}
+since $\gamma_f\le\gamma$. In physical spectral coordinates
+the bands $v\gtrsim R^{-4}$ cost at most $C hG R^2$ in total
+on the annulus. Below the threshold the diagonal is at most
+$CM$, but its integral is at most
+$C(1+L)\epsilon^{-2}$. To see this, the deep negative tail
+is negligible by the barrier estimate in the reference discussion.
+For a bounded energy interval, the projection is radial, and
+the input has at most one radial column per $l$.
+Each projected column has mass at most one and local kinetic
+norm bounded in scaled units by the interior energy identity.
+The centrifugal term thus bounds the mass by
+$C(1+\epsilon l)^{-2}$, with a change of constant. Sum over
+$l\le C h^{-3/2}$ with the usual multiplicity using the angular
+count. By the diagonal and integral bounds the scaled low-energy
+cost on this annulus is at most
+\[
+ C(1+L)\frac{h^2}{R}\epsilon^{-3}=C(1+L)h^{-1}R^{-4}.
+\]
+The sum tends to zero. This exhausts \eqref{probe} in all regions.
+
+We have obtained $E_x[n]\ge-h^{-1}X(\gamma)-o(h^{-3}L)$.
+The reverse bound follows by rounding with unchanged mean
+occupations as in \cite{bridge}. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{pos} S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof
+and T. {\O}. S{\o}rensen, \emph{Positivity and lower bounds to the
+decay of the atomic one-electron density},
+\href{https://arxiv.org/abs/math-ph/0608022}{arXiv:math-ph/0608022}.
+\bibitem{analytic} The same authors, \emph{Analyticity of the
+density of electronic wavefunctions},
+\href{https://arxiv.org/abs/math-ph/0211075}{arXiv:math-ph/0211075}.
+\bibitem{hr} Z. Wen, \emph{The exchange logarithm at the
+self-consistent density of a neutral Hartree atom}, companion
+draft \texttt{hartree.pdf}.
+\bibitem{screen} Z. Wen, companion draft \texttt{screen.pdf}
+on screened exchange and propagation.
+\bibitem{dens} Z. Wen, companion draft \texttt{design.pdf}
+on atomic density estimates.
+\bibitem{variance} Z. Wen, companion draft
+\texttt{correlation.pdf} on the excitation budget.
+\bibitem{bridge} Z. Wen, \emph{Transfer of the Fock logarithm
+to an interacting atom and its kinetic minimizers},
+companion draft \texttt{bridge.pdf}.
+\end{thebibliography}
+\end{document}
+

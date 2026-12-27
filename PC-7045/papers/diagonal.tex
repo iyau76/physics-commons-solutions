@@ -1,0 +1,1483 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\title{A density formula for exact exchange in hydrogenic shells\\
+and the logarithmic correction in the Bohr atom}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On any finite union of complete hydrogenic shells, the Fock integral
+for two equal spin populations is $-4\pi^2/(3Z)$ times the radial
+integral of $r^5 n'(r)^2$, with $n$ the total three-dimensional
+density. The proof is a conservation law for the Coulomb projector.
+It allows both exchange and the Dirac approximation to be evaluated
+from the diagonal of a one-dimensional spectral projection.
+For the neutral closed-shell sequence the difference per electron is
+$-\log Z/(3\pi^2)-0.054287798157407433\ldots+o(1)$.
+We determine the first smaller logarithm and give a computer-assisted
+interval for the linear coefficient. The calculation separates the
+roles of the inner hydrogenic shells and the outer turning point.
+\end{abstract}
+
+\section{Exchange of complete principal shells}\label{sec:diag}
+
+The exchange hole of an electron extends over other spatial positions.
+For that reason a comparison of exact exchange with a local expression
+usually requires control of a two-point kernel even when the density
+is known very accurately. The closed-shell atom without interelectronic
+repulsion is a special case. Its Coulomb symmetry relates the
+off-diagonal kernel to the density strongly enough to carry out one
+of the integrations by parts. We begin at finite shell number.
+
+Use atomic units. For the operator $-\Delta/2-Z/|x|$ on $\RR^3$ let
+$\Pi_j$ denote the entire spatial eigenspace projector at energy
+$-Z^2/(2j^2)$, without a spin factor. Let $P=\sum_j a_j\Pi_j$ with
+finitely many real weights. For equal spin populations define
+\[
+ n(|x|)=2P(x,x),\qquad E_x(P)=-\iint\frac{|P(x,y)|^2}{|x-y|}
+                                      \dd x\dd y .
+\]
+These are the ordinary density and exchange energy of a Slater
+determinant when $a_j$ are zero or one. For fractional weights the
+definition specifies a quadratic Fock expression. It makes no claim
+about the interacting pair density of an ensemble.
+
+\begin{theorem}\label{thm:exact}
+For all these weights the three-dimensional exchange integral is
+\begin{equation}\label{eq:exact}
+ \boxed{\displaystyle E_x(P)=-\frac{4\pi^2}{3Z}
+                        \int_0^\infty r^5 n'(r)^2\dd r .}
+\end{equation}
+Equivalently, at $Z=1$ let $u_j$ be the normalized reduced radial
+$s$-orbital in shell $j$. The ordered exchange integral between two
+complete spatial shells is
+\begin{equation}\label{eq:pair}
+ \iint\frac{\Pi_i(x,y)\Pi_j(y,x)}{|x-y|}\dd x\dd y
+   =\frac43\int_0^\infty r\, u_i(r)^2 u_j(r)^2\dd r .
+\end{equation}
+\end{theorem}
+
+There are two distinct identities involved here. That the
+$s$-orbitals alone determine the radial derivative of the total density
+is known \cite{March,MN}. The second step is to convert the full pair
+integral to the square of this derivative. Both steps use the full
+degeneracy within a principal shell. The resulting formula cannot be
+applied by assigning independent weights to individual angular momenta.
+
+\begin{proof}
+Work first at $Z=1$. Define
+\[
+ u_j(r)=2rj^{-5/2}e^{-r/j}L_{j-1}^1(2r/j),\qquad
+ B(x,y)=\sum_j a_j u_j(x)u_j(y)\quad (x,y>0).
+\]
+Use $\mathbf x,\mathbf y$ for physical positions. Set
+$s=(|\mathbf x|+|\mathbf y|)/2$, $d=|\mathbf x-\mathbf y|/2$,
+$\lambda=d^2/s^2$ and write
+$B_\lambda(s)=B(s+d,s-d)$, $T_\lambda(s)=\partial_\lambda B_\lambda(s)$.
+The Coulomb projector addition formula \cite[eqs.~(7)--(8)]{DLY}
+(see also \cite{Blinder,Eiles}) gives
+\begin{equation}\label{eq:P}
+ P(\mathbf x,\mathbf y)=-\frac{T_\lambda(s)}{4\pi s^2}.
+\end{equation}
+In these variables the two possible endpoints in $\lambda$ are
+coincidence and a chord through the nucleus. The kernel is smooth in
+$\lambda$ down to zero by evenness in $d$, and $B_1(s)=0$.
+
+The radial equation for each summand gives
+\begin{align}
+ G(s):=\pi n(s)
+ &=\tfrac12\sum_j a_j\big(u_j'(s)^2-u_j(s)u_j''(s)\big),&
+ G'(s)&=-B_0(s)/s^2 .\label{eq:March}
+\end{align}
+For the integral in $E_x$, use the angular volume
+$8\pi^2 |\mathbf x||\mathbf y|(2d)
+ \dd|\mathbf x|\dd|\mathbf y|\dd(2d)$.
+At fixed $d$, $h_0=(|\mathbf x|-|\mathbf y|)/(2d)$ ranges from
+$-1$ to $1$ and the two radii have Jacobian $2d$ in $(s,h_0)$.
+Averaging $|\mathbf x||\mathbf y|/s^2=1-\lambda h_0^2$ yields
+\begin{equation}\label{eq:avx}
+ -\pi^2 E_x=\int_0^\infty X_{\rm av}(s)\dd s,\qquad
+ X_{\rm av}(s)=2\pi^2\int_0^1(1-\lambda/3) T_\lambda(s)^2\dd\lambda .
+\end{equation}
+
+The key observation is that the two arguments of each product have
+the same energy. Subtracting their radial equations cancels it and gives
+\[
+ \partial_s\partial_d B(s+d,s-d)=\frac{4d}{s^2-d^2}B(s+d,s-d)
+\]
+where $\partial_s$ holds $d$ fixed. Returning to $\lambda$,
+\[
+ s\partial_s T_\lambda-2\partial_\lambda(\lambda T_\lambda)
+                         =\frac{2s}{1-\lambda} B_\lambda.
+\]
+The multiplier $2(1-\lambda)T_\lambda$ turns the right side into
+$2s\partial_\lambda(B_\lambda^2)$ and vanishes at the far end.
+After integration in $\lambda$ the weight on the remaining square
+is exactly $3-\lambda$. Consequently
+\begin{equation}\label{eq:flux}
+ X_{\rm av}(s)=\frac{4\pi^2}3 s B_0(s)^2
+      +\frac{\dd}{\dd s}\left\{\frac{2\pi^2}3 s
+                \int_0^1(1-\lambda)T_\lambda(s)^2\dd\lambda\right\}.
+\end{equation}
+For finite sums the bracket vanishes at both ends. Indeed $T=O(s^2)$
+at zero, and each product and its derivatives have the common
+exponential $e^{-2s/j}$ at infinity. Equations \eqref{eq:March} and
+\eqref{eq:flux} give the assertion at unit charge. The scaling
+$n_Z(r)=Z^3 n_1(Zr)$ multiplies the radial integral by $Z^2$
+and the exchange magnitude by $Z$. Polarization gives \eqref{eq:pair}.
+\end{proof}
+
+For example $u_1(r)=2r e^{-r}$ gives $X_{11}=5/8$ and $E_x=-5/4$
+for a two-electron Bohr atom. More generally \eqref{eq:pair} is
+a factorial moment of a polynomial, with rational answer.
+As a counterexample to a possible extension by spherical symmetry,
+doubly occupy only $2s$ at $Z=1$. The direct Coulomb self-integral of
+this spatial orbital gives $E_x=-77/512$, whereas the right side
+of \eqref{eq:exact} is $-35/512$. Both numbers follow by integrating
+the density $n(r)=(2-r)^2e^{-r}/(16\pi)$.
+For the complete $K+L$ shells, see the analytic work of
+March and Santamara \cite{MS} and Howard et al.\ \cite{Howard}.
+The derivative in \eqref{eq:flux} explains why a regional assignment
+of exchange can produce markedly different logarithmic coefficients
+without changing the total. It must be retained when infinitely many
+shells are filled.
+
+\section{The sequence of neutral atoms}
+
+Fill precisely $1\le j\le K$ and set
+\[
+ Z=2\sum_{j=1}^K j^2=K(K+1)(2K+1)/3,\qquad
+ h=(K+1/2)^{-1},\qquad \ell=\log(1/h).
+\]
+The scale of the logarithm was inferred numerically by Argaman,
+Redd, Cancio and Burke \cite{ARCB}. Their supplementary material
+reports exact exchange through $K=22$ and Dirac exchange through
+$K=100$. A log term and a linear correction are difficult to
+distinguish over a finite sequence. We compute both from a single
+radial projection, using the exact density on the two sides of
+the comparison.
+
+\begin{theorem}\label{thm:bohr}
+Let $\cX=-\pi^2 E_x/Z$ and $\cL=-\pi^2 E_x^{\rm LDA}[n]/Z$ with
+$E_x^{\rm LDA}[n]=-\tfrac34(3/\pi)^{1/3}\int n^{4/3}$.
+For $\mathcal Y=\cX,\cL$ one has
+\begin{equation}\label{eq:expansion}
+ \mathcal Y=\frac8{3h^2}+a_Y\ell+c_Y+
+ e_{Y,1}h^{2/3}+e_{Y,2}h^{4/3}+
+ h^2(b_Y\ell+d_Y)+o(h^2),
+\end{equation}
+with finite constants, $e_{X,1}=e_{X,2}=0$, and
+\[
+ \begin{array}{c|rr}
+  Y&a_Y&b_Y\\\hline
+  X&7/9&-677/5600\\
+  L&-2/9&248/2835
+ \end{array}
+\]
+In particular,
+\begin{align}
+ E_x-E_x^{\rm LDA}[n]
+ ={}&-\frac{Z\log Z}{3\pi^2}-C_D Z+A_1 Z^{7/9}+A_2 Z^{5/9}
+   \nonumber\\
+ &+\frac{94517}{453600}\frac{(2/3)^{2/3}}{3\pi^2}Z^{1/3}\log Z
+ +O(Z^{1/3}),\label{eq:D}\\
+ C_D={}&\frac{c_X-c_L-\frac13\log(2/3)}{\pi^2} .\nonumber
+\end{align}
+Here $A_j=e_{L,j}(2/3)^{2j/9}/\pi^2$. The integral formula below
+and its ball evaluation give
+\begin{equation}\label{eq:enc}
+ \left|C_D-0.05428779815740743315\right|<10^{-18}
+ \quad\text{in Hartree}.
+\end{equation}
+\end{theorem}
+
+In \eqref{eq:D} we used
+$Z=(2/3)h^{-3}(1-h^2/4)$. In particular the first smaller logarithm
+has positive sign in the energy difference. The leading logarithm,
+the constant per electron and the smaller logarithm are obtained
+analytically below. Only the decimal intervals use computer arithmetic.
+The hypotheses apply to a pure Coulomb field, without a screening
+potential.
+
+\subsection{Quantities on the diagonal}
+
+Change the charge-one radius $s$ to $r=h^2s$. Write
+\[
+ B(x,y)=\Id_{(-\infty,-1/2)}(-h^2\partial_x^2/2-1/x)(x,y)
+       =\sum_{j\le K}w_{jh}(x)w_{jh}(y),
+ \qquad w_{jh}(x)=h^{-1}u_j(x/h^2)
+\]
+for the rescaled half-line projector with Dirichlet condition at zero.
+For $x=r+t/2$, $y=r-t/2$, define
+\[
+ U(r)=\pi h B(r,r),\qquad g(r)=-\pi h^3\partial_t^2 B(x,y)|_{t=0}.
+\]
+In particular $g'(r)=-U(r)/r^2$. Equations \eqref{eq:March}
+and \eqref{eq:exact} give
+\begin{equation}\label{eq:one}
+ \cX=\frac1{h^2}\int_0^\infty\frac{4r}3 U^2\dd r,\qquad
+ \cL=\frac1{h^2}\int_0^\infty r^2 (3g)^{4/3}\dd r .
+\end{equation}
+In the allowed region $0<r<2$ the local Fermi momentum is
+$p(r)=\sqrt{2/r-1}$. The leading terms of $U,g$ are $p,p^3/3$.
+Thus the two leading integrands after removing $h^{-2}$ are
+$4(2-r)/3$ and $(2-r)^2$. They have the same integral $8/3$,
+although their pointwise difference is large. Near the outer
+turning point the first vanishes linearly, the second quadratically.
+We keep this distinction when matching the boundary expansions.
+
+
+\section{Averaging in the allowed region}\label{sec:bulk}
+
+The sharp last shell produces an oscillation already in $U$.
+Simply replacing $U$ by its average loses a positive term in $U^2$.
+One must first form the energy and only then remove the nonconstant
+harmonics. We use smooth radial tests to perform this operation on
+a sequence of annuli reaching both boundary layers.
+
+Write $R_Y(r,h)\dd r$ for the corresponding measure in \eqref{eq:one}
+after subtracting its own leading integrand. Only the subtraction
+is extended by zero past $r=2$. At the two ends use the following radial distances, exponents
+and weights, with the outer distance for now taken on the allowed side:
+\[
+\begin{array}{c|c|c|cc}
+ &D&b_*&\sigma_X&\sigma_L\\\hline
+ N&r&1/2&0&0\\
+ T&2-r&3/2&-1&0
+\end{array}
+\]
+Set $P=p(r)$, $\eps=h/(DP)$, $\kappa=D/P$. The large parameter
+$1/\eps$ counts oscillations on the local length $D$.
+For $x=r+t/2$, $y=r-t/2$, $z=t/D$, write $b(z)=\pi D B(x,y)$.
+Then $U=\eps P b(0)$ and $g=-\eps^3 P^3 b''(0)$.
+
+\begin{lemma}\label{lem:annulus}
+For smooth tests $f(D/d)$ supported in $1/2<D/d<2$ put
+$\eps_d=h/d^{b_*}$. For $d$ and $\eps_d$ small,
+\begin{equation}\label{eq:annulus}
+ \int f(D/d)R_Y(r,h)\dd r
+ =\sum_{j=0}^J h^{2j}\int f(D/d) A_{Y,j}(r)\dd r
+  +O_J(d^{\sigma_Y}\eps_d^{2J+2}).
+\end{equation}
+This holds for every fixed $J$ and bounded sets of smooth tests.
+For each end, $A_{Y,j}(r)=D^{\sigma_Y-1-2jb_*}a_{Y,j}(D)$ with
+$a_{Y,j}$ smooth at zero. There is a corresponding ordinary expansion
+on compact subintervals of $(0,2)$.
+\end{lemma}
+
+\begin{proof}
+In each annulus one can use a common length $d$, momentum $P_*$ equal
+to $p$ at $D=d$, and small parameter $\eps_*=h/(dP_*)$. The cutoff
+in energy is then independent of the center. Use a finite covering if
+a smaller regular patch is needed. Below, local formulas using $D,P$
+are obtained by smooth rescalings with ratios bounded above and below.
+\subsection{Exact normalization and stationary phase}
+For $I=nh$, $E=-1/(2I^2)$ let $w_I=I^{-3/2}U_I$. Fourier
+transformation of the Laguerre polynomial gives
+\begin{equation}\label{eq:fourier}
+ U_I(X)=-\frac1{\pi\sqrt h}\int_{\RR}
+ \frac{e^{\ii X\xi/h}}{\xi^2+I^{-2}}
+ \left(\frac{\ii\xi-I^{-1}}{\ii\xi+I^{-1}}\right)^n\dd\xi .
+\end{equation}
+Indeed the Laplace transform of $u_n$ is
+$2n^{-3/2}(s-1/n)^{n-1}/(s+1/n)^{n+1}$. Dilation multiplies this transform by $h$ and evaluates it at
+$s=\ii h\xi$. In particular $U_I'(0)=2h^{-3/2}$, independent of $I$,
+and $\|U_I\|_2^2=I^3$. Define
+\[
+ p_E(X)=\sqrt{2/X+2E},\quad
+ S_E(X)=\int_0^X p_E,\quad \tau_E(X)=\partial_E S_E(X).
+\]
+At the turning point $2I^2$ the action and time are $\pi I$ and $\pi I^3$.
+The stationary points in \eqref{eq:fourier} are $\pm p_E(X)$. The phase at
+the positive one, measured from the nucleus, is $S_E(X)$.
+
+For $|e|\le c_0$ with $e=(E+1/2)/P^2$ and $E<0$, take $X=r+Ds$,
+$|s|<c_0$, and $c_0$ sufficiently small. The positive values of $e$ are
+used only where the indicated bound states exist. To any fixed order
+$J$, the expansion is
+\begin{equation}\label{eq:sp}
+ \sqrt{\pi P/2}\,U_I(X)
+ =-\Re\left(e^{\ii(S_E(X)/h+\pi/4)}
+       \sum_{j=0}^{J-1}(\ii\eps)^j a_j(s,e)\right)+O_J(\eps^J),
+ \qquad a_0=\sqrt{P/p_E(X)} .
+\end{equation}
+The $a_j$ are real smooth functions with uniform bounds on fixed numbers
+of $s,e$ derivatives. The error is uniform with any fixed number of
+$\eps\partial_s$ derivatives. We will differentiate the amplitudes in
+energy, never an error interpolated between eigenvalues.
+
+Here are uniformity details. On putting $\xi=P k$, the derivative of
+the scaled phase (with large parameter $1/\eps$) becomes
+\begin{equation}\label{eq:station}
+ \frac{X}D-\frac{2}{DP^2(k^2+\lambda)},\qquad
+ \lambda=I^{-2}/P^2=P^{-2}-2e .
+\end{equation}
+For $r\le1$, $DP^2=2-r$ and $\lambda$ is bounded. The seemingly singular
+amplitude at $k=0$ is proportional to $(k^2+\lambda)^{-1}$. Its quotient
+by \eqref{eq:station} is smooth there, uniformly down to $\lambda=0$.
+The two sides of the branch of $2I\arctan(1/(I\xi))$ match in the
+exponential for integral $n$. For $r\ge1$ use the exact phase
+$X\xi-2I\arctan(I\xi)$ with prefactor $(-1)^n$.
+The derivative \eqref{eq:station} can now be written as
+\[
+ \frac{XP^2}{D}\frac{k^2-p_E(X)^2/P^2}{1+P^2(k^2-2e)}.
+\]
+On bounded $k$ the amplitude, including the prefactor in
+\eqref{eq:sp}, is $O(\eps^{-1/2})$ with smooth coefficients.
+In both descriptions stationary points are simple and separated, and the
+leading coefficient follows from the second derivative
+$4\xi/(\xi^2+I^{-2})^2$ of the unscaled phase. For $|k|\gg1$ the ratio of
+the amplitude, after removal of $\eps^{-1/2}$, to the phase derivative
+is $O(k^{-2})$ with symbol bounds. Repeated integration by parts is therefore
+uniform for zero or one spatial derivative, and higher derivatives follow
+from the differential equation. This proves \eqref{eq:sp} by ordinary
+stationary phase. The argument applies on other compact allowed patches
+with $p_E/P$ and $X/r$ bounded above and below and $X/D$ bounded in the
+inner chart, or $X$ bounded away from zero in the outer chart.
+
+\subsection{Locality for smooth functions}\label{sec:smooth}
+In the coordinate $s=(X-r)/D$ the energy operator is
+\[
+ T=-\eps^2\partial_s^2/2+v(s),\qquad
+ v(s)=(1/2-1/(r+Ds))/P^2,\qquad v(0)=-1/2 .
+\]
+On regular patches of fixed length about zero all derivatives are bounded.
+Take $F(e)$ smooth, one below $-c_0$ and zero above $-c_0/2$.
+Locally its kernel has the ordinary smooth Weyl expansion. With
+$H=\xi^2/2+v$, the symbol through order two is
+\begin{equation}\label{eq:weyl}
+ F(H)-\eps^2\left[\frac{v''}{8}F''(H)+
+ \frac{v'^2+\xi^2v''}{24}F'''(H)\right].
+\end{equation}
+At the midpoint the kernel times $\pi$ is obtained by integrating against
+$e^{\ii z\xi/\eps}\dd\xi/(2\eps)$. The error with a fixed number of
+$\eps\partial_z$ derivatives is $O(\eps^3)$.
+The same statements hold for smooth cutoffs supported on a bounded
+energy interval. Away from the diagonal, if both arguments are regular,
+the smooth kernel with its derivatives is $O(\eps^m)$ for every $m$.
+
+For clarity we explain why smooth functional calculus applies uniformly
+despite the distant singularity. Replace $v$ outside a larger regular patch
+by a smooth bounded extension with uniformly bounded derivatives. Insert
+a cutoff equal to one about the points of evaluation into the resolvent
+identity. The error between localized resolvents has a commutator
+$[-\eps^2\partial_s^2/2,\chi]$ supported away from the smaller patch.
+For $|\Re\lambda|\le C$, $0<|\Im\lambda|\le1$ the operator norm of
+$(T-\lambda)^{-1}$ is at most $|\Im\lambda|^{-1}$. The same localized
+bound up to constants holds after one scaled derivative on a regular patch,
+by multiplying the equation by a cutoff times the conjugate solution.
+Each insertion of another cutoff across a fixed gap therefore gains
+$C\eps/|\Im\lambda|$. Higher scaled derivatives on patches separated from
+the input follow from the equation. For $|\Im\lambda|\ge1$ the analogous
+gain is $C\eps/\sqrt{|\Im\lambda|}$ by the same estimate. Point evaluations
+and their first few derivatives cost fixed powers by one-dimensional
+Sobolev embedding. This proves rapid decay after integration against an
+almost analytic extension of arbitrarily high order. For the switch $F$,
+one can use an extension equal to $F(\Re\lambda)$ for $|\Im\lambda|\ge2$,
+interpolated to the almost analytic expansion for $|\Im\lambda|\le1$.
+Its $\bar\partial$ is supported in a bounded real strip. The scalar contour
+formula then has a constant boundary term at infinity which cancels in
+resolvent differences and vanishes off the diagonal. For a direct justification pair the positive and negative imaginary
+tails before spectral integration. The resolvent sum at a real spectral
+value $t$ is $2(t-u)/((t-u)^2+v^2)$ for spectral parameters $u\pm\ii v$.
+Its integral in $v\ge2$ is uniformly bounded in $t,u$ in absolute value.
+The scalar formula follows by Cauchy--Green on a large circle followed
+by its limit. Only a constant independent of $t$ comes from the limiting
+semicircles. The localized differences converge absolutely at large
+imaginary part by the gains just described.
+
+More explicitly, if $\widetilde T$ is the regular extension and
+$\chi$ is supported in the common patch, then
+$\chi R_T-R_{\widetilde T}\chi=
+R_{\widetilde T}[\widetilde T,\chi]R_T$, with $R_T=(T-\lambda)^{-1}$.
+For $y=|\Im\lambda|$, on the smaller patch the kernel of the
+difference, with any fixed number of scaled derivatives in either
+variable, is bounded for every $N$ by
+\[
+ C_N\eps^{-m}(1+y+y^{-1})^m
+ \begin{cases}
+ (\eps/y)^N,& y\le1,\\
+ (\eps/\sqrt y)^N,& y>1,
+ \end{cases}
+\]
+where $m$ depends only on the derivatives being estimated.
+To obtain this bound put $N$ nested cutoffs in the gaps on the
+two sides of the commutator. The spaces next to the evaluation
+points remain of fixed width. There one uses the homogeneous
+equations for the separated kernels to estimate the required
+derivatives, followed by Sobolev embedding on one side and its
+dual on the other. Thus only the constant of the repeated gap
+estimate depends on $N$. Taking $N$ large and then a high enough
+almost analytic order proves the required kernel comparison.
+
+For the regular extension one may cut $F$ off below the uniform spectral
+bottom. The smooth functional calculus for Weyl operators
+\cite[Sec.~12.6]{GS} gives the expansion with a rapidly decreasing symbol
+remainder to any finite order. In particular \eqref{eq:weyl} follows by
+inverting $\lambda-H$ in the Weyl product through second order, then taking
+the scalar contour integral. Odd terms vanish by reality and symmetry.
+
+\subsection{Summing the discrete shells}\label{sec:sum}
+Let $\chi(e)=1-F(e)$ for $e\le0$, and zero for $e>0$. Only the
+interval $-c_0\le e\le0$ remains. The kernel $b$ on this interval is the
+sum of the products in \eqref{eq:sp}, with weights
+$2h/(\eps I^3P^2)$. In particular $de=dI/(I^3P^2)$ and the leading
+product-to-sum formula gives a direct cosine and a reflected cosine with
+common weight $h/(\eps I^3P^2)$ and amplitude
+$P/\sqrt{p_E(x)p_E(y)}$. The reflected cosine has phase
+$(S_E(x)+S_E(y))/h+\pi/2$.
+The sum of the weights without $1/\eps$ is uniformly bounded by comparison
+with the $e$ integral, since $h/I=O(\eps)$ in this window. The errors
+in \eqref{eq:sp} through order $M-1$ thus cost $O(\eps^{M-1})$
+in $b$, including two $\eps\partial_z$ derivatives.
+This estimate is at the discrete eigenvalues. Only the explicit
+terms of the expansion will be interpolated for Poisson summation.
+
+Below $S=S_{-1/2}$ and $\tau=\tau_{-1/2}$. In particular, for
+$r=1-\cos\theta$ we have $S=\theta+\sin\theta$ and
+$\tau=\theta-\sin\theta$. Put $\psi=(S(x)+S(y))/(DP)$.
+\subsection{Endpoint summation}\label{sec:poisson}
+Apply Poisson summation in $I$ with mesh $h$. Before taking the real part this gives
+\begin{equation}\label{eq:poisson}
+ \eps^{-1}\int_{-c_0}^0
+ \chi(e)\,a(e,z)\exp\{ \ii[\Phi(e,z)+2\pi k I(e)/(DP)]/\eps\}\dd e ,
+ \qquad k\in\mathbb Z ,
+\end{equation}
+where $\Phi=(S_E(x)\mp S_E(y))/(DP)$, with a constant phase factor
+understood. The factor $DP$ in the phase converts the mesh since $h=\eps DP$.
+Differentiation uses $I_e=I^3P^2$, hence $I_e/(DP)=I^3/\kappa$.
+The jump is midway between samples. Poisson summation for
+piecewise smooth functions applies with symmetric summation. For the
+reflected phase one may subtract $2\pi I/(DP)$ and relabel the modes
+when using an outer chart. A fixed shift of the symmetric boundary
+series leaves its limit unchanged.
+
+The action derivative in $e$ is
+$(\tau_E(x)\mp\tau_E(y))/\kappa$ and the alias derivative is
+$2\pi k I^3/\kappa$. On the inner chart and away from turning points
+use $\tau_E(X)=\int_0^X (2/u+2E)^{-1/2}\dd u$.
+On the outer chart use $\pi I^3-\tau_E(X)$, the integral to $2I^2$.
+After division by $\kappa$ these local times have bounded derivatives
+of every fixed order in $e,z$ on the regular patches. For the outer chart
+this follows by factoring out $\sqrt{2I^2-X}$ and using $P^2\asymp D$.
+
+For the direct phase with $k\ne0$, and for every reflected phase,
+the total phase derivative is separated from zero. Indeed the two
+travel times are strictly between $0$ and $\pi I^3$ and the reflected
+sum is separated from both endpoints on the local travel-time scale.
+For $z$ near zero these assertions hold uniformly by taking $c_0,z_0$
+small. They hold as well on a fixed separated regular patch whenever
+the difference of the times is bounded below on this scale.
+
+We detail a uniformity issue at small $r$. For large indices the
+reciprocal derivative is $u_k=(\kappa/I^3)/(2\pi k+(\kappa/I^3)\Phi_e)$
+in the local phase convention. The successive integrations by parts apply
+$L_k a=\partial_e(u_k a)$ to the amplitude. Higher derivatives of
+$\kappa/I^3$ alone need not be uniformly bounded. However, writing
+$w=P^{-2}-2e$ on the inner chart gives $\kappa/I^3=DP^2 w^{3/2}$.
+Each operation on a factor $w^\mu$ with smooth coefficient costs at most
+one derivative but gains $w^{3/2}$. More explicitly $u_k$ is $w^{3/2}$
+times a smooth function of $e,\sqrt w$ whose derivatives in these two
+variables are $O(1/|k|)$. Thus $L_k^j a$ is bounded by
+$C_j(1+|k|)^{-j}$ for all fixed $j$ when $a$ is smooth with bounded
+derivatives. For small nonzero modes the same formula applies at small
+$w$, and otherwise use separation. For the unaliased reflected mode use
+the separated derivative directly. The endpoint expansions hold with
+scaled $z$ derivatives. For the reflected modes, after $N\ge2$ integrations the
+summed remainder in $b$ is bounded by
+$C_N\eps^{N-1}\sum_k(1+|k|)^{-N}$, also with two
+$\eps\partial_z$ derivatives. These derivatives can first be
+taken on the integrand, since $I(e)$ is independent of $z$ and
+the local phase has bounded scaled derivatives. The first endpoint
+term alone needs symmetric summation. The direct nonzero modes
+satisfy the same estimate with $k=0$ omitted.
+
+At $e=0$ the alias factor equals $(-1)^k$. The elementary identity
+\begin{equation}\label{eq:csc}
+ \sum_{k\in\mathbb Z}\frac{(-1)^k}{v+2\pi k}
+   =\frac1{2\sin(v/2)}
+\end{equation}
+yields $A_+\cos(\psi/\eps)$ for the reflected sum, since
+$\Re(e^{\ii(\psi/\eps+\pi/2)}/\ii)=\cos(\psi/\eps)$.
+
+Here
+\[
+ A_+=\frac{P}{\sqrt{p(x)p(y)}}\,
+     \frac{\kappa}{2\sin((\tau(x)+\tau(y))/2)}.
+\]
+At higher orders the same calculation uses derivatives of
+\eqref{eq:csc}; the series then converge absolutely. At the diagonal
+the leading reflected contribution to $U$ is
+$h\cos(2S/h)/(2p\sin\tau)$. In $g$ the extra two derivatives meet
+an even phase at its stationary point in $t$, so this wave contributes
+only at relative order $\eps^2$.
+
+\subsection{The microscopic diagonal}
+For $z=\eps s$ expand the direct, zero-mode integrand in powers of
+$\eps$ with $s$ fixed. All the remainders, including up to two $s$
+derivatives, are bounded by the corresponding power times
+$C(1+|s|)^M$ for some fixed $M$, since $e$ stays in a regular window
+and $\Phi(e,z)=z\sqrt{1+2e}+O(z^3)$.
+The zero-mode coefficients on that window can be computed without
+writing the higher stationary phase polynomials. Test them against smooth
+functions of $e$ supported there. All other modes then vanish to arbitrary
+order by Section~\ref{sec:poisson}. The Weyl formula
+\eqref{eq:weyl} therefore identifies the coefficients as distributions in
+energy. This identification can be made at each fixed $r$ and $s$ first,
+for arbitrary smooth tests supported strictly below zero. They are smooth
+densities up to zero because $1+2e$ stays positive there. Consequently
+they also agree when integrated up to the sharp endpoint. Uniformity for
+that step follows from the stationary phase bounds, without taking any
+derivatives of the step function in an error estimate.
+
+
+At separation $z=\eps s$, the remaining direct aliases give the
+ordinary midpoint corrections. Indeed after expanding the direct
+wave at bounded $s$ one integrates the pure alias exponential by
+parts in $I$. The terms in $1/k$ cancel in pairs. For example the
+first two corrections to an integral with integrand $H(I)$ are
+$-h^2H'(1)/24$ and $7h^4 H'''(1)/5760$. Here $H$ includes the
+Jacobian of the direct-wave measure. The weighted estimates above
+bound the remainders also when the energy window grows at the
+nucleus. The use of only even powers for the direct wave follows
+from the smooth Weyl identification and midpoint summation.
+
+More explicitly, in addition to real series in even powers of
+$\eps$, the two normalized observables have reflected terms of form
+\begin{align*}
+ U/P&:\quad \eps\Re\left(e^{2\ii S/h}
+                 \sum_{j\ge0}(\ii\eps)^j c_j\right),\\
+ g/P^3&:\quad \eps^2\Re\left(\ii e^{2\ii S/h}
+                 \sum_{j\ge0}(\ii\eps)^j d_j\right).
+\end{align*}
+Here $c_j,d_j$ are real and the sums denote finite-order
+expansions. In the second line the additional factor $\ii\eps$
+comes from two scaled derivatives on the even phase, whose first
+derivative vanishes. After normalizing the density by its leading
+term the correction
+starts at order $\eps^2$, including the reflected part. Taylor expansion
+of the power $4/3$ in \eqref{eq:one} is therefore uniform.
+All nonconstant harmonics of $2S/h$ disappear to arbitrary order on
+integration against the radial test, since $S'=p$. Terms which survive
+have even powers of $h$. To see the parity, a stationary wave has
+real coefficients in powers of $\ii h$ apart from its fixed phase.
+In a reflected product the stationary phase shift is $\pi/2$,
+and the first endpoint integration contributes $1/\ii$.
+At the diagonal each pair of separation derivatives preserves the
+real-coefficient convention in powers of $\ii h$. Conjugate factors
+must occur in equal numbers in a constant harmonic. The resulting
+real expression is even in $h$. This proves the asserted structure
+
+For $U^2$ the reflected contribution starts at relative order
+$\eps$, and the same parity argument applies to its square.
+
+We give some detail about smoothness in $D$ since the energy mesh
+and radial wavelengths scale differently. At the direct endpoint,
+write $\partial_E=P^{-2}\partial_e$ on smooth amplitudes.
+At the reflected endpoint expand the oscillation in the shell
+offset $m=(1-I)/h$. Equivalently one can apply the chain rule
+in \eqref{eq:poisson} before summing the reciprocal powers of its
+phase derivative. At $I=1$ the only trigonometric factors are
+derivatives of $1/(2\sin(v/2))$ at $v=2\tau$, with the smooth
+amplitudes and the higher $I$ derivatives of the action. In local
+units, the mode denominators are $\Phi_e+2\pi k I^3/\kappa$.
+The local phase derivatives are smooth in $D$ after shifting the
+outer mode. For $k\ne0$ expand the reciprocal in $\kappa/I^3$.
+Pairing $k$ and $-k$ leaves only even total powers of $\kappa$.
+At the inner end every derivative in $e$ on $(\kappa/I^3)^l$
+costs at most one power of $D^{-1}$ at $e=0$; $l$ endpoint
+integrations supply at least $l$ such factors and use at most
+$l-1$ derivatives. Thus the expansion in $D$ has nonnegative
+integer powers. More explicitly, one may expand each denominator
+separately, so at total degree $m\ge l$ there is a factor
+$D^{3m/2}$ with at most $l-1$ powers lost. At the outer end
+$\kappa=O(\sqrt D)$ and no powers are lost in these derivatives.
+These convergent expansions after pairing have uniform derivative
+bounds at any fixed order, by first removing finitely many Taylor
+terms. The zero mode uses only the smooth local time. For the
+direct aliases the same reasoning omits the zero mode.
+
+Finally, on each annulus $S'=p$ and each scaled amplitude has
+bounded derivatives. Repeated integration by parts against the
+test therefore removes any nonconstant harmonic to arbitrary
+order. The leading measures on the annulus have size
+$O(d^{\sigma_Y}\eps_d^{-2})$. Retain relative orders through $2J+3$ in the amplitudes and
+products. The discarded remainder needs only a uniform absolute
+bound of order $\eps_d^{2J+4}$. Radial integrations by parts act
+only on terms retained. The odd constant harmonics vanish, proving \eqref{eq:annulus}.
+\end{proof}
+
+\section{The two boundary layers}
+
+Set $\lambda=h^{1/b_*}$ at the end being considered. Use $s=r/\lambda$
+at the nucleus and $s=(r-2)/\lambda$ at the turning point. At either
+end write $J_*=2b_*-\sigma_Y$. Our accuracy goal, $o(h^2)$ after
+integration, thus requires the fourth correction in the turning
+expansion for $\cX$ but only the first correction at the nucleus.
+
+\begin{lemma}\label{lem:layers}
+In the layer one has
+\begin{equation}\label{eq:layers}
+ R_Y(r,h)\dd r=\sum_{k=0}^{J_*}\lambda^{\sigma_Y+k}U_{Y,k}(s)\dd s+
+    O\big(\lambda^{2b_*+\omega}(1+R)^M\big).
+\end{equation}
+The estimate is for integrals against bounded smooth cutoffs
+in $s/R$ up to $|s|=2R$ for $1\le R\le\lambda^{-\delta}$,
+for some $\omega,\delta>0$ and finite $M$.
+At the outer end
+one may include the entire forbidden side. On the allowed side each
+coefficient has at most polynomial growth in $|s|$.
+\end{lemma}
+\begin{proof}
+At the nucleus, the difference between the limiting kernel and the
+rescaled exact kernel is
+\[
+ \sum_{n>K}n^{-3}W(n^{-2},u)W(n^{-2},w),\qquad
+ W''+(2/u-a)W=0,\quad W(a,0)=0,\quad W'(a,0)=2 .
+\]
+Here primes are in the second argument. For $0\le a\le h^2$ and
+$0\le u\le 2R$ the regular solution and each fixed number of its
+$a$ derivatives have polynomial bounds in $1+R$, with up to two
+spatial derivatives. On $[0,1]$ use the regular integral equation.
+
+Beyond $1$ set $q=2/u-a\asymp u^{-1}$, use the variable
+$\int_1^u\sqrt q$, and replace $W$ by $q^{1/4}W$. The resulting
+equation is the harmonic oscillator with perturbation bounded by
+$C(|q''|/q^2+|q'|^2/q^3)$. The integral of this bound in the new
+variable is $O(\int_1^{2R}u^{-3/2}\dd u)$. Variation of constants
+and Gronwall give the bound, and differentiation in $a$ produces
+only polynomially bounded sources.
+Midpoint summation
+gives $\sum_{n>K}n^{-3}=h^2/2+O(h^4)$ and
+$\sum_{n>K}n^{-5}=O(h^4)$. Thus the kernel has the required expansion.
+For the full limiting projection the same polynomial bounds in space
+follow from $\|u_n'\|_2=1/n$ by the virial identity and
+$\|u_n''\|_2\le C/n$ by Hardy's inequality. In detail,
+$\|u_n'\|_\infty\le C/n$ and $|u_n(u)|\le Cu/n$, so the equation
+controls the second derivative even at zero. These bounds are square
+summable at the level of the separate factors.
+
+In the local expression the leading density factor has a polynomial
+lower bound. Each summand $(u_n'^2-u_n u_n'')/2$ decreases to zero,
+since its derivative is $-u_n^2/s^2$. For large $s$ take an integer
+$n$ near $\sqrt{s}$. Then $s/n^2$ lies in a fixed regular allowed
+patch. The leading sine and cosine in \eqref{eq:sp} and its derivative
+with $I=1,h=1/n$ give a lower bound $c n^{-4}$ for this summand,
+uniform in the phase. For bounded $s$ the ground state suffices.
+This justifies the power expansion in the nuclear expression after
+decreasing $\delta$. The exchange expression is a square and
+requires no lower bound.
+\end{proof}
+\subsection{The forbidden tail}\label{sec:forbidden}
+For later use record the following diagonal bound. For any fixed $a>0$,
+$X\ge a$, $j=0,1,2$ and $N>0$, the full occupied sum satisfies
+\begin{equation}\label{eq:diagonal}
+ \sum_{n\le K}|(h\partial_X)^j w_{nh}(X)|^2
+ \le C_{a,N} h^{(2j-2)/3}
+ \left(1+\frac{(2-X)_+}{h^{2/3}}\right)^{j+1/2}
+ \left(1+\frac{(X-2)_+}{h^{2/3}}\right)^{-N}.
+\end{equation}
+To see this, put $\xi=l/I$ in \eqref{eq:fourier}. Apart from a sign
+the phase in the exponent is $n[(X/I^2)l-2\arctan l]$ and the
+prefactor for $w_I$ has size $(hI)^{-1/2}$. When $X/I^2\ge 3$, repeated
+integration by parts gains powers of $hI/X$. For $j=1$ the amplitude
+decays as $1/l$, sufficient after the first integration. For $j=2$
+use the radial equation. In the remaining range $I$ is bounded below,
+and with $d_I=(X-2I^2)/h^{2/3}$ the individual bounds are
+\begin{equation}\label{eq:individual}
+ C h^{-1/6+j/3}(1+(-d_I)_+)^{-1/4+j/2}(1+(d_I)_+)^{-N}.
+\end{equation}
+
+To obtain this estimate put $L=h^{1/3}(1+|d_I|)^{1/2}$.
+On the scale $|l|\lesssim L$ the phase parameter is of order
+$L^3/h$. For bounded $d_I$ take absolute values on this interval.
+For large negative $d_I$ there are two separated simple stationary
+points in $l/L$, giving the additional factor $(h/L^3)^{1/2}$.
+For large positive $d_I$ repeated integration by parts gives
+arbitrary powers of $h/L^3$. The first derivative costs $O(L)$.
+On dyadic intervals outside the transition the derivative
+of the phase function has size comparable to $l^2$ for small $l$,
+and is bounded below at infinity. Thus summation over those intervals
+costs a fixed constant. The equation again handles $j=2$. Squaring
+and summing with spacing comparable to $h^{1/3}$ in $d_I$ gives
+\eqref{eq:diagonal}, increasing $N$ first if necessary.
+
+
+\subsection{Expansion at the turning point}
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:layers}]
+Use $u=(X-2)/\lambda$, $\lambda=h^{2/3}$ and $k=2^{-1/3}$.
+At the outer end set $I=1-\lambda B_*$, $\xi=\sqrt\lambda\,l$.
+The phase after removing the sign in the Fourier formula is
+\[
+ (u+4B_*)l+\tfrac23 l^3+
+ \sum_{j\ge1}\lambda^j P_j(l,B_*),
+\]
+in the Taylor sense, where the $P_j$ are polynomials. The exact
+phase is $[(2+\lambda u)l-2I\arctan(I\sqrt\lambda\,l)/\sqrt\lambda]/
+\lambda$. The amplitude in $h^{1/6}(-1)^nw_I$ is
+$-I^{-3/2}/[\pi(I^{-2}+\lambda l^2)]$. Thus each coefficient of
+this wave is a finite sum of polynomials times Airy functions and
+their derivatives at $k(u+4B_*)$. The sign cancels in the kernel.
+The spacing of $B_*$ is $\sqrt\lambda$ with the first point at half
+a spacing, so midpoint summation to any fixed order uses only integer
+powers of $\lambda$. In particular we have
+\[
+ \lambda B(2+\lambda u,2+\lambda w)
+ \ \sim\ \sum_{j\ge0}\lambda^j\cB_j(u,w),\qquad
+ \cB_0(u,w)=\int_0^\infty A(u+y)A(w+y)\dd y,\quad A(u)=k\Ai(ku).
+\]
+For this normalization, the first term of $h^{1/6}(-1)^n w_I$
+is $-2A(u+4B_*)$. In \eqref{eq:one} we need coincident arguments
+and two derivatives in $v$ at $u=s+v/2,w=s-v/2$.
+Here are details controlling the use of this expansion under the
+integrals. Work first with $R\le\lambda^{-\delta}$ and restrict
+$s_+,|v|,B_*$ to at most a large constant times $\lambda^{-\delta}$
+in each of the integrals, choosing the constant for $B_*$ last.
+The rest is smaller than any required power by
+
+\eqref{eq:individual} and \eqref{eq:diagonal}.
+For the Fourier integral split smoothly
+at $|l|=\lambda^{-\alpha}$ with $0<\delta\ll\alpha\ll1$.
+Outside this cutoff the phase derivative is bounded below in modulus
+by $c l^2/(1+\lambda l^2)$. Repeated integrations by parts on
+dyadic intervals give arbitrary powers for the wave and its first
+derivative, with the equation used for the second. The same holds
+for tails of the polynomial Airy integrals, understood with smooth
+cutoffs. Inside, Taylor expansion to order $J_*+1$ has an absolute
+integrated error bounded by $\lambda^{J_*+2}$ times a fixed
+polynomial in $\lambda^{-\alpha},\lambda^{-\delta}$. Choose $\alpha$
+and then $\delta$ small enough to have a strict margin above
+$J_*$. The number of terms and polynomial degrees here are fixed
+before choosing them. After multiplying the two expansions, the
+midpoint remainder can likewise be bounded using any fixed higher
+number of derivatives of the coefficient functions in $B_*$.
+These grow only polynomially for negative Airy arguments and decay
+exponentially for large positive ones. The extra integration lengths
+and the sum of the mesh weights cost at most fixed powers of
+$\lambda^{-\delta}$. This proves the error estimate for the kernel
+
+and the integrated square, after extracting the prefactor
+$\lambda^{-1}$ in the latter.
+
+For the local power one can first replace the density factor by its
+truncated expansion. The map $a\mapsto |a|^{4/3}$ is Lipschitz on
+bounded intervals with a constant of polynomial growth. The leading
+factor is strictly positive, since it is
+\[
+ \frac{k^3}{2}\int_{ks}^\infty (t-ks)\Ai(t)^2\dd t .
+\]
+Every coefficient in its expansion divided by this factor is
+polynomially bounded on both sides. For $s\le0$ the denominator
+is bounded below and the numerator has polynomial growth. For $s>0$
+use the real Airy asymptotics, or the elementary decaying steepest
+descent contour for the cubic integral. Each numerator is bounded
+by a polynomial times $\exp[-4(ks)^{3/2}/3]$, including the integrals
+and midpoint terms. Integrating the displayed positive expression over
+an interval of length $(1+ks)^{-1/2}$ starting at $ks$ gives a lower
+bound with the same exponential and an inverse polynomial.
+Thus the truncated expression itself admits the power expansion on
+the growing interval, and its coefficient tails on the forbidden side
+
+are negligible. Put
+$G_j(s)=-\partial_v^2\cB_j(s+v/2,s-v/2)|_{v=0}$ and
+$B_j(s)=\cB_j(s,s)$. With these conventions the measures in
+\eqref{eq:one} before leading subtraction have the expansions
+\begin{align}
+ \frac{4\pi^2}{3\lambda}(2+\lambda s)
+       \left(\sum_{j\ge0}\lambda^j B_j(s)\right)^2\dd s,\qquad
+ (2+\lambda s)^2
+       \left(3\pi\sum_{j\ge0}\lambda^j G_j(s)\right)^{4/3}\dd s .
+ \label{eq:twomeasures}
+\end{align}
+The subtractions remove the explicit
+$4(-s)_+/(3\lambda)$ and $(-s)_+^2$, respectively.
+\end{proof}
+
+\subsection{Matching without a sharp interface}\label{sec:match}
+
+A pointwise cut at a large radius of the nuclear layer would
+retain the phase of the last oscillation there. To see why this
+does not enter the total energy, we determine the tails of the
+layer coefficients on smooth annuli. Use $\sigma=\sigma_Y$,
+$q_j=2jb_*$. On the allowed side let $s=D/\lambda>0$ in this
+subsection, reversing the outer coordinate, and denote the
+corresponding layer functions by $U_k$. Then
+\begin{equation}\label{eq:annexpand}
+ \int f(s/R)U_k(s)\dd s\sim
+ \sum_{j\ge0}a_{jk}\int f(s/R)s^{k+\sigma-q_j}\frac{\dd s}s,
+\end{equation}
+where $a_{jk}$ is the Taylor coefficient of degree $k$ in
+$a_{Y,j}$. This holds with arbitrarily small inverse-power
+remainders when enough terms are used.
+
+In fact the $j$th term in Lemma~\ref{lem:annulus} becomes
+$\lambda^\sigma s^{\sigma-q_j}a_{Y,j}(\lambda s)\dd s/s$.
+To verify \eqref{eq:annexpand}, prescribe a power $R^{-M'}$ and
+choose $\lambda$ of order $R^{-A}$ with $A$ large. Apply both
+lemmas to the same annulus $d=\lambda R$. Divide by $\lambda^\sigma$.
+After further division by $R^{-AJ_*}$ the layer remainder is $O(R^{-A\omega+M})$.
+The Taylor remainders through $J_*$ in the bulk terms cost
+$O(R^{-A+J_*+1})$ after the same division. Choose $A$
+to make both smaller than the prescribed power. With $A$ fixed take
+sufficiently many terms in \eqref{eq:annulus}, since
+$\varepsilon_d=R^{-b_*}$. Finally use $J_*+1$ distinct fixed multiples
+of $R^{-A}$ for $\lambda$, in each case rounding $1/h$ to the nearest
+half integer. The resulting ratios $\lambda R^A$ tend to distinct
+positive numbers. The Vandermonde matrix in these ratios has bounded
+inverse. Solving the resulting finite system for the coefficients
+of $\lambda^k$ yields \eqref{eq:annexpand}. This step uses only
+the given discrete sequence of atoms.
+
+Take a smooth radial cutoff $\chi_0(s/R)$ equal to one near zero
+and zero past two. The derivative of its integral against $U_k$
+with respect to $\log R$ uses \eqref{eq:annexpand} with
+$f(u)=-u\chi_0'(u)$. Integrating back gives an expansion including
+one undetermined constant, with arbitrarily small inverse-power
+remainder. In particular if $k+\sigma=q_j$ the derivative has the constant
+term $a_{jk}$. We use the convention that a smooth-cutoff constant
+for a logarithm is adjusted by subtracting $a_{jk}\int_0^\infty
+(\chi_0(u)-\Id_{u<1})\dd u/u$. Thus it agrees with the usual
+sharp finite part for a nonoscillatory logarithm. At the outer
+end the full integral on the forbidden side is included in the
+constant.
+
+Take $R=\lambda^{-\eta}$ with $\eta$ positive and sufficiently
+small for the layer error to be $o(h^2)$. More explicitly, take
+$\eta<\min\{\delta,\omega/(M+1),1/(2b_*+1)\}$. Sum the complementary
+annuli up to fixed distance. The error in this sum is bounded by a
+geometric series starting at
+$O(\lambda^\sigma R^{\sigma-b_*(2J+2)})$, which is $o(h^2)$ if
+$\eta((2J+2)b_*-\sigma)>2b_*-\sigma$. In the layer tail take
+the remainder $O(R^{-N})$ with $\eta N>2b_*-\sigma$.
+At the moving boundary, the powers and cutoff
+constants match by \eqref{eq:annexpand}. To check this explicitly
+one can integrate each monomial inside and outside using the
+complementary cutoffs. For exponent $\beta=k+\sigma-q_j\ne0$
+the two coefficients of $R^\beta$ cancel by integration by parts.
+For $\beta=0$ the sum of logarithms is $\log(1/\lambda)$ up to
+the fixed upper limit. In each retained term expand $a_{Y,j}$
+beyond the greater of $J_*$ and $q_j-\sigma$. Terms at the lower
+limit from $k>J_*$ cost
+$O(\lambda^{k+\sigma} R^{k+\sigma-q_j})=o(h^2)$ if
+$\eta<1/(2b_*+1)$. Taylor remainders satisfy the same estimate
+at that limit, with the integrable part taken at the fixed end.
+At fixed distance $j>1$ contributes only $O(h^4)$.
+
+It follows that the only possible logarithms through this order
+are $h^{2j}\ell$ for $j=0,1$. Their coefficients are
+\begin{equation}\label{eq:logrule}
+ 2[D^{-1}]_N A_{Y,j}+\tfrac23[D^{-1}]_T A_{Y,j}.
+\end{equation}
+The brackets extract simple poles in the two positive distances.
+The constant at order one is
+\begin{equation}\label{eq:fp}
+ c_Y=n_Y+\FP\int_0^2 A_{Y,0}(r)\dd r+t_Y ,
+\end{equation}
+where $n_Y,t_Y$ are the adjusted constants at $k=-\sigma$ from
+the two layers, and the finite part uses radial distances.
+For $\cX$ there is still a possible term of order $h^{-2/3}$,
+from $k=0$ at the turning point. We will evaluate this term
+directly, as the residue rule alone says nothing about it.
+\section{Evaluation of the logarithmic coefficients}\label{sec:residues}
+\subsection{The fixed-separation heat coefficients}
+We provide intermediate formulas so that the rational coefficients
+can be checked without fitting any data. In this section $V(r)=-1/r$,
+$u=t/h$, $\mu=-1/(2I^2)$ and $P_I=(2\mu-2V)^{1/2}$.
+Write $F_I=\sin(P_Iu)/u$ and evaluate derivatives at $I=1$ only
+after differentiating, always at fixed $u$. Set $V_j=V^{(j)}(r)$.
+For a dummy inverse temperature $\beta_*$ the two required polynomials,
+written with $b=\beta_*$ in this subsection only, are
+\begin{align}
+ W_2&=-b^2 V_2/12+b^3V_1^2/24-bu^2V_2/24,\\
+ W_4&=-b^3 V_4/240+b^4(V_1V_3/120+V_2^2/160)
+          -11b^5 V_1^2V_2/1440+b^6V_1^4/1152\notag\\
+ &\quad -b V_4(u^4/80+bu^2/20)/24+b^3 V_1V_3 u^2/480\notag\\
+ &\quad +b^2V_2^2(u^4/144+bu^2/30)/8-b^4 V_1^2 V_2 u^2/576 .
+ \label{eq:w4}
+\end{align}
+For a quick derivation use the regular extension in
+Section~\ref{sec:smooth} and factor
+$(2\pi b h^2)^{-1/2}e^{-u^2/(2b)-bV}$ out of its heat kernel.
+Averaging the two endpoint heat equations gives for the remaining
+series $W=1+h^2W_2+h^4W_4+\cdots$
+\[
+ (\partial_b+(u/b)\partial_u-\partial_u^2/2)W
+ =\frac{h^2}8[(\partial_r-bV_1)^2-u^2 V_2]W
+        -\frac{h^4 u^4 V_4}{384}W+O(h^6).
+\]
+The polynomials above satisfy the coefficient equations with zero
+higher initial data. The recursion is triangular starting at the
+highest power of $u$ at each order. It computes the smooth Weyl
+coefficients: the heat multiplier, cut off below the regular spectral
+bottom, belongs to the smooth calculus. Its kernel coefficients after
+division by the Gaussian have polynomial dependence on $u$ from the
+momentum integrations. Equivalently one can use Duhamel expansion
+about the constant potential on the scale $h$. The resulting Gaussian
+moments justify the initial data.
+
+Put $G_j=W_j(\partial_\mu,u)F_I$, replacing $b$ by $\partial_\mu$
+at fixed $u$. This is the unaliased sharp coefficient. Indeed the
+Laplace transform in the energy boundary of $F_I$, extended by
+zero below $V(r)$, is $\sqrt{\pi/2}\,b^{-3/2}e^{-u^2/(2b)-bV}$.
+It is the free heat coefficient times $\pi h/b$. A factor $b^j$
+is therefore $\partial_\mu^j$ on the cumulative spectral distribution.
+This argument identifies distributions supported on a half-line by
+their Laplace transforms. It only uses the smooth local expansion and
+the testing argument at the regular Fermi boundary in
+Section~\ref{sec:sum}. The direct kernel has expansion
+
+\begin{equation}\label{eq:microdefined}
+ \pi h B_{\rm dir}(r+hu/2,r-hu/2)
+ \sim P\sum_{j\ge0}h^{2j} f_{2j}(Pu),\qquad f_0(s)=\sinc s=\sin(s)/s,
+\end{equation}
+with
+\begin{align}
+ P f_2&=G_2-\partial_I^2 F_I/24,\\
+ P f_4&=G_4-\partial_I^2 G_2/24+7\partial_I^4 F_I/5760 .
+ \label{eq:micro4}
+\end{align}
+These are the midpoint rule coefficients for a cumulative integral
+ending at $I=1$. After evaluation use $u=s/P$.
+
+We use $p_j=P f_j(0)$ for the coefficients of $U$.
+In particular $p_0=P$ and
+\[
+ p_2=\frac{V_2}{12P^3}+\frac{V_1^2}{8P^5}
+                -\frac1{24}\partial_I^2 P_I\big|_{I=1}.
+\]
+\subsection{The local integral}
+Write $g_j=-P^3 f_j''(0)$ for the direct density coefficients,
+where the derivative is now in $s$. In particular $g_0=P^3/3$.
+The contributions from $G_2,G_4$ before midpoint correction are
+\[
+ -\frac1{24P^3r^4},\qquad
+ \frac{1}{20P^5r^6}-\frac{1}{8P^7r^7}+
+                  \frac{35}{384P^9r^8}.
+\]
+
+The order-one coefficient is
+\begin{equation}\label{eq:L0}
+ A_{L,0}=4r^2P g_2
+  =r-\tfrac23r^2-\tfrac1{12}\left(\frac1r+\frac1{2-r}\right).
+\end{equation}
+Thus $a_L=-2/9$ and the middle finite part is $2/9-(\log 2)/6$.
+At relative order $h^4$ in the local density power one must keep
+the square of the oscillatory term. Differentiating $A_+\cos(\psi/\eps)$ twice gives the
+order-$h^2$ correction to $\pi h^3(-B_{tt})$ as
+$-h^2\sin(2S/h)/(4r^2P^2\sin\tau)$.
+Averaging the square thus gives
+\begin{equation}\label{eq:ldahigh}
+ A_{L,1}=4r^2 P g_4+\frac{2r^2g_2^2}{P^2}
+                  +\frac1{16r^2 P^6\sin^2\tau}.
+\end{equation}
+There is no logarithm at fixed radius. The first two terms together
+are the rational function
+\[
+ \frac{23r^2}{36}-\frac{29r}{45}-\frac1{20}
+ +\frac{13}{5760r}+\frac{121}{11520r^2}
+ -\frac{27}{640d}+\frac{2459}{11520d^2}
+ +\frac{109}{576d^3}+\frac{53}{576d^4},\qquad d=2-r .
+\]
+The residues of the last term of \eqref{eq:ldahigh} are $27/640$
+and $4847/120960$. For instance set $r=1-\cos\theta$ at the nucleus
+and $r=1+\cos\theta$ at the outer end, use
+$\sin^2(\theta\mp\sin\theta)$ respectively, and take half the
+coefficient of $\theta^{-1}$ after multiplication by $\sin\theta$.
+Consequently
+\begin{equation}
+ [D^{-1}]_N A_{L,1}=2/45,\qquad [D^{-1}]_T A_{L,1}=-2/945,
+ \qquad b_L=248/2835 .
+\end{equation}
+
+\subsection{The exchange integral}
+
+With $d=2-r$ the first averaged correction is
+\begin{align}
+ J(r):= A_{X,0}(r)
+ &=\frac{4r}3\left(2P p_2+\frac1{8P^2\sin^2\tau}\right)\notag\\
+ &=\frac{2r-2}{9}+\frac{11}{36d}+\frac1{6d^2}
+      -\frac5{36r}+\frac{r^2}{6d\sin^2\tau}.\label{eq:J}
+\end{align}
+The second summand inside parentheses comes from the square of
+the leading reflected wave. The singular parts are $17/(72r)$
+and $1/(4d^2)+11/(24d)$. Thus $a_X=7/9$ by \eqref{eq:logrule}.
+In particular, keeping the direct kernel alone would even give
+the wrong sign at the nucleus.
+
+For the next coefficient let $a=I^{-2}$ and $E=-a/2$.
+In \eqref{eq:sp}, absorb the first phase correction into the positive
+wave and write its multiplier as
+$(1+h^2 T_X)e^{\ii h Q_X}$ through order two, where
+\begin{equation}\label{eq:phasecorr}
+ Q_X=\frac{3p_E+2a/p_E+5a^2/(3p_E^3)}{32},\qquad
+ T_X=-\frac{\partial_X Q_X}{2p_E},\qquad
+ \partial_X Q_X=\frac{4aX-3}{8X^4p_E^5}.
+\end{equation}
+Here the subscript on $Q_X,T_X$ indicates evaluation at $X$.
+For example the first stationary phase correction for amplitude
+$g=(\xi^2+a)^{-1}$ and phase derivative $\varphi'=X-2g$ is
+\[
+ \frac{g''}{2g\varphi''}
+ -\frac{g'\varphi'''}{2g(\varphi'')^2}
+ -\frac{\varphi''''}{8(\varphi'')^2}
+ +\frac{5(\varphi''')^2}{24(\varphi'')^3}
+\]
+at $\xi=p_E$. This gives $Q_X$. To determine the real modulus
+correction without an integration constant, use the smooth energy
+tests at coincident arguments. From $W_2$ at $u=0$ the correction
+to the unaliased cumulative diagonal is
+$V_2/(12p_E^3)+V_1^2/(8p_E^5)$ in units of $\pi h$.
+Its energy derivative equals $2T_X/p_E$, giving \eqref{eq:phasecorr}.
+
+Write $C=I^{-3}/p_E(r)$, $v=2\tau_E(r)/I^3$ and
+\[
+ C_j(v)=\frac{(-1)^{j-1}}{(j-1)!}
+        \left(\frac{d}{dv}\right)^{j-1}\frac1{2\sin(v/2)}
+ \quad(j\ge1).
+\]
+Below $Q=Q_r,T=T_r$, primes on $C,Q,v$ are $I$ derivatives
+and values are taken at $I=1$ after differentiation. Expand
+the endpoint sum for the reflected term of $U$ as
+\[
+ h\Re\left[e^{\ii(2S/h+2hQ)}(D_0+\ii hD_1+h^2D_2)\right]+O_r(h^4).
+\]
+The coefficients are
+\begin{align}
+ D_0&=C C_1,\qquad D_1=C'C_2-Cv'C_3,\notag\\
+ D_2&=2CT C_1-2CQ'C_2-C''C_3+(3C'v'+Cv'')C_4-3C(v')^2 C_5 .
+ \label{eq:reflection}
+\end{align}
+For example put $m=(1-I)/h$ and factor out the endpoint phase.
+The remaining phase apart from $-mv$ is
+$h m^2v'/2-h^2m^3v''/6-2h^2mQ'$ through degree two.
+In the endpoint coefficients replace $\ii m^l e^{-\ii mv}$
+summed over positive half-integers by $(-\ii)^l l!\,C_{l+1}$.
+This is shorthand for differentiating \eqref{eq:csc} after
+endpoint integration by parts. It also follows by inserting
+$e^{-\delta m}$ and differentiating the geometric series before
+taking $\delta\downarrow0$. No Taylor approximation over a
+macroscopic set of shell offsets is used.
+
+Consequently
+\[
+ A_{X,1}=\tfrac{4r}3\left(2P p_4+p_2^2+D_1^2/2+D_0D_2\right).
+\]
+The pole extraction used for \eqref{eq:ldahigh} now gives
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Term & $[D^{-1}]_N$ & $[D^{-1}]_T$\\\midrule
+$\tfrac{4r}3(2P p_4+p_2^2)$ & $17/5760$ & $-367/5760$\\
+$\tfrac{4r}3(D_1^2/2+D_0D_2)$ & $-1413/44800$ & $-367/11520$\\\midrule
+Sum & $-11527/403200$ & $-367/3840$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance near $r=2$ one can replace $v$ by $v-2\pi$
+in every $C_j$ since they appear in pairs. Near either end
+the series of $C_1$ through degree nine then suffices.
+Indeed with $y=P$ at the edge, $v-2\pi$ has a simple zero
+and $D_j=O(y^{-2-3j})$. Only eight powers beyond the leading
+order can affect a simple pole. At the nucleus use $y=1/P$;
+$v$ has a triple zero, $C,T,Q'$ are $O(y),O(y^{-2}),O(y)$
+respectively and $v',v''=O(y^3)$. The same truncation is ample.
+The weighted sum in \eqref{eq:logrule} yields $b_X=-677/5600$.
+All these residues involve only rational arithmetic.
+
+\section{The contribution of the turning point}
+
+\subsection{Local powers}
+
+Take the original signed coordinate $s=(r-2)/\lambda$. Here
+$B_j(s)$ denotes the edge diagonal defined just before
+\eqref{eq:twomeasures}, distinct from the kernel at a specified
+chord used in Section~\ref{sec:diag}.
+Write $A=k\Ai(ks)$ and $B=A'$, so $A''=sA/2$. Let $G_j$ be the
+coefficients of $-\partial_v^2$ of the rescaled edge projection at
+$v=0$ in powers of $\lambda=h^{2/3}$. Through order two these are
+\begin{align}
+ G_0&=(A^2s^2-AB-2sB^2)/6,\notag\\
+ G_1&=-(15A^2s^3+22A^2-12sAB-30s^2B^2)/120,\notag\\
+ G_2&=\big[(3969s^4-532s)A^2-996s^2AB+
+                   (25600-7812s^3)B^2\big]/50400 .\label{eq:airyg}
+\end{align}
+Here is a short procedure to reproduce the polynomials. For
+$z=s+4b$, $b=B_*$ of Lemma~\ref{lem:layers}, act on $A(z)$
+with the following polynomials in $\partial=\partial_z$:
+\[
+ \begin{split}
+ V_1&=-b/2+\partial^2, \qquad
+ V_2=-b^2/8-5b\partial^2/2+\partial^4,\\
+ T_1&=-2b^2\partial+8b\partial^3/3-2\partial^5/5,\qquad
+ T_2=-4b^2\partial^3+12b\partial^5/5-2\partial^7/7 .
+ \end{split}
+\]
+Taylor expansion of the amplitude and phase gives the wave divided
+by $-2$, through degree two, as
+$W=[1+\lambda(V_1+T_1)+\lambda^2(V_2+V_1T_1+T_2+T_1^2/2)]A(z)$.
+Form $M=2(W_z^2-W W_{zz})$ and apply
+\[
+ M\longmapsto\int_0^\infty M\dd b+
+ \frac{\lambda}{24}\frac{dM}{db}(0)
+ -\frac{7\lambda^2}{5760}\frac{d^3M}{db^3}(0),
+\]
+where the boundary derivatives hold $s$ fixed. This is precisely
+the radial derivative and the midpoint sum in the preceding argument.
+To integrate a polynomial times $A^2,AB,B^2$, use the primitive
+$P A^2+Q AB+R B^2$ with polynomial coefficients, matching its
+derivative with $B'=zA/2$. This gives \eqref{eq:airyg}.
+
+The local constant is
+\begin{equation}\label{eq:tL}
+ t_L=\lim_{R\to\infty}\left[
+  \int_{-R}^\infty\big(4(3\pi G_0)^{4/3}-(-s)_+^2\big)\dd s
+  +\frac1{12}\log R\right].
+\end{equation}
+For this leading local term one may use a sharp limit. In fact the
+ordinary real Airy expansion gives on the allowed side, $x=-s\to\infty$,
+a nonoscillatory correction $-1/(12x)$ and a sinusoidal term of
+order $x^{-1}$ with phase $4(kx)^{3/2}/3$, followed by $O(x^{-5/2})$.
+The sinusoidal tail converges by integration by parts.
+Set $F_0=4(3\pi G_0)^{4/3}$. The first two corrections to the local
+integrand including the radial weight are
+\begin{align}
+ F_1&=F_0\left(s+\frac{4G_1}{3G_0}\right),\\
+ F_2&=F_0\left(\frac{s^2}4+\frac{4(G_2+sG_1)}{3G_0}
+                              +\frac{2G_1^2}{9G_0^2}\right).
+\end{align}
+In the negative tail the only growing contributions to their
+integrals are from $A_{L,0}$ in \eqref{eq:L0}. At $r=2-D$ it expands as
+$-1/(12D)-17/24+79D/48+O(D^2)$. Thus if
+$P_1(s)=-17/24$ and $P_2(s)=-79s/48$,
+\begin{equation}\label{eq:EL}
+ e_{L,j}=\lim_{R\to\infty}\left[
+ \int_0^\infty F_j(s)\dd s+
+ \int_{-\infty}^0\chi_0(-s/R)(F_j(s)-P_j(s))\dd s\right],
+ \qquad j=1,2 .
+\end{equation}
+The subtraction removes only pure powers of $R$. The remaining
+annular integrals are $O(R^{j-3})$ by \eqref{eq:annexpand}, so the
+limit is independent of the smooth cutoff.
+
+
+\subsection{Which powers can occur in exchange?}
+
+Denote the coefficient of $\lambda^{j-1}$ in the exchange
+integrand of \eqref{eq:twomeasures} by $\Phi_j(s)$, before
+leading subtraction. Its integrated finite part can be computed
+as the constant term of $\int e^{\delta s}\Phi_j(s)\dd s$ as
+$\delta\downarrow0$, with a correction for a simple pole.
+In detail, the leading subtraction gives only $4/(3\delta^2)$
+at $j=0$. On the negative side of the layer apply
+\eqref{eq:annexpand} to the difference of cutoffs
+$e^{s/R}-\chi_0(-s/R)$ with $R=1/\delta$. Its scaled seminorms
+on a dyadic window of radius $L<R$ are $O(L/R)$, and those
+for $L>R$ decrease exponentially in $L/R$ up to polynomial factors.
+The terms of order $O(L^{-1})$ or smaller in the annular integrals
+therefore change the limit by $o(1)$. Growing powers are changed
+by pure powers of $R$, since for these one can extend the difference
+integral down to zero at cost $o(1)$. For a pole $c/|s|$ the
+adjusted constant equals the transform constant plus $c\gamma$,
+where $\gamma$ is Euler's constant. This follows by integrating
+$(e^{-u}-\Id_{u<1})/u$.
+
+For $\Re q>0$ the bilateral transform of the edge diagonal has form
+\begin{equation}\label{eq:degree}
+ \int_{\RR}e^{qs}B_j(s)\dd s
+   =q^{-3/2}e^{q^3/6}\sum_{a\equiv-j\ (3)} c_{ja}q^a
+\end{equation}
+with a finite Laurent sum. We spell out why the congruence is
+preserved. In the scaled wave the order-$i$ terms
+$B_*^m l^n$ have $n-m\equiv-i\pmod3$. In the amplitude this
+comes from the factors $\lambda B_*$ and $\lambda l^2$.
+In the phase a term with $n=2r'+1$ has $m+r'=i+1$.
+Each power of $l$ gives an endpoint derivative in the Airy
+product. By symmetry only even numbers of separation derivatives
+survive. For the product itself one has
+\begin{equation}\label{eq:airyLap}
+ \int_{\RR}e^{qs} A(s+v/2)A(s-v/2)\dd s
+ =\frac{e^{q^3/6-v^2/(8q)}}{2\sqrt{2\pi q}} .
+\end{equation}
+For example, insert the cubic Fourier integral for $A$, assigning
+the damping $e^{qs/2}$ to each factor for real $q>0$. Shifting
+the two contours by $\ii q/2$ gives a Gaussian integral. Analytic
+continuation gives the formula on the right half-plane.
+A center derivative thus supplies $-q$, and each pair of separation
+derivatives supplies a power $q^{-1}$ at zero, congruent in degree
+to $q^2$. Translating by $4B_*$ supplies $e^{-4q B_*}$.
+Integrating $B_*^m$ costs $q^{-m-1}$. A midpoint correction of
+order $\lambda^i$ uses a derivative of order $2i-1$ at zero
+instead and shifts the degree by $2i\equiv-i\pmod3$. This proves
+\eqref{eq:degree}.
+
+The functions $e^{\delta s/2}B_j(s)$ belong to $L^2$ for $\delta>0$,
+by the polynomial bounds towards the nucleus and Airy decay on the
+other side. Use Plancherel for the products $B_jB_l$ with $q=\delta/2+\ii p$.
+The two prefactors in \eqref{eq:degree} and the measure $\dd p$
+give overall degree $-2$ after $p=\delta u/2$. An extra $s$
+in the radial weight differentiates the product transform in
+$\delta$. Consequently at order $\lambda^{j-1}$ the powers of
+$\delta$ are congruent to $-2-j$ modulo three. To verify that
+the remaining integration preserves the rule, take the even part
+in $u$. Apart from $e^{\delta^3/24-\delta^3u^2/8}$ it is a
+finite sum of polynomials in $u^2$ times half-integral powers of
+$1+u^2$. Expand each polynomial in $1+u^2$.
+The basic integral $J_m(a)=\int_\RR e^{-a u^2}(1+u^2)^{m-1/2}\dd u$
+for integral $m$ has $J_0=e^{a/2}K_0(a/2)$,
+$J_{m+1}=J_m-\partial_a J_m$, and
+$(2m-1)J_{m-1}=(2m+2a)J_m-2aJ_{m+1}$.
+Here $J_0$ follows by $u=\sinh t$ and the last recurrence by
+integration by parts. Its left coefficient is nonzero for every
+integer $m$, so it determines the negative indices. The series
+of $K_0$ at zero thus yields only integral powers and first
+logarithms of $a$.
+
+Only $j\equiv1\pmod3$ can supply a constant. This excludes the
+$\lambda^{-1}$ term and gives $e_{X,1}=e_{X,2}=0$.
+The argument actually extends to every fixed order. In the nuclear
+layer one continues the Taylor expansion of $W(n^{-2},u)$ with the
+same polynomial bounds. Each sum of $n^{-3-2i}$ over $n>K$
+has a midpoint expansion in $h^2$. The turning and bulk arguments
+apply to arbitrary fixed orders, replacing $J_*$ by $2mb_*-\sigma$
+for an expansion through $h^{2m}$. Thus for $\cX$ one obtains
+only even powers of $h$ and their first logarithms. The local
+power may also have the intermediate powers $h^{2j/3}$, with
+logarithms only at even powers of $h$.
+
+\subsection{The finite part of the exchange integral}
+
+The identity $g'=-U/r^2$ gives
+$B_j(s)=-[\lambda^j](2+\lambda s)^2\sum_l\lambda^lG_l'(s)$.
+Using \eqref{eq:airyg} one gets
+\[
+ B_0=2B^2-sA^2,\quad B_0'=-A^2,\quad
+ B_1=-s B_0/5-s^2B_0'/10-8 B_0''/15 .
+\]
+In particular $\Phi_1=4\pi^2(sB_0^2+4B_0B_1)/3$.
+Put $a=\delta^3/8$, and use \eqref{eq:airyLap} at $v=0$.
+Since the transform of $B_0$ is $e^{q^3/6}/(2\sqrt{2\pi}\,q^{3/2})$,
+Plancherel gives
+\[
+ S(\delta)=\int e^{\delta s}B_0^2\dd s
+   =\frac{e^{\delta^3/24}}{4\pi^2\delta^2}J_{-1}(a),\qquad
+ T(\delta)=\int e^{\delta s}(B_0')^2\dd s
+   =\frac{e^{\delta^3/24}}{16\pi^2}J_0(a).
+\]
+Integrating by parts, the transform of $\Phi_1$ is
+\[
+ \frac{4\pi^2}3
+ \left(\frac35 S'+\frac\delta5 S''-\frac{16\delta^2}{15}S+
+       \frac{32}{15}T\right).
+\]
+Use $L=\log(4/a)-\gamma$, $J_0=L+aL/2+O(a^2 L)$ and
+$J_{-1}=-2aJ_0'=2+a(1-L)+O(a^2 L)$. These differentiable
+expansions follow from the convergent power-log series of $K_0$
+at zero. The inverse powers cancel and the result is
+\[
+ \frac{11}{24}\log(1/\delta)+\frac{-41+11(\log32-\gamma)}{72}+o(1).
+\]
+The coefficient of the logarithm checks the residue of \eqref{eq:J}.
+The adjusted constant is
+\begin{equation}\label{eq:tX}
+ t_\Phi=\frac{-41+11\log32+22\gamma}{72}.
+\end{equation}
+We use the subscript $\Phi$ for the diagonal exchange finite parts
+to distinguish them from regional integrals of $X_{\rm av}$.
+
+\section{The linear coefficient}
+
+\subsection{Nuclear and middle finite parts}
+
+Let $G(s)=\pi n_\infty(s)$ at charge one, with all principal
+shells filled. This is the locally convergent sum in
+\eqref{eq:March}. In the nuclear layer $r=h^2s$, the two leading
+measures including their subtractions are
+\[
+ (\Phi(s)-8/3)\dd s,\qquad (L(s)-4)\dd s,\qquad
+ \Phi(s)=\frac{4\pi^2}3s^5G'(s)^2,\qquad
+ L(s)=s^2(3\pi G(s))^{4/3}.
+\]
+With the convention of Section~\ref{sec:match} one has
+\begin{align}
+ n_\Phi&=\FP\int_0^\infty(\Phi(s)-8/3)\dd s,\qquad
+ n_L=\FP\int_0^\infty(L(s)-4)\dd s,\label{eq:fpinner}\\
+ m_\Phi&=\lim_{\delta\downarrow0}\left[
+ \int_\delta^{2-\delta}J(r)\dd r
+       -\frac1{4\delta}-\frac{25}{36}\log(1/\delta)\right].
+ \label{eq:fpmid}
+\end{align}
+For example the first finite part can be evaluated by taking the
+ordinary integral up to $R$ and subtracting
+$(17/72)\log R+\sin(2\sqrt{8R})$ before passing to the limit.
+The nondecaying sine in the primitive is a reason to specify the
+cutoff. This representation and explicit tail estimates are given
+in the appendix of the companion derivation \cite{core}.
+
+Combining \eqref{eq:fp}, \eqref{eq:L0}, \eqref{eq:tL} and
+\eqref{eq:tX} gives the promised analytic formula
+\begin{equation}\label{eq:constants}
+ \boxed{\quad c_X=n_\Phi+m_\Phi+t_\Phi,\qquad
+ c_L=n_L+\frac29-\frac{\log 2}6+t_L .\quad}
+\end{equation}
+This completes the analytic part of Theorem~\ref{thm:bohr}.
+In particular its coefficients can be defined using just the
+Coulomb and Airy differential equations and one elementary integral.
+
+\subsection{Numerical enclosure}
+
+To evaluate \eqref{eq:fpmid}, pair the two ends using
+$r_\pm=1\pm\cos\theta$, $\alpha=\pi/2$. Define
+\[
+ f(\theta)=\sin\theta\,[J(r_-)+J(r_+)]
+                  -\theta^{-3}-25/(18\theta).
+\]
+With $1-\cos\theta=\delta$ at the lower limit,
+\[
+ m_\Phi=\int_0^\alpha f(\theta)\dd\theta+
+ \frac{25}{18}\log\alpha-\frac1{2\alpha^2}
+                    -\frac1{24}-\frac{25}{36}\log 2 .
+\]
+The two sine denominators in $J$ use $\theta\mp\sin\theta$.
+After the pole subtraction $f$ is odd and analytic for
+$|\theta|\le1/2$. To see this, the Taylor series on that disk give
+\[
+ |1-\cos\theta|\ge0.48|\theta|^2,\quad
+ |1+\cos\theta|\ge1.8,\quad
+ |\theta-\sin\theta|\ge0.16|\theta|^3,\quad
+ |\theta+\sin\theta|\ge1.9|\theta|.
+\]
+For $|w|\le1.1$ the same series give $|\sin w|\ge0.75|w|$.
+Using $|1-\cos\theta|\le0.52|\theta|^2$ and
+$|1+\cos\theta|\le2.2$ in the numerators now gives
+$|f|<10^5$ on the circle. Hence Cauchy's estimate bounds the
+omitted integral up to $\epsilon\le1/4$ by $10^6\epsilon^2$.
+The rest uses complex ball quadrature in
+\texttt{code/core\_cert.py}, with
+$\theta-\sin\theta=\theta^3\,{}_1F_2(1;2,5/2;-\theta^2/4)/6$.
+
+The following are outward-rounded intervals, in the convention of
+\eqref{eq:one}:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Contribution & center & radius\\\midrule
+$n_\Phi$ & $-0.5189581601335087897$ & $10^{-19}$\\
+$m_\Phi$ & $ 0.28059942637378103229$ & $10^{-20}$\\
+$t_\Phi$ & $ 0.13641443831431548543$ & $10^{-20}$\\
+$n_L$ & $-0.61800056164852318303$ & $10^{-20}$\\
+$t_L$ & $ 0.00871451849046852542$ & $10^{-20}$\\\bottomrule
+\end{tabular}
+\end{center}
+The nuclear estimates use the bounds of \cite{core}. The estimates
+for the local turning integrals \eqref{eq:tL}, \eqref{eq:EL} use
+\texttt{code/edge\_cert.py} and Appendix~\ref{app:cert}.
+They also give $|e_{L,1}+0.29878202562280129|<10^{-16}$ and
+$|e_{L,2}-0.35639974681390194|<10^{-16}$.
+Substitution in \eqref{eq:constants} gives \eqref{eq:enc}.
+These numerical statements use ball arithmetic and the analytic
+error estimates in addition to the asymptotic proof.
+
+As finite checks, \texttt{code/radial\_pair.py} evaluates
+\eqref{eq:pair} by integrating the polynomial term by term.
+For shells through $K=48$ the $1176$ distinct pairs agree as
+rationals with two evaluations using the off-diagonal kernel.
+At $K=22$ the value of $E_x/Z$ is $-137.01854215028217$
+to the digits shown, giving the entry in Table IV of the
+supplement to \cite{ARCB} after subtraction of the leading term.
+
+\section{Scope}
+
+The full eigenspace hypothesis acts at two separate steps.
+It gives the projector formula in \eqref{eq:P} and it permits
+summation over a single mesh of principal quantum numbers.
+Screening generally splits that mesh by angular momentum.
+Even an exactly spherical screened potential need not have the
+conservation law \eqref{eq:flux}. In particular a screened
+coefficient cannot be inferred by removing just one of the two
+endpoint residues. For related single-shell and surface analyses
+see \cite{Huang1,Huang2}.
+
+\appendix
+\input{edge_cert}
+\begin{thebibliography}{99}
+\bibitem{NIST} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.2}{\S9.2},
+\href{https://dlmf.nist.gov/9.6}{\S9.6} and
+\href{https://dlmf.nist.gov/10.32}{\S10.32}.
+\bibitem{ARCB} N. Argaman, J. Redd, A. C. Cancio and K. Burke,
+\emph{Leading correction to the local density approximation for exchange
+in large-$Z$ atoms}, Phys. Rev. Lett. \textbf{129}, 153001 (2022).
+\href{https://doi.org/10.1103/PhysRevLett.129.153001}{Article},
+\href{https://dft.uci.edu/pubs/ARCB22s.pdf}{supplement}, Sec.~4.
+
+\bibitem{March} N. H. March,
+\emph{Spatially dependent generalization of Kato's theorem for
+atomic closed shells in a bare Coulomb field},
+\href{https://doi.org/10.1103/PhysRevA.33.88}{Phys. Rev. A
+\textbf{33}, 88 (1986)}.
+\bibitem{MN} N. H. March and \'A. Nagy,
+\href{https://doi.org/10.1103/PhysRevA.81.014502}{Phys. Rev. A
+\textbf{81}, 014502 (2010)}, Eq.~(2).
+\bibitem{MS} N. H. March and R. Santamara,
+\href{https://doi.org/10.1103/PhysRevA.38.5002}{Phys. Rev. A
+\textbf{38}, 5002 (1988)}.
+\bibitem{Howard} I. A. Howard, N. H. March, P. Senet and V. E. Van Doren,
+\href{https://doi.org/10.1103/PhysRevA.62.062512}{Phys. Rev. A
+\textbf{62}, 062512 (2000)}.
+\bibitem{Blinder} S. M. Blinder, \emph{Generalized Uns\"old theorem and
+radial distribution function for hydrogenic orbitals},
+\href{https://doi.org/10.1007/BF01164474}{1993}.
+\bibitem{Eiles} M. T. Eiles, \emph{Trilobites, butterflies, and other
+exotic specimens of long-range Rydberg molecules},
+\href{https://arxiv.org/abs/1902.10803}{arXiv:1902.10803}, Eq.~(60).
+\bibitem{core} Companion calculation for the infinite Coulomb
+projector, \texttt{scott.pdf}, appendix, including \texttt{core\_cert.tex}.
+\bibitem{pair} Companion calculation in the two-point representation,
+\texttt{main.pdf}, appendix on Airy integrals.
+\bibitem{DLY} O. M. Deryuzhkova, S. B. Levin and S. L. Yakovlev,
+\emph{Closed form representation for a projection onto infinitely
+dimensional subspace spanned by Coulomb bound states},
+\href{https://arxiv.org/abs/physics/0608245}{arXiv:physics/0608245} (2006).
+\bibitem{GS} V. Guillemin and S. Sternberg, \emph{Semiclassical Analysis},
+\href{https://math.mit.edu/~vwg/semiclassGuilleminSternberg.pdf}{MIT text},
+Sec.~12.6.
+\bibitem{Huang1} X. Huang, partial results for the exchange asymptotics
+of neutral atoms, including the single-shell problem,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5260}{Physics Commons, issue 5260}.
+\bibitem{Huang2} X. Huang, partial results for the Airy gas and the
+Bohr atom,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5632}{Physics Commons, issue 5632}.
+\end{thebibliography}
+\end{document}

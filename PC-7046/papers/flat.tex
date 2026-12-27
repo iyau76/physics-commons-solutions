@@ -1,0 +1,324 @@
+
+\section{Evaluation of the four-excitation norm}\label{sec:flat}
+We evaluate $\Vs$ on a compact annulus and then remove the
+cutoffs. At transfer scale $t=h/a$ the two spatial endpoints
+are typically separated by $a$, and $a$ can be much larger
+than $\sqrt h$. Replacing each oscillatory spectral kernel
+separately by a flat one in absolute norm at this distance
+would discard a large phase. We take the product of the two
+kernels before passing to a local limit.
+
+\subsection{The direct contraction and localization}
+Let $C_{a,y}=f(A/t)g f(-A/t)$, a matrix from holes (before
+conjugation) to particles. Denote the same matrix with extra
+factors $\exp(-s|A|/2)$ on each leg by $C_{a,y,s}$.
+In the Laplace integral for $\tauF_4^{-1}$ use one half of the
+exponential in each vector. For two such matrices $C,C'$ the
+four-vector inner product is
+\begin{equation}\label{det}
+ 2\left[(\Tr C^*C')^2-\Tr(C^*C'C^*C')\right].
+\end{equation}
+This follows by alternating the two holes and the two particles,
+or by expansion in minors. Both signs give disjoint spectral
+blocks. Contractions vanish unless $t$ and $t'=h/a'$ have bounded
+ratio, with bounds depending on $B$.
+
+For fixed $a$ think of $C_{a,y,s}$ as columns of an operator
+$\mathcal M_a$ from $L^2(\dd\nu_a)$ to the Hilbert--Schmidt
+matrices, including the factor $w(y)$. Then
+\begin{equation}\label{frame}
+ \|\mathcal M_a\|^2\le C t^{-2},\qquad
+ \|\mathcal M_a\|_{\HS}^2\le C h^{-3}t,\qquad
+ \int w(y) C_{a,y,s} C_{a,y,s}^*\dd\nu_a\le C .
+\end{equation}
+All bounds allow an additional factor $\exp(-cst)$.
+Indeed for a function $v(y)$ the middle multiplication
+$\int w(y)g(x)v(y)\dd\nu_a$ has squared $L^2(\dd x)$
+norm at most $C a^3\|v\|^2$ by Young's inequality. Use the
+spectral diagonal $C h^{-3}t$ on one leg. The second estimate
+uses $\int g^2\dd\nu_a\le C$ and a fixed compact support.
+The last follows by contraction and the same integrated probe
+identity. These bounds also hold with $\sqrt w$ or with a fixed
+larger compact set of centers.
+
+The first trace squared in \eqref{det} has double integral
+bounded by $C h^{-3}/t$ by \eqref{frame}, using
+$\|\mathcal M_a^*\mathcal M_{a'}\|_{\HS}$.
+The absolute integral of the second is at most $C h^{-3}t$ by
+$|\Tr D^2|\le\Tr D^*D$ and the last two estimates of
+\eqref{frame}. Including the prefactor $h^6/(aa')$ and integrating
+in $s$ costs a factor $C h^4 t$ per pair of logarithmic
+intervals. Thus $\Vs=O(hL)$, and the second contraction is
+$o(hL)$ for fixed cutoffs. This also gives
+$\|\Theta\|^2\le C h^d L$ from the lower bound on the four
+excitation energies.
+
+We may restrict the direct term to
+$|y-y'|\le D_1 a$ at cost at most $C hL/D_1$ for large $D_1$.
+Here are details of the uniformity in $a$. Multiply both legs
+of each column by a smooth cutoff to distance $D_2 a$ from its
+center, with $D_2$ a small fixed multiple of $D_1$ depending
+on the allowed ratio of $a'$ to $a$. Two truncated columns
+have zero inner product for the omitted separations. The
+Hilbert--Schmidt norm of the difference of column operators is
+at most $C D_2^{-1}(h^{-3}t)^{1/2}$. Indeed commuting either
+spectral filter through a smooth cutoff on scale $D_2 a$ costs
+$C h/(tD_2 a)=C/D_2$ in operator norm by the same localized
+resolvent formula as \eqref{twocalc}, since the derivative
+costs $1/(D_2a)$ and the second derivative has an extra $h$.
+The other leg uses its local diagonal. Meanwhile the first
+bound in \eqref{frame} is preserved up to a constant:
+Fourier expansion of the cutoffs in $(x-y)/(D_2a)$ acts by
+unitary multiplications on the input and the matrix legs,
+integrated against a uniformly integrable Fourier transform.
+Apply the Hilbert--Schmidt product bound to the difference.
+The exponential time decay remains valid, with a smaller $c$.
+
+The direct term can also be computed with a smooth comparison
+Hamiltonian equal on the enlarged compact annulus to $A$ up to
+a multiplication error $O(h^{1+\kappa})$. Choose a uniformly
+smooth extension for this calculation. Comparing the filters
+on the support of $g$ costs $O(h/t)$ in operator norm by
+\eqref{twocalc} with this pair of Hamiltonians. The untouched
+leg supplies the local diagonal so the column Hilbert--Schmidt
+error is $o((h^{-3}t)^{1/2})$. More precisely, telescope the two
+legs, inserting a fixed spatial cutoff adjacent to $g$. For
+each difference use the operator norm $O(h/t)$ at that cutoff
+and integrate the square of the other leg against $g^2$ in
+$\dd\nu_a$. Both intermediate column families satisfy the same
+operator bound $C t^{-1}$ by Young's inequality and the diagonal
+on either unchanged leg. Thus the error in the integrated squared
+trace is $o(h^{-3}/t)$ by the product bound used in \eqref{frame}.
+We use the smooth comparison only in the evaluation of the norm.
+
+\subsection{Cancellation of the spatial phase}
+For nearby centers the trace in \eqref{det} is twice
+\[
+ \int g_{a,y}(x)g_{a',y'}(x')\,
+             K_+(x,x') K_-(x',x)\dd x\dd x',
+\]
+where the factor two counts spin. Here $K_\pm$ are scalar kernels
+of the multipliers $F_\pm(A/t)$ on positive and negative
+energies, respectively, with
+\[
+ F_\pm(e)=f(\pm e) f(\pm e\, t/t')\exp(-st|e|).
+\]
+In this paragraph take $st$ in a fixed compact range. At
+$r=|x-x'|=a b$ with $b$ bounded above and away from zero,
+\begin{equation}\label{phase}
+ K_\pm(x,x')=
+ \frac{t}{2\pi^2 h^2 r}
+ \left(\int F_\pm(e)
+       \sin\left(\frac{\phi_0(x,x')}{h}+\frac{b e}{p_y}\right)
+                    \dd e+o(1)\right),
+ \qquad p_y=\sqrt{-2V_{\tf}(y)} .
+\end{equation}
+The common $\phi_0$ is the short action at zero energy in the
+smooth comparison. It can depend on $h$.
+
+For completeness, convolve the local spectral measure with the
+short-time cutoff of the direct-wave lemma of \cite{sc}.
+Against $F_\pm(E/t)$ the difference is smaller than any prescribed
+power of $h$ by $h/t=a\le h^d$. This follows by Taylor expansion
+of the multiplier under the convolution, since the time cutoff
+equals one near zero. All nonconstant moments of the convolution
+kernel vanish. On a fixed energy range the error is
+$O_N((h/t)^N)$ and outside a larger fixed range it has any
+additional fixed inverse polynomial weight. Cauchy--Schwarz
+against the polynomially bounded local spectral mass converts
+this into a kernel estimate by choosing $N$ after $d$.
+For the smoothed measure the time integral has amplitude
+$1/(2\pi h)$ times the cutoff in place of the step amplitude
+$1/(2\pi\ii s)$ in that lemma. The same two stationary times
+give, uniformly for $h^{1-\nu}\le r\lesssim a$ and regular $E$,
+\[
+ \frac{1}{2\pi^2 h^2 r}
+ \big[(1+O(r^2))\sin(\phi_E/h)+O(h/r)\big].
+\]
+In fact the positive time contribution comes from the propagator
+factor $(2\pi\ii h)^{-3/2}T^{-3/2}(1+O(r^2))$ with stationary
+time $T=r/p_{\rm mid}+O(r^3)$ and time Hessian
+$r^2/T^3+O(r)$. The conjugate gives the other half. The
+nonstationary intervals are bounded by repeated integration
+by parts as in \cite{sc}. Here $p_{\rm mid}$ is the classical
+momentum at the midpoint at energy $E$. Integrating with
+$E=t e$ now gives \eqref{phase} since
+$\partial_E\phi_E=T$, $t r/h=b$, and $p_{\rm mid}\to p_y$.
+The finite orders required for this argument may depend on
+$d$ and on $0<\nu<d/3$.
+
+For smaller $r$ down to $h^{1-\nu}$ the upper bound
+$C t/(h^2 r)$ suffices. Below that use $C h^{-3}t$.
+After writing $x=y+a z$ and $x'=y+a z'$, the contribution
+of the latter ball to $t^2$ times the trace is at most
+$C t h^{-3\nu}=o(1)$, and the former bound gives an integrable
+singularity $|z-z'|^{-2}$. In the product of sines the sum
+phase integrates to $o(1)$ in that normalization. On any
+fixed annular interval of $b$ its derivative in $b$ is
+bounded below by $c/t$ with the corresponding uniform
+nonstationary estimates. The difference phase cancels
+$\phi_0$ exactly to leading order. These bounds are uniform
+for bounded $|y-y'|/a$, and the tail in $st$ is controlled
+by \eqref{frame}.
+
+
+It follows that in the integrated direct contraction we may
+replace the trace by the translation-invariant one at momentum
+$p_y$, per unit center volume, and $w(y')$ by $w(y)$. Indeed
+the flat kernels give precisely the same difference phase and
+the same amplitude. The error is $o(t^{-2})$ per trace on the
+fixed range of scaled separations and times, hence $o(h)$
+per logarithmic interval by the scaling in \eqref{frame}.
+The bounds for discarding the other separations hold also
+for the flat model per unit volume. To see this, restrict one
+center to a finite box and leave the other unrestricted. Divide
+by the volume of the box. Translation invariance lets us exchange
+which center is restricted. Thus one may use the global operator
+norm on either family and the Hilbert--Schmidt norm per square
+root volume on the other. Taking the geometric mean gives the
+product of the two bounds at each vertex. This also applies
+when one column family is the error from spatial truncation.
+One can first
+integrate separations on a bounded range in the scaled variables
+and then send $D_1$ to infinity.
+
+\subsection{Pairing with the unfiltered source}
+For use in the trial state let $S_{\rm all}$ denote the same
+four-excitation component of the full Coulomb interaction on
+$\Vac$, including $h^3$. It is obtained from \eqref{source}
+by using $PgQ$ and all centers and lengths. We claim that
+$\langle S_{\rm all},\Theta\rangle$ has the same local reduction
+with the second vertex unfiltered and weight $w$ in place of $w^2$.
+First insert a smooth compact cutoff equal to one near all
+the centers of $S$ on both positions in the full Coulomb
+interaction. Its removal in this pairing costs $O(h^\infty)$.
+Indeed each leg of $\Theta$ has this spatial localization by
+\eqref{locality}. Before projecting the two positive legs,
+the bare four-kernel is the distance inverse times two occupied
+kernels. Its $L^2$ norm grows at most polynomially by Hardy on
+one occupied orbital and the occupied kinetic trace. The
+projections can be put on the test vector. The same argument
+justifies the smooth-probe representation in norm by cutoffs
+and dominated convergence.
+
+For the part of $\Theta$ at a fixed $t=h/a$, one can now
+insert smooth spectral filters on all four legs of the full
+vertex, equal to one over the energy support of the first.
+Write $b$ for the second probe length and $\chi_0$ for the
+new spatial cutoff. To discard $b/a$ very large or small
+uniformly, consider the column estimates for the second vertex
+with middle probe $\chi_0g_{b,y'}$, width $t$ and measure
+$\dd\nu_b$. They give
+\begin{equation}
+ \|\mathcal M_b\|\le C(h^{-3}t)^{1/2}\min(b,1)^{3/2},
+ \qquad
+ \|\mathcal M_b\|_{\HS}\le C(h^{-3}t)^{1/2}
+                      \min(1,a/\min(b,1)).
+\end{equation}
+For the second estimate at $b>a$ use the gap $c t$
+between the opposite legs and the Hilbert--Schmidt
+commutator formula with $[A,\chi_0g_{b,y'}]$. The differentiated
+local diagonal gives the factor $h(1+1/b)/t$.
+The first estimate for $b\ge1$ uses Cauchy--Schwarz in $y'$
+at each point of the compact support. These estimates also hold
+for the flat bands before removing the compact spatial cutoff.
+The four-vector norm at this vertex is bounded by $C$ times
+the product of the two column norms, by \eqref{det} or the
+contraction of orthogonal antisymmetrization. After including
+the relative length weight $a/b$, the ratio to the first
+vertex bound is at most
+\[
+ C\begin{cases}
+ (b/a)^{1/2}&b<a,\\
+ (a/b)^{1/2}&a\le b\le1,\\
+ \sqrt a/b&b>1 .
+ \end{cases}
+\]
+These are integrable in $\dd b/b$. They estimate the omitted
+part of the entire four-vector pairing. At fixed ratios the
+crossed term has the $O(h^{-3}t)$ absolute integral bound
+from \eqref{frame}, since the inserted spectral filters give the
+same local diagonal and the integrated operator inequality
+still holds with $\chi_0 g$. Thus it costs $O(h t^2)$ per
+logarithmic interval, which is $o(hL)$ in total. Repeat the
+near-center argument on the direct term. Here $\chi_0$ equals one. In the resulting
+flat expression the second probe is unrestricted. Its length
+tails there obey the first two bounds with the second continued
+to infinity, by the same flat commutator estimate without
+$\chi_0$. This proves the asserted reduction for the mixed
+contraction.
+
+\subsection{The translation-invariant integral}
+Fix $p=p_y$. For $k,k'$ inside the sphere and $k+q,k'-q$
+outside, denote by $e_i$ the four positive distances of their
+energies $|k_i|^2/2$ to $p^2/2$, and put $E=\sum_i e_i$.
+Use the Fourier convention $\widehat g_0(\xi)=
+\int e^{-\ii\xi x}g_0(x)\dd x$. The real vertex multiplier
+relative to the full Coulomb interaction is
+\begin{equation}\label{vertex}
+ M_h(q,e)=\frac{c_{g_0}|q|^2}{4\pi h^2}
+   \int_{\eqref{window}} a^2|\widehat g_0(a q/h)|^2
+              \prod_{i=1}^4 f(e_i a/h)\,\frac{\dd a}{a}.
+\end{equation}
+Thus $0\le M_h\le1$. Indeed, integrating over centers gives
+the Fourier multiplier $a^3|\widehat g_0(aq/h)|^2$ for
+the autocorrelation. The full length integral with the
+normalization of $\mu$ is $4\pi h^2/|q|^2$.
+In the direct expression one obtains per unit center volume,
+with $m=2$ for the norm and $m=1$ for the mixed contraction,
+\begin{equation}\label{flatint}
+ \frac{2 h^6}{(2\pi h)^9}\!
+ \int \frac{\dd^3k\dd^3 k'\dd^3q}{E}
+ \left(\frac{4\pi h^2}{|q|^2}\right)^2 M_h(q,e)^m .
+\end{equation}
+The indicated sphere restrictions are understood. This follows
+by Fourier transformation in the separation of the two centers,
+which equates the two transferred momenta up to sign. The
+factor two is $2^2/2$ from spin and the pair normalization in
+\eqref{det}. The remaining multiplier in $y$ is $w(y)^m$.
+
+Write $s=|q|$. The product of the spectral cutoffs implies
+$s\ge c_B h^{1-d}$ since each particle--hole energy difference
+is at least $c_B h^{1-d}$ and the momenta are bounded.
+Transverse transfers much larger than $h^d$ are possible,
+but $M_h\le C_{B,N}(h^d/s)^N$ there from the rapid Fourier
+decay in \eqref{vertex}. Only bounded $s$ occur for fixed $B$ as
+$h\to0$. The following parametrization works for all positive
+$s$. Put the longitudinal component of $k$ equal to
+$p x-s/2$ in the direction of $q$, that of $k'$ equal to
+$p x'-s/2$ in the direction of $-q$. Then $x,x'>0$,
+$E=ps(x+x')$ and, with $\phi$ the azimuth,
+\[
+ \dd^3k=p^2s x\,\dd x\,\dd z\,\dd\phi,\quad
+ e_1=psxz,\quad e_2=psx(1-z),\qquad 0\le z\le1 .
+\]
+The nonnegative transverse square condition restricts this
+unit interval and $x\le1+s/(2p)$; in the limit $s\to0$ it
+gives the full interval for each $0<x<1$. Use primed
+variables for the second pair. The two azimuthal integrations
+and the solid angle of $q$ give $16\pi^3$.
+
+Take $s=h^\xi$ in the logarithmic integral. For
+$d<\xi<1-d$ change variables in \eqref{vertex} to $b=a s/h$.
+The range tends to $(0,\infty)$, and the remaining factors
+are $f(b e_i/s)$. For almost every limiting tuple all four
+ratios are positive. As $B\to\infty$ the vertex tends to one.
+Outside the indicated range its contribution per logarithm
+vanishes by the two tail estimates. Dominated convergence is
+justified by $0\le M_h\le1$ on the bounded logarithmic
+interval, the integrable transverse weight $xx'/(x+x')$,
+and the integrable large-$s$ bound. On removing $d,B$, the
+coefficient per $h|\log h|$ is therefore
+\begin{equation}
+ \frac{p^3}{\pi^4}\int_0^1\!\int_0^1
+                \frac{xx'}{x+x'}\dd x\dd x'
+ =\frac{2(1-\log 2)}{\pi^2}\frac{p^3}{3\pi^2}.
+\end{equation}
+The equality follows by integrating over $x'<x$ and setting
+$x'=x v$. Finally $p_y^3/(3\pi^2)$ is the neutral
+Thomas--Fermi density normalized to one. Removing the spatial
+cutoff proves \eqref{mapthree} and
+\begin{equation}\label{mixedsource}
+ \Re\langle S_{\rm all},\Theta\rangle=\Vs+o_*(hL).
+\end{equation}
+

@@ -1,0 +1,203 @@
+\section{A logarithm in the radial discretization}\label{sec:p1}
+
+The first mesh extrapolation in Table~\ref{channels} treats the
+radial error as a sum of powers. A potential on a linear mesh
+loses a little of every short wavelength, even at wavelengths
+well above the mesh size. In the quadratic ring term these losses
+accumulate logarithmically. Here we compute the effect for the
+translation-invariant model at fixed radius, and then test its
+prediction on the curved orbits. The mesh size $d$ is in $\log r$.
+The logarithm in $d$ is unrelated to the physical logarithm in $Z$.
+
+\subsection{The quadratic term with coefficients frozen at each radius}
+
+Put $\nu=l+\tfrac12$. Use $\xi$ for momentum conjugate to $\log r$.
+The local response divided by the Coulomb stiffness is
+\[
+ \frac{(r k_s)^2}{\xi^2+\nu^2}\,
+ j\left(\frac{t r}{p\sqrt{\xi^2+\nu^2}}\right).
+\]
+The flat reference used in this section keeps only the quadratic
+term of $\LLL$ in this expression. It is a local model for the
+grid error and differs from the Bessel subtraction
+\eqref{localbessel}. Integrating the frequency and radius in the
+quadratic term gives
+\begin{equation}\label{flatmodel}
+ -2\gamma\nu\int_0^\infty\frac{\dd\xi}{(\xi^2+\nu^2)^{3/2}}
+       =-\frac{2\gamma}{\nu}.
+\end{equation}
+Indeed the frequency measure is $\nu\dd t/\pi$, the momentum
+measure is $\dd\xi/(2\pi)$ on the full line, $k_s^2=4p/\pi$ and
+$\int r^3 p^3 \dd\log r=3\pi/4$. We shall need the mixed
+frequency integral, so define
+\[
+ H(a,b)=\frac{\int_0^\infty j(t/a)j(t/b)\dd t}
+                    {\int_0^\infty j(t)^2\dd t},\qquad a,b>0.
+\]
+By inserting the integral for $j$ and integrating first in $t$,
+the numerator is $\frac{\pi}{2ab}\int_0^a\int_0^b
+uv/(u+v)\dd u\dd v$. Integration on the two outer edges of
+this rectangle, using homogeneity, gives
+\begin{equation}\label{gramP}
+ H(a,b)=\frac{a+b-(a^2/b)\log(1+b/a)-(b^2/a)\log(1+a/b)}
+                   {2(1-\log 2)} .
+\end{equation}
+In particular the denominator integral is $\pi(1-\log 2)/3$,
+$H(a,a)=a$ and $H(a,b)\le A\min(a,b)$ with
+$A=3/[4(1-\log 2)]$.
+
+\begin{proposition}\label{p1model}
+Project the frozen radial form and its stiffness onto continuous
+piecewise linear elements of spacing $d$ on the full line,
+integrating in time exactly. In this model the increase over
+\eqref{flatmodel} is $2\gamma\,\mathcal E(\nu d)/\nu$, where
+$0<\mathcal E(s)<1$. As $s\downarrow0$,
+\begin{equation}\label{modelerr}
+ \mathcal E(s)=s^2\left(\frac16\log(1/s)+c_0\right)
+         +s^4\left(\frac{79}{1440}+\frac{A}{240}\right)
+                 \log(1/s)+O(s^4).
+\end{equation}
+Thus for fixed $l$ the leading error in the energy is
+$+(\gamma/3)\nu d^2\log(1/d)$.
+\end{proposition}
+
+\begin{proof}
+Set $s=\nu d$, $0<\theta<\pi$, $u=2\sin(\theta/2)$ and
+\[
+ a_m=\sqrt{(\theta+2\pi m)^2+s^2},\qquad
+ w_m=\frac{u^4}{(\theta+2\pi m)^4},\qquad m\in\mathbb Z .
+\]
+A nodal Fourier mode of phase $\theta$ has linear interpolant with
+frequency components $(\theta+2\pi m)/d$. The squared modulus
+of the Fourier transform of a unit hat gives $w_m$.
+Parseval for the interpolant and its derivative, or integration
+of a single linear segment, gives the dimensionless stiffness
+\[
+ K=\sum_m w_m a_m^2=u^2+s^2(1-u^2/6).
+\]
+The response must be summed over these frequencies \emph{before}
+squaring. Thus, after integration in time, the retained fraction is
+\begin{equation}\label{aliasP}
+ 1-\mathcal E(s)=s^2\int_0^\pi L(\theta,s)\dd\theta,\qquad
+ L=\frac{\sum_{m,n} w_m w_n H(a_m,a_n)}{K^2}.
+\end{equation}
+For example this formula follows by first working on a periodic
+interval with an integral number of cells, taking the normalized
+trace and then the infinite length limit. All sums converge by
+\eqref{gramP}. Since $w_m a_m^2/K$ are probability weights, convexity
+of the square of the response gives $0<L\le
+\sum_m(w_m a_m^2/K)a_m^{-3}\le a_0^{-3}$. The continuum integral
+also contains momenta beyond $\pi/d$, proving strict loss.
+
+Here are details of the limit at zero. Write $D=\theta^2+s^2$ and
+$z=\theta^2/D$. Uniformly near $(0,0)$,
+\begin{align}
+ D^{-3/2}-L(\theta,s)
+  &=\frac{\theta^4}{6D^{5/2}}
+     +\frac{\theta^4}{D^{3/2}}G(z)+R(\theta,s),\label{p1expand}\\
+ G(z)&=\frac{1-A}{360}+\frac z{180}-\frac{z^2}{48}.\nonumber
+\end{align}
+To see this, the term at $(m,n)=(0,0)$ contributes
+$D^{-3/2}[1-(w_0D/K)^2]$ to the loss. Expand the sines to
+fourth order in $\theta$ in this bracket, keeping $z$ fixed.
+This gives the first term and the second with $A=0$.
+The two terms with exactly one index zero use
+$\sum_{m\ne0}w_m=\theta^4/720+O(\theta^6)$ and
+$H(a_0,a_m)=A\sqrt D+O(D(1+|\log D|))$ uniformly for
+$m\ne0$. They subtract $A/360$ from the constant in $G$.
+
+For the remainder it suffices that
+$|\partial_{s^2}R|\le C(1+|\log D|)$ on a small fixed interval
+of $\theta$. In the central term the next error is
+$D^{-3/2}\theta^6$ times a smooth function of $\theta^2,z$,
+and $|\partial_{s^2}z|\le 1/D$. In the mixed terms the error
+of $H$ after removal of $A\sqrt D$ has derivative
+$O(1+|\log D|)$ by \eqref{gramP}, and its multiplier is of
+order $\theta^4/D^2$. The remaining pairs cost $O(\theta^8/D^2)$
+with derivative $O(\theta^8/D^3)$ by absolute summation.
+Away from zero all such derivatives are bounded.
+Thus integrating $R$ changes the constant by $O(s^2)$.
+
+The first term integrates to
+$(\operatorname{arsinh}(\pi/s)-b-b^3/3)/6$, with
+$b=\pi/\sqrt{\pi^2+s^2}$. In the second term the interval
+$\theta<s$ costs $O(s^2)$, and on $s\le\theta\le\pi$ one has
+\[
+ \frac{\theta^4}{D^{3/2}}G(z)
+   =\theta G(1)+\frac{s^2}{\theta}
+                [-3G(1)/2-G'(1)]+O(s^4/\theta^3).
+\]
+The bracket equals $79/1440+A/240$. Accounting also for the
+continuum tail $\theta>\pi$ gives \eqref{modelerr}, with
+\[
+ c_0=\frac1{2\pi^2}+\frac{\log(2\pi)-4/3}{6}
+       +\int_0^\pi
+       \left(\frac1{\theta^3}-L(\theta,0)-\frac1{6\theta}\right)
+                      \dd\theta .
+\]
+\end{proof}
+
+
+\subsection{A test that does not fit the limiting energy}\label{meshdiag}
+
+Write $b(d)$ for a numerical orbital contribution at fixed $l$ and set
+\[
+ R_d=\frac{4b(d)-b(2d)}3,\qquad
+ C_d=\frac{4\gamma\nu\log2}{9}d^2,\qquad
+ T_d=\frac{8R_d-R_{2d}}7 .
+\]
+If $b(d)=b+a(\gamma\nu/3)d^2\log(1/d)+c d^2+e d^3$,
+then the common three-grid estimate is $T_d=b+(4/7)a C_d$.
+We can estimate $a$ itself from four meshes, without knowing $b$:
+\begin{equation}\label{fourmesh}
+ Q_d=(R_{2d}-R_d)/(3C_d),\qquad a=2Q_d-Q_{2d}.
+\end{equation}
+These identities are exact on this four-dimensional family.
+On real trajectories we use them as diagnostics of the mesh error.
+
+Table~\ref{meshcalc} uses $B_{\rm loc}+\sum_{l=0}^{23}
+(b_l-b_l^{\rm loc})$ as the test quantity, in millihartree per
+electron. The orbit quadrature shared by the last two rows uses
+304 Gauss nodes in $J$, logarithmic frequencies $-14.15+0.325j$ below $16.1$, and fields on $|\log r|\le6.5$
+with harmonic continuation. Each row uses its own $d,2d,4d$.
+The last column subtracts the leading prediction $(4/7) C_d$.
+\begin{table}[ht]
+\centering
+\caption{Effect of a logarithmic radial mesh error at a common
+angular cutoff. The first family also differs in orbit
+quadrature. These are partial sums.}\label{meshcalc}
+\begin{tabular}{rrrr}
+\toprule
+$1/d$ & At $d$ & Three meshes & With log correction\\
+\midrule
+160 & 38.219098 & 37.895089 & 37.833516\\
+112 & 38.537085 & 37.961916 & 37.836258\\
+224 & 38.049332 & 37.864043 & 37.832628\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $d=1/224$ the measured ratios $2Q_d-Q_{2d}$ range from
+$1.024$ to $1.042$. Using those ratios gives $37.831419$.
+As a separate calculation, apply the same three-grid rule to the
+full symbol \eqref{aliasP} for each $l$. Its predicted bias is
+$0.031954$ millihartree in the sum. The bias inferred from
+\eqref{fourmesh} is $0.032624$. In particular most of the
+drift between the first and third mesh families can be explained
+without adjusting any atomic energy or fitting a partial-wave tail.
+
+The integrals of the symbol can be checked with
+\texttt{code/ring\_alias.py}. Removing the explicit first term in
+\eqref{p1expand} before quadrature gives $c_0\simeq0.0593034$.
+For $|m|\le n$ the omitted part of the integral of $L$ is at most
+\[
+ 16A\left(t_n^{-4}+\frac{t_n^{-3}}{6\pi}\right),
+       \qquad t_n=(2n+1)\pi.
+\]
+Indeed the sum of the omitted $w_m$ is at most twice the
+parenthesis times $u^4$ by the integral test.
+Use $\sum w_m a_m\le\sqrt K$, count either omitted index,
+and integrate $u^4 K^{-3/2}\le u$. This bound concerns only
+the Fourier sum. In particular it is not an error bar for the
+orbital integration.
+

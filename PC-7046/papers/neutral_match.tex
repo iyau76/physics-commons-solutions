@@ -1,0 +1,230 @@
+
+\section{The nuclear coefficient from parabolic orbits}\label{sec:parab}
+We compute $c(f)$ without using any result about closed shells.
+By Theorem~\ref{thm:transfer} we may use $V_d=-1/r$ itself.
+Take $d=\epsilon$ so that the error allowed by
+\eqref{eq:transfer} tends to zero. In this section use
+$\Flight$ for the finite part
+\begin{equation}\label{flight}
+ \Flight(x)=\lim_{\sigma\downarrow0}
+ \left\{p(x)\left\langle\int_{|\tau|>\sigma}
+ \frac{\dd\tau}{\tau^2 |X_\tau-x|}\right\rangle
+                   -\frac1{\sigma^2}\right\}.
+\end{equation}
+The velocity at launch is $p(x)n$, $p(x)=\sqrt{2/|x|}$,
+and brackets average over a uniform direction $n$.
+We will show
+\begin{equation}\label{parvalue}
+ c(f)=\int f(x)\Flight(x)\frac{\dd x}{4\pi},
+ \qquad \Flight(x)=\frac{7}{24|x|^3}.
+\end{equation}
+
+\subsection{Matching position and time}
+For weights supported away from the diagonal, the exchange
+measure of the sharp step, including the factor $\pi^2\epsilon^2$
+but before division by the separation, is the limiting measure
+\begin{equation}\label{long}
+ \frac{\dd x}{4\pi}\,p(x)
+     \left\langle\frac{\dd\tau}{\tau^2}
+                  \ \text{at the endpoint }X_\tau\right\rangle .
+\end{equation}
+Indeed, in \eqref{eq:measure} use $q(TJ)-\widetilde Q$
+as in \eqref{eq:sepmeasure}. The squared Fourier profile
+is the squared difference of the two time cutoffs divided by
+$\tau^2$. On the separated support the shorter cutoff makes
+no contribution. Let $T$ tend to infinity. The constant is
+$\pi^2(2\pi)^{-4}\cdot4\pi=1/(4\pi)$.
+Within a small neighborhood of the diagonal, the proof of
+Theorem~\ref{thm:transfer} gives the quadratic correction
+$|P_d-Q|^2$ and a vanishing linear pairing after subtracting
+the Dirac variation. Its quadratic limit uses \eqref{long}
+with factor $(1-\chi(\tau))^2$. In this neighborhood there
+is no arrival at any time in the transition region of $\chi$:
+take the short time support small enough and the spatial
+neighborhood still smaller. Thus the short wave accounts
+exactly for the missing direct part. Late almost radial
+arrivals have already been included in the quadratic
+correction. Their integral over a shrinking neighborhood
+vanishes by \eqref{eq:sumW} applied to finitely many annuli
+of separation at a time and then by the Cauchy estimate
+following it.
+
+It remains to evaluate the direct part, where the flat
+subtraction must be made before replacing the short wave by
+its mean measure. For transparency we retain
+$d=\Delta V$ in the local algebra, so $d=0$ on the present
+annulus. In the following displays this $d$ is unrelated to
+the scale in \eqref{eq:F}.
+We give the details of the conversion from chord length to time.
+An error in this conversion can leave a spurious gradient square
+even on an exactly Coulombic annulus. In the short wave use
+the chord midpoint $X$, direction $n$, $t=\epsilon u$ and
+$z=pu$. Evaluate fields at $X$ and set
+\[
+ F(u)=\frac{\sin z-z\cos z}{u^3},\quad
+ g=\frac{|\nabla V|^2}{p^2},\quad b=V_{nn},\qquad
+ F_2(u)=-\frac{2d+g}{24p}\cos z-\frac{g+b}{24}u\sin z .
+\]
+In the normalization $2\pi^2\epsilon^3$ the kernel $Q$ has expansion
+$F+\epsilon^2 F_2+O(\epsilon^3(1+u)^C)$ by the microscopic
+formula in \eqref{eq:micro}. At each $X$ subtract the full flat kernel
+square, whose integral equals the local term at the flat density.
+The correction at bounded $u$, in units $\dd X/(4\pi)$, is
+\begin{equation}\label{micro}
+ \left\langle\int
+ \left[8ufF F_2+\tfrac12 u^3 f_{nn}F^2\right]\dd u\right\rangle
+                       -4pfF_2(0) .
+\end{equation}
+The second integrand comes from the symmetric weight and the last
+term from the variation of the Dirac energy.
+
+Use a smooth cutoff equal to one for $u\le U$ and zero for
+$u\ge2U$, with $U=\epsilon^{-\nu}$ for sufficiently small fixed
+$\nu>0$. We record constants with the cutoff moment
+$\int (\zeta(v)-\one_{v<1})\dd v/v$ removed from the logarithm.
+Put $H(z)=(\sin z-z\cos z)/z^3$ and
+$D_U=\log(2pU)+\gamma_{\mathrm E}$, with Euler's constant
+$\gamma_{\mathrm E}$. The integrals in the following display
+use this convention, including smooth averaging of endpoint
+oscillations:
+\begin{align*}
+ \int z H(z)\cos z\dd z&=1-\tfrac12 D_U+O(1/U),\\
+ \int z^2 H(z)\sin z\dd z&=\tfrac12 D_U-\tfrac14+O(1/U),\\
+ \int z^3 H(z)^2\dd z&=\tfrac12 D_U-\tfrac12+O(1/U).
+\end{align*}
+For instance the first integrand equals
+$-(\sin z\cos z/z)'-\sin^2z/z$. The second has the term
+$-\sin z\cos z$, responsible for $-1/4$, and the third is
+$-(\sin^2z/z^2)'/2$ minus the first. Thus \eqref{micro} equals
+\begin{equation}\label{const1}
+ \left(\frac{5fd}{18}+\frac{p^2\Delta f}{12}\right)D_U
+   + f\left(-\frac{11d}{36}-\frac{g}{12}\right)
+                    -\frac{p^2\Delta f}{12}
+\end{equation}
+up to negligible error. Integrate the derivatives of $f$ by
+parts with $\Delta(p^2 D_U)=-2d(D_U+1/2)+2g$. Per unit $f$ this
+gives
+\begin{equation}\label{const2}
+            \frac d9D_U-\frac{2d}{9}+\frac{g}{12}.
+\end{equation}
+
+We justify matching this expression to \eqref{long} with a lower
+chord cutoff $t_0=\epsilon U$. In their overlap, the leading
+squared short wave averaged in phase equals the short portion of
+\eqref{long}, with the factor $\chi(s)^2$. This follows directly
+by applying \eqref{eq:measure} on any fixed chord interval away
+from zero to the difference of the short step and a still
+shorter one, and by stationary phase on the same interval.
+It is an identity of the smooth leading measures on $t>0$
+for the given potential, so it extends down to $t_0$.
+For a direct verification write $S(s,x,y)$ for the action at
+fixed time, $D_s^2=|\det(-S_{xy})|$, and let $J_s$ be the
+Jacobian of $(s,n)\mapsto X_s$. At fixed time
+$\dd y=D_s^{-2}p\,\dd E\dd\Omega_n$ with $E$ the initial energy.
+At fixed endpoints $E=-S_s$, so $J_s=p|S_{ss}|/D_s^2$ on the
+energy shell. The classical density before the Coulomb factor
+and $1/(16\pi^2)$ is therefore
+$p\sum_s\chi(s)^2/(s^2J_s)=2a^2/t^4$ on the two short branches,
+using the direct amplitude $a$ of \eqref{eq:wave}.
+Here are the uniform errors in the matching. The microscopic
+remainder costs $O(\epsilon(1+U)^C)$. Beyond $t_0$, use the
+direct wave of Lemma~\ref{lem:wave}. In units $\dd X/(4\pi)$ the mean
+leading contribution is $2a^2\dd t/t^3$ in the angle average,
+with $a=p+O(t^2)$ the direct amplitude. The sine square and
+second-order amplitude terms after flat subtraction cost
+$C\epsilon^2\int_{t_0}^\infty t^{-3}\dd t=O(U^{-2})$ on the
+small fixed patch. For the oscillating terms change variables
+to $\phi/p=t+O(t^3)$ before subtracting. The resulting differences,
+including the changed cutoff, are symbols bounded by $C/t$
+with the same bound on scaled derivatives. Integration by parts
+costs $O(U^{-1})$. In particular the mixed sine--cosine
+term after subtraction is bounded by $C\epsilon/t^2$, whose
+absolute integral from $t_0$ is already $O(U^{-1})$. Thus only the smooth mean requires matching.
+One may calculate it with a sharp lower chord cutoff since the
+smoothing moment contributes the opposite of that in
+\eqref{const1}. Indeed the residual mean has coefficient
+$5fd/18+p^2\Delta f/12$ at $1/t$, and the $t^{-3}$ term
+was subtracted on both sides.
+
+It remains to express the mean after subtraction of the flat
+tail $p^2/t_0^2$ in time variables. Now $x$ is the initial
+position. For $s>0$ small,
+\[
+ |X_{\pm s}-x|=ps(1\mp a_1 s+b_1s^2+O(s^3)),\quad
+ a_1=\frac{V_n}{2p},\qquad
+ b_1=\frac{|\nabla V|^2-V_n^2}{8p^2}-\frac{V_{nn}}6 .
+\]
+The coefficient of $1/s$ after both signs and angular averaging
+is $2\langle a_1^2-b_1\rangle=d/9=0$. Thus the only
+divergence in \eqref{flight} at short time is the subtracted
+one. The finite orbit integral below also checks convergence
+at the other times.
+For $v=t_0/p$ the two direct lower endpoints are
+$v\pm a_1v^2+(2a_1^2-b_1)v^3+O(v^4)$.
+Integrating $s^{-3}\pm a_1s^{-2}$ from these endpoints to $v$
+adds
+\[
+             \langle 2b_1-3a_1^2\rangle=-g/12-d/9.
+\]
+Only the short passage needs this correction. Other passages
+within $t_0$ have vanishing contribution as above. Consequently
+the outer finite part is $\Flight-g/12$. Adding
+\eqref{const2} at $d=0$ cancels the gradient square. This proves
+the first identity in \eqref{parvalue}. It also explains why
+one must keep track of the point at which the subtraction
+is made, even in a harmonic potential away from its source.
+
+\subsection{An elementary parabolic integral}
+
+For $V=-1/r$ the ordinary Laplacian $d$ vanishes away from zero.
+We evaluate $\Flight$ at radius one. With $x$ a unit vector and
+$z=x\cdot n$ the cosine of the launch angle, the orbit is
+\begin{align*}
+ X_\tau-x&=2vn+(2zn-x)v^2,\qquad
+ |X_\tau|=1+2zv+v^2,\\
+ \tau&=\sqrt2 v(1+zv+v^2/3).
+\end{align*}
+These identities follow by differentiation using
+$\dd\tau/\dd v=\sqrt2 |X_\tau|$. Both signs of time contribute
+equally after averaging. At the only late return for positive
+time, $(v,z)=(2,-1)$, the chord length is comparable to
+$\sqrt{(v-2)^2+1+z}$ and the time weight per unit $v$ is
+bounded. The late-return integral for chords below $t_0$ is
+therefore $O(t_0^2)$. Hence
+\begin{equation}\label{par}
+ \Flight(1)=\int_0^\infty\frac{\langle K(v,z)\rangle-1}{v^3}\dd v,
+ \quad K(v,z)=\frac{1+2zv+v^2}
+ {(1+zv+v^2/3)^2\sqrt{1+zv+v^2/4}} .
+\end{equation}
+In fact $K=1-zv/2+(5/24-5z^2/8)v^2+O(v^3)$.
+Changing the lower time cutoff $\sigma$ to $v=\sigma/\sqrt2$
+gives an odd divergent term and a finite shift of mean
+$\langle 1/3-z^2\rangle=0$. The leading integral gives
+$1/\sigma^2$, as required.
+
+To perform \eqref{par}, use $y=1/v$ and
+$u=\sqrt{y^2+zy+1/4}$. The integral of the first term up to
+$y=D$ becomes
+\[
+ \int_0^D\int_{|y-1/2|}^{y+1/2}
+ \frac{y^3(2u^2-y^2+1/2)}{(u^2+1/12)^2}\dd u\dd y .
+\]
+Reverse integration. For $0<u<D-1/2$, integrating in $y$
+from $|u-1/2|$ to $u+1/2$ gives $u+8u/(12u^2+1)^2$.
+For $u=D+w$ with $-1/2\le w\le1/2$ the upper limit is $D$,
+and the result is
+$D(1/2-w)-(w-1/2)^2/2+O(1/D)$.
+Thus after subtracting $D^2/2$ the constant is
+\[
+                \frac18+\frac13-\frac16=\frac7{24}.
+\]
+The positive part of the original time integral away from the
+direct arrival is therefore integrable, including at the
+radial return. Scaling $X_\tau$ by $r$ and time by $r^{3/2}$
+gives \eqref{parvalue} for every initial radius. In particular
+for a radial dyadic difference $f(r)=\zeta(r)-\zeta(2r)$
+with $\zeta=1$ near zero and zero at infinity,
+\begin{equation}\label{cdyad}
+ c(f)=\frac7{24}\int_0^\infty f(r)\frac{\dd r}r
+     =\frac7{24}\log 2.
+\end{equation}

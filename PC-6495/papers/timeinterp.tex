@@ -1,0 +1,115 @@
+\subsection{Time interpolation without a second mesh logarithm}\label{timemesh}
+
+In the numerical method a linear function of $\log r$ is sampled
+along a curved orbit. The values of the resulting signal are
+interpolated in time. It is important here that the nodes include
+every crossing of a radial mesh knot. If a time interval straddles
+a kink, one cannot estimate the interpolation error by a bounded
+second derivative on that interval.
+
+\begin{proposition}\label{timeprop}
+On each orbit put time nodes at the radial turning points and at
+each crossing of a radial mesh knot. Subdivide further so that
+on every time cell
+\begin{equation}\label{timesteps}
+ \int_{\rm cell}\omega(\log r(\tau))\dd\tau\le C_{\rm step} d .
+\end{equation}
+The constant $C_{\rm step}$ is fixed for all the orbits and meshes.
+Constants in the interpolation estimates may depend on it.
+The partition is repeated with the orbit, respecting the rotation
+after a period. Interpolating the signal $B a$ linearly in time
+changes the integrated energy of the radial element space by
+$O_l(d^2)$, uniformly in the radial interval. The angular momentum
+integral and frequency integral are exact here. Hence the coefficient
+in \eqref{curvelog} is unchanged.
+\end{proposition}
+
+\begin{proof}
+The cell condition can be checked geometrically. On a monotone
+half-orbit $\omega^2=\dot s^2+\dot\phi^2$, where $\phi$ is
+azimuth in the orbital plane, so $|\Delta s|$ plus $|\Delta\phi|$ bounds the
+integral in \eqref{timesteps}. This criterion can also be used
+on the continued parts of the potential. Denote time interpolation
+by $\mathcal I$ and work with the Dirichlet norm
+$\|a\|_T=\|T^{1/2}a\|$ on the radial element space.
+Write $V_0 a=B a$, $V_1 a=\mathcal I(Ba)$.
+
+On the interior of every time cell the squared second derivative
+of the signal is at most
+\[
+ C_l r^{-1}\omega^4\left(|a|^2+|a'|^2\right).
+\]
+Indeed $|\ddot s|+|\ddot\phi|\le C\omega^2$ by the central
+force equation, the angular harmonic has bounded derivatives,
+and $a''$ is zero on a linear piece and $\nu^2 a$ on the
+continuation. The cell length is at most $C d/\omega$,
+since $|\partial_s\log\omega|\le C$ and $|\Delta s|\le C d$. The squared
+$L^2$ norm of the interpolation error on a cell is bounded
+by its length to the fourth power times the squared $L^2$
+norm of the second derivative. Summing and using the invariant
+shell measure in orbital coordinates yields
+\begin{equation}\label{interp}
+ \|(V_1-V_0)a\|^2
+ \le C_l d^4\int m(s)(|a|^2+|a'|^2)\dd s
+ \le C_l d^4\|a\|_T^2 .
+\end{equation}
+
+A bound independent of frequency does not suffice for the
+integral. We show that $R_t=D^2/(D^2+t^2)$ satisfies, for
+$0\le u\le1$ and $V_u=(1-u)V_0+uV_1$,
+\begin{equation}\label{interptrace}
+ \Tr V_u^*R_t V_u\le C_l
+ \begin{cases}
+    (1+|\log t|)^2,&t\le1,\\
+    t^{-1}(1+\log t)^2,&t\ge1 .
+ \end{cases}
+\end{equation}
+The trace and adjoint use the $T$ inner product on the input.
+Apply $\chi_i$ to $a$ before sampling. For this piece both
+the exact and interpolated maps have norm on $a$ bounded by
+$C_l\sqrt{m_i}\|a\|_{L^2([i-C,i+C])}$. In fact the time
+interpolation error estimate, now with the derivatives of $\chi_i$
+included, gives this bound by the inverse inequality
+$d\|a'\|_{L^2}\le C_l\|a\|_{L^2}$ on each linear cell
+and the explicit derivative on the harmonic parts. We enlarge
+the patch by a constant to include entire cells.
+Thus the $j$-th singular value of this piece, also after applying
+$R_t^{1/2}$, is bounded by $C_l\sqrt{m_i}/j$ for $j\ge1$,
+by the cosine expansion for the embedding of $H^1$ into $L^2$
+on a fixed interval. On the other hand the norm after applying
+$R_t^{1/2}$ is at most $C_l\sqrt{m_i}\omega_i/t$.
+For the exact signal this follows from \eqref{flowweights}.
+For the interpolant its derivative on every time cell is the
+average of the original derivative, so its derivative norm
+can only decrease.
+
+Summing the smaller of these two squared bounds gives
+$C_l m_i\min(1,\omega_i/t)$ on the patch. Sum the square
+roots over the two ranges of indices in \eqref{taili}.
+For $t\le1$ only $O(1+|\log t|)$ exterior terms precede the
+decaying geometric tail. For $t\ge1$ there are
+$O(1+\log t)$ nuclear terms of size $O_l(t^{-1/2})$ before
+the corresponding decay. This proves \eqref{interptrace}.
+
+Finally put $K_u=V_u^*R_t V_u$. The logarithmic trace derivative
+is $-\Tr[K_u(1+K_u)^{-1}\partial_u K_u]$.
+Its magnitude is bounded by
+\[
+ 2\|V_1-V_0\|(\Tr K_u)^{3/2}.
+\]
+Here $\|R_t^{1/2}V_u\|\le(\Tr K_u)^{1/2}$. One may first
+differentiate on finite-dimensional subspaces, then pass to
+the limit by the trace bounds. By \eqref{interp} and
+\eqref{interptrace} this costs $O_l(d^2)$ after integration
+in $u,t$.
+\end{proof}
+
+The estimates distinguish three numerical choices. A change of
+radial spacing affects the leading logarithmic loss. Time
+interpolation under \eqref{timesteps} can affect the coefficient
+of the pure square. Replacing the angular momentum integral by
+a finite set of trajectories changes the shell measure itself.
+The proof of Proposition~\ref{timeprop} retains this measure
+when applying the inverse inequality. No rate for discrete
+orbit quadrature follows from that proposition.
+

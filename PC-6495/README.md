@@ -25,8 +25,8 @@ We answer **No** for **every $x \in (0, 1]$**, and prove the exact large-$Z$ coe
 
 3. **Why the $x = 0$ Bohr Interpolation Fails — Non-Commutativity of Limits & Exact Joint Crossover ([`papers/ionlimit.pdf`](papers/ionlimit.pdf) Theorem 1; [`papers/transition.pdf`](papers/transition.pdf) Theorem 1; [`papers/period.pdf`](papers/period.pdf)):**
    - Setting electron repulsion to zero *before* taking $N \to \infty$ (the closed-shell Bohr atom, `PC-11182`) gives $3\pi^2 B_{\mathrm{Bohr}} = 1$, whereas taking $Z \to \infty$ at fixed $x > 0$ and *then* sending $x \downarrow 0$ gives $\lim_{x\downarrow 0} 3\pi^2 B(x) = \frac{5}{9}$.
-   - The missing $+\frac{4}{9}$ comes from **coherent periodic return of closed Kepler ellipses** in the unscreened $-Z/r$ field. Any fixed screening fraction $x > 0$ makes $r V_{\mathrm{TF},x}(r)$ strictly concave, causing classical apsidal precession that destroys simultaneous orbit closure (`screen.pdf` Proposition 3, `ions.pdf` Sec. 2).
-   - In the joint vanishing-screening regime $N \to \infty$ with $x = N/Z \to 0$ at arbitrary rate ([`papers/ionlimit.pdf`](papers/ionlimit.pdf) Theorem 1), the continuous interpolation law in units of $\frac{Z\ln N}{3\pi^2}$ is
+   - The missing $+\frac{4}{9}$ comes from **coherent periodic return of closed Kepler ellipses** in the unscreened $-Z/r$ field. Any fixed screening fraction $x > 0$ makes $r V_{\mathrm{TF},x}(r)$ strictly concave, causing classical apsidal precession that destroys simultaneous orbit closure (`screen.pdf` Proposition 6, `ions.pdf` Sec. 2).
+   - In the joint vanishing-screening regime $N \to \infty$ with $x = N/Z \to 0$ at arbitrary rate ([`papers/ionlimit.pdf`](papers/ionlimit.pdf) Theorem 1 & Theorem 2), the continuous interpolation law in units of $\frac{Z\ln N}{3\pi^2}$ is
      $$\frac{-3\pi^2 \Delta E_x(N,Z)}{Z\ln N} = \frac{5}{9} + \frac{4}{9}\min\!\left\{1,\; \frac{\ln(1/x)}{\ln((3N/2)^{1/3})}\right\} + o(1),$$
      accompanied by a sharp principal-shell crossing transition at $c_N := x(3N/2)^{1/3} = c_* = \left(\frac{112}{9\pi^2} - \frac{10}{3\pi}\right)^{-1} \approx 5.00368053386$.
 
@@ -35,7 +35,7 @@ We answer **No** for **every $x \in (0, 1]$**, and prove the exact large-$Z$ coe
 ## Directory Contents
 
 - [`submission/SOLUTION.md`](submission/SOLUTION.md): Human-readable master guide with cross-paper proof architecture, unified notation/unit/gauge conversion table, physical motivation for every analytical step, and embedded figures.
-- [`papers/`](papers/): Complete self-contained 140-page proof chain (7 zero-warning PDFs + full LaTeX sources):
+- [`papers/`](papers/): Complete self-contained proof chain (7 primary positive-ion/neutral PDFs + 16 transitive companion PDFs, zero-warning compiled + full LaTeX sources):
   - [`papers/ions.pdf`](papers/ions.pdf) (14 pp.): Main fixed-fraction positive-ion theorem $B(x) = \frac{20-3x}{108\pi^2}$ on $x \in (0,1)$, ionic turning-sphere microlocal patching, and orbital variational criterion.
   - [`papers/ionlimit.pdf`](papers/ionlimit.pdf) (13 pp.): Joint $N\to\infty$, $x=N/Z\to 0$ crossover theorem and exact shell-crossing threshold $c_*$.
   - [`papers/period.pdf`](papers/period.pdf) (11 pp.): Semiclassical exchange logarithm formula for general potentials with Coulomb centers, regular turning spheres, and closed-orbit return terms.
@@ -64,5 +64,5 @@ PYTHONDONTWRITEBYTECODE=1 sh verify.sh
 4. E. H. Lieb and B. Simon, *The Thomas–Fermi theory of atoms, molecules and solids*, *Adv. Math.* **23**, 22–116 (1977); E. H. Lieb, *Variational principle for many-fermion systems*, *Phys. Rev. Lett.* **46**, 457 (1981); E. H. Lieb, *Density functionals for Coulomb systems*, *Int. J. Quantum Chem.* **24**, 243–277 (1983).
 5. J. P. Solovej, *Proof of the ionization conjecture in a reduced Hartree–Fock model*, *Invent. Math.* **104**, 291–311 (1991); J. P. Solovej, *The ionization conjecture in Hartree–Fock theory*, *Ann. of Math.* **158**, 509–576 (2003); J. P. Solovej and W. L. Spitzer, *Commun. Math. Phys.* **241**, 383–420 (2003), [`arXiv:math-ph/0208044`](https://arxiv.org/abs/math-ph/0208044).
 6. W. Kohn and A. E. Mattsson, *Edge Electron Gas*, *Phys. Rev. Lett.* **81**, 3487–3490 (1998); O. J. Heilmann and E. H. Lieb, *Phys. Rev. A* **52**, 3628 (1995).
-7. R. Qiu, *Disproof of the Large-$Z$ Conjecture for Atomic Exchange Energy*, Zenodo [`doi:10.5281/zenodo.25234849`](https://doi.org/10.5281/zenodo.25234849) (v1, Dec 21, 2026) and [`doi:10.5281/zenodo.25314882`](https://doi.org/10.5281/zenodo.25314882) (v2, Dec 24, 2026) (neutral $x=1$ case).
+7. J. Qiu (Jiangjie Qiu), *Spherically symmetric ground-state densities and the exchange correction in large neutral atoms*, Zenodo [`doi:10.5281/zenodo.25234849`](https://doi.org/10.5281/zenodo.25234849) (version 1, 15 December 2026) and [`doi:10.5281/zenodo.25314882`](https://doi.org/10.5281/zenodo.25314882) (version 2, 17 December 2026) (neutral $x=1$ case).
 8. Related Physics Commons threads inspected: [`#10162` (PC-11182)](https://github.com/OpenRSI-Foundation/physics-commons/issues/10162), [`#5260` (PC-6156)](https://github.com/OpenRSI-Foundation/physics-commons/issues/5260), and [`#5632` (PC-7045)](https://github.com/OpenRSI-Foundation/physics-commons/issues/5632).

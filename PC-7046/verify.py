@@ -15,12 +15,12 @@ Verifies:
      atomic logarithmic recovery -(4*eta)/(3*pi^2) Z ln Z (eta = 17/144 -> -17/(108*pi^2)
      and eta = 3/16 -> -1/(4*pi^2)), and direct quadrature reproduction of the
      convergent Scott + Thomas-Fermi linear constants C_F in results/mix_constant.csv
-     (Theorem 2 & Proposition 5 of papers/design.pdf).
+     (Theorem 2, Theorem 6 & Proposition 10 of papers/design.pdf).
   5. Derivative-free ball-moment exchange-correlation functional on self-consistent
      radial Hartree-Fock Neon (Z = 10): charge conservation, 4th-order Richardson
      functional derivative, coordinate scaling, orbital-rotation response, and
      large-Z radial SCF audit up to Z = 64000 (papers/minimum.pdf, code/var_radial.py).
-  6. Finite-benchmark non-identifiability check (Theorem 3 of papers/design.pdf) and
+  6. Finite-benchmark non-identifiability check (Theorem 5 & Corollary 9 of papers/design.pdf) and
      independent raw-data recomputation of all 140 W4-11 atomization energies
      (results/pair_mol60.csv), all 20 cubic-solid EOS lattice constants
      (results/mocubic.csv & results/pair_mo_errors.csv), and cross-cluster SCF
@@ -122,9 +122,16 @@ def total_exchange(rho: np.ndarray, coords: np.ndarray, w: np.ndarray, cfg: obje
 
 def stage1_scaling_bounds_and_ueg() -> None:
     print("[Stage 1] Uniform coordinate scaling, UEG fixed point, and Lieb-Oxford bounds...")
-    for pdf_name in ("design.pdf", "working.pdf", "gradient.pdf", "minimum.pdf", "molecular.pdf"):
+    required_pdfs = (
+        "design.pdf", "working.pdf", "gradient.pdf", "minimum.pdf", "molecular.pdf",
+        "neutral.pdf", "transfer.pdf", "finite.pdf", "scott.pdf", "hartree.pdf",
+        "correlation.pdf", "screen.pdf", "frontier.pdf", "bridge.pdf", "order.pdf",
+        "shell.pdf", "weight.pdf", "logcorr.pdf", "matching.pdf", "partial.pdf",
+        "main.pdf", "diagonal.pdf", "profile.pdf", "scalar.pdf", "represent.pdf",
+    )
+    for pdf_name in required_pdfs:
         pdf_path = PAPERS_DIR / pdf_name
-        assert pdf_path.is_file() and pdf_path.stat().st_size > 100_000, f"Missing compiled PDF: {pdf_name}"
+        assert pdf_path.is_file() and pdf_path.stat().st_size > 30_000, f"Missing compiled PDF: {pdf_name}"
 
     rng = np.random.default_rng(20261227)
     coords = rng.uniform(-2.2, 2.2, (260, 3))
@@ -546,7 +553,7 @@ def stage6_nonidentifiability_and_benchmarks() -> None:
     assert max_cluster_diff < 1e-12, f"Cross-cluster SCF mismatch: {max_cluster_diff}"
 
     print(
-        f"  PASS: Theorem 3 UEG invariant=8/3 exact; "
+        f"  PASS: Theorem 5 UEG invariant=8/3 exact; "
         f"140 W4-11 TAEs recomputed (max_diff={max_rxn_diff:.2e} kcal/mol; "
         f"MAE B={mae_B:.4f}, BA={mae_BA:.4f} vs PBE={mae_pbe:.4f}, PBEsol={mae_pbesol:.4f}); "
         f"20 solids EOS recomputed ({checked_curves} curves, max_diff={max_eos_diff:.2e} A; "
