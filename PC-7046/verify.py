@@ -246,11 +246,11 @@ def stage2_periodic_slowly_varying_limit() -> None:
     assert g_max_list[-1] < 5e-8 and g_max_list[-1] < 2e-3 * g_max_list[0], (
         f"Nonlocal core switch did not vanish as O(zeta^(-4/3)): {g_max_list}"
     )
-    assert abs(ratios_B[-1] - 1.0) < 5e-4, f"Periodic ratio for B failed to converge to 1: {ratios_B}"
-    assert abs(ratios_Y[-1] - 1.0) < 5e-4, f"Periodic ratio for Y failed to converge to 1: {ratios_Y}"
-    assert abs(ratios_B[-1] - 1.0) < abs(ratios_B[0] - 1.0), "Periodic ratio did not approach 1 monotonically"
+    assert abs(ratios_B[-1] - 1.0) < 5e-4, f"Periodic GE2 ratio for B failed to converge to 1: {ratios_B}"
+    assert abs(ratios_Y[-1] - 1.0) < 5e-4, f"Periodic GE2 ratio for Y failed to converge to 1: {ratios_Y}"
+    assert abs(ratios_B[-1] - 1.0) < abs(ratios_B[0] - 1.0), "Periodic GE2 ratio did not approach 1 monotonically"
     print(
-        f"  PASS: Periodic ratio R_X(zeta) for B: "
+        f"  PASS: Periodic GE2 ratio R_X^GE2(zeta) = (E_x - E_x^LDA)/dE_x^GE2 for B: "
         f"zeta=1 -> {ratios_B[0]:.6f}, zeta=512 -> {ratios_B[-1]:.6f} "
         f"(Y -> {ratios_Y[-1]:.6f}); max core switch g(zeta=512)={g_max_list[-1]:.3e}."
     )
