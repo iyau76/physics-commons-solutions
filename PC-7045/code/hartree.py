@@ -13,14 +13,12 @@ from pathlib import Path
 import csv, sys, time, math
 from numpy import pi
 try:
-    try:
     from threadpoolctl import threadpool_limits
-except ImportError:
-    from contextlib import nullcontext
-    def threadpool_limits(limits=1): return nullcontext()
     threadpool_limits(limits=1)
 except ImportError:
-    from contextlib import nullcontext as threadpool_limits
+    from contextlib import nullcontext
+    def threadpool_limits(limits=1):
+        return nullcontext()
 def tf(r):
     a=4*2**1.5/(3*pi)
     c=(12/a)**2

@@ -1,4 +1,4 @@
-﻿"""Evaluate finite parts in the analytic expression by independent quadrature.
+"""Evaluate finite parts in the analytic expression by independent quadrature.
 No shell fit is used here. The radial cutoff is averaged over its last half
 with beta(10,10) weights. Comparisons at multiple cutoffs estimate convergence,
 not rigorous enclosures. Units: pi^2 times energy magnitude per electron.

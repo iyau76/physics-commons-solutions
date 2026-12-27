@@ -1,0 +1,35 @@
+{
+  "description": "Exact parameters and CLI commands reproducing results/flight_off1.csv .. flight_off6.csv",
+  "runs": {
+    "off1": {
+      "script": "code/exchange_flight.py",
+      "args": ["off1", 180, 160, 10, 0.5, 0.22359765618941155],
+      "nj": 180, "n": 160, "m": 10, "offset": 0.5, "shift": 0.22359765618941155
+    },
+    "off2": {
+      "script": "code/exchange_flight.py",
+      "args": ["off2", 420, 320, 18, 0.5, 0.22359765618941155],
+      "nj": 420, "n": 320, "m": 18, "offset": 0.5, "shift": 0.22359765618941155
+    },
+    "off3": {
+      "script": "code/exchange_flight.py",
+      "args": ["off3", 900, 640, 36, 0.5, 0.22359765618941155],
+      "nj": 900, "n": 640, "m": 36, "offset": 0.5, "shift": 0.22359765618941155
+    },
+    "off4": {
+      "script": "code/flight_batch.py",
+      "args": ["off4", 1600, 1080, 8, 412, 48, 0.32, 0.5, 4],
+      "nj": 1600, "n": 1080, "m": 8, "nc": 412, "mc": 48, "shift": 0.32, "offset": 0.5
+    },
+    "off5": {
+      "script": "code/flight_batch.py",
+      "args": ["off5", 2750, 2024, 10, 680, 75, 0.28621, 0.5, 4],
+      "nj": 2750, "n": 2024, "m": 10, "nc": 680, "mc": 75, "shift": 0.28621, "offset": 0.5
+    },
+    "off6": {
+      "script": "code/flight_batch.py",
+      "args": ["off6", 3517, 2452, 10, 812, 90, 0.22512, 0.5, 4],
+      "nj": 3517, "n": 2452, "m": 10, "nc": 812, "mc": 90, "shift": 0.22512, "offset": 0.5
+    }
+  }
+}

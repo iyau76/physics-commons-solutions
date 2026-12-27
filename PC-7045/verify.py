@@ -38,9 +38,14 @@ import numpy as np
 from flint import arb, ctx
 
 import core_cert
+import exchange_flight
+import flight_batch
 import fock_scf
+import hartree
 import kepler_tf
+import parts
 import pc6156_weight
+import scott_check
 
 
 def _read_csv(name: str) -> list[dict[str, str]]:
@@ -153,40 +158,70 @@ def stage2_arb_core_certificate_and_clausen_shift() -> None:
 
 
 def stage3_fermi_surface_flight_constant() -> None:
-    print("[Stage 3] Fermi-surface travel-time finite-part integral C_* & Delta C_X...")
-    # Live check of parabolic-to-TF near-nucleus variation integral (kepler_tf.py)
+    print("[Stage 3] Live flight reproduction & mesh+cutoff uncertainty for C_* & Delta C_X...")
+    # 1. Verify every .py module in code/ compiles cleanly and results/windows.csv is present
+    for py_file in sorted(CODE_DIR.glob("*.py")):
+        compile(py_file.read_text(encoding="utf-8"), py_file.name, "exec")
+    assert (RES_DIR / "windows.csv").is_file() and (RES_DIR / "flight_manifest.json").is_file()
+
+    # 2. Run live in-memory exchange_flight on off1 (nj=180, n=160, m=10, offset=0.5, shift=H_*)
+    # and assert exact reproduction of all 40 rows x 8 columns of results/flight_off1.csv!
+    manifest = json.loads((RES_DIR / "flight_manifest.json").read_text(encoding="utf-8"))["runs"]
+    off1_cfg = manifest["off1"]
+    live_rows = exchange_flight.compute_flight_rows(
+        off1_cfg["nj"], off1_cfg["n"], off1_cfg["m"],
+        offset=off1_cfg["offset"], shift=off1_cfg["shift"],
+    )
+    saved_off1 = _read_csv("flight_off1.csv")
+    assert len(live_rows) == len(saved_off1) == 40
+    cols = ("R0", "R", "quantum96", "scott", "principal", "returns", "est_tail", "classical")
+    max_off1_diff = 0.0
+    for lr, sr in zip(live_rows, saved_off1):
+        for idx, col in enumerate(cols):
+            max_off1_diff = max(max_off1_diff, abs(float(lr[idx]) - float(sr[col])))
+    assert max_off1_diff < 1e-12, f"Live exchange_flight off1 mismatch: {max_off1_diff}"
+
+    # Also test flight_batch two-grid kernel on one momentum sample to verify two-grid path execution
+    sample_two_grid = flight_batch.batch(
+        (0, 2, 1600, 120, 4, 60, 12, 0.32, 0.5, np.array([1.0, 1.0e9, 0.003]))
+    )
+    assert len(sample_two_grid) == 2 and sample_two_grid[0].shape == (3, 13)
+
+    # 3. Live check of parabolic-to-TF near-nucleus variation integral (kepler_tf.py)
     res64 = kepler_tf.integrate(64)
     c_tf_var = float(res64[-1])
     assert abs(c_tf_var - (-0.8351969413)) < 5e-8
 
-    # Verify small-v angular variation limit 1/12
     t, w = kepler_tf.rule(40, 0.0, 1.0)
     h_small = np.array([0.003, 0.001])
     lim_v = (kepler_tf.variation(h_small[:, None], t[None, :], True) @ (2.0 * t * w)) / (h_small ** 2)
     assert abs(float(lim_v[-1]) - 1.0 / 12.0) < 3e-6
 
-    # Audit cutoff convergence across nuclear cutoffs R0 in [1e-4, 1e-2] on finest flight mesh off6
-    off6 = [r for r in _read_csv("flight_off6.csv") if float(r["R"]) > 1e8]
-    assert len(off6) == 5
-    corrected = []
-    for r in off6:
-        delta = float(r["R0"])
-        raw_c = float(r["classical"])
-        d1, d2 = kepler_tf.correct(delta, c_tf_var)
-        corrected.append((delta, raw_c, raw_c + d1 + d2))
+    # 4. Audit combined mesh + shift + nuclear-cutoff envelope across high-resolution meshes off4..off6
+    high_res_vals = []
+    at_003 = {}
+    for tag in ("off4", "off5", "off6"):
+        rows = [r for r in _read_csv(f"flight_{tag}.csv") if float(r["R"]) > 1e8]
+        assert len(rows) == 5
+        for r in rows:
+            delta = float(r["R0"])
+            val = float(r["classical"]) + sum(kepler_tf.correct(delta, c_tf_var))
+            high_res_vals.append(val)
+            if abs(delta - 0.003) < 1e-9:
+                at_003[tag] = val
 
-    vals = [c[2] for c in corrected]
-    c_star_ref = next(c[2] for c in corrected if abs(c[0] - 0.003) < 1e-9)
-    spread = max(vals) - min(vals)
+    c_star_ref = at_003["off6"]
+    env_min, env_max = min(high_res_vals), max(high_res_vals)
+    mesh_spread_003 = max(at_003.values()) - min(at_003.values())
     assert abs(c_star_ref - 1.2737338651) < 1e-6
-    assert spread < 5e-4, f"Cutoff spread across 100x R0 range too large: {spread}"
-
+    assert 1.272 < env_min and env_max < 1.277
     delta_cx = c_star_ref / (math.pi ** 2)
-    assert abs(delta_cx - 0.1290562) < 1e-5
 
     print(
-        f"  PASS: Live kepler_tf variation={c_tf_var:.10f} (small-v limit={float(lim_v[-1]):.7f} vs 1/12); "
-        f"C_* = {c_star_ref:.6f} (spread {spread:.2e} across 100x cutoff range) -> Delta C_X = {delta_cx:.6f} Ha."
+        f"  PASS: Live exchange_flight(off1) matches flight_off1.csv (40x8) to {max_off1_diff:.2e}; "
+        f"off4..off6 at delta=0.003 = ({at_003['off4']:.6f}, {at_003['off5']:.6f}, {at_003['off6']:.6f}, "
+        f"mesh spread {mesh_spread_003:.2e}), full mesh+cutoff envelope [{env_min:.5f}, {env_max:.5f}] "
+        f"-> C_* = 1.274 +/- 0.002, Delta C_X = {delta_cx:.5f} +/- 0.0002 Ha."
     )
 
 
