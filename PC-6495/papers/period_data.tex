@@ -1,0 +1,72 @@
+
+\section{Checks with finite spectra}
+
+The effect of changing the occupancy can be observed without
+estimating a constant term. For each field we solve the radial
+Schr\"odinger equation at the indicated values of $h$, sum
+the angular multiplets, and integrate the squared one-body
+matrix with the Coulomb multipoles. The local term is
+recomputed at each new density. We use $k=24,32,\ldots,96,112,128$
+and take $1/h=k+1/2$ for the Coulomb atom, $1/h=k$ otherwise.
+In the Coulomb case a polynomial integration with rational
+arithmetic for $k\le104$ in \cite{bo} checks the normalization.
+The largest absolute discrepancy in $\pi^2 h^2$ times the
+exchange magnitude at the common points is below $4\,10^{-9}$
+for both occupancies. The two-electron exchange energy at
+$Z=2$ is $-5/4$ hartree.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{figures/period.pdf}
+\caption{Changes of \eqref{def} from the smallest calculation.
+Markers are independent radial integrations. Each straight
+line in log scale uses just the predicted coefficient,
+anchored at the first point. Uniform half occupation refers
+to the last shell alone.}
+\end{figure}
+
+The following are unweighted slopes against $\log(1/h)$,
+with a free intercept. The last six use $k\ge72$.
+A shell square includes only the exchange magnitude of the
+last full shell, without local subtraction.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Field and prescription & Predicted & All twelve & Last six\\
+\midrule
+Oscillator, full       & 0.39284& 0.37634&0.38105\\
+Oscillator, half       &$-0.07857$&$-0.09644$&$-0.08981$\\
+Oscillator, shell square &1.88562&2.03818&1.97890\\
+Coulomb, full          &1.00000&0.98896&0.99174\\
+Coulomb, half          &$-0.33333$&$-0.30440$&$-0.31442$\\
+Coulomb, shell square  &5.33333&5.38430&5.36127\\
+Oscillator with $c=1/4$&0.25000&0.25427&0.25105\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Screened fields provide a caution about fitting even large atoms.
+For each $a$ we also use four groups with consecutive integer
+$1/h$ from $39$ to $46$, $75$ to $82$, $123$ to $130$ and
+$188$ to $195$. We regress group means against group means of
+$\log(1/h)$. Independently we repeat the calculation with
+$f(x)=\exp(-16|x|^2)$ to isolate the nucleus.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+ & \multicolumn{2}{c}{Total}&\multicolumn{2}{c}{Near nucleus}\\
+$a$& Predicted & Four groups & Predicted & Four groups\\
+\midrule
+$1/2$&0.53354&0.63514&0.58256&0.58257\\
+$1$  &0.50606&0.53733&0.58053&0.58065\\
+$2$  &0.47985&0.51351&0.57419&0.57477\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $a=1/2$ the four means after subtraction of the predicted
+logarithm are $1.481$, $1.693$, $1.711$, $1.625$. Their
+nonmonotonicity is much larger than the scatter within a
+group. At this screening strength the finite spectra give
+a poor determination of the total limiting slope. The
+agreement near the nucleus alone would miss the problem.
+See \texttt{code/fields.py} and \texttt{code/fields\_summary.py}.

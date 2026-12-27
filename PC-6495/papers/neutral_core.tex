@@ -1,0 +1,532 @@
+
+\section{Shrinking nuclear annuli}\label{sec:core}
+In units of length $d$ and energy $d^{-1}$ we now consider
+a family of fields approaching the nuclear Coulomb potential.
+Write
+\begin{equation}\label{eq:F}
+ H_{\epsilon,d}=-\epsilon^2\Delta/2+V_d,\quad
+ \epsilon=h/\sqrt d,\qquad V_d=-1/r+U_d.
+\end{equation}
+Allow the field to depend on $\epsilon$ as well. For
+$W=\min(d^{-\alpha},\epsilon^{-\alpha})$ and all sufficiently
+small fixed $\alpha>0$ assume that, throughout a tube
+$c W^{-2}<r<C W^{2/3}$ with an extra fixed relative margin,
+\[
+ |U_d|\le C d,\qquad
+ |\partial_r^j U_d|\le C_j d^{3/2} r^{1/2-j},\quad j\ge1.
+\]
+Only finitely many derivative orders will be used, fixed before
+the sufficiently small exponent $\alpha$ is chosen. We require
+the regularity on the tube only for the chosen $W$ and do not
+assume that the field has a global smooth continuation across
+the nucleus. The constants in the tube radii may be chosen
+to contain the trajectories in the proof. We assume radial
+symmetry and the global self-adjoint realization used for
+\eqref{eq:def}.
+The factor $h^2/t$ changes to $\epsilon^2/t_{\rm new}$. Thus both
+parts of \eqref{eq:def} retain exactly their normalization.
+Write $P_d$ for the strictly negative spectral projection, keeping
+the dependence on $\epsilon$ implicit. Fix a real smooth $f$
+supported in $a_0<|x|<b_0$ with $0<a_0<b_0<\infty$.
+
+\begin{theorem}[Common nuclear contribution]\label{thm:transfer}
+There is a functional $c(f)$ independent of the perturbation
+$U_d$ in \eqref{eq:F}, and a $\beta>0$, such that
+\begin{equation}\label{eq:transfer}
+ \cD_\epsilon^S(P_d,f)
+ =c(f)+o(1)+O\left((d^\beta+\epsilon^\beta)
+                                    \log(1/\epsilon)\right)
+\end{equation}
+as $d,\epsilon$ tend to zero independently. The $S$ convention uses
+no separation cutoff. The $o(1)$ is joint in the two parameters.
+\end{theorem}
+
+The logarithmic upper bound for a single annulus from
+Theorem~\ref{thm:bulk} would permit a squared logarithm after summing
+annuli. For \eqref{eq:transfer} we need an error that decreases as a
+power of either scale, as well as convergence of the bounded part.
+We establish these two facts by different arguments. The first
+uses a long but finite interval of nearly parabolic trajectories.
+For the second we compare contributions at fixed separation before
+sending the lower separation cutoff to zero.
+
+\subsection{Classical escape on a growing time window}
+Write $L=|x\times\xi|$ and $B=x\cdot\xi$ along a trajectory, using
+the scaled space variables of \eqref{eq:F}. Let $W\gg1$ satisfy
+$d\le W^{-10}$ and start on a fixed slightly enlarged annulus with
+\[
+  \left||\xi|^2/2+V_d(x)\right|\le 2W^{-4},
+          \qquad L\ge c_0/W
+\]
+for a fixed $c_0>0$. For $|\tau|\le C_0 W$ one has
+\begin{equation}\label{eq:trajectorybounds}
+ c L^2\le r\le C(1+|\tau|)^{2/3},\qquad
+ B^2+L^2\asymp r,\qquad c/r\le \dot B\le C/r.
+\end{equation}
+Indeed on $dr\ll 1$ the error $U_d=V_d+1/r$ is $O(d)$.
+Its positive-order derivatives satisfy
+$|\partial^j U_d|\le C_j d^{3/2}r^{1/2-j}$ for $j\ge1$ there.
+These bounds hold by hypothesis. Energy conservation and
+$\dot B=|\xi|^2-r V_d'$ give the last two bounds as long as
+$r\le C_1 W^{2/3}$. Integrating $|\dot r|\le C/\sqrt r$
+and taking $C_1$ sufficiently large closes this argument. The
+nonzero angular momentum excludes a collision.
+
+Let $\tau_0>0$ be fixed. If $\tau_0\le|\tau|\le C_0W$ and both
+endpoints lie in the enlarged annulus, then
+\begin{equation}\label{eq:sep}
+ |B(\tau)-B(0)|\ge c_{\tau_0},\qquad
+ |x(\tau)-x(0)|\ge c_{\tau_0}' L .
+\end{equation}
+The first bound follows by integrating $\dot B$ over the first
+$\tau_0$ units of time. If the two positions are close, this forces
+$|\xi(\tau)-\xi(0)|\ge c>0$. Put $\mathbf L=x\times\xi$ and use the
+Runge--Lenz vector $A=\xi\times\mathbf L-x/r$.
+Its change is bounded by
+\[
+ L\int |\nabla U_d|\dd\tau \le C L d^{3/2} W^2=o(L).
+\]
+Since both velocities are perpendicular to $\mathbf L$, the change
+of the first term in $A$ has magnitude at least $cL$. The two unit
+position vectors must then differ by at least $cL/2$, as claimed.
+
+Every fixed derivative of the flow on this time window costs at
+most a fixed power of $W$. For the first derivative estimate the
+variation in the norm $|\delta x|+r^{3/2}|\delta\xi|$. Its growth
+rate is bounded by $C r^{-3/2}$ using $|V_d''|\le C r^{-3}$ and
+$|\dot r|\le C r^{-1/2}$. The integral of that rate is bounded by
+\begin{equation}\label{eq:gronwall}
+ C\int\frac{|\dd B|}{\sqrt{B^2+L^2}}\le C'\log W.
+\end{equation}
+Here and below an expression $|\dd B|$ denotes positive variation.
+The norm conversion costs only powers of $W$ by
+\eqref{eq:trajectorybounds}. Higher variations follow inductively
+by variation of constants, since derivatives of $V_d$ on the
+trajectory are bounded by powers of $W$. The same proof works
+with fixed enlargements of the energy and angular cutoffs.
+
+
+\subsection{Quantitative spectral separation}\label{sec:qsep}
+In this section write $J=H_{\epsilon,d}/\epsilon$ and
+\[
+ Q=q(J),\qquad Q_W=q(WJ),\qquad
+ A_>=P_d-Q_W,\quad A_<=Q_W-Q,\quad A=A_>+A_< .
+\]
+Use a short cutoff $\chi=1$ near zero as in Section~\ref{sec:cancel}.
+Fix spatial cutoffs in the enlarged annulus. A source cutoff is
+denoted by $\zeta$. For $W^{-1}\le\eta\le\eta_0$ split it on
+the right into $B_g+B_b=\zeta$ as follows. $B_g$ has the angular
+cutoff zero on $L\le\eta$, one on $L\ge2\eta$, with a fixed
+compact momentum cutoff equal to one near the local energy surface.
+Use smooth cutoffs depending on $L^2/\eta^2$ and properly supported
+quantization. The symbol of $B_b$ on the energy surface is supported
+in two caps of total measure $O(\eta^2)$ per source position.
+The parameters below can be chosen so that
+\begin{equation}\label{eq:W}
+ W=\min(d^{-\alpha},\epsilon^{-\alpha}),\qquad
+                            0<\alpha<1/10
+\end{equation}
+for a sufficiently small fixed $\alpha$.
+
+\begin{lemma}\label{lem:W}
+With $W$ as in \eqref{eq:W}, uniformly on these patches,
+\begin{align}
+ \epsilon^2\Tr\zeta(1+J^2)|A_>|\zeta&\le C/W,\label{eq:Qgt}\\
+ \epsilon^2\Tr B_b^*(1+J^2)(|A_<|+|A|)B_b
+                         &\le C\eta^2.\label{eq:Qbad}
+\end{align}
+For $j=0,1$ the kernel of $J^j A_< B_g$ on the enlarged annulus
+is bounded by $C\epsilon^6$ where $|x-y|<c_1\eta$ for a sufficiently
+small fixed $c_1>0$.
+\end{lemma}
+
+\begin{proof}
+We give the bookkeeping for propagation at the growing time scale.
+All estimates prior to \eqref{eq:W} may have fixed polynomial losses
+in $W$. In particular, for a fixed Schwartz majorant $m$ of short
+Fourier support, \eqref{eq:bump} with $B_b$ has a scaled remainder
+$O(\epsilon W^C)$ for a fixed $C$. The stationary phase proof uses
+only finitely many derivatives of the cutoffs and the local potential.
+Equivalently use ordinary symbols before choosing $W$, recording
+a power of $W$ for each of the finitely many seminorms. Since
+$(1+s^2)(|\Id_{s<0}-q(s)|+|q(Ws)-q(s)|)$ is bounded by a common
+rapidly decreasing envelope for $W\ge1$, the cap bound proves
+\eqref{eq:Qbad}, taking $\epsilon W^C\le W^{-2}$. With $\zeta$ in
+place of $B_b$ this gives a uniform constant.
+
+For the first estimate take a nonnegative band-limited Schwartz
+majorant $m(Ws)$ of $(1+s^2)|\Id_{s<0}-q(Ws)|$ as in
+\eqref{eq:far}. We may require $m\ge1$ on a fixed interval
+around zero. For example add the translates of the positive
+unit-window majorant with coefficients equal to the suprema
+of the required envelope on the corresponding intervals.
+These coefficients decrease rapidly, leaving a nonnegative
+Schwartz function with the same bounded Fourier support.
+Split the source at $\eta=W^{-1}$ and use positivity:
+\[
+ \|m(WJ)^{1/2}\zeta\|_{\HS}^2\le
+ 2\sum_{i=g,b}\|m(WJ)^{1/2}B_i\|_{\HS}^2 .
+\]
+Since $m(Ws)$ has a common rapidly decreasing envelope for
+$W\ge1$, the cap estimate applies to the bad term.
+On the good part the Fourier weight is
+$W^{-1}\widehat m(\tau/W)$. Near zero multiply this weight by a
+fixed smooth short-time cutoff equal to one around zero. Its
+contribution to the scaled trace is bounded by $C/W+O(\epsilon W^C)$
+again by \eqref{eq:bump}, since the time weight has bounded
+seminorms after multiplication by $W$. At the remaining times
+there is no return to any of the same small phase-space boxes
+by the first estimate in \eqref{eq:sep}. We give details justifying
+this last assertion at the operator level. Those details will also
+give the bound on the kernel. All Fourier time windows used here
+are contained in $[-C_0 W,C_0 W]$ with fixed $C_0$.
+
+Insert a smooth energy cutoff $\beta(W^4 H_{\epsilon,d})$, equal to
+one for $|W^4 H_{\epsilon,d}|\le1$ and supported up to 2 in absolute
+value. For the separated-time part of the trace and for
+$s^j(q(Ws)-q(s))$ this costs $O_N(\epsilon^N W^{C_N})$ in localized
+kernel norms to each fixed finite order. Indeed their time weights
+are smooth away from zero, compactly supported with polynomial
+seminorms. Arbitrarily many integrations by parts apply when
+$|s|\ge W^{-4}/\epsilon$. The resulting spectral bounds imply the
+kernel bounds by the local diagonal estimates and elliptic regularity.
+For the difference of steps, the time weight before differentiation
+is proportional to $[\chi(\tau/W)-\chi(\tau)]/\tau$ and vanishes
+near zero, also after any fixed differentiation. The energy cutoff
+times $B_g$ has a compactly supported symbol on the indicated
+initial conditions, with a local expansion to any given order and
+remainder of the same polynomial-loss form by resolvent calculus.
+The one-sided remainder is measured in global output $L^2$
+with a fixed number of derivatives on the compact source.
+Use nested cutoffs on the tube. Commuting the local model
+resolvent through each cutoff gains a factor
+$\epsilon W^C|\Im z|^{-k}$ by the interior energy bound, and
+the almost analytic extension is taken of sufficiently high
+order before integration. All powers here are fixed before
+choosing $\alpha$.
+One may enlarge by fixed factors the energy interval and caps in
+using microsupports. These enlargements satisfy the trajectory
+bounds as well.
+
+Here is a quantitative version of the propagation argument.
+For a symbol on such an initial patch, first transport the leading
+symbol by the flow, then solve the successive transport equations
+from the commutator with $H_{\epsilon,d}$ along the same paths.
+The support of every transported term lies in the transported
+support. At each fixed order and in every fixed seminorm the bounds
+are polynomial in $W$: the inverse flow along the same tube has
+the bounds of \eqref{eq:gronwall}, differentiation costs only a fixed
+power at each step, and each transport integral has length at most
+$C_0 W$. To justify these equations one may work with a smooth
+extension of $V_d$ off a tube $cW^{-2}<|x|<C W^{2/3}$, shrinking
+the lower bound and enlarging the upper bound by fixed factors.
+Localize the quantizations to this tube on both spatial arguments.
+Errors at the cutoffs are $O_N(\epsilon^N W^{C_N})$ by integration
+by parts in momentum, since the distance to a cutoff is bounded
+below by a fixed negative power of $W$. The commutator of the
+transport approximation with the actual Hamiltonian therefore
+uses only the smooth potential on the tube. Taylor's formula in
+the composition integral and integration by parts in the Fourier
+variables bound its remainder of any fixed order by a fixed power
+of $W$ times that power of $\epsilon$. Duhamel's formula for the
+Heisenberg equation, with an extra order for the factor
+$\epsilon^{-1}$, gives the same form of estimate in operator norm.
+It uses no growth estimate for a flow outside the tube.
+
+More explicitly, if a smooth input symbol is supported in a small
+box and the output cutoff misses its transported box by at least
+$W^{-C}$ times a fixed positive constant, multiplication of the
+transported expansion by the output cutoff vanishes through every
+symbol order. Thus the sandwiched propagator is
+$O_N(\epsilon^N W^{C_N})$ in norm. For the trace use cyclicity and
+a smooth partition of the initial symbol of
+$\beta(W^4H_{\epsilon,d}) B_g B_g^*$ into phase-space boxes.
+Select a slightly larger cutoff equal to one on each box for
+reinsertion at the output by cyclicity. A fixed small diameter
+suffices for the gap in $B$ in \eqref{eq:sep}. For the kernel use
+a spatial partition of the initial symbol of
+$\beta(W^4H_{\epsilon,d}) B_g$ into boxes of diameter
+$c_1\eta/4$ and restrict the output to distance $2c_1\eta$ from
+each box. The second bound of \eqref{eq:sep} separates these
+cutoffs, choosing $c_1$ smaller if necessary. The partitions have
+at most polynomially many terms.
+
+For the trace and the kernel we use different upgrades of this norm
+estimate. When output regularity requires $H_{\epsilon,d}^j$,
+perform the one-sided functional calculus before the box subdivision
+with the spectral cutoff $E^j\beta(W^4E)$ as well. Since the
+Hamiltonian commutes with the propagator, this supplies weighted
+remainders of the same type without differentiating an uncontrolled
+operator-norm error. Denote a localized input box by $B_0$ and choose
+$\widetilde B_0$ equal to one on a neighborhood of its symbol support,
+still separated from the output cutoff $C_0'$ after propagation.
+Reserve a gap at least $cW^{-m}$ on either side for some fixed $m$.
+Write $U(\tau)=e^{-\ii\tau J}$,
+$\mathcal R_N=O_N(\epsilon^N W^{C_N})$ for errors recoverable to
+any prescribed order before fixing $\alpha$. Then
+\[
+ C_0'U(\tau)B_0
+ =\big[C_0'U(\tau)\widetilde B_0 U(-\tau)\big]\, U(\tau)B_0
+   +C_0'U(\tau)(1-\widetilde B_0)B_0 .
+\]
+The bracket has norm $\mathcal R_N$ by the preceding transport
+calculation. The second input product has trace norm
+$\mathcal R_N$ by disjoint symbol composition. Indeed on the compact
+input patch one can take four ordinary derivatives on either side
+of its smoothing remainder and use the two Hilbert--Schmidt
+embeddings of $H^4$ into $L^2$ on a containing box. The same
+argument without disjointness gives
+$\|U(\tau)B_0\|_1=\|B_0\|_1\le C\epsilon^{-m'}W^{m'}$ for a fixed
+$m'$. For a smooth spectral cutoff applied on the left of an input
+box, expansion of the cutoff on that box is one-sided. Its
+remainder has the same trace bound of arbitrary order by applying
+four source derivatives, obtaining a global $L^2$ output bound
+from the localized resolvent construction and factoring through
+the trace class embedding of $H^4$ into $L^2$ on the compact
+source in three dimensions. These estimates justify trace
+cyclicity with the extra cutoffs as well as the small trace error.
+
+For the pointwise kernel take the output cutoff to be spatial.
+Repeat the operator argument for inputs
+$H_{\epsilon,d}^j B_0\partial^\gamma$, $0\le j\le2$,
+$|\gamma|\le4$. These inputs have the same symbol supports at a
+fixed polynomial cost, as do their one-sided expansion remainders
+in norm. Commuting $H_{\epsilon,d}^j$ through $U(\tau)$ and using
+interior elliptic estimates with nested spatial cutoffs at the
+output now bounds $C_0'U(\tau)B_0$ from $H^{-4}$ to $H^4$ by
+$\mathcal R_N$. These estimates apply also to spatial source
+derivatives in the box decomposition, since one can use right
+quantization and smooth partitions in the actual source variable.
+The point masses on either side have bounded $H^{-4}$ norm.
+This proves the required kernel estimate before fixing $\alpha$.
+All these arguments concern
+only finitely many desired estimates. Take the expansion orders
+first to give, say, $O(\epsilon^8 W^C)$ after integration in time
+and all fixed losses, then choose $\alpha$ so that this is
+$O(\epsilon^6)$ and the earlier short-time remainders satisfy the
+stated bounds. This proves the lemma.
+\end{proof}
+
+
+\subsection{Fixed-separation limits}\label{sec:measure}
+We record two elementary consequences of propagation for the limit
+$d,\epsilon\downarrow0$. Here the time interval is fixed before
+either parameter tends to zero. Denote by $\Phi_0^\tau$ the
+zero-energy Coulomb flow for $V_0=-1/r$ and by $X_\tau$ its
+position. Exclude radial collisions, a null set for
+$\dd\Sigma_0$. The quantity $B$ is strictly increasing at all
+finite times along this energy surface. There are no periodic
+phase points.
+
+For a source weight $f$ in the fixed annulus and a bounded smooth
+compactly supported spatial weight $g$, and Schwartz functions
+$a,b$ with smooth compact Fourier support, one has
+\begin{equation}\label{eq:measure}
+ \lim\epsilon^2\Tr f\,a(J)g\,b(J)
+ =\frac1{(2\pi)^4}\int f(x)
+    \int_\RR \widehat a(-\tau)\widehat b(\tau)\,
+               g(X_\tau(x,\xi))\dd\tau\dd\Sigma_0 .
+\end{equation}
+We use $\widehat a(\tau)=\int e^{\ii\tau s}a(s)\dd s$, so inverse
+Fourier factors propagate for positive physical time at positive
+$\tau$. To check the formula, cut out $L<\eta$ at the source for a
+fixed small $\eta$. This costs $O(\eta)$ in the scaled trace by
+Hilbert--Schmidt Cauchy--Schwarz and the cap bound for fixed
+Schwartz envelopes. The remaining trajectories stay in a compact
+smooth region for the finite times involved. Insert smooth energy
+cutoffs equal to one near zero. Compose the two propagators by
+transporting $g$ for time $\tau$ with the second one, using
+\[
+ U(s)g U(\tau)=U(s+\tau)\big(U(-\tau)g U(\tau)\big),\qquad
+ U(\tau)=\exp(-\ii\tau J).
+\]
+The bracket has leading symbol $g(X_\tau)$ by the same transport
+construction as above. For $s+\tau$ away from zero the trace is
+rapidly small by the absence of periodic phase points on the
+retained patch, using \eqref{eq:sep} for small $d$. Near zero,
+stationary phase in $s+\tau$ and radial momentum gives exactly
+the calculation of \eqref{eq:bump}, now with the extra temporal
+factor $\widehat a(-\tau)\widehat b(\tau)/(2\pi)$.
+To justify this at the ends of the fixed energy cutoffs, one can
+shrink the fixed energy interval after fixing the time window and
+$\eta$, since the two spectral profiles have rapid decay. Smooth
+flow convergence and then $\eta\downarrow0$ prove
+\eqref{eq:measure}. In particular the right side depends only on
+the limiting Coulomb problem. Formula \eqref{eq:measure} also holds
+for a general continuous weight $F(x,y)$ on a compact set with
+source in the annulus, replacing $f(x)g(X_\tau)$ by $F(x,X_\tau)$.
+Approximate uniformly by finite sums of products and use
+$\epsilon^2\|a(J)\zeta\|_{\rm HS}^2=O(1)$, and likewise for $b$.
+
+We use this formula for the sharp projector at separations
+$t\ge t_1>0$. Choose another time cutoff supported so close to
+zero that its corresponding step $\widetilde Q$ from the source
+does not reach $t_1$. Then $P_d$ may be replaced by
+$P_d-\widetilde Q$ on these separations. Approximate the latter
+profile by $q(TJ)-\widetilde Q$ at fixed large $T$. It has smooth
+compact Fourier support away from zero. The squared localized
+Hilbert--Schmidt error times $\epsilon^2$ has limsup at most $C/T$,
+by the proof of \eqref{eq:far} for the limiting flow (or the
+same argument as Lemma~\ref{lem:W} at fixed $T$). This is sufficient
+for passage to the limit by Cauchy--Schwarz. In particular
+\begin{equation}\label{eq:sepmeasure}
+ \epsilon^2\iint F(x,y)|P_d(x,y)|^2\dd x\dd y
+\end{equation}
+has a common limit for all the fields if $F$ vanishes near the diagonal
+and is continuous with compact support as above. The same holds for
+$A=P_d-Q$. We can allow weights bounded by $C/t$ at infinity since
+the weighted tail beyond $t=M$ is $O(1/M)$ by the one-sided row
+bound in Section~\ref{sec:remove}. A weight in the $S$ convention
+can always be symmetrized by exchanging the variables first.
+
+There is one more consequence we need. Let $T_\epsilon$ have a
+smoothly supported kernel away from $t=0$, on a compact regular
+patch, of the form
+\begin{equation}\label{eq:testwave}
+ \epsilon^{-1} e^{\pm\ii\phi(x,y)/\epsilon} a_\epsilon(x,y),
+\end{equation}
+where $a_\epsilon$ is bounded in sufficiently many smooth seminorms,
+and the short path travel time is less than half the plateau of
+$\chi$. Then for $j=0,1$,
+\begin{equation}\label{eq:linaway}
+ \epsilon^2\iint T_\epsilon(x,y)(J^j A)(y,x)\dd y\dd x\longrightarrow0.
+\end{equation}
+Indeed first replace $A$ by $q(TJ)-Q$ and cut out a small angular
+cap as before. The scaled errors in this pairing are
+$O(T^{-1/2})$ and $O_T(\eta)$ by the Hilbert--Schmidt bound on
+\eqref{eq:testwave}. For the remaining compact time window the
+trace phase would require that, starting at the source with specified
+momentum, the flow reach the \emph{same phase point} at the time of
+the direct path and at a different time in the Fourier support.
+For example, with the positive exponential the short path
+goes from $y$ to $x$ and has momenta
+$p_y=-\partial_y\phi$, $p_x=\partial_x\phi$.
+A stationary point of the trace requires the other path to
+leave $x$ with $p_x$ and arrive at $y$ with $p_y$, by
+differentiation in $x$ and $y$. Stationarity in time fixes
+energy zero. The negative exponential reverses the time of
+the short path.
+Equality would contradict the strict increase of $B$. Composing
+short phase parametrices and integrating by parts in the intermediate
+variables, the time, and the two endpoints gives a vanishing limit
+on the retained compact set. One may use arbitrarily many integrations
+for smooth symbols, or fix a sufficient number before choosing
+the expansion order in Lemma~\ref{lem:wave}. This proves
+\eqref{eq:linaway}.
+
+
+\subsection{Comparing the bounded parts}
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Use a fixed smooth separation cutoff $\theta$ equal to one near
+zero, small enough for the direct travel times on its support to
+be less than half the plateau of $\chi$. The exchange outside
+$\theta$ has a common limit by \eqref{eq:sepmeasure}.
+In the short-time functional on the remaining region the estimate
+\eqref{eq:direct} has the following refinement:
+\begin{equation}\label{eq:smoothconstant}
+ \cD_\epsilon^S(Q,f;\theta)
+ =\frac{\log(1/\epsilon)}9\int f\,\Delta V_d\frac{\dd x}{4\pi}
+       +c_0(f,\theta)+o(1)
+\end{equation}
+with a common constant for all the fields. To see convergence of
+the bounded part, perform the flat subtraction in
+Proposition~\ref{prop:short}. The diagonal term after subtraction
+converges by \eqref{eq:micro}. So does the integral on
+$t\le M\epsilon$ for every fixed $M$ by the same formula after
+scaling $t=\epsilon u$, including the second-order change in the
+spatial weight. For $M\epsilon<t<t_0$, the mean cosine-square
+difference after subtraction of its $1/t$ term is uniformly
+integrable and converges. The flat tail at fixed separation also
+converges by averaging. The nonoscillating lower-order remainders
+are bounded by $C/M^2$. For the oscillating differences use a
+\emph{smooth} split at $M\epsilon$ and the phase change of
+Proposition~\ref{prop:short}. The change in the cutoff is $O(t^2)$
+with dyadic derivatives of the same order. The remaining oscillating
+terms are bounded by $C/M$ by integration by parts. The logarithm
+subtracted on the outer part differs from the one displayed by a
+constant depending on $M$ times the same local coefficient, which
+converges for each fixed $M$. Taking $M$ large gives the Cauchy
+criterion for the common limit. Since $\Delta V_d=O(d^{3/2})$ on
+this annulus, the logarithmic term is allowed in \eqref{eq:transfer}.
+
+It remains to bound the effect of sharpening $Q$ on the near part.
+All spatial cutoffs below are chosen to cover the arguments of the
+kernels on this part. The diagonal estimate improves to
+\begin{equation}\label{eq:Adiag}
+ \epsilon^2\int_{\supp f}|A(x,x)|\dd x=o(1).
+\end{equation}
+For $A_>$ use \eqref{eq:Qgt}, for $A_<B_b$ at $\eta=W^{-1}$
+use \eqref{eq:Qbad} and trace Cauchy--Schwarz, and for
+$A_<B_g$ use the kernel estimate. The integral of the absolute
+diagonal of the trace class pieces is bounded by their trace norm,
+by testing with arbitrary bounded multipliers. Combining
+\eqref{eq:Adiag} with the pointwise $O(\epsilon^{-2})$ bound shows
+that the quadratic Taylor error of the local functional is $o(1)$.
+The linearization error from using $p/(\pi\epsilon)$ in its half
+derivative is also $o(1)$.
+
+For the exchange quadratic term with kernel $|A|^2$, a smooth
+restriction to $t>\delta$ has a common limit by
+\eqref{eq:sepmeasure}. For the linear term, apply \eqref{eq:id}
+with $w=\theta w_f^S$ \emph{before} splitting the separations.
+It is then the sum of pairings of $R_\epsilon$ with $A$ and
+$\epsilon D_\epsilon$ with $J A$, up to the common scaling.
+A smooth restriction to $t>\delta$ now tends to zero by
+\eqref{eq:linaway}. This order of operations avoids differentiating
+a cutoff at $\delta$ in \eqref{eq:id}.
+
+Consider a dyadic shell $b\le t\le 2b$ with
+$\epsilon\le b\le 2\delta$. Choose $\eta=C_1(b+W^{-1})$ with
+$C_1$ sufficiently large for Lemma~\ref{lem:W}, taking $\delta$
+sufficiently small. For the pieces $A_>\zeta$ and $A_<B_b$
+the bounds of that lemma imply, respectively,
+\begin{align}
+ \epsilon^2\sum_{j=0}^1\|\zeta J^j A_>\zeta\|_1&\le C/W,
+ &\epsilon^2\sum_{j=0}^1\|J^j A_>\zeta\|_{\rm HS}^2&\le C/W,\notag\\
+ \epsilon^2\sum_{j=0}^1\|\zeta J^j A_<B_b\|_1&\le C\eta,
+ &\epsilon^2\sum_{j=0}^1\|J^j A_<B_b\|_{\rm HS}^2&\le C\eta^2 .
+ \label{eq:twocosts}
+\end{align}
+Here $B_b$ denotes the bad angular cutoff, and the dependence on
+the separation scale is only through $\eta$. For the good piece
+the kernel is $O(\epsilon^6)$ on the shell. The two operators
+in the linear pairing have norm $O(1)$ per dyadic shell as proved
+in Lemma~\ref{lem:operator}. The quadratic pairing costs a
+constant per shell times the scaled Hilbert--Schmidt bounds by
+\eqref{eq:ball}. Thus the total near-diagonal contribution from
+these scales in absolute value is bounded by
+\begin{equation}\label{eq:sumW}
+ C\big(\delta+W^{-1}\log(1/\epsilon)\big)+o(1).
+\end{equation}
+The good kernel error here can just be integrated absolutely using
+the bounds in the proof of Lemma~\ref{lem:operator}.
+
+For $t<\epsilon$ take $\eta=C_1(\epsilon+W^{-1})$. The Schur bounds
+on the whole ball and \eqref{eq:twocosts} give a vanishing linear
+term. For the quadratic term, on $t<\rho\epsilon$ use the crude
+kernel bound on $A$ to get $C\rho^2$. On
+$\rho\epsilon\le t<\epsilon$ use \eqref{eq:ball} at radius
+$\epsilon$ for the first two pieces, giving
+$C(W^{-1}+\eta^2)/\rho$, and the pointwise estimate for the good
+piece. First taking the joint limit and then $\rho\downarrow0$
+gives $o(1)$.
+
+Finally, for any two fixed small cutoffs $\delta',\delta$ the
+quadratic limit on their intervening scales differs by at most
+$C\delta^2$ if $\delta'<\delta$. For this assertion the $W^{-1}$
+errors occur on only a fixed number of shells and vanish in the
+joint limit. The quadratic constants are therefore Cauchy. Applying
+\eqref{eq:sumW} for arbitrary fixed $\delta$ now proves
+\eqref{eq:transfer} with $\beta=\alpha$, since
+$W^{-1}\le d^\alpha+\epsilon^\alpha$. More explicitly, if
+$x_+=\max(x,0)$, the joint upper limit of
+\[
+ \left(\left|\cD_\epsilon^S(P_d,f)-c(f)\right|
+   - C(d^\alpha+\epsilon^\alpha)\log(1/\epsilon)\right)_+
+\]
+is at most $C'\delta$, with $C,C'$ independent of the fixed cutoff
+$\delta$. Terms estimated at fixed separation may depend on $\delta$
+before taking that limit. Sending $\delta$ to zero proves the stated
+joint assertion. Only the limiting Coulomb field and the chosen
+test enter the value of $c(f)$.
+\end{proof}

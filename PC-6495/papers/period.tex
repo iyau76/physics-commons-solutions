@@ -1,0 +1,812 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ddx}{\frac{\dd x}{4\pi}}
+\newcommand{\dds}{\frac{\dd S}{4\pi}}
+\newcommand{\qq}{\mathfrak q}
+\title{The exchange logarithm at a regular turning surface\\
+and the contribution of closed orbits}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We separate three contributions to the first correction to local
+exchange for filled spectra in three dimensions. A Coulomb center
+contributes $7/12$ times its charge. A regular turning surface
+contributes $-1/36$ times the outward flux of the force in absolute
+value, normalized by $4\pi$. For a fully resonant spectrum a
+further bulk term depends on the primitive period. These values
+refer to the exchange hole at its source. The formula gives an
+alternative derivation of the leading logarithm of the Bohr atom,
+and a discontinuity under a weak screening of the Coulomb field.
+A half occupied last shell in the harmonic oscillator even reverses
+the sign of the residual logarithm of the Fock square. All the
+statements here concern prescribed one-particle fields.
+\end{abstract}
+
+\section{Which features of a Coulomb atom survive screening?}
+In the potential $-1/r+1/2$ the region below zero is a ball of
+radius two. The force is nonzero on its boundary. Also every
+noncolliding classical orbit at zero energy has period $2\pi$.
+Screening can destroy this second property while the radius
+stays exactly two. This gives a way to distinguish the two effects
+which enter estimates based on the outer edge of a large atom
+\cite{arg,redd}.
+
+Write $H=-h^2\Delta/2+V$ and take its negative spectral projector
+$P$ for one spin. Occupy both spin states. For a smooth real
+weight $f$, put
+\begin{equation}\label{def}
+ D_h(P;f)=\pi^2h^2\int f(x)
+ \left(\int\frac{|P(x,y)|^2}{|x-y|}\dd y
+ -\frac34(3/\pi)^{1/3}(2P(x,x))^{4/3}\right)\dd x .
+\end{equation}
+The exchange correction to the energy has the opposite sign.
+The total corresponds to $f=1$. In a potential of strength one
+and in physical Thomas--Fermi units its multiplier is $-Z/\pi^2$,
+with $h=Z^{-1/3}$. We keep $h$ explicit, since the natural choice
+for closed shells need not be this one.
+
+Suppose $\mathcal O=\{V<0\}$ is bounded and its boundary is smooth
+with $g=|\nabla V|>0$ there. Use a smooth potential apart from
+finitely many distinct attractive Coulomb centers $x_j$ of
+charges $Q_j>0$, with bounded remainders $R_j$ satisfying
+$|\partial^m R_j(x)|\le C_m |x-x_j|^{1-m}$ for $m\ge1$
+on the punctured neighborhoods. In the exterior
+assume $V$ is bounded below by a positive constant outside a
+fixed ball. Use the Friedrichs realization. In the bulk, assume
+one of the following two conditions along the sequence of $h$.
+Trajectories have their usual Hamiltonian time for $|\xi|^2/2+V$.
+\begin{enumerate}
+\item[(i)] Almost every point on the zero energy shell over $\mathcal O$, for its
+Liouville measure, has a complete trajectory never returning
+to its original position at nonzero time.
+\item[(ii)] For a fixed $T>0$, the same holds for
+$0<|t|<T$. Write $\Omega=2\pi/T$. On every bounded interval the
+spectrum of $H/(h\Omega)$ has distance $o(1)$ to the lattice
+$\mathbb Z+1/2$, uniformly over its points.
+\end{enumerate}
+In (i) put $\Omega=0$. In (ii) the half shift means that the
+threshold is placed in the middle of a gap. The proof uses no
+information on the multiplicity of any cluster.
+\begin{theorem}\label{global}
+For every smooth bounded $f$,
+\begin{align}
+ \lim_{h\downarrow0}\frac{D_h(P;f)}{\log(1/h)}
+ &=\frac7{12}\sum_j Q_j f(x_j)
+   +\int_{\mathcal O}\!f\left(\frac{\Delta V}{9}
+                                 +\frac{\Omega^2}{6}\right)\ddx
+   -\frac1{36}\int_{\partial\mathcal O}fg\dds .
+ \label{law}
+\end{align}
+The Laplacian under the volume integral is the ordinary one
+off the nuclei. For the unweighted integral this simplifies to
+\begin{equation}\label{flux}
+ \frac{17}{36}\sum_j Q_j+
+ \frac{1}{12}\int_{\partial\mathcal O}g\dds+
+ \frac{\Omega^2}{6}\frac{\vol(\mathcal O)}{4\pi}.
+\end{equation}
+\end{theorem}
+The proof uses the short-time, cancellation and propagation
+estimates of \cite{sc} and the local matching calculation in
+\cite{fp}. It does not use either the closed-shell sum or
+the value of any global atomic exchange coefficient.
+
+For the unscreened problem, $h=(K+1/2)^{-1}$ gives
+$H/(h\Omega)$ within $O(h)$ of the half-integers near zero
+by the exact energies $1/2-1/(2h^2 n^2)$. The three terms
+in \eqref{flux} are $17/36,1/12,4/9$, summing to one.
+Now replace the field by
+\begin{equation}\label{yuk}
+ V_a(r)=-e^{-ar}/r+e^{-2a}/2,\qquad a>0 .
+\end{equation}
+The turning sphere stays fixed. We show below that (i) holds.
+The answer becomes
+\begin{equation}\label{discont}
+ \frac{17}{36}+\frac{(1+2a)e^{-2a}}{12}.
+\end{equation}
+It tends to $5/9$ when $a\downarrow0$ after $h\downarrow0$.
+For any fixed $K$, the negative cluster at $a=0$ is separated
+from the rest. The perturbation has norm $O(a)$, so the reverse
+order of limits gives one. At fixed $h$ the finite-rank spectral
+subspace varies continuously in the form norm, by its resolvent
+integral, which suffices for continuity of both Coulomb quantities.
+
+
+\section{The contribution from one period}\label{period}
+The regular bulk calculation for (i) is the Slater version of
+the regular bulk theorem of \cite{sc}. We detail the change for
+(ii). It explains why excluding a set of periodic rays is a
+substantive hypothesis.
+
+Take an even smooth $\zeta$ supported in $(-2\pi,2\pi)$ whose
+translates by $2\pi$ sum to one. For example divide a nonnegative
+even bump positive on $[-\pi,\pi]$ by the sum of its translates.
+In particular $\zeta=1$ in a neighborhood of zero. Define
+\[
+ \chi(t)=\zeta(t)\frac{t}{2\sin(t/2)},\qquad
+ b(s)=\frac1{2\pi}\int e^{\ii st}\chi(t)\dd t,\qquad
+ q(s)=\int_s^\infty b(v)\dd v .
+\]
+Integration over the unit cell centered at the integer $m$
+gives
+\[
+ \int_{m-1/2}^{m+1/2} b(s)\dd s
+   =\frac1{2\pi}\int e^{\ii mt}\zeta(t)\dd t=\Id_{m=0}.
+\]
+Consequently $q$ interpolates the sharp step on the half-integer
+lattice. The Fourier times of $q(H/(h\Omega))$, apart from zero,
+lie strictly inside the primitive period. Its short-time
+multiplier at physical time $t$ is $\chi(\Omega t)$.
+
+Here are details of the replacement in the exchange energy.
+Write $J=H/h$ and place a spatial cutoff $\eta$ in a compact
+regular patch. For $A=P-q(J/\Omega)$ the local unit-window
+estimate of \cite{sc} and the lattice hypothesis imply
+\begin{equation}\label{small}
+ h^2\Tr\eta(1+J^2)|A|\eta=o(1).
+\end{equation}
+Indeed the scalar error tends to zero uniformly on the spectrum
+in each bounded interval, and a fixed rapidly decreasing envelope
+controls the rest. Let $Q$ use just the short part of
+$\chi(\Omega t)$, formed by multiplying by a real even time
+cutoff equal to one at small times. Then $P-Q$ is the sum of
+$A$ and a spectral multiplier $B$ with smooth Fourier transform
+supported away from zero in $(-T,T)$.
+
+We recall the estimates needed when $Q$ uses this short part.
+For $w(x,y)$ smooth, symmetric, supported near the diagonal with
+$w(x,x)=f(x)$, one writes
+\begin{equation}\label{id}
+ \frac{w(x,y)Q(x,y)}{|x-y|}
+   -\frac{f(x)p(x)}{\pi h}\delta(x-y)
+    =H_yD(x,y)+R(x,y),\qquad p=\sqrt{-2V}.
+\end{equation}
+The two operators $hD,R$ have bounded norm on each dyadic
+distance scale above $h$ and on the ball below $h$. The delta
+accounts for half the first derivative of local exchange, up to
+$O(h)$ in that derivative. The proof in \cite[\S3]{sc} uses
+a multiplier flat at zero. To use it here, the extra multiplier
+is $O(t^2)$ in time, hence gives another $O(|x-y|^2)$ in the
+leading amplitude of the direct wave. The resulting kernel in
+$R$ is $O(1/(h|x-y|))$ times the two direct phases with bounded
+scaled symbols for $|x-y|\ge h$. On a dyad of size $b$ the same
+two transverse oscillatory directions give the operator gain
+$O(h/b)$ after scaling the measure by $b^3$. The next amplitude
+is also smooth, with the change of its constant coefficient
+zero since the multiplier is one at zero. Equivalently one
+can apply the short-time expansion with arbitrary second
+derivative in \cite[\S2]{sc}. Below $h$ the extra kernel before
+division by distance is $O(h^{-1})$ by the microscopic expansion,
+so Schur's bound suffices. The local Taylor remainder of the
+Dirac term is bounded by $O(1)$ in \eqref{def}.
+
+Move $H_y$ to $P-Q$ in the full pairing before restricting
+$D$ and $R$ to distance dyads. The localized trace norms of
+$A,JA$ multiplied by $h^2$ are $o(1)$ by \eqref{small}.
+The quadratic estimate of \cite[\S3]{sc}, applied to a column
+of $A$, costs the same bound per distance dyad. This estimate
+uses the $O(b)$ mass bound on a ball of radius $b\ge h$
+for the squared norm of a column together with its $J$ norm.
+Below $h$ the kernel bound $O(h^{-2})$ gives an $O(1)$ cost.
+For $B,JB$ restrict the returning data to an open set of
+arbitrarily small shell measure. Outside it the kernel is
+rapidly small at sufficiently short distances by propagation
+on the fixed time support. The discarded part has arbitrarily
+small normalized trace and column bounds by the microlocal
+unit-window estimate and Hilbert--Schmidt factorization as in
+\cite[\S4]{sc}. This uses position nonreturn throughout the
+support and allows a cutoff excluding trajectories that approach
+a nucleus. The remaining distances bounded away from zero
+give $O(1)$ for any fixed cutoffs, by the squared row bound
+obtained by subtracting a still shorter step. Sending the
+exceptional measure to zero proves that $P$ and $Q$ give the
+same logarithm.
+
+The short-time calculation of \cite[\S2]{sc} gives
+$\Delta V/9+2\Omega^2\chi''(0)$ for this placement of the
+weight. The cell integral above fixes $\chi''(0)=1/12$.
+This proves the volume integrand of \eqref{law}.
+In particular the period enters through the interpolation
+of a sharp Fermi level. A time cutoff flat at zero would
+lose the period contribution.
+
+
+\section{Blow-up at the two ends of the allowed region}
+A regular bulk estimate alone permits $O(\log(1/h))$ on
+\emph{each} of logarithmically many inner annuli. Near a surface
+one meets the same difficulty on layers parallel to the surface.
+We need the finite term in the scaled problem even though we
+seek only a logarithm in the original one.
+
+At a nucleus move the origin there, use lengths $d$, energies
+$d^{-1}$, and put $\epsilon=h/\sqrt d$. At a boundary point
+choose axes with third axis the outer normal, use lengths $d$,
+energies $d$, and put $\epsilon=h/d^{3/2}$. The two rescaled
+potentials are
+\[
+ V_d(z)=-Q/|z|+O(d),\qquad V_d(z)=g z_3+O(d|z|^2),
+\]
+respectively. Denote the limiting potentials by $V_0$. Keep
+the source in a compact annulus in the first case, and a compact
+subset of $z_3<0$ in the second. Constants can be uniform in
+boundary point and in smooth bounded sets of test functions
+on such patches. In these local coordinates the expression
+$D_\epsilon$ has the normalization of \eqref{def} with $h$
+replaced by $\epsilon$.
+\begin{lemma}\label{patch}
+For either scaling, uniformly as $d,\epsilon\to0$,
+\begin{equation}\label{patchlaw}
+ D_\epsilon(P_d;w)=\int w(z)\mathcal F_0(z)\frac{\dd z}{4\pi}
+ +o(1)+O\big((d^\beta+\epsilon^\beta)\log(1/\epsilon)\big),
+\end{equation}
+where $\beta>0$ and $P_d$ is the transformed sharp projection.
+For the trajectory of the limiting field with speed
+$p=\sqrt{-2V_0(z)}$ and uniform initial direction,
+\begin{equation}\label{localfp}
+ \mathcal F_0(z)=\lim_{\sigma\downarrow0}
+ \left(p\left\langle\int_{|s|>\sigma}
+   \frac{\dd s}{s^2|X_s-z|}\right\rangle-\sigma^{-2}\right).
+\end{equation}
+\end{lemma}
+Both limiting fields have zero Laplacian on their source patches.
+The finite integral still depends on the acceleration, including
+the part of the trajectory well outside the patch.
+
+\begin{proof}
+We specify the uniformity in the shrinking-annulus argument of
+\cite{sc} and how the local finite part of \cite{fp} enters.
+First, spectral estimates at a compact source need no uniform
+lower bound for the scaled operator. Deep negative energies are
+elliptic there. On a band of width $\epsilon$ centered at $-j$
+below the local potential by $c(1+j)$, put
+$\epsilon'=\epsilon/\sqrt{1+j}$. For a vector in the band
+the operator $(H_d+j)/(1+j)$ is $O(\epsilon/(1+j))$ in
+norm and maps the vector into the same band. Local inversion
+on nested patches gives an arbitrarily large power of
+$\epsilon'$ in localized operator norm. Indeed commute a
+cutoff through the elliptic inverse, gaining $\epsilon'$ on
+the enlarged patch, and iterate on the band and on its image
+under $(H_d+j)/\epsilon$. Interior Sobolev bounds cost fixed
+powers of $1/\epsilon'$ for a point evaluation. Squaring the
+evaluation norm bounds the diagonal, and summing the bands
+preserves arbitrary decay. The same reasoning applies on
+a strictly forbidden patch to the entire negative spectrum.
+On bounded energy intervals we use the local spectral
+calculus and short-time bounds in \cite[\S2]{sc}.
+
+Let $W=\min(d^{-\alpha},\epsilon^{-\alpha})$ for small
+fixed $\alpha>0$. On time intervals $s_0\le|s|\le C W$
+at energy within $O(W^{-4})$ of zero, the following are the
+estimates used to remove time smoothing.
+\begin{enumerate}
+\item The flow stays in a smooth part of the scaled field after
+discarding cones of aperture $\eta\ge W^{-1}$ of relative mass
+$O(\eta^2)$ on the initial sphere. Derivatives to any fixed
+order cost polynomial powers of $W$. There is no phase point
+return on the retained patch, with separation at least an
+inverse power of $W$.
+\item Displacement is at least $c\eta$ on the retained rays,
+for the same fixed lower time $s_0>0$.
+\end{enumerate}
+At the nucleus discard $|z\times\xi|<C\eta$. The proof for
+$Q=1$ in \cite[\S6.1]{sc} uses
+the increasing variable $z\cdot\xi$, the drift of the
+Runge--Lenz vector and the estimate
+$\int |X_s|^{-3/2}\dd s=O(\log W)$ along a retained orbit.
+The estimates are unchanged by a fixed $Q>0$. The allowed
+noncentral remainder has scaled force $O(d^2)$ on
+$|z|\le C W^2$, hence angular momentum drift $O(d^2 W^3)$.
+This preserves the angular cutoff up to a fixed factor.
+In these coordinates the derivatives of order $m\ge1$ of the
+remainder are $O_m(d^2 |z|^{1-m})$, so the same polynomial
+derivative bounds hold on the retained tube.
+The drift of the Runge--Lenz vector is bounded by $d^2$
+times a fixed polynomial in $W$, since
+$|X_s|\gtrsim\eta^2$, $|\dot X_s|\lesssim W$.
+For the continuation giving these bounds, write
+$B=X_s\cdot\dot X_s$ and $J=X_s\times\dot X_s$.
+On $|X_s|\le C W^2$ one has
+$B^2+|J|^2\asymp Q|X_s|$, $\dot B\asymp Q/|X_s|$,
+so $|B|\le C(1+|s|)^{1/3}$ and the trajectory stays
+strictly inside the larger ball. This also proves the stated
+integral estimate by using $B$ as a variable. Near a putative
+return in position, $B$ has increased by a fixed amount.
+The change of velocity perpendicular to $J$ is then bounded
+below, so the change of its cross product with $J$ has size
+at least $c\eta$ up to the angular momentum drift. Conservation
+up to small errors of $\dot X_s\times J-QX_s/|X_s|$ proves
+the displacement bound.
+
+At the surface discard $|\xi_{\parallel}|<C\eta$, with
+$\parallel$ denoting tangential momentum. Up to time $CW$
+the orbit remains in $|z|\le C'W^2$, by bounded acceleration
+and continuation for $dW^2$ small. The normal momentum is
+strictly decreasing with derivative at most $-g/2$.
+Tangential displacement is $s\xi_{\parallel}+O(dW^4)$.
+The linearized flow has polynomial bounds because the
+force derivative is $O(d)$ there. Twice integrating its
+equation costs a factor $O(dW^2)$ on the unknown position
+variation. Higher derivatives follow by induction from the
+same estimate with polynomial inhomogeneous terms. All
+smallness requirements hold by decreasing $\alpha$.
+
+Here are the details of how much precision these facts give.
+Write $J_d=H_d/\epsilon$. With an even, short time cutoff
+equal to one near zero let $Q_d=q_0(J_d)$ be the corresponding
+smoothed step, $Q_W=q_0(WJ_d)$. On a localized source,
+the normalized mass $\epsilon^2\Tr\eta_0|P_d-Q_W|\eta_0$
+is $O(1/W)$, also with one power of $J_d$ in the modulus.
+Indeed majorize the transition by a Schwartz envelope on the
+scale $1/W$ with Fourier support $O(W)$, using sums of
+translated nonnegative majorants. In the trace away from
+short times exclude the cone of width $C/W$ first. Its
+normalized mass with the fixed envelope on the unit scale
+is $O(W^{-2})$ by the quantitative short-time trace bound.
+In detail, for any cutoff $C_\eta$ onto such a cone and
+any fixed rapidly decreasing majorant $m_*$, one has
+\[
+ \epsilon^2\Tr C_\eta^*m_*(J_d) C_\eta
+ \le C\eta^2+C'\epsilon W^N,\qquad \eta\ge W^{-1}.
+\]
+For a nonnegative majorant of short Fourier support this
+follows by stationary phase in time and radial momentum.
+The leading integral over the sphere sees only the cap.
+The fixed number of symbol seminorms in the first remainder
+cost at most $W^N$. A rapidly decreasing sum of translates of
+a squared short-time bump gives such a majorant for a general
+envelope. Choose $\epsilon W^N\le W^{-2}$.
+This is the cap estimate in \cite[Lemma 9, (6.8)]{sc}.
+On the complement the phase boxes do not return and all
+retained errors are $O(\epsilon^\nu W^C)$ for a fixed
+$\nu>0$. The short-time main term is $O(W^{-1})$.
+This uses \cite[Lemma 9, (6.7)]{sc}, including the
+transport proof there for cutoff boxes of diameter an
+inverse power of $W$. It uses the displacement, energy
+localization, and flow seminorms verified above. The
+source of this lemma and the two-energy argument is
+\texttt{core.tex}, included as Section~6 of \cite{sc}. The use
+of polynomial times only needs finitely many transport
+equations. For any fixed required order the symbol derivatives,
+number of phase boxes, propagation time and reciprocal
+separations are bounded by fixed powers of $W$ as verified
+above. One first fixes the order and then decreases $\alpha$.
+
+In replacing $Q_d$ by $P_d$ the near-diagonal linear variation
+is paired using \eqref{id}. On a distance dyad
+$\epsilon\le b\le\delta$, the error from $P_d-Q_W$ is
+$O(W^{-1})$ for the linear term and the quadratic square.
+The remaining multiplier $Q_W-Q_d$ has time support away
+from zero. Discard an initial cone of width $C(b+1/W)$.
+The normalized trace cost is $O(b+1/W)$ by factorization
+with its squared column bound $O((b+1/W)^2)$.
+The good part has negligible kernel in the dyad by the
+displacement estimate. The column bound on the bad set
+together with the local ball estimate gives the same or
+better bound for the quadratic term. Below $\epsilon$ the
+linear estimate uses the same cone on a single ball. For
+the square, the piece below $\rho\epsilon$ costs $O(\rho^2)$
+by the pointwise error $O(\epsilon^{-2})$. From there to
+$\epsilon$ the column estimate costs
+$O((\epsilon+W^{-1})/\rho)$ for fixed $\rho>0$.
+The local Dirac remainder is $o(1)$ by the diagonal trace
+estimate on this ball and the pointwise bound. Thus the
+near-diagonal errors sum to
+$O(\delta)+o(1)+O(W^{-1}\log(1/\epsilon))$, sending $\rho$
+to zero in the joint limit. Derivatives in \eqref{id}
+must be moved onto the error multiplier before distance
+localization.
+
+
+At fixed separation above $\delta$, the squared projector
+tends weakly, with the normalization in \eqref{def}, to the
+trajectory integral in \eqref{localfp} restricted in chord
+length. One subtracts a step whose short rays cannot cover
+that separation, then uses the two-energy trace with a
+fixed time cutoff before sending that cutoff to infinity.
+For smooth spectral profiles $a,b$ with compact Fourier
+support, the surface version, in one spin, reads
+\begin{align*}
+ &\epsilon^2\Tr f_1 a(J_d) f_2 b(J_d)\\
+ &\quad\longrightarrow
+ (2\pi)^{-4}\int f_1(z) f_2(X_s)
+     \widehat a(-s)\widehat b(s)\dd s\,
+     \delta(|\xi|^2/2+g z_3)\dd z\dd\xi .
+\end{align*}
+Here the first spatial function has support on the source
+patch and the second is smooth and compactly supported.
+The trace uses total time zero and transports the second
+function for the remaining time. Nonzero total times away
+from zero are excluded by monotonicity of the normal momentum.
+The two-variable stationary phase at zero is unchanged, as
+the initial speed is bounded below. The squared Fourier factor of the sharp
+step there is $1/s^2$. Truncation at time $T_0$ costs
+$O(T_0^{-1/2})$ in the normalized row norm by the same
+window estimate, with constants allowed to depend on
+$\delta$. Targets beyond distance $M$ cost $O(1/M)$.
+The proof of the separated-kernel limit of \cite[\S6.3]{sc}
+therefore applies. In the near-diagonal comparison keep
+the support of \eqref{id} fixed. On its portion outside
+$\delta$, the linear pairings with $Q_W-Q_d$ tend to
+zero by the direct-path test of \cite{sc}. Choose the initial spatial
+support of \eqref{id} so small that the short-path travel times
+lie strictly inside the zero interval of the Fourier transform
+of $q_0(W\cdot)-q_0$. Indeed such a
+stationary phase would require a phase point returning
+at two different times. The short step itself contributes
+the direct classical measure weighted by its squared
+time cutoff at these fixed separations.
+
+For clarity, the matching calculation can now be performed
+in two limits. The regular direct wave computation
+\cite[\S3.3, (3.5)--(3.7)]{fp} at a small chord cutoff $t_0$
+gives, after the flat mean has been removed, a microscopic
+constant
+\[
+ \frac{\Delta V_d}{9}\big(\log(2p_d t_0/\epsilon)
+                           +\gamma_{\rm E}-2\big)
+       +\frac{|\nabla V_d|^2}{12p_d^2}.
+\]
+Here $\gamma_{\rm E}$ is Euler's constant. The term containing
+$\log(1/\epsilon)$ is retained as $O(d\log(1/\epsilon))$
+on these patches. A short intermediate cutoff
+$t_0=\epsilon U$, with $U\to\infty$ very slowly, is allowed
+in this formula by the uniform microscopic kernel expansion.
+Between this cutoff and fixed $\delta$ one integrates the
+direct mean after subtracting the flat mean for the actual
+$p_d$. Its remaining singularity is at most a constant
+times $1/t$ with coefficient approaching the limiting one
+at rate $O(d)$, so this replacement loses at most
+$O(d\log(1/\epsilon))$. The short-time expression and
+the separated measure agree on their overlap, as follows
+either by the direct Jacobian in \cite{fp} or by applying
+the two-energy trace to a difference of short steps.
+The change from chord cutoff to time cutoff adds
+$-\Delta V_d/9-|\nabla V_d|^2/(12p_d^2)$, besides the
+logarithmic change of scale. Thus for the harmonic
+limiting field, meaning $\Delta V_0=0$, the gradient
+square cancels and only \eqref{localfp} remains. Smooth
+cutoffs give the same identity by integration over the
+cutoff radius. The error in discarding the other passages
+with small chords tends to zero. For the parabolic flight
+this follows from the angular displacement estimate above
+and the estimate in \cite[parabolic integral]{fp}; for
+constant force the explicit angular integral below is
+locally integrable away from short times. Taking $\delta$
+to zero proves \eqref{patchlaw}.
+\end{proof}
+
+\begin{lemma}\label{values}
+The two finite parts are
+\[
+ \mathcal F_0(z)=
+ \begin{cases}
+  7Q/(24|z|^3),& V_0=-Q/|z|,\\[2pt]
+  -g/(24|z_3|),& V_0=g z_3,\quad z_3<0 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+In the first case use the elementary parabolic orbit integral
+of \cite{fp} at unit radius and charge. Time rescales by
+$|z|^{3/2}/\sqrt Q$. In the second case
+$X_s-z=ps n-gs^2 e_3/2$ with $n$ uniform on the sphere.
+Newton's formula gives the inverse chord average
+$1/(|s|\max(p,g|s|/2))$. Up to $2p/g$ the two signs
+of time give $\sigma^{-2}-g^2/(4p^2)$, while the rest
+contributes $g^2/(6p^2)$. Subtraction and $p^2=2g|z_3|$
+give the second expression.
+\end{proof}
+
+
+\section{Summation and half filling}
+\begin{proof}[Proof of Theorem~\ref{global}]
+Use a smooth dyadic partition near each nucleus and near the
+turning surface. A nuclear annulus at radius $d$ contributes
+exactly $D_\epsilon$ with the scaled source weight, since
+$h^2/(d\epsilon^2)=1$. A surface layer of inward depth
+comparable with $d$ has $O(d^{-2})$ patches of tangential
+diameter $O(d)$, each with factor $h^2/(d\epsilon^2)=d^2$.
+Use a bounded-overlap smooth partition in boundary charts and
+extend normally. At each center, scaled derivatives of the
+weights are uniformly bounded, and the scaled inward depth
+equals $-z_3+O(d)$ on the patch. Compactness of the boundary
+gives uniform constants.
+
+For inner radii between $C h^2$ and $\delta$, or inward
+depths between $C h^{2/3}$ and $\delta$, the sum of
+the power errors in \eqref{patchlaw}, divided by
+$\log(1/h)$, has limsup bounded by $C'\delta^\beta$.
+Indeed $\sum\epsilon^\beta\log(1/\epsilon)$ is bounded
+independently of $h$ by geometric summation. The joint
+$o(1)$ gives arbitrarily small normalized cost as
+$C\to\infty$ and $\delta\to0$. By Lemma~\ref{values}
+the principal integrals in physical scaled coordinates
+have normal measures
+\[
+ \frac{7Q_j}{24}\,\frac{\dd r}{r},\qquad
+ -\frac{g}{24}\,\frac{\dd d}{d}\dds .
+\]
+At the nucleus the angular average of $f$ tends to its
+central value. Errors from moving $f$ to the surface and
+from flattening the surface are $O(d)$ per layer.
+The two logarithmic lengths divided by $\log(1/h)$ tend
+to $2$ and $2/3$ respectively.
+
+For the missing ends we give a bound requiring no information
+on the other endpoint of a long exchange pair. In a source
+ball of fixed scaled radius with local diagonal bounded by
+a constant, the exchange integral on a smaller ball is
+bounded. At short distances use $|P(x,y)|^2\le P(x,x)P(y,y)$,
+and at longer distances use $\int|P(x,y)|^2\dd y\le P(x,x)$.
+At radii $O(h^2)$ the diagonal is bounded in Scott coordinates.
+For example the potential there is the Coulomb field plus
+uniformly bounded terms on a larger ball, and the operator
+is uniformly bounded below in these units by Hardy's
+inequality. Interior $H^2$ regularity using the infinitesimal
+relative bound of $1/r$ and Sobolev embedding bound
+the evaluation norm of the occupied projection.
+At distance $O(h^{2/3})$ from the surface the rescaled
+local diagonal is bounded by the deep-band estimate and
+interior elliptic estimates on the bounded energy interval.
+At greater forbidden depths the scaled diagonal on a
+patch is $O_N(\epsilon^N)$ for every fixed $N$, by the
+same deep-band proof; the powers absorb the factor
+$\epsilon^2$ in $D_\epsilon$. Thus the ends cost $O_C(1)$.
+For the remaining exterior, including any zero plateau
+disjoint from the turning surface, put the derivatives of
+an exterior cutoff $\chi$ strictly inside a fixed positive
+collar just beyond the surface. There the forbidden mass
+is smaller than any power of $h$. For each occupied orbital
+$u$ of energy $E<0$ the localized energy identity gives
+\[
+ \tfrac12 h^2\|\nabla(\chi u)\|_2^2+
+ \int(V-E)|\chi u|^2=\tfrac12h^2\int |\nabla\chi|^2|u|^2 .
+\]
+The left side bounds $c h^2\|\chi u\|_2^2$, by the uniform
+positive barrier at infinity and the Poincar\'e estimate on
+a ball with the mean controlled on an exterior subannulus.
+Use the same argument for the shifted negative threshold
+below. There are
+$O(h^{-3})$ such states by the Cwikel--Lieb--Rozenblum
+bound, and each has kinetic form at most polynomial in
+$h^{-1}$ by Hardy's inequality. Splitting the Coulomb
+integral or using Hardy on its other variable gives
+arbitrary decay.
+
+The rest is the regular bulk with a fixed cutoff. Its
+integrand in \eqref{law} is locally integrable up to all
+ends. This proves \eqref{law}. The divergence theorem
+on the punctured allowed region gives
+$\int_{\mathcal O}\Delta V\ddx
+ =\int_{\partial\mathcal O}g\dds-\sum_j Q_j$
+and proves \eqref{flux}.
+\end{proof}
+
+\subsection{One partly filled degenerate shell}
+Suppose (ii) holds, and let $P_-$ be the result of removing
+the entire cluster at $H/(h\Omega)=-1/2+o(1)$.
+Let $B=P-P_-$ and $P_\theta=P_-+\theta B$, $0\le\theta\le1$.
+The following calculation concerns the Fock square of this
+positive contraction. Pair covariances in a fixed-number
+ensemble are a separate question.
+\begin{proposition}\label{frac}
+For \eqref{def} at $P_\theta$, replace the volume term
+$\Omega^2/6$ in \eqref{law} by
+$\Omega^2(1/6-2\theta(1-\theta))$.
+\end{proposition}
+\begin{proof}
+The fully occupied lower projector $P_-$ has the same limit
+as $P$ by using threshold $-h\Omega$. Its energy surface and
+turning coordinates depend smoothly on the shift. In the
+regular proof only a fixed compact set of times within
+$(-T,T)$ is used. Nonreturn on a retained compact set
+persists by continuity, and the half-integer hypothesis is
+unchanged by an integer translation. Both endpoint
+arguments are uniform under this shift, centering the
+surface charts at the shifted boundary.
+
+The deficit in the Fock square compared with the affine
+interpolation between $P_-$ and $P$ is
+$\theta(1-\theta)$ times the square of $B$. In a regular
+patch its logarithm, including $\pi^2h^2$, is
+\begin{equation}\label{shell}
+ 2\Omega^2\int f\ddx .
+\end{equation}
+Indeed interpolate the indicator of the single lattice
+cell by $b(s+1/2)$ with Fourier multiplier
+$e^{\ii t/2}\zeta(t)$, using here
+$b(s)=(2\pi)^{-1}\int e^{\ii st}\zeta(t)\dd t$.
+The cell values are exact by the partition identity.
+The error is handled by \eqref{small}, and the times
+bounded away from zero contribute $o(\log(1/h))$ by the
+quadratic estimate of Section~\ref{period}. The remaining
+short-time spectral kernel is a shell of total energy
+width $h\Omega$. For $h\ll t=|x-y|\ll1$ its leading term is
+\[
+ \frac{\Omega}{2\pi^2h t}
+    \left(\sin(\phi(x,y)/h)+O(t+h/t)\right),
+\]
+where $\phi$ is the short-path action. This follows from
+the two direct stationary points in the propagator formula
+for $b$, or by differentiating the leading short step with
+respect to threshold. Its amplitude is fixed by the radial
+integral over the momentum sphere, with
+$\partial_t\phi=p(x)+O(t)>0$. The error is integrable in
+$\dd t/t$ from $h$ to a fixed small number. Averaging
+the sine square gives \eqref{shell}; the cosine error is
+bounded by integration by parts. On the same regular patch
+the Dirac interpolation error is only $O(1)$ by the
+$O(h^{-2})$ diagonal window bound.
+
+Neither interpolation error acquires an endpoint logarithm.
+For the nuclear or turning patch the width in scaled
+$J_d$ units is $O(d^{3/2})$ or $O(\sqrt d)$ respectively.
+Choose the exponent of $W$ in Lemma~\ref{patch} below $1/2$.
+The scaled normalized trace of $B$ on the patch is $O(1/W)$
+by the narrow-window estimate. The squared kernel on each
+distance dyad costs $O(1/W)$ by the ball bound, and the
+distance below $\epsilon$ costs $o(1)$ by the splitting
+at $\rho\epsilon$ used there. For the local interpolation
+use one pointwise unit-window estimate and one integrated
+narrow-window estimate on the square of $B(z,z)$.
+The estimates are summable after normalization as in
+Theorem~\ref{global}. At the two innermost scales use the
+same boundedness argument, since $P_\theta\le P$.
+\end{proof}
+
+
+\section{Models with the same and different return times}
+
+\paragraph{Screened Coulomb center.}
+Here is the nonreturn check for \eqref{yuk}. At angular
+momentum $J>0$ the radial turning equation is
+\[
+ J^2=F(r),\qquad F(r)=2re^{-ar}-r^2 e^{-2a}.
+\]
+In the allowed interval it has one nondegenerate maximum.
+Indeed $F'/2=e^{-ar}(1-ar)-r e^{-2a}$ has one zero
+before $ar=1$ and stays negative afterwards. Write $r_c$
+for that zero and $J_c^2=F(r_c)$. The angle in one radial
+oscillation is
+\[
+ \Theta(J)=2\int_{r_-}^{r_+}
+        \frac{J\dd r}{r\sqrt{F(r)-J^2}},\qquad 0<J<J_c .
+\]
+It is real analytic there by removing the two simple
+square-root singularities. It tends to $2\pi$ at $J=0$.
+To see this, fix a small inner radius, use $F$ as variable
+inside it and note that $\dd r/r=(1/F+O(1))\dd F$;
+outside, the integral tends to zero. At $J_c$ the harmonic
+radial linearization gives
+\[
+ \lim_{J\uparrow J_c}\Theta(J)
+   =2\pi\left(3+r_c V_a''(r_c)/V_a'(r_c)\right)^{-1/2}
+   =2\pi\left(1-\frac{(ar_c)^2}{1+ar_c}\right)^{-1/2}
+   >2\pi .
+\]
+The rational advances have zero measure. A return with
+reversed radial velocity requires that an integer multiple
+of the advance plus or minus twice the angular phase from
+a turning point equal a multiple of $2\pi$. For fixed
+$J$ these initial phases form a countable set. This proves
+(i) and hence \eqref{discont}.
+
+\paragraph{Two turning spheres and no Coulomb singularity.}
+Take $V(r)=(r^2+c/r^2)/2-1$ with $0<c<1$.
+The inner singularity is forbidden. One may leave the
+potential unchanged there since the local estimates on
+the allowed patches are unchanged. On a fixed smaller
+forbidden ball, use nested energy identities with the
+positive inverse-square potential retained, gaining
+arbitrary decay of the occupied mass there. As at
+infinity, Hardy's inequality gives the corresponding
+exchange estimate. The radial turning spheres have
+$r_\pm^2=1\pm\sqrt{1-c}$ and the angular advance is
+$\pi J/\sqrt{J^2+c}$. Indeed radial motion agrees with
+that of the oscillator with angular momentum
+$\sqrt{J^2+c}$ but the angle is multiplied by
+$J/\sqrt{J^2+c}$. Condition (i) follows as above.
+The two fluxes add to $2\sqrt{1-c}(r_-+r_+)$.
+Thus the coefficient in \eqref{flux} equals $1/4$
+when $c=1/4$. The radial energies are
+$h(2n+1+\sqrt{(l+1/2)^2+c/h^2})-1$, $n,l\ge0$,
+by the same change of centrifugal term in the radial
+Schr\"odinger equation.
+
+\paragraph{Oscillators.}
+For $V=\sum_i\omega_i^2 x_i^2/2-1$ with $\omega_i>0$ the
+volume divided by $4\pi$ is $2\sqrt2/(3\prod_i\omega_i)$.
+If the frequencies are commensurable, write
+$\omega_i=m_i\Omega$ with relatively prime positive
+integers $m_i$. Condition (ii) holds on taking
+$1/h=(k+1/2)\Omega+\sum_i\omega_i/2$ for integers $k$
+tending to infinity. In the incommensurable case take
+$\Omega=0$. To verify nonreturn, almost every starting
+point has three nonvanishing oscillator amplitudes.
+Equality of a single position coordinate requires either
+a whole number of its periods or a time determined by
+its initial phase modulo its period. Unless all three
+coordinates complete whole numbers of periods, these
+conditions fix at least one phase on a null set when
+the others are held fixed. The phases are uniform on
+the energy shell conditional on the three actions.
+Consequently \eqref{flux} gives
+\[
+ \frac{2\sqrt2}{3\prod_i\omega_i}
+ \left(\frac{\sum_i\omega_i^2}{12}+\frac{\Omega^2}{6}\right).
+\]
+For the isotropic unit oscillator the answer is
+$5\sqrt2/18$. Its exchange energy before local subtraction
+also admits an exact generating function \cite{trap}.
+By Proposition~\ref{frac}, for half filling the answer
+to the subtracted problem becomes $-\sqrt2/18$.
+For the half-filled Bohr atom it is $-1/3$.
+In each case the last shell contains a vanishing fraction
+of the particles. The logarithm nevertheless registers
+the change of occupation.
+
+\input{period_data}
+\begin{thebibliography}{9}
+\bibitem{bo} Z. Wen, \emph{Exchange beyond the local density
+approximation in the closed-shell Bohr atom}, companion research
+draft, \texttt{main.pdf}.
+\bibitem{sc} Z. Wen, \emph{The bulk logarithm in same-density
+exchange for a screened one-particle potential}, companion
+research draft, \texttt{screen.pdf}.
+\bibitem{fp} Z. Wen, \emph{The linear term beyond local exchange
+in a neutral screened atom}, companion research draft,
+\texttt{finite.pdf}.
+\bibitem{arg} N. Argaman, J. Redd, A. C. Cancio and K. Burke,
+Leading correction to the local density approximation for exchange
+in large-$Z$ atoms, Phys. Rev. Lett. \textbf{129}, 153001 (2022).
+\href{https://arxiv.org/abs/2204.01030}{arXiv:2204.01030}.
+\bibitem{redd} J. J. Redd, A. C. Cancio, N. Argaman and K. Burke,
+Investigations of the exchange energy of neutral atoms in the
+large-$Z$ limit,
+\href{https://arxiv.org/abs/2310.03982}{arXiv:2310.03982}.
+\bibitem{trap} P. Le Doussal, N. R. Smith and N. Argaman,
+Exact first-order effect of interactions on the ground-state
+energy of harmonically-confined fermions,
+\href{https://arxiv.org/abs/2311.09013}{arXiv:2311.09013}.
+\end{thebibliography}
+\end{document}
+

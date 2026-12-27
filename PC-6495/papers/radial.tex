@@ -1,0 +1,108 @@
+﻿\section{A test with radial eigenfunctions}\label{sec:numeric}
+The proof uses the single-shell Coulomb kernel at one point in
+the nuclear comparison. A useful numerical check should avoid
+that kernel entirely. We solved the radial equation in each angular
+momentum, imposing no semiclassical phases, and contracted the
+resulting orbitals using the three-dimensional Coulomb interaction.
+All numbers in this section are floating-point checks. Set
+$k=1/h$ and $s=\log r$. If $u_{jl}$ is a reduced radial function
+of unit norm in $\dd r$, write $y=u_{jl}/\sqrt r$. The equation is
+\[
+ -y''(s)+(l+1/2)^2y +2k^2r^2 V y=2k^2 r^2 E y .
+\]
+We evaluate the Thomas--Fermi field by integrating the autonomous
+equation of Section~\ref{sec:tf} backwards from the Sommerfeld
+asymptote. The additive shift of $s$ normalizes $\varphi(0)$ to
+one. In the conventional variable $x=a^{2/3}r$ the initial slope
+obtained in this way is about $-1.58807102$.
+
+A band inertia count at $E=0$ determines the number of states
+in a channel. Numerov counting gives starting intervals for
+inverse iteration with a centered 32nd-order stencil. Very
+shallow levels in the lowest channels are bracketed again by
+inertia of the full pencil. Node counts, orthogonality within
+each channel and agreement of successive iterates are checked
+before including orbital products. With $v_{jl}(s)=\sqrt r\,u_{jl}(r)$,
+the angular sum uses
+\[
+ A(z;s,t)=\sum_l (2l+1)P_l(z)\sum_j v_{jl}(s)v_{jl}(t).
+\]
+Here $z$ is the cosine between the two positions and $t$ denotes
+a second logarithmic radius in this section only. The unscaled
+positive Fock integral is the integral of $A^2$ in $\dd s\,\dd t\,
+\dd z/2$ against
+\[
+ e^{-(s+t)/2}\sum_{j=0}^{2L-2}P_j(z)e^{-(j+1/2)|s-t|},
+\]
+where $L$ is one plus the highest retained angular momentum.
+This truncation is exact after angular integration by polynomial
+degree. A Gauss rule with $2L$ nodes suffices. On the log grid
+the convolution uses the Fourier multiplier
+$(2j+1)/((j+1/2)^2+\omega^2)$, removing the periodic images of
+the monopole. A second calculation contracts the individual
+orbital products with squared Wigner $3j$ coefficients instead.
+Both use the same occupied density for the local energy.
+
+We tested the implementation against closed Bohr shells
+$K=1,6,10,22,40,60$ by rational shell-pair sums \cite{Bohr}, and
+against the harmonic oscillator at $k=8,16,24,32,40,48,64$
+with potential $r^2/2-1$. For the oscillator the reference in our
+units is $\pi^2 k^{-3/2}G_{k-1}$, with $G$ obtained by expanding
+the generating function of \cite[Eq.~(76)]{trap}. The maximum
+absolute differences in scaled exchange were $9.7\,10^{-10}$ and
+$4.0\,10^{-10}$, respectively, rounded upwards. On the neutral
+Thomas--Fermi field the two angular treatments agree within
+$4\,10^{-10}$ in the residual on their shared grid through
+$k=64$. A change to a wider box, a finer mesh and a 40th-order
+stencil changed the residual by less than $3\,10^{-10}$ on
+the ten checked scales up to $k=96$. The two constituent
+energies changed by more, up to $1.5\,10^{-6}$ in scaled units.
+Agreement under these changes does not certify the continuous
+spectral count.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/screen.pdf}
+\caption{The occupied negative spectrum in the prescribed
+Thomas--Fermi potential. (a) Integer $k=16,\dots,96$.
+The guide lines have their indicated slopes and both pass
+through the centroid of the last 33 points in logarithmic
+coordinates. The dashed slope is the interacting conjecture in
+the same units. (b) Fitted slopes of the exchange-hole residual
+for spatial windows, with their analytical limits. The last
+position denotes the unweighted integral.}
+\label{fig:tf}
+\end{figure}
+
+In Fig.~\ref{fig:tf}b, testing with $f_R=\exp[-(r/R)^2]$
+gives the predicted coefficient
+\[
+ b(R)=\frac7{12}-\frac19\int f_R n_{\rm TF}\dd x .
+\]
+The inner comparison extends from a constant inner cutoff to
+$f_R$ since the difference vanishes quadratically at zero,
+giving a summable factor $d^2$ in the crude annular bound. The
+same argument with rapid decay treats infinity. The table uses
+ordinary least squares with a free intercept and every integer
+$k$ in the indicated range.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$k$ range & $R=0.1$ & $R=1$ & $R=\infty$\\
+\midrule
+16--96&0.57970&0.55677&0.51557\\
+32--96&0.58060&0.55481&0.50105\\
+48--96&0.58084&0.55413&0.49854\\
+64--96&0.58094&0.55385&0.49797\\
+Limit&0.58112&0.55149&0.47222\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest calculation occupies $885\,108$ electrons at
+$k=96$, compared with $k^3=884\,736$. The smallest window shown
+in the table tests the inner coefficient much more closely than
+the whole atom tests the total. Even in the upper third of
+the series the unweighted slope is about five percent above
+its limit. This difference is much larger than the measured
+sensitivity to grid refinement.
+

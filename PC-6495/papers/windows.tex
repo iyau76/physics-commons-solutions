@@ -1,0 +1,143 @@
+\subsection{Two local spectral estimates with moving scales}
+We record explicitly two consequences of the comparison. One tests
+both sides of zero with a window slightly wider than the semiclassical
+parameter. The other needs an upper bound in the nucleus for a window
+narrower than that parameter. All statements are in local units, with
+one spin. The estimates include spectral atoms at the endpoints.
+
+\begin{lemma}[Two-sided band test]\label{lem:both}
+On the unit annulus of an interior or exterior comparison, suppose
+$-V_0$ is bounded above and below by positive constants on a fixed
+enlargement. For any nonzero smooth real cutoff $\chi$ there,
+and for either sign, one has
+\[
+ cD\epsilon^{-2}\le
+  \Tr\chi\Id_{[D\epsilon,2D\epsilon]}(\pm A)\chi
+      \le CD\epsilon^{-2}
+\]
+for sufficiently large fixed $D$ and sufficiently small $\epsilon$.
+The constants are uniform for the comparisons with uniform local
+bounds. The upper estimate holds also for the squared
+Hilbert--Schmidt norm after one $\epsilon\nabla$ on the localized
+columns.
+\end{lemma}
+\begin{proof}
+The upper bound follows from \eqref{eq:bands}, including its
+gradient version. For the lower bound, choose a nonnegative smooth
+$\psi\le1$ supported strictly between one and two and positive
+on a subinterval. Put $v=D\epsilon$. For $B$, the localized
+count below energy $E$ is
+\[
+ \frac{1}{6\pi^2\epsilon^3}
+ \int\chi^2[2(E-V_0)]_+^{3/2}\dd x+O(\epsilon^{-2})
+\]
+uniformly for small $|E|$. This is the short-time local Weyl
+bound in Section~\ref{sec:inputs}, applied after subtracting $E$.
+Uniformity follows from a common nonzero speed on the patch and
+the same local derivative bounds. Integrating against the derivative
+of $\psi(\pm E/v)$ gives a lower bound
+$c_0v\epsilon^{-3}-C_0\epsilon^{-2}$, with $c_0,C_0$ independent
+of $D$.
+
+To compare the trace of the smooth test for $A$ and $B$, use
+the resolvent identity at $z=v(s+\ii t)$ with bounded $s$ and
+$0<|t|\le 1$. On either side the squared localized resolvent
+norm in Hilbert--Schmidt class is bounded by
+$C\epsilon^{-3}/(v|t|^2)$, by \eqref{eq:bands} and dyadic
+summation up to infinity. The difference of the traces for
+the test function is at most $C\epsilon^{-3}\|R\|_\infty$:
+the almost analytic formula supplies $v$ times a weight
+$O(|t|^3)$ after rescaling. This is $o(\epsilon^{-2})$ by
+\eqref{eq:Rsize}. Taking $D$ large proves the result. In this
+argument the difference $R$ is globally small; the smoothly
+approximated potential agrees with the unmodified one outside
+the enlarged patch.
+\end{proof}
+
+
+\begin{lemma}[Moving nuclear window]\label{lem:moving}
+In the nuclear comparison, in length $d$ and energy $d^{-1}$
+units, put $\epsilon=h/\sqrt d$ and fix $\delta>0$.
+For $T=\min(d^{-\alpha},\epsilon^{-\alpha})$ with sufficiently
+small fixed $\alpha>0$, $|E|\le C\epsilon^\delta$ and any
+fixed cutoff $\chi$ inside the unit annulus, both
+$H=A$ and $H=B$ satisfy
+\begin{equation}\label{eq:thinNuc}
+ \epsilon^2\Tr\chi\Id_{|H-E|\le \epsilon/T}\chi\le C/T .
+\end{equation}
+For a smooth comparison $B$ the enlargement need only contain
+the propagation tube specified below. For the assertion about
+$A$ choose the comparison as above with globally small difference.
+\end{lemma}
+\begin{proof}
+The quantitative estimate to use from \cite{screen} is
+Lemma 9, \emph{Quantitative spectral separation}, in the part of
+the source in \texttt{core.tex}. We give the uniformities needed for the moving
+energy and the nonsmooth operator. Write
+$J=|x\times\xi|$, $I=x\cdot\xi$. On starting points with
+$J\ge c/T$ and
+$\big||\xi|^2/2+V_0-E\big|\le 2T^{-4}$, up to time $C_1T$,
+\[
+ cT^{-2}\le c'J^2\le r\le C(1+|t|)^{2/3},\qquad
+ I^2+J^2\asymp r,\qquad \dot I\asymp 1/r .
+\]
+In fact $d\le T^{-10}$ and $|E|T^4=o(1)$ by choice of
+$\alpha$. The energy equation gives
+$I^2+J^2=2r+O((d+|E|+T^{-4})r^2)$ and the radial derivative
+of the potential gives the assertion on $\dot I$. The upper
+radius follows by integrating $|\dot r|\le C/\sqrt r$.
+All bounds close by continuation inside a fixed enlargement
+of this tube. In the norm $|\delta x|+r^{3/2}|\delta\xi|$
+the linearized flow has growth rate at most $Cr^{-3/2}$,
+whose integral along the tube is bounded by
+\[
+ C\int \frac{|\dd I|}{\sqrt{I^2+J^2}}\le C'(1+\log T).
+\]
+The two norm conversions and each higher variation, by induction
+in the differentiated equation, have only polynomial losses in
+$T$. This also proves a uniform gap in $I$ for return to an
+initial phase box after any fixed small positive time, on
+the portion with both ends in the annulus.
+
+For $B$ majorize the spectral indicator by a nonnegative
+Schwartz function $m(T(B-E)/\epsilon)$ of compact time support,
+with $m\ge 1$ on $[-1,1]$. At a source cutoff split off the
+cap $J\le 2c/T$, using a smooth enlargement. The unit-window
+estimate with a short Fourier majorant gives normalized cost
+$C(T^{-2}+\epsilon T^C)$ for the cap: the section of the
+momentum sphere consists of two caps and all symbol derivatives
+used cost powers of $T$. On the remaining region the short
+Fourier times cost $C/T+O(\epsilon T^C)$ by the weight
+$T^{-1}\widehat m(t/T)$. At separated times insert a smooth
+energy cutoff at width $2T^{-4}$ about $E$. Integration by
+parts in time outside the cutoff and transport of symbols on
+the indicated tube inside it give, at any required fixed
+order $N$, a normalized error $O_N(\epsilon^N T^{C_N})$.
+Indeed the time generator is $B-E$, so no differentiated
+cutoff pays $E/\epsilon$. In the trace one inserts the initial
+small phase boxes also at the output. Their transported
+supports miss by the gap in $I$, and the commutator expansion
+and trace-norm localization of \cite{screen} use just the
+polynomial bounds proved above. Choose the finite order first,
+then $\alpha$ small. This proves \eqref{eq:thinNuc} for $B$.
+
+For transfer to $A$ it is convenient to control a resolvent
+weight of width $v=\epsilon/T$. The preceding argument holds
+for all smaller times $T'\in[1,T]$ with the same constants,
+keeping the comparison on the original larger tube. Sum
+dyadically at widths $2^jv$ to $\epsilon$, with normalized
+cost at most $C2^j/T$ before the factor $O(2^{-2j})$.
+For windows from $\epsilon$ upwards use the unit and larger
+band bounds about $E$, uniform by regularity at all nearby
+energies, and finally \eqref{eq:coarse}. It follows that
+\[
+ \epsilon^2 v^2\|(B-E-\ii v)^{-1}\chi\|_{\HS}^2\le C/T .
+\]
+The global perturbation bound on the enlarged tube gives
+$\|A-B\|/v\le C\epsilon^\kappa T^{C+1}=o(1)$ upon decreasing
+$\alpha$. The resolvent identity transfers the last bound to
+$A$. On the desired interval the spectral weight is at least
+one half. This proves the assertion even if zero lies in the
+continuous spectrum.
+\end{proof}
+

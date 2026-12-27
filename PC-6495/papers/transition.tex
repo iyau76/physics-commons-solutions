@@ -1,0 +1,756 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+
+\newcommand{\av}{\mathcal A}
+\newcommand{\ddx}{\frac{\dd x}{4\pi}}
+\newcommand{\dds}{\frac{\dd S}{4\pi}}
+\newcommand{\crad}{\mathfrak a}
+\title{The loss of the Kepler contribution to exchange\\
+under vanishing screening}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider filled one-particle spectra in screened Coulomb
+potentials whose strength of screening tends to zero. The classical
+turning sphere is kept fixed. With $h=(K+1/2)^{-1}$ and screening
+parameter $a=h^{\alpha/2}$, the coefficient of the exchange
+logarithm, normalized to one for the Bohr atom, is
+$5/9+(4/9)\min(\alpha,1)$ for $\alpha>0$.
+The additional term comes from the square of a wave that has
+completed a nonzero number of revolutions. We treat separately
+screening of the order of the separation between neighboring
+principal shells. A displacement of entire levels that depends
+on the angular momentum changes the linear and quadratic variations
+by equal and opposite logarithms.
+\end{abstract}
+
+\section{A joint limit}
+A small smooth change in a potential can remove a continuous
+family of closed classical orbits. For exchange this raises a
+scale question. How far must the trajectory miss its original
+position for the change to be observable at the level of the
+first logarithmic correction?
+
+For $a\ge0$ set
+\[
+ V_a(x)=-\frac{e^{-a|x|}}{|x|}+\frac{e^{-2a}}2,\qquad
+ H_a=-\frac{h^2}2\Delta+V_a,\qquad P_a=\Id_{(-\infty,0)}(H_a).
+\]
+Use the same $P_a$ for both spins. The residual, in the sign
+convention of the companion calculation \cite{per}, is
+\begin{equation}\label{def}
+ D_h(P;f)=\pi^2h^2\int f(x)
+ \left(\int\frac{|P(x,y)|^2}{|x-y|}\dd y
+ -\frac34(3/\pi)^{1/3}(2P(x,x))^{4/3}\right)\dd x .
+\end{equation}
+We take $f$ smooth, real and bounded. For the total $f=1$,
+the physical exchange energy minus its Dirac approximation
+is $-Z D_h/\pi^2$ when lengths are measured in units
+$(Zh^2)^{-1}$ of the physical Bohr radius. In particular the
+closed-shell Kepler sequence has $h^{-1}=K+1/2$, even though
+the number of particles is asymptotic to $(2/3)h^{-3}$.
+
+\begin{theorem}\label{main}
+Let $h=(K+1/2)^{-1}\downarrow0$, $a=a(h)\to0$. Write
+$\ell=\log(1/h)$ and
+\[
+ \beta_h=\frac{\log(1/\max(a^2,h))}{\ell}.
+\]
+Then
+\begin{equation}\label{joint}
+ \frac{D_h(P_a;f)}{\ell}
+  =\frac7{12}f(0)-\frac1{144}\int_{|x|=2} f\dds
+      +\frac{\beta_h}{6}\int_{|x|<2} f\ddx+o(1).
+\end{equation}
+In particular the total is $5/9+4\beta_h/9+o(1)$.
+\end{theorem}
+For a fixed nonzero $a$ the answer for the total is instead
+$17/36+(1+2a)e^{-2a}/12$ by \cite{per}. The difference between
+the two limiting procedures comes from the last term of
+\eqref{joint}. The charge and limiting slope at the boundary
+agree with the unscreened values throughout this joint limit.
+
+To see the relevant perturbation parameter, put $\mu=a^2$.
+The constant term of order $a$ cancels at every radius. On
+compact allowed annuli the expansion in every fixed $C^m$ norm is
+\begin{equation}
+ V_a=V_0+\mu W+O(\mu^{3/2}),\qquad W(r)=1-r/2 .
+\end{equation}
+A Kepler orbit at energy zero has semimajor axis one, period
+$T=2\pi$ and eccentricity $e=(1-J^2)^{1/2}$, where
+$J=|x\times\xi|$ is its angular momentum. In eccentric anomaly
+$u$ one has $r=1-e\cos u$, $\dd t=r\dd u$. The time average is
+\begin{equation}\label{av}
+ \av(J)=T^{-1}\int_0^T W(|X_t|)\dd t
+        =\frac{1+J^2}4 .
+\end{equation}
+Thus the return after one revolution is displaced
+transversely by order $\mu$ on almost every orbit. Pair
+separations from $\mu$ up to a fixed distance retain the
+logarithm of a closed orbit. Separations below $\mu$ do not.
+The quantum resolution of this comparison is $h$.
+The proof quantifies the three scales and treats separately
+the case in which $\mu/h$ stays bounded.
+
+\section{Which errors can contribute to the logarithm?}
+We state the local estimates used below, to specify precisely
+the input from \cite{sc,per}. The proof is by subsequences, on
+each of which $\mu/h\to c\in[0,\infty]$.
+The only region needing a new argument is a compact subset of
+$0<|x|<2$. Indeed all the a priori endpoint estimates of
+\cite{per}, from the growing-time patch estimate through the
+turning-layer bound, are uniform for this family. The smooth
+part of $V_a$ near the nucleus satisfies
+$|\partial^m(V_a+1/r)|\le C_m r^{1-m}$ for $m\ge1$, the
+turning surface is fixed and its outward slope is
+$(1+2a)e^{-2a}/4$. In the exterior the forbidden-region lower
+bound away from that surface is uniform. The endpoint proof uses
+only absence of short returns after dilation, in the limiting
+parabolic Kepler and constant-force problems respectively.
+To specify uniformity, on a nuclear shell of radius $d$
+the scaled field is
+$-e^{-ad|z|}/|z|+d e^{-2a}/2$ and the force remainder has
+norm $O(a^2d^2)$. On a surface patch of size $d$ the
+force differs from its value at the center by $O(d|z|)$.
+Thus the polynomial-time separation estimate of
+\cite[Lemma 2]{per} uses the same exponents as in
+\cite[Lemma 9]{sc}, based on finitely many uniform derivative
+bounds. In particular the cap estimate is quantitative down
+to aperture $W^{-1}$ as stated in \cite{per}.
+The endpoint calculation gives the first two terms in \eqref{joint} as the radii
+of the omitted neighborhoods tend to zero.
+
+On a regular patch use a spatial weight
+$w(x,y)=(f(x)+f(y))/2$ with a smooth cutoff near $x=y$.
+The fixed-distance tail costs $O(1)$ by the local row estimate
+of \cite{sc}. Put $p_a=\sqrt{-2V_a}$ and $L=H_a/h$.
+Choose a short-time step $Q=q(L)$, where
+\begin{equation}
+ q(s)=\int_s^\infty b(v)\dd v,\qquad
+ b(s)=(2\pi)^{-1}\int e^{-\ii st}\chi(t)\dd t .
+\end{equation}
+Here $\chi$ is even, smooth with compact support, and
+$\chi(0)=1$. Both the choice flat at zero and the choice
+$\chi(t)=t/(2\sin(t/2))$ near zero will be useful. The
+short-time calculation of \cite{sc,per} gives
+\begin{equation}\label{short}
+ D_h(Q;f)=\ell\int f\left(\frac{\Delta V_a}{9}
+                         +2\chi''(0)\right)\ddx+O(1).
+\end{equation}
+Only the local expression with cutoff $w$ is used here.
+In particular $\Delta V_a$ tends to zero on this patch.
+
+For $A=P_a-Q$, set $b_0=|x-y|$ and let $\phi(x,y)$ denote the
+positive short-path action at energy zero. All kernel integrals
+below include both spatial variables. By Taylor expansion of the
+density term and the distributional identity in \cite{sc},
+\begin{align}
+ D_h(P_a;f)-D_h(Q;f)
+ ={}&\pi^2 h^2 \int w\frac{|A|^2}{b_0}
+  +2\pi^2 h^2\,\mathrm{Re}\int
+   \left(R\overline{A}+hD\overline{(L_y A)}\right)+O(1),\label{var}\\
+ hD={}&-\frac{w\sin(\phi/h)}{2\pi^2 h b_0^2},\qquad
+ R=\frac{wQ}{b_0}-\frac{fp_a}{\pi h}\delta_{x=y}-H_{a,y}D .
+ \nonumber
+\end{align}
+$L_y$ acts in the second variable. The identity must be applied
+\emph{before} partitioning the integration by distance. In
+particular no differentiated cutoff of a distance annulus
+enters $R$.
+
+Here and below a dyad means a smooth partition at distances
+$b_0\asymp b\ge h$, with bounded derivatives after rescaling.
+Two properties of \eqref{var} will be useful.
+\begin{enumerate}
+\item The total contribution below $h$ is $O(1)$. Above $h$
+each of $hD,R$ has bounded operator norm per dyad. More precisely,
+with $\nu=(y-x)/b_0$,
+\begin{equation}\label{cos}
+ R(x,y)=\frac{1}{h b_0^2}
+ \left(r(x,\nu,b_0)\cos(\phi/h)+O(h/b_0)\right)
+\end{equation}
+where $r$ is real, bounded with angular derivatives. To check
+this last refinement, the terms proportional to $\sin(\phi/h)$
+on comparing $Q/b_0$ with $H_{a,y}D$ have common leading
+coefficient $w/(2\pi^2 b_0^4)$ and differ by $O(b_0^{-3})$.
+The cosine terms have common term $-wp_a(x)/(2\pi^2 h b_0^3)$.
+The remaining cosine amplitudes have the stated regularity
+by the short-wave formula in \cite{sc}. Although the linear
+estimate in Section~3 there is stated for a cutoff flat at
+zero, changing $\chi''(0)$ adds $O((hb_0)^{-1})$ to
+the kernel of $R$ on $b_0\ge h$, by the short-wave formula
+with general $\chi''(0)$. Below $h$ it adds $O(h^{-1}/b_0)$
+by the microscopic expansion. See also \cite[\S2]{per}.
+\item If $B$ is a spectral multiplier of $L$ satisfying
+$|B|\le m_*(L)$ for a fixed bounded rapidly decreasing envelope,
+each term of \eqref{var} with $A$ replaced by $B$ is $O(1)$ per
+dyad. This holds also after applying a fixed local smooth
+phase-space cutoff in the first variable. If the latter has
+symbol bounded by one on a set of limiting energy-surface
+measure $\delta$ and zero elsewhere on the surface, the
+limsup (taking the supremum over $h\le b\le b_*$ before
+passing to the limit) per dyad is $O(\sqrt\delta)$ in the linear term and
+$O(\delta)$ in the square.
+\end{enumerate}
+For the second assertion let the left cutoff be $C$ and let $\eta$
+be one near the spatial supports. By the microlocal unit-window
+bound in \cite{sc},
+\[
+ \limsup h^2\Tr C(1+L^2)m_*(L)C^*\le C_{m_*}\delta.
+\]
+This bound is uniform in the family of fields since it uses
+only a short-time upper majorant. Factor $CB\eta$ and $CBL\eta$
+through $|B|^{1/2}$ to get trace-norm bounds
+$O(\sqrt\delta)$ after multiplying by $h^2$ and taking limsup.
+For the square, the unit-distance estimate in \cite{sc} gives
+\[
+ h^2\int_{b_0\asymp b}\frac{|CB(x,y)|^2}{b_0}\dd x\dd y
+ \le C' h^2 \big(\|CB\|_{\HS}^2+\|CBL\|_{\HS}^2\big)
+\]
+by integration of the bound on each row in $y$. A bounded
+joint spectral multiplier of $L$ and the angular momentum,
+dominated by the same envelope, obeys identical estimates.
+For a general complex cutoff these arguments use the kernels
+of $CB$ and $CBL$ in the same order. The estimates are used
+after the linearization in \eqref{var}, without assigning a
+density energy to the cut-off matrix.
+
+A second use is to discard a spectral error $B$ satisfying
+\begin{equation}\label{small}
+ \limsup h^2\Tr\eta(1+L^2)|B|\eta\le \delta .
+\end{equation}
+The change is $O(\sqrt\delta)$ per dyad, including mixed
+quadratic terms by Cauchy--Schwarz. Throughout this argument
+the norm bound on $B$ is fixed. In particular an $o(1)$
+trace error in \eqref{small} suffices for a sharp logarithm.
+
+\section{Resolved precession}\label{res}
+Assume first $\mu/h\to\infty$. Choose $\chi$ flat at zero.
+At any fixed finite observation time we can discard arbitrarily
+small sets of phase points as in the preceding section.
+Keep a compact region where
+\begin{equation}\label{good}
+ J>0,\qquad
+ |\partial_\omega\av(|x\times p_0(x)\omega|)|>0,\qquad
+                      \omega\in\mathbb S^2 .
+\end{equation}
+Here $\partial_\omega$ is the angular gradient on the unit
+sphere. At fixed $x$ the excluded directions are the radial
+and tangent ones, of zero measure. The unperturbed ellipses
+stay in a smooth part of phase space and return to their
+starting position only at integer multiples of $T$. On fixed
+time intervals the same trajectories for $V_a$ stay away
+from the nucleus. Contributions from propagation at times
+separated from these multiples vanish to all orders near
+the diagonal on the retained region. The constants may
+depend on the region and time interval.
+
+\subsection{The kernel near a nonzero multiple of the Kepler period}
+For a fixed nonzero integer $n$, take a smooth time multiplier
+$u$ supported sufficiently close to $nT$. Consider the kernel
+\[
+ B_{n,u}=\frac1{2\pi}\int u(t)e^{-\ii tL}\dd t
+\]
+with the preceding phase-space cutoff applied in the first
+variable. We use the following local form. It applies also
+to $B_{n,u}L$ by differentiating the time multiplier.
+On smooth coordinate patches in direction, near the diagonal,
+\begin{equation}\label{ang}
+ B_{n,u}(x,y)=\frac{h^{-2}}{(2\pi)^3}
+ \int_{\mathbb S^2} e^{\ii S_n(x,y,\omega)/h}
+       d_n(x,y,\omega;h)\dd\omega+O(h^\infty).
+\end{equation}
+One can take a phase with
+\begin{align}
+ S_n(x,y,\omega)
+ &=s_n+p_0(x)(x-y)\cdot\omega
+   -nT\mu\,\av(|x\times p_0(x)\omega|)
+   +O(b_0^2+\mu b_0+\mu^{3/2}),\label{first}\\
+ |d_n(x,x,\omega;0)|_{a=0}
+ &= p_0(x)|u(nT)|\,|c_0(x,p_0(x)\omega)| .\label{norm}
+\end{align}
+Here $s_n$ is the action for $n$ complete revolutions at energy
+zero and $c_0$ is the symbol of the cutoff. The error in
+\eqref{first} and its fixed angular derivatives have the
+same bounds. The smooth leading amplitude on overlaps is to be
+summed with its phase, using a partition of unity there.
+
+
+\paragraph{Construction and normalization.}
+We give details because an ordinary position-space propagator
+can have a caustic at the return. At fixed times close to $nT$
+use the mixed projection with final position $x$ and initial
+momentum $\xi=q\omega$. At energy zero the differential of
+the flow at time $nT$ is
+\[
+ I-nT'(0) X_{H_0}\otimes\dd H_0 .
+\]
+Here $T(E)$ is the Kepler period at energy $E$ for the symbol
+$|\xi|^2/2+V_0$. This follows by differentiating the identity
+for the flow at time $nT(E)$. At fixed initial momentum the
+position derivative is
+$A=I-nT'(0)\xi\otimes\nabla V_0$.
+The equation $\det A=0$ cuts out a set of zero measure on
+the energy surface, since at each $x$ it prescribes the radial
+velocity. Discard small neighborhoods of these sets for the
+finitely many times being considered.
+
+The localized propagator has phase
+$F(t,x,\xi)-y\cdot\xi$ with
+$\partial_\xi F=Y$ the initial position and
+$\partial_t F=-H_a(Y,\xi)$. Its principal amplitude in
+$(2\pi h)^{-3}\dd\xi$ has modulus $|\det A|^{-1/2}$ at the
+unperturbed return before the symbol cutoff. For completeness,
+subdivide the trajectory into short intervals as in \cite{sc},
+compose the mixed phases by integration over intermediate
+positions and momenta, and insert a partition near the trajectory.
+Stationarity matches position and momentum at every junction.
+A vector in the nullspace of the intermediate Hessian would
+be a linearized trajectory with zero initial momentum variation
+and zero final position variation. Invertibility of $A$ makes
+it zero. This yields the mixed phase by stationary phase.
+The amplitude solves transport of a half-density, giving the
+indicated determinant (equivalently, on a plane wave the initial
+Lebesgue density is pushed forward by the position map).
+Possible Maslov phases have modulus one. All intervals are
+compact and lie off collision, so the construction, including
+its differentiated remainders, is uniform for small $a$.
+The short parametrices can be used with an energy cutoff
+equal to one near zero. Off that cutoff the integrated kernel
+is rapidly small by spectral decay.
+
+The stationary variables $q,t$ impose
+$\omega\cdot(Y-y)=0$ and $H_a(Y,\xi)=0$.
+At $y=x,a=0$ the Hessian in these variables has determinant
+$-p_0^2/\det A$. To see this, write $v=\nabla V_0$,
+$d=1-nT'(0)\xi\cdot v$ and $p=p_0(x)$. At fixed $x$,
+$Y_q=nT'(0)p\,\xi/d$ and $Y_t=-\xi/d$. The resulting
+matrix has first row $(nT'(0)p^2,-p)/d$ and second row
+$(-p,\xi\cdot v)/d$. The factor $q^2$ in $\dd\xi$ and the
+two stationary integrations therefore give exactly
+\eqref{norm}. The variation of the stationary action in
+the potential at fixed endpoints is minus its time integral,
+by the Hamilton--Jacobi equation. The term of order $\mu$
+is consequently $-nT\av(J)$. The action for a full revolution
+of energy zero is independent of the ellipse, equal to $2\pi$
+by integrating the orbital velocity squared over one period.
+This proves \eqref{ang}--\eqref{norm} with the asserted uniform
+derivative bounds.
+
+\subsection{Approximating the filled spectrum}
+For any fixed Schwartz $m$ with smooth compact Fourier support,
+the local spectral measure satisfies
+\begin{equation}\label{trace}
+ h^2\Tr\eta\,m(L)\eta\ \longrightarrow\
+ (2\pi)^{-3}\int m(s)\dd s
+ \int\eta(x)^2\delta\left(|\xi|^2/2+V_0(x)\right)\dd x\dd\xi
+\end{equation}
+for a compact regular cutoff $\eta$.
+The zero-time term gives the right side by \cite{sc}.
+By \eqref{first} at $b_0=0$, the angular phase at a nonzero
+return has derivative bounded below by a constant times
+$\mu$ on \eqref{good}. Repeated integration by parts gives
+$O_N((h/\mu)^N)$ after multiplication by $h^2$.
+The contribution from the phase points discarded for this
+fixed Fourier support tends to zero with their surface measure,
+by the uniform microlocal unit-window bound.
+This last step can be made by splitting the trace before
+subdividing its time integral.
+
+Choose an even $\chi_1\in C_c^\infty(\RR)$ equal to one near zero.
+For large fixed $M$ take the step $Q_M=q_M(L)$ built using
+$\chi_1(t/M)$. Then $P_a-Q_M$ satisfies \eqref{small} with
+$\delta=C/M$. Indeed its scalar error is bounded by
+$C_N\langle M s\rangle^{-N}$ at $L=s$. Majorize the error
+times $1+s^2$ by a positive rapidly decreasing function of $Ms$
+with compact Fourier support and integral $O(1/M)$ in $s$.
+Such a majorant is obtained by summing translates of a fixed
+band-limited positive bump with rapidly decreasing weights
+(the step error here has bounds to all orders). Apply
+\eqref{trace} before sending $M$ to infinity.
+In \eqref{var} we may therefore use $Q_M-Q$ for $A$ at a cost
+$O(M^{-1/2})$ in the normalized logarithm.
+
+\subsection{Pair separations above and below the missed return}
+The difference of the two steps has Fourier multiplier
+\[
+ u(t)=\frac{\chi_1(t/M)-\chi(t)}{\ii t}
+\]
+in the convention of \eqref{ang}. Its support avoids time zero.
+Partition near $nT$, $n\ne0$, and use once more the retained
+region \eqref{good}. For distances $b_0\le c_1\mu$ with
+$c_1$ small, angular nonstationarity applies as on the diagonal.
+Thus $B_{n,u}$ and $B_{n,u}L$ are $O_N(h^{-2}(h/\mu)^N)$
+there. For $h\le b_0\le c_1\mu$ this is
+$o((hb_0)^{-1})$ uniformly, which gives $o(1)$ in each
+term per dyad. The transition region
+$c_1\mu\le b_0\le C_1\mu$ has boundedly many dyads at
+fixed $c_1,C_1$ and is handled by the a priori estimates.
+
+Now let $b_0\ge C_1\mu$ with $C_1$ large and restrict
+$b_0$ to be small. Divide the angular phase after subtraction
+of $s_n$ by $b_0$. Its two stationary directions are perturbations
+of $\omega=\pm\nu$, with uniformly nondegenerate Hessians.
+At $\mu=0$ the critical values are exactly
+$s_n\pm\phi_0(x,y)$, since the paths between the endpoints
+differ from the two short signed arcs by $n$ complete
+revolutions. For the perturbed critical values we have
+\begin{equation}\label{critical}
+ S_{n,\pm}=s_n\pm\phi(x,y)
+ -nT\mu\,\av(|x\times p_0(x)\nu|)
+ +O\left(\mu b_0+\mu^{3/2}+\mu^2/b_0\right).
+\end{equation}
+The signs label the short signed actions. This expansion holds
+with a fixed number of derivatives in $x,\nu,b_0\partial_{b_0}$.
+Indeed expanding the critical value first in $\mu$ around
+the unperturbed stationary direction costs $O(\mu^2/b_0)$
+from the inverse angular Hessian, with the explicit
+$O(\mu^{3/2})$ Taylor error in the potential. The first
+derivative differs from its diagonal value by $O(b_0)$.
+The change of the short action is itself $O(\mu b_0)$.
+
+Each stationary term has amplitude in $B_{n,u}$ of modulus
+\begin{equation}\label{size}
+ \frac{1}{4\pi^2 h b_0}
+ \left(|u(nT)|\,|c_0(x,\mp p_0(x)\nu)|
+ +O\left(b_0+\mu/b_0+h/b_0+\mu\right)\right).
+\end{equation}
+In fact the two angular integrations give
+$2\pi h/(p_0 b_0)$ to leading order, canceling $p_0$ in
+\eqref{norm}. The amplitude inside the parentheses, before
+taking its modulus, has bounded angular and scaled distance
+derivatives. This follows by ordinary stationary phase with
+parameter $b_0/h$. The same bounds apply with the multiplier
+replaced by $-\ii u'$ for $B_{n,u}L$.
+
+We use the full phases in the paired integrals. The error
+in \eqref{critical} divided by $h$ need not vanish. The
+relative error after angular differentiation and division
+by $\mu$ is only $O(b_0+\sqrt\mu+\mu/b_0)$.
+Terms with opposite signs of the short
+action vanish after averaging on a dyad, by radial
+nonstationarity with large parameter $b/h$. For equal signs
+and different $n$, including the direct wave with $n=0$,
+the angular derivative of the phase difference is bounded
+below by a positive constant times $\mu$. This follows from
+\eqref{critical} and \eqref{good} by choosing $C_1$ sufficiently
+large and the upper distance cutoff sufficiently small for
+the fixed support. Integration by parts in direction gains
+$O(h/\mu)$. In particular both linear terms of \eqref{var}
+give $o(\ell)$. Here the bound \eqref{cos} is essential.
+A direct absolute bound using $Q/b_0$ would lose a power
+of distance.
+
+Only the separate squares in \eqref{size} remain. The errors
+$b_0+\mu/b_0+h/b_0+\mu$ have integral $o(\ell)$ in
+$\dd b_0/b_0$. We may therefore remove the discarded angular
+regions in the coefficient by letting their measure tend to
+zero. The two signs of a single $n$ give
+\[
+ \pi^2(4\pi)\frac{2}{16\pi^4}|u(nT)|^2\int f(x)\dd x
+ \int_{C_1\mu}^{b_*}\frac{\dd b_0}{b_0}
+ =2|u(nT)|^2\log(1/\mu)\int f\ddx+O(1)
+\]
+with $b_*$ the fixed upper cutoff. The changes of order-one
+cutoffs in this calculation are made at fixed $M$ and fixed
+discarded region. Summing and finally sending $M\to\infty$ gives
+\[
+ 2\sum_{n\ne0}\frac{1}{(nT)^2}=\frac16 .
+\]
+This proves the bulk assertion for $\mu/h\to\infty$.
+
+
+\section{Splitting a finite number of shells}
+
+Suppose now $\mu/h\to c<\infty$. On this scale a shift of
+the spectrum can change the occupation for some but not all
+angular momenta. Merely comparing the change of the wave
+functions with the spacing between successive principal shells
+would only be useful at $c=0$. We instead retain the angular
+dependence of the displacement.
+
+Let $\widehat J^2=-h^2\Delta_{\mathbb S^2}$ act in the angular
+variable. It commutes with $H_a$ and its nonnegative square
+root has eigenvalues $J_l=h\sqrt{l(l+1)}$.
+For every fixed $C$ and closed subinterval of $0<J_l<1$,
+the energies $E$ of $H_a$ with $|E|\le Ch$ in that channel obey
+\begin{equation}\label{lattice}
+ \frac Eh \in \mathbb Z+\tfrac12+c\av(J_l)+o(1),
+\end{equation}
+uniformly on the stated sets. To prove this, join $V_0$ to
+$V_a$ by linear interpolation. In the radial channel with
+measure $\dd r$, the operator has kinetic part
+$-h^2\partial_r^2/2$ and added centrifugal potential
+$J_l^2/(2r^2)$. Bound radial levels are simple. They stay
+within $o(1)$ of energy zero along the interpolation by the
+uniform bound $\|V_a-V_0\|_\infty=O(a)$ and the uniform gap to
+the continuum. On every fixed ball
+$(V_a-V_0)/\mu\to W$ uniformly. Outside the ball of radius four
+the eigenfunctions have exponentially small mass, uniformly,
+by the positive barrier beginning below radius four.
+Thus their eigenvalue derivatives in the interpolation
+parameter are $\mu(\av(J_l)+o(1))$.
+
+Here is the averaging argument for that last assertion.
+From any sequence, pass to $J_l\to J_*\in(0,1)$ and an
+interpolation parameter limit. The centrifugal barrier at
+zero bounds the radial kinetic energy and the expectation
+of $r^{-2}$ uniformly, by completing a square with $1/r$.
+Together with the exterior bound this makes every limiting
+phase-space measure a probability. The radial eigenvalue
+equation tested against a smooth interior observable and
+against its commutator divided by $h$ gives, respectively,
+support on energy zero and invariance under the limiting
+radial flow. These two assertions also follow by the
+principal-symbol and commutator formulas on compact
+subintervals, with no boundary term. The radial energy
+curve is a single smooth periodic orbit, including its
+two simple turning points. Normalized time on this curve
+is its only invariant probability. This gives \eqref{av}
+along every such sequence. Integrate the derivative and use
+the unperturbed energies $1/2-1/(2h^2 j^2)$ at positive
+integer principal index $j$. At $|E|=O(h)$ their ratios to
+$h$ lie within $O(h)$ of the half-integers. This proves
+\eqref{lattice}.
+
+Define the centered displacement
+\[
+ \delta(J)=c\av(J)-\lfloor c\av(J)+1/2\rfloor .
+\]
+It is smooth away from finitely many angular momenta.
+Exclude small neighborhoods of these and of $0,1$.
+Their Liouville measure over the patch tends to zero.
+Use the interpolating step $q_*$ of \cite{per}, determined by
+\[
+ \chi_*(t)=\zeta(t)\frac{t}{2\sin(t/2)},\qquad
+ \sum_{j\in\mathbb Z}\zeta(t+2\pi j)=1 ,
+\]
+where $\zeta$ is smooth, even and compactly supported in
+$(-2\pi,2\pi)$. Integrating the inverse transform of
+$\chi_*$ over each unit interval centered at an integer
+shows $q_*(j+1/2)=\Id_{j<0}$. On our retained set take a
+smooth extension of $\delta$, zero near the excluded
+endpoints and bounded by $1/2$. Then
+\begin{equation}\label{move}
+ P_a=q_*(L-\delta(\widehat J))+\text{small error}
+\end{equation}
+in the sense of \eqref{small}, after letting the excluded
+measure tend to zero. For bounded $L$ this follows directly
+from \eqref{lattice} away from the exceptional intervals.
+Outside a fixed energy window in $L$ the error has a common
+rapidly decreasing envelope. For the exceptional intervals
+use a smooth majorant in $\widehat J^2$ and the microlocal
+unit-window estimate. On a compact angular momentum range
+the principal symbol of this majorant is the same function
+of $|x\times\xi|^2$. This follows by smooth functional
+calculus on the sphere (in the regular patch one may first
+cut off large radial momenta). The part beyond any fixed
+$J>1$ separated from one has zero measure on the limiting
+energy surface. At fixed $|L|\le S$ the retained set has a uniform
+gap at the shifted step. We take $h\to0$ with $S$ and the
+angular cutoffs fixed, then send the excluded measure
+to zero and $S$ to infinity. These estimates justify \eqref{move}
+even when the threshold is an eigenvalue.
+
+Take $Q=q(L)$ to be the short-time part of $q_*$ with a
+time cutoff equal to one near zero, not shifting its argument.
+The remaining times of \eqref{move} are strictly inside
+one Kepler period and separated from zero, so their near-diagonal
+terms vanish up to errors of arbitrarily small normalized
+limsup. Indeed the joint Fourier representation just inserts
+a smooth angular operator with multiplier
+$\exp(\ii t\delta(\widehat J))$ at the initial or final end
+of the propagator. The fixed-time nonreturn argument applies
+on compact noncolliding sets. The discarded part costs
+arbitrarily little as in Section~\ref{res}.
+The surviving correction in \eqref{var} is the multiplier
+\begin{equation}
+ m(L,\widehat J),\qquad m(s,J)=q(s-\delta(J))-q(s).
+\end{equation}
+It has compact time support and is rapidly decreasing in $s$.
+The first two integrals are
+\begin{equation}\label{mom}
+ m_0(J)=\int m(s,J)\dd s=\delta(J),\qquad
+ m_1(J)=\int s m(s,J)\dd s=\delta(J)^2/2 .
+\end{equation}
+Differentiate in the displacement and use evenness and
+unit integral of $-q'$.
+
+For clarity, a general real smooth angular multiplier of this
+kind, even in momentum, has the following change of the bulk
+coefficient in \eqref{var}:
+\begin{equation}\label{cost}
+ \int f(x)\left\langle 2m_0(J)^2-4m_1(J)\right\rangle_\nu\ddx ,
+ \qquad J=|x\times p_0(x)\nu|.
+\end{equation}
+The brackets mean uniform average over the unit sphere.
+Indeed the stationary integrations giving \eqref{ang} and
+\eqref{size} at time zero give
+\[
+ B(x,y)=\frac{1}{2\pi^2 h b_0}
+ \left(m_0(|x\times p_a(x)\nu|)
+         \sin(\phi/h)+O(b_0+h/b_0)\right)
+\]
+for $h\le b_0\le b_*$. The sign of the sine follows from
+$\int_{\mathbb S^2}e^{\ii z\omega\cdot\nu}\dd\omega
+=4\pi\sin z/z$. For $BL$ replace $m_0$ by $m_1$.
+In \eqref{var} the $R$ term pairs a cosine and a sine, giving
+zero logarithm by radial integration by parts. The square
+and $hD$ terms average $\sin^2$ to $1/2$, giving respectively
+$2m_0^2$ and $-4m_1$. This proves \eqref{cost}.
+The two expressions in \eqref{mom} cancel pointwise in
+\eqref{cost}. Since $\chi_*''(0)=1/12$, the short-time
+answer is precisely $1/6$ per unit normalized volume.
+This establishes \eqref{joint} also at finite $c$, for which
+$\beta_h\to1$. The subsequence argument proves the theorem.
+
+
+\section{A distinction between two ways of filling a shell}
+A consequence can be checked directly in the unperturbed
+Coulomb atom. Let $B_K$ be the one-spin projector of the last
+principal shell and let $0\le\theta\le1$ be a piecewise
+smooth function of angular momentum on $[0,1]$, with finitely
+many discontinuities. Set
+\[
+ P_\theta=P_0-(1-\theta(\widehat J))B_K .
+\]
+This specifies a one-body matrix. No choice of a many-body
+covariance is implicit.
+\begin{corollary}\label{fill}
+The limit for $P_\theta$ is the right side of \eqref{joint}
+with $\beta_h=1$ and the following addition:
+\[
+ -2\int_{|x|<2} f(x)
+        \left\langle\theta(J)(1-\theta(J))\right\rangle_\nu\ddx .
+\]
+\end{corollary}
+\begin{proof}
+Interpolate $B_K$ by $b_*(L+1/2)$ with $b_*$ the inverse
+Fourier transform of $\zeta$ alone. Thus $b_*(j)=\Id_{j=0}$ for
+integer $j$. Remove angular discontinuities by the same
+unit-window argument and apply \eqref{cost} to the short-time
+part of $-(1-\theta(J))b_*(s+1/2)$. The two moments are
+$-(1-\theta)$ and $(1-\theta)/2$. The estimates in the
+endpoint proof for a single partly filled shell of \cite{per}
+use only the positive majorant $B_K$ for both the matrix
+and the absolute value of its difference from the full shell.
+They therefore hold for the angular selection as well.
+\end{proof}
+
+For instance, selecting only the orbitals with
+$J_l<1/\sqrt 2$ retains a fraction tending to $1/2$ of the
+last shell, since the number of its spin orbitals in the
+$l$ channel is $2(2l+1)$. The coefficient for the total
+is one. Assigning occupation $1/2$ to every orbital of
+that shell gives $-1/3$. The difference persists in the limit
+even though each prescription changes a vanishing fraction
+of the electron count. More generally, if several complete
+adjacent clusters are removed in an angular sector, the
+same computation gives $m_0=-j,\ m_1=j^2/2$ for $j$
+successive shells and hence no change in the logarithm.
+This is the cancellation used in the regime of bounded
+splitting.
+
+\input{transition_data}
+\begin{thebibliography}{9}
+\bibitem{sc} Z. Wen, \emph{The bulk logarithm in same-density
+exchange for a screened one-particle potential},
+companion research draft, \texttt{screen.pdf}.
+\bibitem{per} Z. Wen, \emph{The exchange logarithm at a regular
+turning surface and the contribution of closed orbits},
+companion research draft, \texttt{period.pdf}.
+\end{thebibliography}
+\end{document}
+

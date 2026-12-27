@@ -1,0 +1,51 @@
+\section{Shell selection in finite spectra}
+
+A fit at a single position relative to a principal shell may
+appear to give a more accurate limiting coefficient than an
+average. The following example shows why a second test is useful.
+We diagonalized the radial Hamiltonians on a logarithmic mesh
+and integrated the exchange square with partial waves, using
+the same code as \cite{per}. At each $k=1/h$ we first subtracted
+the Dirac energy of that particular density. In the angular
+selection we used $l(l+1)<k^2/2$ in the last shell, which
+implements the indicated cutoff up to $O(h^2)$ in squared
+angular momentum.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/joint.pdf}
+\caption{Exchange residual for $f=1$ after subtracting the
+predicted logarithm. \textbf{a}, Angular selection and a
+Yukawa perturbation on the scale of the level spacing,
+$k=K+1/2$. \textbf{b}, $a^2=0.45\sqrt h$.
+The triangles give the same sequence of $k$ as in panel a.
+Each group of grey points uses $k=K+(i+1/2)/10$,
+$i=0,\ldots,9$. Circles give the group means. The average
+is taken on the residual, with no mixing of one-body matrices.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Sequence & Full & Upper half & Last four & Limit\\
+\midrule
+Angular selection &0.939&0.956&0.963&1\\
+$a^2=4h/3$ &0.865&0.927&0.933&1\\
+$a^2=0.45\sqrt{h}$ &0.776&0.676&0.457&$7/9$\\
+Same, ten offsets &0.843&0.816&0.818&$7/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The slopes are ordinary least squares with an intercept against
+$\log k$. The first three sequences have 15 abscissae from
+$K=24$ to $192$, with the upper half starting at $80$.
+The last uses nine groups from $24$ to $208$, starting at $88$
+in the second fit, with the group means of $\log k$.
+Its limit column gives the prediction for the central sequence
+as a guide. Theorem~\ref{main} uses the half-integer sequence.
+In the intermediate case, shifting the shell offset changes
+$D_h$ by a visible fraction of its rise over a factor of two
+in $k$. The individual fit closest to $7/9$ is also the least
+stable under changing the interval. The comparison tests the
+finite spectra and gives no independently precise measurement
+of the asymptotic coefficient.

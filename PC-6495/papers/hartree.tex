@@ -1,0 +1,1240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+\title{The exchange logarithm at the self-consistent\\density of a neutral Hartree atom}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+The coefficient in a prescribed screening field may depend on two
+idealizations. The negative spectrum need not have the nuclear
+charge as its particle number, and the charge generating the field
+can differ from the occupied density. We impose both conditions by
+minimizing the spin-degenerate reduced Hartree--Fock functional.
+For the density of this minimizer we obtain the coefficient
+$-17/(108\pi^2)$ of $Z\log Z$ in exact exchange minus Dirac
+exchange, including the right derivative of the fixed-density
+ensemble functional in an open shell. The argument uses the
+one-particle exchange estimates of the accompanying papers.
+It gives a way of testing which properties of a screening field
+can change the coefficient. The density of the interacting
+Schr\"odinger atom remains a separate problem.
+\end{abstract}
+
+\section{The two uses of the electron density}
+The electrostatic field of an atom is determined by its density.
+The definition of exchange uses that density a second time, in a
+constrained kinetic-energy minimization. In the reduced
+Hartree--Fock model the Euler equation lets us relate the two
+uses without an inverse Kohn--Sham assumption. This is useful for
+separating the effect of electrostatic screening from the effect
+of an additional exchange-correlation potential. We use the
+reduced model in the sense of Solovej \cite{rHF}. The usual
+exchange operator is absent from the equation for the orbitals.
+
+In atomic units set $N=Z\in\mathbb N$, and minimize
+\begin{equation}\label{eq:min}
+ \Tr(-\Delta/2-Z/|x|)\gamma + J[n_\gamma],\qquad
+ J[n]=\tfrac12\iint\frac{n(x)n(y)}{|x-y|}\dd x\dd y ,
+\end{equation}
+over $0\le\gamma\le1$ of trace $Z$ on the spin-one-half
+one-particle space with finite kinetic energy. Here
+$n_\gamma$ is the spin trace of its diagonal. Write $n_Z^{\rm H}$
+for the minimizing density. For a prescribed density $n$, put
+\begin{equation}\label{eq:right}
+ F_\lambda[n]=\inf_{\Gamma\mapsto n}
+ \Tr\Gamma\left(\sum_i-\Delta_i/2+
+       \lambda\sum_{i<j}|x_i-x_j|^{-1}\right),\qquad
+ E_x[n]=\partial_{\lambda+}F_\lambda[n]\big|_{\lambda=0}-J[n] .
+\end{equation}
+The search uses antisymmetric fixed-$N$ ensembles. The reference is
+$E_x^{\rm D}[n]=-\tfrac34(3/\pi)^{1/3}\int n^{4/3}$.
+The distinction between a right derivative and a formula using
+fractional occupations is relevant for these atoms.
+
+\begin{theorem}\label{thm:main}
+Subject to the one-particle and Bohr-shell estimates specified
+in Section~\ref{sec:inputs}, the neutral reduced Hartree--Fock
+densities satisfy
+\begin{equation}\label{eq:main}
+ E_x[n_Z^{\rm H}]-E_x^{\rm D}[n_Z^{\rm H}]
+ =-\frac{17}{108\pi^2} Z\log Z+o(Z\log Z) .
+\end{equation}
+The same coefficient holds for the Fock expression using the
+spin-symmetric minimizing one-body matrix.
+\end{theorem}
+
+The conjecture of Argaman et al.\ \cite{ARCB} for the interacting
+density would give $27$ in place of $17$. This difference is
+of leading order for the residual. A derivation that first neglects
+the exchange-correlation potential and then appeals to the relative
+accuracy of Thomas--Fermi theory cannot justify the conjecture.
+
+\subsection{Scaled variables}
+Set $h=Z^{-1/3}$, measure lengths in units $Z^{-1/3}$ and energies
+in units $Z^{4/3}$. From here on $r$ is a scaled radius. Write
+$P$ for one spin block of a rotation- and spin-averaged minimizing
+matrix, $n=2h^3P(x,x)$ for the normalized density, and
+\begin{equation}\label{eq:field}
+ U(r)=\frac1r-(n*|\cdot|^{-1})(x),\quad
+ q(r)=\int_{|x|>r}n(x)\dd x,\quad
+ U(r)=\int_r^\infty\frac{q(t)}{t^2}\dd t .
+\end{equation}
+The radial formula follows from Newton's theorem. For related
+screening estimates in full Hartree--Fock theory see \cite{HF}. With a chemical
+potential $-\lambda\le0$ set $W=U-\lambda$ and $H=-h^2\Delta/2-W$.
+Then
+\begin{equation}\label{eq:projector}
+ \Id_{H<0}\le P\le\Id_{H\le0},\qquad
+ \Delta W=4\pi n\quad (r>0) .
+\end{equation}
+The symbol $\lambda$ in these equations is unrelated to the
+coupling parameter in \eqref{eq:right}.
+
+Here are details ensuring that this problem is well defined. First
+minimize with trace at most $Z$. The kinetic energy is bounded along
+a minimizing sequence by the Coulomb form bound. Weak compactness
+of positive trace-class matrices with a kinetic weight gives a
+limit, with convergence of densities against compactly supported
+bounded multipliers by local compactness. The nuclear potential
+also passes to the limit by the local compactness of its form
+and its decay at infinity. Positivity and truncation give lower
+semicontinuity of $J$. Strict convexity in the density and rotation
+invariance give a unique radial density. The first variation says
+that the matrix minimizes the linear form in the resulting
+potential. If fewer than $Z$ particles were bound, the unscreened
+charge would give an attractive Coulomb tail with infinitely many
+negative levels, by disjoint annular test functions. This contradicts
+the linear minimum. Filling the levels gives \eqref{eq:projector},
+allowing the top occupied level itself as chemical potential.
+Averaging over spin and rotations preserves the minimum.
+In particular $0\le U\le 1/r$.
+
+The screening potential at the origin is bounded independently of
+$h$. Indeed the fermionic Lieb--Thirring inequality \cite{LT} bounds
+$\int n^{5/3}$ by a constant times the normalized scaled kinetic
+energy. The variational energy is nonpositive since the empty
+matrix was admissible. The nuclear attraction is at most
+$1+C\|n\|_{5/3}$ by splitting at one. Thus both quantities are
+bounded, and Newton's theorem gives
+\begin{equation}
+ U(r)=1/r+O(1).
+\end{equation}
+Also $\lambda=O(1)$ by counting the negative levels of the pure
+Coulomb problem below $-\lambda$.
+
+
+\subsection{Input from the one-particle analysis}\label{sec:inputs}
+For a one-spin matrix $P$, a smooth real test $f$, and a parameter
+$\epsilon$, put
+\begin{align}\label{eq:def}
+ \cX_\epsilon(P,f)&=\pi^2\epsilon^2\iint
+                f(x)\frac{|P(x,y)|^2}{|x-y|}\dd x\dd y,\\
+ \cD_\epsilon(P,f)&=\cX_\epsilon(P,f)
+       +\pi^2\epsilon^2 E_x^{\rm D}[2P(\cdot,\cdot)|_{\diag}] .
+       \nonumber
+\end{align}
+In the second line the integrand of the Dirac energy is also
+multiplied by $f$. We use only the electron-position (Slater)
+convention. For clarity, the results from \cite{screen,bohr}
+used below are as follows.
+
+\begin{enumerate}
+\item On a smooth allowed annulus at zero energy for
+$-\epsilon^2\Delta/2+V$, the residual for the occupied matrix
+$P_0$ is $O(1+|\log\epsilon|)$. If almost every classical ray on
+the energy surface misses its initial position at all nonzero
+times, the coefficient of $\log(1/\epsilon)$ is
+$\int f\,\Delta V\,\dd x/(36\pi)$. The neutral Thomas--Fermi field
+has this property. Local convergence in sufficiently many derivatives
+along fixed compact portions of the limiting flow suffices in the
+nonreturn proof. Indeed the good compact sets for a fixed time
+window retain their positive separation. The exceptional sets may
+then shrink as in the proof for a fixed field.
+\item At a shrinking inner scale $d$, with
+$\epsilon=h/\sqrt d$, the nuclear comparison in \cite{screen}
+gives a common annular value $c(f)$ up to
+$o(1)+O((d^\beta+\epsilon^\beta)\log(1/\epsilon))$. For
+$f(r)=\zeta(r)-\zeta(2r)$, where $\zeta$ decreases smoothly from
+one to zero on $[1,2]$, one has $2c(f)/\log 2=7/12$
+by the closed-shell spatial coefficient of \cite{bohr}. We check
+the flow and regularity conditions needed to use that comparison
+in Section~\ref{sec:apply}.
+\item The short-time exchange operator after subtracting the
+Dirac derivative admits the decomposition of \cite{screen}
+\[
+ \frac{w(x,y)Q(x,y)}{|x-y|}-
+ \frac{f(x)\sqrt{-2V(x)}}{\pi\epsilon}\delta(x-y)
+      =H_{0,y}D(x,y)+R(x,y),
+\]
+\[
+ \epsilon\|D\|+\|R\|\le C(1+|\log\epsilon|).
+\]
+Here $Q$ is the short-time smoothed step for $H_0=-\epsilon^2\Delta/2+V$
+and $w$ is a symmetric spatial weight equal to
+$(f(x)+f(y))/2$ at small separations, cut off in the allowed
+patch. Moreover $\cX_\epsilon(P_0-Q,|f|)=O(1+|\log\epsilon|)$,
+the diagonal of $P_0$ differs from $(-2V)^{3/2}/(6\pi^2\epsilon^3)$
+by $O(\epsilon^{-2})$, and the exchange of $P_0$ at fixed positive
+separation from the diagonal is $O(1)$ with the same spatial cutoff.
+These are the local step, ball and smoothing estimates of
+\cite{screen}. A finite number of uniformly bounded derivatives
+suffices for each of the estimates. All cutoffs can be enlarged a
+fixed amount.
+\end{enumerate}
+
+There are two difficulties in applying these facts to
+\eqref{eq:projector}. The annuli must stay classically allowed even
+when their radius tends to infinity, up to a scale where the
+remaining exchange becomes small. Also the density in Poisson's
+equation contains oscillations. Differentiating them indefinitely
+would destroy the uniform symbol bounds. We address these issues
+in turn.
+
+\section{The charge outside a sphere}\label{sec:charge}
+
+We use a local bound valid without differentiating the potential.
+For $A=-\epsilon^2\Delta/2+V$ with $|V|\le C$ on a fixed enlarged
+patch and $0<\epsilon\le 1$,
+\begin{equation}\label{eq:coarse}
+ \Id_{A\le J}(x,x)\le C'\epsilon^{-3}(1+J_+)^{3/2}
+\end{equation}
+in its interior. Indeed, in a band $|E|\le M$ with $M\ge1$,
+a unit vector has local $H^2$ bounds at scale
+$\epsilon/\sqrt M$ by interior elliptic estimates, so the
+squared evaluation norm is at most $C(\sqrt M/\epsilon)^3$.
+For a deep negative band $[-2M,-M]$, $M\ge 2C+2$, insert nested
+cutoffs in the resolvent of $A/M$ at spectral values in the
+band, using a bounded extension of the potential on the patch.
+A smooth cutoff in energy equal to one on the band and supported
+below $-3/4$ has zero local model operator if the extension is
+bounded below by $-C$. Commuting through disjoint spatial cutoffs
+in its almost analytic resolvent integral gains arbitrarily many
+powers of $\epsilon/\sqrt M$. Each commutator contains only
+derivatives of a spatial cutoff and at most one scaled derivative
+of a resolvent, bounded by the interior energy estimate with
+polynomial loss in $|\operatorname{Im} z|^{-1}$. One final interior
+$H^2$ estimate applies also to the cutoff times $A/M$. This
+bounds the squared evaluation norms in the deep bands by
+$C_j(\epsilon/\sqrt M)^j$ for any fixed $j$. Summation proves
+\eqref{eq:coarse}. Only a global self-adjoint resolvent bound
+was needed outside the patch.
+
+We will also use local weak convergence for $\epsilon\to0$ and
+potentials converging uniformly on a larger patch to a continuous
+limit $V_0$:
+\begin{equation}\label{eq:weak}
+ 2\epsilon^3 P(x,x)\dd x\ \rightharpoonup\
+       \frac{(-2V_0)_+^{3/2}}{3\pi^2}\dd x .
+\end{equation}
+Here $P$ can fill any fraction at energy zero. For a proof, first
+test a smooth compact energy function. The same local resolvent
+argument replaces the potential outside the patch, with arbitrary
+power error. Approximate the extended potential uniformly by a
+smooth potential with a common lower bound. For two such globally
+bounded potentials a resolvent difference tested on the diagonal
+is bounded by $C\epsilon^{-3}\|V_1-V_2\|_\infty$ times a polynomial
+in the inverse imaginary part, on a fixed spectral rectangle.
+Indeed each resolvent maps a point mass into $L^2$ with norm
+$O(\epsilon^{-3/2})$ times that polynomial by \eqref{eq:coarse}
+and dyadic summation. Smooth functional calculus now gives the
+phase-space integral. Upper and lower smooth cutoffs at zero and
+the deep negative bound prove \eqref{eq:weak}. This proof only
+requires the energy surface to have zero phase volume.
+
+
+\begin{lemma}[Exterior charge]\label{lem:tail}
+With constants independent of $h$,
+\begin{equation}\label{eq:qbound}
+ q(r)\le C(r^{-3}+h^3),\qquad \lambda\le C h^4 .
+\end{equation}
+The fields $U$ converge locally in $C^1$ on $r>0$ to the neutral
+Thomas--Fermi attraction $U_{\rm TF}$. Along $d\to\infty$, $hd\to0$,
+\begin{equation}\label{eq:Sommerfeld}
+ d^4 W(dr)\longrightarrow C_{\rm S} r^{-4}
+       \quad\hbox{in } C^1_{\rm loc}(r>0),\qquad
+ C_{\rm S}=(12/a)^2,\quad a=\frac{4\,2^{3/2}}{3\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose the maximum of $q(d)/(d^{-3}+h^3)$ tends to infinity,
+choosing a maximizing radius for each $h$ along a sequence.
+The ratio tends to zero at either end of the positive axis for
+fixed $h$. Write $m=q(d)$, so $q(d/2)\le 8m$, $d^3m\to\infty$
+and $m/h^3\to\infty$. In units of length $d$ and energy $m/d$
+the parameter is $\epsilon=h/\sqrt{dm}\to0$, since its square equals
+$(h^3/m)^{2/3}(d^3m)^{-1/3}$. The rescaled
+attraction $u(r)=dU(dr)/m$ is bounded and Lipschitz on $r\ge1/2$,
+and $-u'(r)\ge1$ for $1/2\le r\le1$.
+
+We claim $u(1)-d\lambda/m\le-1/8$ for all sufficiently late
+members of the sequence. Otherwise there is a uniformly allowed
+subannulus in $1/2<r<3/4$ along a subsequence for which the
+rescaled chemical shift stays bounded. By compactness and
+\eqref{eq:weak} the particle number there is at least $c\epsilon^{-3}$.
+Its fraction of the atom is at least $c(dm)^{3/2}$, exceeding
+$8m$ because $d^3m\to\infty$. This proves the claim.
+Consequently the exterior $r>1-c$ in these units is forbidden
+by a fixed amount. For a smooth cutoff $\chi$ supported there
+and equal to one on $r\ge1$, the eigenfunction equation at
+energy at most zero gives
+\begin{equation}\label{eq:IMS}
+ c'\int\chi^2|\psi|^2\le
+            \tfrac12\epsilon^2\int|\nabla\chi|^2|\psi|^2.
+\end{equation}
+Sum over occupied states. This gives $m\le C\epsilon^2 q(d/2)$,
+a contradiction. The first bound in \eqref{eq:qbound} follows.
+The same argument with a uniformly forbidden annulus works when
+the rescaled chemical shift diverges.
+
+On fixed annuli, subsequential limits of $U$ exist by
+\eqref{eq:field}. The local bound \eqref{eq:coarse} and the radial
+Poisson equation give $C^1$ compactness.
+For any limit chemical shift $\lambda_0$, \eqref{eq:weak} gives
+\[
+ \Delta U_0=a(U_0-\lambda_0)_+^{3/2},\qquad
+ U_0=1/r+O(1)\quad(r\downarrow0),\qquad
+ U_0=O(r^{-4})\quad(r\to\infty).
+\]
+The last bound follows by integrating the first estimate in
+\eqref{eq:qbound}. A positive $\lambda_0$ would give a harmonic
+exterior with this decay and hence a zero solution, contrary to
+uniqueness of the radial initial-value problem and the singularity
+at zero. Thus $\lambda_0=0$ and the limit is the unique neutral
+Thomas--Fermi solution.
+
+We next show that the exterior charge cannot fall much faster
+than $d^{-3}$ when $hd$ is small. In the scale $d\to\infty$,
+$hd\to0$ use length $d$, energy $d^{-4}$ and parameter
+$\epsilon=hd$. The rescaled enclosed exterior charge
+$Q(r)=d^3 q(dr)$ is bounded by $C(r^{-3}+\epsilon^3)$.
+If $Q(1)$ is bounded below by a positive constant then $d^4\lambda$
+stays bounded, by \eqref{eq:IMS} and the bound on $Q(1/2)$.
+The potential $u(r)=d^4U(dr)$ has the same compactness as above.
+In fact $2\epsilon^3$ times the new one-spin diagonal equals
+$d^6 n(dr)$, exactly the rescaled source of the Poisson equation.
+Every limiting field now satisfies
+\begin{equation}\label{eq:limit}
+ \Delta u=a u^{3/2},\quad 0\le u\le C r^{-4},
+ \quad \lim d^4\lambda=0,\quad
+ -r^2 u'(r)=\lim Q(r),
+\end{equation}
+where the limits are subsequential. Positivity of the limiting
+charge at one excludes the identically zero field, so the same
+harmonic-exterior argument excludes a positive shift.
+
+For a fixed large $r_*$ the limiting Thomas--Fermi charge satisfies
+$r^3q_{\rm TF}(r)\to4 C_{\rm S}$ as $r\to\infty$.
+Indeed $\varphi=r U_{\rm TF}$ has $\varphi''\sim12C_{\rm S}r^{-5}$
+and $\varphi'(\infty)=0$, hence $-\varphi'\sim3C_{\rm S}r^{-4}$.
+The charge is $\varphi-r\varphi'$.
+Choose $0<b<4 C_{\rm S}$ below its infimum on
+$[r_*,\infty)$. If along any sequence with $d\to\infty$,
+$hd\to0$ one has $d^3q(d)\le b$, pass instead to the first
+crossing of $b$ after $r_*$. These new radii also tend to infinity.
+At this scale $Q(1)=b$ and the limiting $Q(r)\ge b r^{-3}$ on
+$0<r<1$. The latter inequality gives $r^4u(r)\ge c>0$ near zero.
+
+To classify such limits set $s=\log r$ and $y=r^4u/C_{\rm S}$.
+The bounded function $y$ has bounded derivative by the charge
+bound and obeys
+\[
+ y''-7y'=12(y^{3/2}-y).
+\]
+The quantity
+$\tfrac12(y')^2+6y^2-\tfrac{24}5 y^{5/2}$ increases with
+derivative $7(y')^2$. Both limit sets consist of equilibria
+by compactness of time translates and this identity. The lower
+bound near $s=-\infty$ forces $y\to1$ there. The other equilibrium
+$0$ has lower energy, so the solution is identically one.
+This contradicts $Q(1)=b$. The lower bound therefore holds
+throughout the indicated exterior scale. Repeating the classification
+at any such scale gives \eqref{eq:Sommerfeld}, since for each
+fixed $r>0$ the lower bound applies at $dr$ as well.
+
+Finally, if $\lambda/h^4$ were unbounded take a subsequence and
+$d=\lambda^{-1/4}$. We already know $\lambda\to0$, and now
+$hd\to0$, contradicting the zero limit of $d^4\lambda$.
+\end{proof}
+
+For $r\gtrsim h^{-1}$ we only need a rough bound. The total
+number of particles there is bounded by \eqref{eq:qbound}.
+On annuli of size $d\ge c/h$, in energy units $h^2/d^2$ the
+attraction is bounded by $C_c(1+hd)$ by \eqref{eq:field}.
+The chemical shift can be dropped for an upper spectral bound.
+Dividing once more by $M_1=1+hd$ gives a bounded attraction
+with parameter $M_1^{-1/2}$. In this normalization
+\eqref{eq:coarse} bounds the diagonal in the original scaled coordinates by
+$C_c d^{-3}(1+hd)^{3/2}\le C_c h^3$ on this region. The row
+estimate $\int|P(x,y)|^2\dd y\le P(x,x)$ and the diagonal bound
+on the ball of radius $c/(2h)$ show that both the exchange and
+Dirac contributions to $\cD_h$ are $O_c(h^3)$ there.
+
+
+\section{Smoothing only the oscillating part}\label{sec:smooth}
+On a fixed allowed annulus, in the local units of the preceding
+section or of the inner problem, write $A=-\epsilon^2\Delta/2+V$,
+$V< -c<0$, and let $P$ be a filled step as in
+\eqref{eq:projector}. The radial equation has the form
+\begin{equation}\label{eq:localP}
+ \Delta V=-4\pi b\, 2\epsilon^3P(x,x),\qquad 0\le b\le C .
+\end{equation}
+Here $b=1$ in the fixed and outer units. In the inner units
+of length $d\le1$ and energy $d^{-1}$ one has $b=d^{3/2}$.
+Suppose that $V$ is uniformly bounded in $C^1$ on a fixed
+enlargement. The first consequence of \eqref{eq:coarse} and radial
+symmetry is a uniform $C^{1,1}$ bound. Our aim is to approximate
+$V$ in $C^1$ with error smaller than $\epsilon$, using only a
+finite number of bounded derivatives in the approximation.
+
+\begin{lemma}[Local diagonal]\label{lem:boot}
+For every fixed $\eta>0$, uniformly in the above family and with
+arbitrary partial filling at zero,
+\begin{equation}\label{eq:diag}
+ 2\epsilon^3 P(x,x)=g(V(x))+O_\eta(\epsilon^{1-\eta}),
+ \qquad g(v)=(-2v)^{3/2}/(3\pi^2) .
+\end{equation}
+Consequently for any fixed sufficiently large integer $M$ there
+are smooth radial fields $V_0$ on smaller annuli such that
+\begin{align}
+ \|V_0\|_{C^M}&\le C_M,\label{eq:smooth}\\
+ \|V_0-V\|_{C^1}+\epsilon\|V_0-V\|_{C^2}
+   &\le C_M b\,\epsilon^{1+\kappa},\qquad \kappa>0 .
+                                                        \label{eq:small}
+\end{align}
+The $C^2$ norm may be interpreted using weak derivatives. The
+construction works on overlapping annuli with a bounded-overlap
+partition.
+\end{lemma}
+
+\begin{proof}
+The useful gain comes from matching both the value and the
+field at the center of a short radial interval. Suppose the
+right side of \eqref{eq:diag} has been obtained with an error
+$O(\epsilon^s)$, starting with $s=0$. At $x$ solve the smooth
+radial initial-value problem $\Delta v=-4\pi b\,g(v)$ with the
+same value and radial derivative as $V$ at $|x|$. It exists
+on a fixed interval, with all fixed derivatives controlled.
+Integration of the equation for $V-v$ there gives, for small
+fixed or shrinking $l$,
+\begin{equation}\label{eq:ode}
+ \sup_{|y-x|\le 2l}|V(y)-v(y)|\le C b\,\epsilon^s l^2 .
+\end{equation}
+Extend $v$ to all space from an interval of fixed width. All fixed
+derivative bounds for this extension are independent of the
+shrinking comparison radius.
+Choose $l=\epsilon^{(1-s)/3}$ up to a small constant, set
+$u=(2+s)/3$ and let $\tau=\epsilon^{u-\delta}$ for fixed
+$0<\delta<u$. Thus $\epsilon/l=O(\epsilon^u)$ and the comparison
+error in \eqref{eq:ode} is $O(\epsilon^u)$. We justify that the
+error on the diagonal, after multiplication by $\epsilon^3$,
+is $O(\tau(1+|\log\tau|))$.
+
+Write $B=-\epsilon^2\Delta/2+v$, and $R_A(z)=(A-z)^{-1}$,
+with analogous notation for $B$. Compare the spectral interval
+$[-M_0,0]$ on a rectangular contour of height one at either
+side of the real axis. The left endpoint $-M_0$ is below
+the entire spectrum of $B$ by at least one and is in the deep
+negative range for \eqref{eq:coarse} at $x$. For $z$ on the
+two vertical lines with $t=|\operatorname{Im}z|\in[\tau,1]$,
+\begin{equation}
+ \|R_B(z)\delta_x\|_2^2\le C\epsilon^{-3}/t .
+\end{equation}
+At the right endpoint, use the short-time bound
+$C\epsilon^{-2}$ for every interval of width $\epsilon$ with
+center in a fixed $[-c_0,c_0]$ about zero. This is uniform by
+the positive lower bound on the local speed, also for the shifted
+energies. Summing with the resolvent weights gives the displayed
+bound. Use \eqref{eq:coarse} farther away. At the left endpoint
+one has a fixed gap for $B$. The estimate holds also on the horizontal lines
+with $t=1$.
+
+Let $\chi$ be one on the ball of radius $l$ about $x$ and
+supported in the ball of radius $2l$. Then
+\begin{equation}\label{eq:res}
+ (R_A-\chi R_B)\delta_x
+ =-R_A\big[\chi(V-v)+[-\epsilon^2\Delta/2,\chi]\big]R_B\delta_x .
+\end{equation}
+In the norm of the bracket applied to $R_B\delta_x$, the first
+term costs $C\epsilon^u$ times the preceding vector bound, and
+the second costs
+$C_j(\epsilon/l)(\epsilon/(lt))^j$ times the same bound.
+Indeed between the source and the commutator one can insert
+$j$ nested cutoffs. For each one, the resolvent identity for
+a cutoff vanishing at the source gains $\epsilon/(lt)$
+by the $L^2$ resolvent bound and the interior energy estimate
+for $\epsilon\nabla$ on the next annulus, where the equation
+is homogeneous. All cutoff derivatives scale with $l^{-1}$.
+This argument works also when the exterior of $A$ has a very
+deep negative spectrum. Using $\|R_A\|\le1/t$ in \eqref{eq:res}
+first bounds $\|R_A\delta_x\|_2$ by $C\epsilon^{-3/2}/\sqrt t$.
+Using that bound on the left factor next gives
+\begin{equation}
+ |(R_A-R_B)(z;x,x)|\le C\epsilon^{-3}\epsilon^u/t .
+\end{equation}
+The difference is defined by the pairing in \eqref{eq:res},
+or by a limit of mollified point masses. The individual resolvent
+diagonals are not needed.
+
+For precision, omit the two vertical segments $|\operatorname{Im}z|<\tau$
+from the contour for both operators. The resulting scalar multiplier
+differs from the interval indicator by at most a constant times
+$\min(1,\tau/\operatorname{dist}(E,\{-M_0,0\}))$ at bounded
+energies, by integration of the omitted segments. For $|E|>2M_0+2$
+the bound is $C\tau/E^2$, since the omitted segments have opposite
+orientations and equal lengths. These estimates include arbitrary
+endpoint filling. Each interval of radius $t$ about the endpoints
+has diagonal mass at most $C\epsilon^{-3}t$ for $\tau\le t\le1$,
+by the resolvent vector bounds. Summing dyadically and using
+\eqref{eq:coarse} for the rest bounds the normalized truncation
+error by $C\tau(1+|\log\tau|)$. The deep tail below $-M_0$ is
+negligible, as proved with \eqref{eq:coarse}. Integrating the
+resolvent difference on the retained contour proves the comparison.
+For $B$ the ordinary short-time local Weyl law has error
+$O(\epsilon)$ on this scale. The leading term is the same by
+the initial condition. We have therefore improved $s$ to
+any fixed $s'<(2+s)/3$. Finitely many iterations, with a nested
+choice of patches, give \eqref{eq:diag}.
+
+On an interval of fixed small length \eqref{eq:ode} now gives
+$V=v+e$ with $\|e\|_{C^2}\le C_\eta b\,\epsilon^{1-\eta}$,
+using the differential equation for the two derivatives.
+Mollify only $e$, in the radial variable at width $\epsilon^\sigma$.
+The error in $C^1$ is $O(b\,\epsilon^{1-\eta+\sigma})$ and the
+$M$th derivative of the smoothed remainder is
+$O(b\,\epsilon^{1-\eta-(M-2)\sigma})$. Choose
+$0<\eta<\sigma<1/(2M)$ and $\kappa=\sigma-\eta$.
+Patching these local approximations proves both conclusions.
+\end{proof}
+
+
+\section{A local comparison of sharp occupied spaces}\label{sec:compare}
+A small change of the potential can move whole subshells across the
+chemical potential. An estimate based on the distance to the nearest
+eigenvalue would fail precisely in the open-shell case. We isolate
+a strip about zero, treating its local mass and all rotations outside
+the strip by different arguments.
+
+Write $B=-\epsilon^2\Delta/2+V_0$ and $A=B+R$, where $R$ is real,
+supported in a slightly enlarged annular region $\Omega$, and
+\begin{equation}\label{eq:Rsize}
+ \|R\|_\infty+\|\nabla R\|_\infty+\epsilon\|\Delta R\|_\infty
+                          \le C\epsilon^{1+\kappa}.
+\end{equation}
+Take $P$ as in \eqref{eq:projector} for $A$, $P_0=\Id_{B<0}$.
+For now all patches are fixed, $V_0$ is smooth to the required
+finite order on an enlargement of $\Omega$, and the energy is
+regular there. In applications we obtain these conditions by cutting
+off $V-V_0$ smoothly inside the region of control and keeping the
+original field outside. The resulting $B$ may be rough in the
+transition to the exterior. The following arguments need only
+\eqref{eq:bands} and the derivative estimate below on all of
+$\Omega$. One may arrange these by first building a smooth comparison
+on a larger patch and using the resolvent comparison in
+\eqref{eq:bands} for both fields in the transition region.
+
+For a spatial cutoff $\chi$ on this region one has
+\begin{equation}\label{eq:bands}
+ \|\chi\Id_{|B|\le v}\|_{\HS}^2+
+ \|\chi\Id_{|A|\le v}\|_{\HS}^2\le C\epsilon^{-3}v,\qquad
+                                      \epsilon\le v\le1 .
+\end{equation}
+In fact the squared norm of $(B-\ii v)^{-1}\delta_x$ is at most
+$C\epsilon^{-3}/v$ by the short-time unit-band estimate for $B$.
+The other resolvent vector norm is at most twice as large by
+\eqref{eq:Rsize}. This gives the pointwise estimate as well.
+For negative energies below $-1$ and for bounded positive
+energies the local mass is $O(\epsilon^{-3})$. For positive
+energies up to $J\ge1$ it is $O(\epsilon^{-3}J^{3/2})$.
+In each of these bounds we can apply $\epsilon\nabla$ on the
+output in the local Hilbert--Schmidt estimate, at a cost of
+$C(1+J_+)^{1/2}$ in the norm, with a slightly larger cutoff.
+Indeed, integrate the localized energy identity over the spectral
+resolution up to energy $J$ or in the indicated interval. The
+derivative of the spatial cutoff adds $O(\epsilon^2)$ times the
+local mass on its support. For pointwise use in the transition
+region, extend a smooth local comparison by the original field
+using a second cutoff, chosen identically one on a larger
+neighborhood. Its potential differs globally from either field
+by $O(\epsilon^{1+\kappa})$. This proves the preceding local
+resolvent bound without assuming smoothness in the transition.
+
+Set $u=\epsilon^{1+\kappa/2}$, $J_A=\Id_{|A|\le u}$,
+$J_B=\Id_{|B|\le u}$, and split
+\begin{equation}
+ P-P_0=L+F,\qquad L=J_A(P-P_0)J_B .
+\end{equation}
+Here $\|\cdot\|_1$ below is the trace norm. The following bound
+is global, although the perturbation is compactly supported:
+\begin{lemma}\label{lem:far}
+For some $\kappa_1>0$,
+\begin{align}
+ \epsilon^2\left(\|F\|_1+\epsilon^{-1}\|BF\|_1+
+                    \epsilon^{-1}\|FB\|_1\right)
+                      &\le C\epsilon^{\kappa_1},\label{eq:F1}\\
+ \epsilon^2\left(\|F\|_{\HS}^2+\epsilon^{-2}\|BF\|_{\HS}^2\right)
+                      &\le C\epsilon^{\kappa_1}.\label{eq:F2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Decompose $P-P_0=P(1-P_0)-(1-P)P_0$ into blocks for $A$ on
+the left and $B$ on the right. Keep the signs indicated in
+each product, allowing either sign for a zero eigenvalue.
+The factors on the two sides are spectral restrictions with
+possible contractions on a zero eigenspace. Use one interval
+of absolute energies $\le u$, dyadic intervals up to one,
+all negative energies below $-1$ as a single interval, and
+positive dyadic intervals beyond one. Subdivide at $\epsilon$
+if necessary. The omitted near-near blocks are exactly $L$.
+
+For a retained product $S T$ of left and right spectral
+restrictions the spectra have opposite signs with gap at least
+$c v$, where $v$ is the larger of their two sizes, using size
+one for the deep negative interval. We have
+\[
+ A S T-S T B=S R T .
+\]
+For separated spectra the inverse of this Sylvester map on
+each Schatten class costs at most $C/v$, by integrating
+the two decaying semigroups on either side of the block.
+The same bound holds in operator norm. Applying the map a
+second time uses the localized factor
+\begin{equation}\label{eq:comm}
+ AR-RB=-\epsilon^2\nabla R\cdot\nabla
+        -(\epsilon^2/2)\Delta R+R^2.
+\end{equation}
+All these identities can be read on spectral vectors of bounded
+energy and then passed to the limit. The commutator has size
+$O(\epsilon^{2+\kappa})$ with one scaled derivative on the input.
+
+For $u\le v\le\epsilon$, the trace norm of $SRT$ is at most
+$C\epsilon^{-2}\epsilon^{1+\kappa}$ by factoring through the
+two localized Hilbert--Schmidt norms in \eqref{eq:bands}.
+After division by $v$ its contribution to \eqref{eq:F1} is
+$O(\epsilon^{\kappa/2})$. Multiplying by $A$ on the left
+or $B$ on the right costs at most $Cv$ here.
+
+For $\epsilon\le v\le1$, put the derivative in \eqref{eq:comm}
+on either bounded-energy side. The product of the local
+Hilbert--Schmidt bounds is at most $C\epsilon^{-3}v$.
+After two inversions
+\begin{equation}
+ \|ST\|_1\le C\epsilon^{-3}v\epsilon^{2+\kappa}/v^2 .
+\end{equation}
+The weighted trace estimate follows.
+
+For an unbounded negative interval the weight is placed
+\emph{inside} the double inversion. In fact the integral for the
+inverse squared has a factor $t$, and insertion of either energy
+in the two semigroups costs at most $C/t$ after retaining
+$e^{-cvt/2}$. Thus the weighted inverse costs $C/v$. This also
+treats $v>1$, with the derivative in \eqref{eq:comm} placed
+by integration by parts on the negative side. The product of
+local Hilbert--Schmidt bounds now costs
+$C\epsilon^{-3}v^{3/4}$, giving
+$C\epsilon^\kappa v^{-1/4}$ in \eqref{eq:F1} after weighting.
+The series converges. The logarithmic number of small dyadic
+intervals is absorbed by decreasing $\kappa_1$.
+
+For the Hilbert--Schmidt conclusion we can either use the spectral
+integral or operator norms. On the negative side the scaled first
+derivative after localization has bounded operator norm. For $-M_0\le A\le0$ on a band one uses
+$\|Au\|\le M_0\|u\|$ in the interior energy estimate. For the
+deep negative bands use the localized energy identity in the
+spectral trace together with the deep-band bounds of
+\eqref{eq:coarse}. The gradient Hilbert--Schmidt norm is then
+$O_j(\epsilon^j M^{-j})$ on each band $[-2M,-M]$ for all fixed $j$.
+Sum over these bands. The argument for $B$ is identical.
+Thus for $v\ge\epsilon$ the double inversion gives
+$\|AST\|+\|STB\|\le C\epsilon^{2+\kappa}/v$. For $v\le\epsilon$
+one inversion of $SRT$ and bounded energy weights give
+$C\epsilon^{1+\kappa}$. Hence $\|AF\|+\|FB\|=O(\epsilon)$ and
+$\|F\|\le4$ directly. In all estimates $BF=AF-RF$ obeys the
+same bounds. The inequality $\|D\|_{\HS}^2\le\|D\|\|D\|_1$
+proves \eqref{eq:F2}. All weighted identities can first be
+used on bounded spectral intervals. Absolute summability of
+both trace-norm series and closedness of the Hamiltonians give
+the limit.
+\end{proof}
+
+Fix a slightly enlarged spatial cutoff $\chi$ around the test and
+the near-diagonal arguments and define
+\begin{equation}\label{eq:mass}
+ m=\epsilon^2\Tr\chi\,
+       \frac{u^2}{B^2+u^2}\,\chi .
+\end{equation}
+The choice of cutoff can be enlarged a fixed amount whenever
+used below. Resolvent comparison at $\ii u$ shows
+$\epsilon^2\Tr\chi J_A\chi+\epsilon^2\Tr\chi J_B\chi\le C m$.
+In particular $m=O(1)$ without a nonreturn hypothesis. With
+the nonreturn property of the limiting regular field we have
+$m=o(1)$ by first taking a fixed narrow interval
+$|B|\le\epsilon/T$ in the long-time local trace estimate
+of \cite{screen} and then increasing $T$. Explicitly, on its
+complement up to $\epsilon$ the bound is $O(T^2 u^2/\epsilon^2)$
+times the scaled unit-window mass. Beyond $\epsilon$ sum
+\eqref{eq:bands} dyadically and use \eqref{eq:coarse} at infinity.
+In the inner comparison of \cite{screen} with growing time
+$D_*=\min(d^{-\alpha},\epsilon^{-\alpha})$ the same proof gives
+\begin{equation}\label{eq:massD}
+ m\le C\big(D_*^{-1}+D_*^2\epsilon^\kappa\big)
+\end{equation}
+from the positive spectral majorant used there for an interval
+of width $\epsilon/D_*$. Lemma~\ref{lem:moving} below spells
+out the uniformity in the growing time, including moving centers. This argument uses the bound on the
+majorant itself, including any eigenspace exactly at zero.
+
+The near block satisfies
+\begin{align}
+ \epsilon^2\big(\|\chi L\chi\|_1+
+           \epsilon^{-1}\|\chi B L\chi\|_1\big)&\le C m,\\
+ \epsilon^2\big(\|L\chi\|_{\HS}^2+
+            \epsilon^{-2}\|B L\chi\|_{\HS}^2\big)&\le C m .
+\end{align}
+For the first line the localized left factor
+$\chi A J_A$ has Hilbert--Schmidt norm at most
+$u\|\chi J_A\|_{\HS}$, and $\chi R J_A$ costs at most
+$\|R\|_\infty\|\chi J_A\|_{\HS}$. For the second line use
+the operator bound on $B J_A$. The two estimates also hold
+after reversal of the block with the roles of the two cutoffs
+interchanged.
+
+
+\begin{proposition}[Transfer of the residual]\label{prop:transfer}
+For the above localized perturbation, writing
+$e=m+\epsilon^{\kappa_1}$ and $\ell=1+|\log\epsilon|$,
+\begin{align}
+ |\cD_\epsilon(P,f)-\cD_\epsilon(P_0,f)|
+         &\le C\ell(\sqrt e+e), \label{eq:comparison}\\
+ \cX_\epsilon(\Id_{A=0},|f|)&\le C\ell m .
+                                                        \label{eq:ghost}
+\end{align}
+\end{proposition}
+\begin{proof}
+Put $D=P-P_0$. We record explicitly the diagonal estimate used in
+the nonlinear terms. For $y$ in the patch,
+\[
+ |u_1(y)|^2\le C\epsilon^{-2}
+       \big(\|u_1\|^2+\|B u_1/\epsilon\|^2\big)
+\]
+by Cauchy--Schwarz with the resolvent vector at $\ii\epsilon$.
+Apply this to the columns of $D\chi$ and integrate in the source
+variable, using Lemma~\ref{lem:far} and the near-block bounds.
+It gives
+\[
+ \epsilon^4\int_{\rm patch}|D(x,x)|^2\dd x\le C e .
+\]
+It also bounds $\cX_\epsilon(D,|f|)$ on $|x-y|\le\epsilon$
+by $C e$, since the integral of the Coulomb weight in the ball
+is $2\pi\epsilon^2$. On larger scales use the quasimode ball
+inequality from \cite{screen} on the same columns. Each dyadic
+shell to fixed distance costs $C e$ and the remaining integral
+costs $C e$ by the ordinary Hilbert--Schmidt bound. This proves
+$\cX_\epsilon(D,|f|)\le C\ell e$. Applying the same argument to
+$\Id_{A=0}$ gives \eqref{eq:ghost}.
+
+Expand the local energy about $P_0$. The diagonal there is
+bounded below by $c\epsilon^{-3}$. For $a>0$, $b\ge0$,
+the Taylor remainder of $b^{4/3}$ about $a$ is bounded by
+$C a^{-2/3}(b-a)^2$. Thus the scaled remainder costs $C e$.
+Replacing the first derivative by its local phase-space value
+changes it by $O(1)$ before multiplying by $\epsilon^2$ and
+integrating against $D(x,x)$. This costs at most $C e$ by
+the localized trace norm. In the exchange cross term discard
+fixed positive separations at cost $C\sqrt e$ and replace
+$P_0$ by $Q$ at cost $C\ell\sqrt e$, using Section~\ref{sec:inputs}
+and Cauchy--Schwarz. The remaining linear difference is controlled
+by the decomposition in that section. Both terms together cost
+\[
+ C\ell\epsilon^2\left(\|\chi D\chi\|_1+
+        \epsilon^{-1}\|\chi B D\chi\|_1\right)\le C\ell e .
+\]
+This use of the distributional identity is legitimate by local
+Sobolev approximation. In particular the columns have local
+$H^2$ control and the diagonal pairing is the trace against a
+bounded multiplier. Indeed one can average the kernel in the
+output variable against a spatial approximate identity. Local
+$H^2$ evaluation gives convergence column by column and domination
+in the integrated pairing. Strong convergence also gives convergence
+of the traces against local trace-class operators. The $1/t$
+singularity of the short-time primitive is locally square
+integrable and its point-mass term acts continuously on $H^2$. This proves \eqref{eq:comparison}.
+\end{proof}
+
+All these estimates allow uniform powers of an auxiliary parameter
+$D_*\ge1$ in \eqref{eq:Rsize} and the integrated band bounds on
+the support of $R$. In Lemma~\ref{lem:far} these give only fixed
+polynomial factors, absorbable into $\epsilon^{\kappa_1}$ after
+decreasing the time exponent. In particular the band estimates
+are needed on the entire perturbation region for the far blocks,
+but \eqref{eq:mass} and the constants in the column estimates
+are local to the fixed test patch.
+
+
+\section{Application to the self-consistent field}\label{sec:apply}
+
+\paragraph{Fixed annuli.}
+Here $V=-W$ converges in $C^1$ to $-U_{\rm TF}$ and
+Lemma~\ref{lem:boot} gives smooth comparisons converging in any
+prescribed finite number of derivatives by taking $M$ large.
+For each fixed time window in the regular bulk proof of
+\cite{screen}, choose the compact good rays for the limiting
+potential. Their trajectories remain in a fixed annulus bounded
+away from zero and infinity. The comparison can be made on this
+larger annulus, with cutoffs depending on the time window and
+the exceptional measure. To make the order of limits precise,
+fix a time $T$ and exceptional measure $\delta$. Use just this
+comparison for the estimate of the step at resolution $h/T$
+and the propagation up to time $T$ in \cite{screen}. The
+corresponding limsup of \eqref{eq:mass} is at most
+$C/T+C_T\sqrt\delta$. The constant of the first term is local
+at the test and the second is the discarded angular mass estimate.
+In \eqref{eq:comparison} the constant in front of $\sqrt m+m$
+likewise depends only on short-time data on a fixed enlargement
+of the test, because the constants of Lemma~\ref{lem:far} multiply
+positive powers of $h$. Letting $\delta\to0$ and then $T\to\infty$
+gives, with $\ell_h=\log(1/h)$,
+\begin{equation}\label{eq:fixed}
+ \frac{\cD_h(P,f)}{\ell_h}
+       \longrightarrow -\frac19\int f\,n_{\rm TF}\dd x,\qquad
+ \frac{\cX_h(\Id_{H=0},|f|)}{\ell_h}\longrightarrow0 .
+\end{equation}
+We used $\Delta(-U_{\rm TF})=-4\pi n_{\rm TF}$ away from the
+nucleus. There is no assumption of nonreturn for each quantum
+field separately.
+
+\paragraph{Exterior annuli.}
+In units of length $d\ge1$ and energy $d^{-4}$ the potential
+$-d^4W(dr)$ is uniformly negative and bounded in $C^1$ on a
+fixed annulus for $hd\le c$ sufficiently small. This follows
+from Lemma~\ref{lem:tail}, by considering bounded and diverging
+$d$ separately. Lemma~\ref{lem:boot} and Proposition~\ref{prop:transfer}
+apply with $\epsilon=hd$ and $m=O(1)$. In the original
+normalization the weight multiplying the residual and exchange
+is $d^{-3}$, since $h^2/d=d^{-3}\epsilon^2$. The bound
+$C d^{-3}(1+|\log(hd)|)$ on each annulus is summable. The part
+$hd\gtrsim1$ for the occupied matrix is already covered by
+Section~\ref{sec:charge}. For the entire zero eigenspace
+one can use the same local diagonal bound there, including
+all occupations. In this last region it is important not to
+use a bound on the total particle number of that entire eigenspace
+without proof. We give the additional estimate below.
+
+\paragraph{Zero modes at large radii.}
+For $d\ge c/h$ it suffices to use the local diagonal bound at
+energy zero in the actual field and sum an exterior rank bound.
+In fact the radial equation and \eqref{eq:qbound} imply that
+$\sup_r r^2(W(r))_+\le C$ on $r\le c/h$.
+For a bound on the whole half-line, use the following elementary
+argument. The centrifugal comparison in angular momentum $l$
+requires $h^2 l(l+1)/2\le\sup_r r^2 W_+(r)$. We will instead
+derive a uniform bound on the latter directly from self-consistency.
+
+
+If $r^2W_+(r)/h^2$ is unbounded on $r\ge c/h$ along a sequence,
+choose a record maximum at $d$ on $[c/h,d]$ along that sequence.
+The bound $U(r)\le C(r^{-4}+h^3/r)$ implies $hd\to\infty$.
+On $d/2\le r\le d$ we have
+$W(d)\le W(r)\le4W(d)$ by monotonicity and the record property.
+In energy units $W(d)$ the local kinetic parameter
+$\epsilon=h/(d\sqrt{W(d)})$ tends to zero. Pack disjoint smooth
+normalized bumps of radius $C_0\epsilon$ in the unit annulus,
+with $C_0$ fixed sufficiently large. Each has expectation at
+most $-1/2$ for the rescaled operator and the norm of its image
+is bounded by a constant. Its projection on the negative
+subspace therefore has squared norm bounded below, by the
+spectral theorem and Cauchy--Schwarz. Summing over the bumps
+forces at least $c'\epsilon^{-3}$ particles in this annulus,
+contrary to $q(d/2)=O(h^3)$. We have proved
+$\sup_{r\ge c/h}r^2W_+(r)/h^2=O_c(1)$. Combining the two
+regions gives $\sup_{r>0}r^2W_+(r)\le C$.
+
+For each $l$ the reduced equation on the half-line has at most
+one independent radial eigenfunction at a given energy, by the
+Wronskian and the regular condition at the origin. Thus the
+one-spin space at zero has dimension $O(h^{-2})$. At $r\ge c/h$
+its diagonal is at most $C_c h^3$ by \eqref{eq:coarse} as for $P$.
+The row bound and a split at distance $c/(2h)$ now give a total
+scaled contribution of $O_c(h)$ there, which suffices.
+
+\paragraph{Shrinking nuclear annuli.}
+The inner potential is $V(r)=-d W(dr)$ with $\epsilon=h/\sqrt d$.
+Near zero $U(r)=1/r+O(1)$ and
+\begin{equation}\label{eq:nuc}
+ 1-q(r)\le C(r^{3/2}+h^3)\qquad (r\le1).
+\end{equation}
+Indeed \eqref{eq:coarse} at scale $d\ge h^2$ bounds $n$ by
+$C d^{-3/2}$ on each such annulus. At scale $h^2$ the rescaled
+potential is $-1/r$ plus a uniformly bounded function. Hardy's
+inequality gives a uniform lower bound and a uniform graph norm
+bound into $H^2$ on the entire nonpositive spectral subspace.
+This yields bounded diagonal in these units. Summation proves
+\eqref{eq:nuc}. The same argument gives $O(1)$ for the scaled
+residual and zero-space exchange in a core of radius $C_0 h^2$
+for any fixed $C_0$.
+
+On a unit annulus $V+1/r=O(d)$ with first derivative
+$O(d^{3/2})$ by \eqref{eq:nuc}. In \eqref{eq:localP} the factor
+$b=d^{3/2}$ shows that all fixed positive-order derivatives
+through $M$ of the smooth comparison $V_0+1/r$ can also be
+bounded by $C_M d^{3/2}$. For patching at a fixed scale this
+follows by subtracting a common constant and applying the
+radial equation and the construction of Lemma~\ref{lem:boot}.
+
+For completeness consider the larger region visited by the flow
+up to $D_*=\min(d^{-\alpha},\epsilon^{-\alpha})$ in the nuclear
+comparison of \cite{screen}. The time exponent $\alpha$ can be
+made arbitrarily small after all finite derivative orders have
+been fixed. Use the construction on dyadic annuli in the local
+coordinate $r$ ranging from $cD_*^{-2}$ to $C D_*^{2/3}$, with
+a fixed extra enlargement at both ends. At radius $s$ in these
+coordinates the construction uses inner scale $ds$ and parameter
+$\epsilon/\sqrt s$. Both stay small. After returning to the unit
+coordinates, \eqref{eq:Rsize} holds up to a fixed polynomial in
+$D_*$, including the derivatives of the end cutoffs. Furthermore
+\[
+ V_0(r)=-1/r+O(d),\qquad
+ |(V_0+1/r)^{(j)}|\le C_j d^{3/2}r^{1/2-j},
+                    \qquad 1\le j\le M .
+\]
+The same bounds hold for the patching errors, by differentiating
+the difference of two approximations on an overlap against the
+partition. Take the auxiliary operator identical to the original
+outside the enlarged region. Place the transition beyond the entire propagation tube
+with a fixed relative margin. More explicitly, write
+$R_s(\rho)=sR(s\rho)$, $\epsilon_s=\epsilon/\sqrt s$. Returning
+from the local bound for $R_s$ to the unit coordinates costs
+\[
+ \|R\|_\infty+\|\nabla R\|_\infty+\epsilon\|\Delta R\|_\infty
+ \le C d^{3/2}\epsilon^{1+\kappa}
+ (s^{-\kappa/2}+s^{-1-\kappa/2}+s^{-3/2-\kappa/2})
+\]
+on that annulus. For $\epsilon\le v\le1$ use width
+$\max(sv,\epsilon_s)$ in \eqref{eq:bands} if $sv\le1$.
+The local pointwise estimate converted back is bounded by
+$C\epsilon^{-3}v\max(s^{-1/2},s^{-2})$. If $sv>1$,
+\eqref{eq:coarse} suffices. The scaled first derivative costs
+a further $s^{-1/2}$ in these units. The volume factors, the
+$O(1+\log D_*)$ annuli and all losses above are bounded by
+fixed powers of $D_*$. Choose $\alpha$ after $M$ and $\kappa$
+so that $\|R\|_\infty=o(u)$ as well.
+
+These are the estimates used in the nuclear propagation argument
+of \cite{screen}. In particular the dilation observable
+$x\cdot\xi$ increases at rate comparable to $1/r$, and the
+variation of the Runge--Lenz vector over the time window is
+$O(L d^{3/2}D_*^2)$ for angular momentum $L\ge D_*^{-1}$.
+The trajectories separate in position by at least $cL$ after
+the short-time interval. The derivative bounds for the flow
+are polynomial in $D_*$ by integrating $r^{-3/2}$ along these
+trajectories. Only finitely many derivatives are needed for
+the polynomial smallness and the summable bounds. For any
+fixed-time limits the same $M$ can be used, since the spatial
+dimension and order of the needed norm estimates are fixed.
+Thus \eqref{eq:massD} and the common annular comparison both
+apply to $B$. Choose $\alpha$ so small that
+$D_*^2\epsilon^\kappa\le D_*^{-1}$ and all polynomial losses
+above are absorbed. For the dyadic difference test of
+Section~\ref{sec:inputs}, Proposition~\ref{prop:transfer} gives
+\begin{align}
+ \cD_\epsilon(P,f)&=c(f)+o(1)
+       +O\big((d^\beta+\epsilon^\beta)(1+|\log\epsilon|)\big),
+       \label{eq:ann}\\
+ \cX_\epsilon(\Id_{A=0},f)&=
+       O\big((d^\beta+\epsilon^\beta)(1+|\log\epsilon|)\big)
+\end{align}
+for some $\beta>0$. The $o(1)$ in \eqref{eq:ann} is joint as
+$d,\epsilon\to0$.
+
+\paragraph{Summation.}
+For $d_j=2^{-j}\delta$ stop when $h/\sqrt{d_j}$ reaches a fixed
+small constant. The inner weight in the original units is one.
+There are $2\ell_h/\log 2+O_\delta(1)$ terms. The joint $o(1)$
+has vanishing average, and the sums of the power errors are
+bounded by $C\delta^\beta(1+\ell_h)+O(1)$. Combine with
+\eqref{eq:fixed}, take the inner cutoff to zero and the outer
+cutoff to infinity, using the exterior estimates. This proves
+\begin{equation}\label{eq:PX}
+ \lim_{h\downarrow0}\frac{\cD_h(P,1)}{\ell_h}
+  =\frac7{12}-\frac19=\frac{17}{36},\qquad
+ \lim_{h\downarrow0}\frac{\cX_h(\Id_{H=0},1)}{\ell_h}=0.
+\end{equation}
+In particular the whole chemical eigenspace is harmless at
+logarithmic order even if its occupation is chosen in a way
+that breaks rotational symmetry.
+
+
+\input{windows}
+
+\section{Exchange in the constrained search}\label{sec:shell}
+
+We now return to the spin space and the physical variables.
+The following observation keeps the estimate independent of
+open-shell conventions. For a positive finite-rank spin-space
+operator $A$, define
+\[
+ X(A)=\frac12\iint\frac{\operatorname{tr}_{\rm spin}
+             A(x,y) A(y,x)}{|x-y|}\dd x\dd y .
+\]
+For a spin-independent projector it is the one-spin Coulomb
+square used above.
+
+\begin{lemma}[Degenerate frontier]\label{lem:frontier}
+Suppose $n$ is represented by a ground ensemble of a local
+one-particle Hamiltonian. Let $C$ be its filled sea strictly
+below the Fermi level and $S$ the projector onto the entire
+Fermi eigenspace, both finite rank. For every representing
+ground-state matrix $\gamma=C+D$ with $0\le D\le S$,
+\begin{equation}\label{eq:shell}
+       -X(\gamma)-X(S)\le E_x[n]\le -X(\gamma)
+\end{equation}
+provided that the sea--frontier cross exchange is fixed by the
+density, or that the chosen $\gamma$ maximizes $X$ among all
+representing ground matrices. In the absence of either property,
+the lower bound holds with $\sup X(\gamma)$ in place of
+$X(\gamma)$.
+\end{lemma}
+
+\begin{proof}
+The right derivative in \eqref{eq:right} is the smallest
+repulsion expectation on the set of kinetic minimizers, less
+$J[n]$ for exchange. For the derivative statement, testing
+kinetic minimizers gives one inequality. For the other, along
+couplings decreasing to zero the minimizing ensembles have
+bounded kinetic energy and the common density gives tightness
+in configuration space. They have a trace-norm convergent
+subsequence by spatial truncation and finite-dimensional
+approximation on a bounded box. More explicitly the trace
+outside a product of large balls is bounded by the tail integral
+of $n$, and a smooth product cutoff followed by Dirichlet
+spectral truncation costs a uniformly small trace by the kinetic
+bound. Positivity bounds the off-diagonal trace norms by the
+square root of the lost trace. The density passes to the limit
+against bounded functions. Lower semicontinuity of kinetic and
+repulsion energies gives the other inequality. This also proves
+attainment, or one may use errors $o(\lambda)$ in the argument.
+See also \cite{vir} for the adiabatic-connection definition.
+All kinetic minimizers are ground ensembles of the same local
+Hamiltonian since their external energy is fixed by the density.
+
+For the upper bound, diagonalize $D$ and round fractional
+occupations with fixed sum. In each step vary two fractions in
+opposite directions until one hits an endpoint, randomizing
+between the two extreme steps to keep the conditional means.
+The product of these two occupations decreases in conditional
+expectation by the variance of the step, and all other products
+retain their conditional means. The final ensemble of determinants
+has the prescribed one-body matrix and pair occupations at most
+the original products. Every direct-minus-exchange pair integral
+is nonnegative by antisymmetry. Hence its repulsion is at most
+$J[n]-X(\gamma)$.
+
+For the lower bound take any kinetic minimizing ensemble.
+The filled orbitals factor out of every vector in its support,
+so their internal and cross terms are the usual direct and
+exchange contractions with $C$ and with the actual frontier
+matrix $D'$. The frontier contribution is bounded from below
+by $J[n_{D'}]-X(S)$. To see this, write
+$|x-y|^{-1}$ as a positive integral of products
+$g(x) \overline{g(y)}$, using Fourier modes with weights
+$4\pi |k|^{-2}\dd k/(2\pi)^3$. In the finite-dimensional
+frontier use the second quantization of $M=SgS$. Positivity of
+the variance gives
+\[
+ \langle d\Gamma(M)^*d\Gamma(M)\rangle
+       \ge|\operatorname{Tr} D'M|^2 .
+\]
+Removing the one-particle contraction costs
+$\Tr D' M^*M\le\Tr S M^*M$. After integration and the factor
+$1/2$ the latter term is $X(S)$. The Fourier integrals can
+first be damped by $e^{-\sigma|k|^2}$ and then taken to the limit
+in the finite orbital pair integrals. Combining the terms gives
+the bound $-X(C+D')+X(D')-X(S)$ for exchange before minimization.
+This proves the lemma.
+\end{proof}
+
+The extra proviso in Lemma~\ref{lem:frontier} matters because a
+density does not generally fix a one-body matrix. For a radial
+local atomic Hamiltonian we can remove it. The sea projector $C$
+commutes with spatial rotations and with spin. Its operator with
+kernel $C(x,y)/|x-y|$ also has these symmetries. Restricted to
+$S$, it is scalar on each angular momentum and spin block:
+there is only one radial eigenfunction for each $l$ there.
+The radial average of the density contributed by $S$ is the
+linear combination
+\[
+ \sum_l t_l\,\frac{|u_l(r)|^2}{4\pi r^2},\qquad
+ t_l=\operatorname{Tr}(D'\Pi_l),
+\]
+where $\Pi_l$ includes spin and $u_l$ has unit reduced radial
+norm. At a Coulomb center with bounded remaining potential the
+regular solution satisfies $u_l(r)=c_l r^{l+1}(1+O(r))$
+with $c_l\ne0$. This follows by inserting $u_l=r^{l+1}v_l$
+in the radial equation and integrating
+$(r^{2l+2}v_l')'=O(r^{2l+1})v_l$ from zero.
+The bounded regular solution has nonzero initial value by the
+resulting Volterra equation. Thus in a finite sum the different
+$l$ have different leading powers and the weights $t_l$ are
+uniquely fixed by the radial density. The sea--frontier exchange
+is consequently fixed for every representing matrix, including
+ones with spin or orbital coherences. One may also simply use
+the bound before dropping $X(D')$ in the proof.
+
+For our chosen spin-averaged $\gamma$, $S$ consists of two copies
+of the spatial zero eigenspace in \eqref{eq:PX}. Physical
+exchange is multiplied by $Z^{1/3}$ upon undoing the length scaling.
+Therefore \eqref{eq:PX} implies $X(S)=o(Z\log Z)$, and the
+coefficient of the signed residual is
+$-(17/36)/(3\pi^2)$. This proves Theorem~\ref{thm:main}.
+
+\section{An independent radial calculation}
+The prediction can be tested with partial occupations and a
+self-consistent potential. In scaled coordinates set $k=1/h$,
+$Z=k^3$, taking the even integers from 4 to 64. For each angular
+momentum solve the reduced radial equation by Legendre--Lobatto
+collocation after $r=b(1+x)/(1-x)$, omitting both endpoint
+nodes. The main calculation takes $b=1.52$ and polynomial
+order $\lfloor4.7k+42\rfloor$. The matrix inverse of the
+radial Poisson operator gives the Coulomb field, including the
+factor $1/Z$ multiplying the electronic charge. The iteration
+uses the static response at fixed occupations, with pairwise
+redistribution between subshells to solve the linearized
+occupation inequalities at fixed electron number. Near the
+continuum we re-diagonalize in the computed small-energy
+subspace before updating occupations. This avoids an inaccurate
+subtraction in levels whose spacings are on the scale $k^{-4}$.
+
+The exchange contraction uses angular Gauss--Legendre quadrature
+on the squared density matrix, then a radial Green matrix for
+each multipole. We report the square of the mean one-body
+matrix. At finite $Z$ the ensemble right derivative need not
+equal this observable. The largest absolute potential residual
+weighted by $\min(r^{1.2},k^3)$ was $8.8\,10^{-10}$.
+The largest positive difference between an occupied and a
+not fully occupied level, multiplied by $k^4$, was
+$3.3\,10^{-7}$. There were one to five partially occupied
+subshells. At the eight multiples of 8 we varied both the
+order and the map. The largest change in $\cD_h$ was
+$2.51\,10^{-4}$, rounded upwards. This is a resolution check,
+not an enclosure of the continuum solution.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=\linewidth]{figures/hartree.pdf}
+ \caption{Self-consistent Hartree calculation.
+ Left, the scaled residual after subtracting $(17/36)\log k$.
+ The dashed line has the remaining slope for a $3/4$ coefficient,
+ with a free vertical offset. Right, slopes on two ranges for
+ the same Gaussian weight on exchange and Dirac terms.
+ The limit curve uses the neutral Thomas--Fermi field.}
+\end{figure}
+
+With a weight $\exp[-(r/0.1)^2]$ the unconstrained slope
+against $\log k$ on $32\le k\le64$ is $0.58074$, compared
+with the predicted $0.58112$. For the full residual the slopes
+on the ranges starting at $16,24,32,40,48$ and ending at $64$
+are respectively $0.54771,0.51316,0.49519,0.50314,0.53926$.
+The near-core test is considerably less sensitive to shell
+filling. In particular a regression on only five refined points
+from $32$ to $64$ gives $0.43284$ for the full residual, even
+though at matched charges the two calculations almost coincide.
+The oscillations preclude reading off a linear-energy coefficient
+from this calculation.
+
+\section{Extension beyond the Hartree atom}
+The proof separates three local requirements. The regular bulk
+measures a distributional Laplacian and the absence of position
+returns. The core compares occupied spectra on progressively
+smaller annuli. The exterior requires enough local control to
+sum the annuli, including the region where the local semiclassical
+parameter is no longer small. Electrostatic relaxation in
+\eqref{eq:min} respects all three. A new coefficient at the true
+interacting density would require a change in at least one of
+the inputs, or a failure of the local-potential representation
+used in the last step.
+
+A concrete sufficient test starts with a radial representing
+potential for the exact density. Suppose in the fixed, nuclear
+and exterior scales it agrees, up to a perturbation satisfying
+\eqref{eq:Rsize} locally, with smooth fields having respectively
+the neutral Thomas--Fermi limit, the near-Coulomb bounds of
+Section~\ref{sec:apply}, and the uniform allowed-region bounds
+used there. Assume also the diagonal and rank bounds at the two
+ends outside the semiclassical scales, with a Coulomb center
+and bounded remainder for each fixed atom. The transfer and
+frontier proofs give the same coefficient. This criterion
+requires no perturbative expansion in the coupling constant.
+At present its premises for the interacting density have not
+been proved here. In particular a weak density limit cannot
+be substituted for the smallness in \eqref{eq:Rsize}.
+
+\begin{thebibliography}{9}
+\bibitem{rHF} J. P. Solovej, \emph{Proof of the ionization
+conjecture in a reduced Hartree--Fock model},
+Invent. Math. \textbf{104} (1991), 291--311.
+\bibitem{HF} J. P. Solovej, \emph{The ionization conjecture in
+Hartree--Fock theory}, Ann. of Math. \textbf{158} (2003), 509--576,
+\href{https://arxiv.org/abs/math-ph/0012026}{arXiv:math-ph/0012026}.
+\bibitem{LT} E. H. Lieb and W. Thirring, \emph{Bound for the kinetic
+energy of fermions which proves the stability of matter},
+Phys. Rev. Lett. \textbf{35} (1975), 687--689.
+\bibitem{vir} A. Laestadius et al., \emph{Exchange-only virial
+relation from the adiabatic connection}, J. Chem. Phys. \textbf{160}, 084115 (2024),
+\href{https://arxiv.org/abs/2310.19144}{arXiv:2310.19144}.
+\bibitem{screen} Z. Wen, \emph{The exchange logarithm in a screened
+one-particle potential}, accompanying research draft on the bulk
+coefficient, the nuclear comparison and the prescribed neutral
+Thomas--Fermi field.
+\bibitem{bohr} Z. Wen, \emph{Exchange beyond the local density
+approximation in the closed-shell Bohr atom}, accompanying research
+draft on Laguerre kernels and the nuclear coefficient.
+\bibitem{ARCB} N. Argaman, J. Redd, A. C. Cancio and K. Burke,
+\emph{Leading correction to the local density approximation for
+exchange in large-$Z$ atoms}, Phys. Rev. Lett. \textbf{129}, 153001 (2022),
+\href{https://arxiv.org/abs/2204.01030}{arXiv:2204.01030}.
+\end{thebibliography}
+\end{document}
+

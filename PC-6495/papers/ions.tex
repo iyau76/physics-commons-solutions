@@ -1,0 +1,1092 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\VV}{V_{\rm ee}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\tT}{\mathbb T}
+\newcommand{\Nr}{\mathcal N}
+\newcommand{\Lp}{\mathscr L}
+\title{The exchange logarithm of positive ions\\and the limit of vanishing screening}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We vary the ratio of the electron number to the nuclear charge
+before taking the semiclassical limit. By extending the
+estimates of the companion papers on the neutral atom and on
+turning surfaces, we obtain a coefficient $(20-3\nu)/(108\pi^2)$
+multiplying $-Z\log Z$ in the exchange correction for
+$N/Z\to\nu\in(0,1)$. The exchange is taken at the interacting
+density. The nucleus, the ordinary screening charge and the
+turning surface give separate terms. For fixed positive
+screening almost every classical orbit has lost the return
+that would have contributed an additional $4/9$ in units of
+the filled Bohr atom. This yields a discontinuity of the
+iterated limits at zero screening. We also give a variational
+criterion for the same coefficient in orbital calculations
+with an effective local potential.
+\end{abstract}
+
+\section{The interpolation problem}
+For a fixed point nucleus of charge $Z$, take $N$ electrons
+with two spin states, kinetic operator $T=-\sum_i\Delta_i/2$
+and pair repulsion $\VV=\sum_{i<j}|x_i-x_j|^{-1}$.
+In physical atomic units let $n_{N,Z}$ be the density of any
+ground ensemble averaged over spatial and spin rotations.
+Define
+\[
+ E_{\rm x}[n]=\left.\partial_{\lambda,+}
+ \min_{\Gamma\mapsto n}\Tr\Gamma(T+\lambda\VV)
+ \right|_{\lambda=0}-J(n),\qquad
+ E_{\rm x}^{\rm LDA}[n]=-\JJ(n)
+   =-\frac34(3/\pi)^{1/3}\int n^{4/3},
+\]
+where $J$ is the Hartree energy and the search is over
+fixed-$N$ ensembles. We use natural logarithms.
+
+\begin{theorem}\label{ions}
+Suppose $Z\to\infty$ and $N/Z\to\nu\in(0,1)$. Then
+\begin{equation}\label{ionic}
+ E_{\rm x}[n_{N,Z}]-E_{\rm x}^{\rm LDA}[n_{N,Z}]
+       =-\frac{20-3\nu}{108\pi^2}\,Z\log Z+o(Z\log Z).
+\end{equation}
+The same coefficient applies to the positive Fock square
+minus the Dirac integral, with sign reversed, for the orbital
+minimizations specified in Section~\ref{orb}.
+\end{theorem}
+
+This paper uses the spectral and many-body results of
+\emph{Neutral} \cite{n} and the turning calculation of
+\emph{Period} \cite{p}. We detail the extensions they require.
+A positive ion has a turning sphere at a finite radius, whereas
+the neutral Thomas--Fermi atom has no such sphere. The limiting
+ionic potential is only finitely differentiable at this sphere.
+Also the number of patches needed to cover a thin layer
+diverges as the thickness decreases. Applying a fixed smooth
+potential theorem to the limiting ionic field would miss both
+issues.
+
+The extension to positive ions was part of the original
+conjecture. In units of $1/(3\pi^2)$ the proposed coefficient
+in Eq.~(18) of Argaman et al.\ \cite{ARCB} is $1-\nu/4$.
+Here are the terms obtained from the position of the electron
+in the exchange hole:
+\begin{equation}\label{split}
+ b(\nu)=
+ \underbrace{\frac7{12}}_{\rm nucleus}
+ -\underbrace{\frac{\nu}{9}}_{\rm screening}
+ -\underbrace{\frac{1-\nu}{36}}_{\rm edge}
+     =\frac59-\frac{\nu}{12}.
+\end{equation}
+For $\nu=1/2$ the two predictions are $7/8$ and $37/72$.
+The supplemental ionic calculations in \cite{ARCB} use
+optimized effective potentials at finite particle numbers.
+Equation~\eqref{ionic} concerns the limit at fixed charge
+fraction. The choice $\log N$ in place of $\log Z$ changes
+only lower orders under this hypothesis.
+
+For a direct comparison with the Bohr model consider a neutral
+atom of charge $Z=N$ with physical repulsion $\lambda\VV$.
+Keep the unit Coulomb interaction in the definition of
+$E_{\rm x}$ and change the density at which it is evaluated.
+For fixed $0<\lambda<1$ the change of coordinates
+$x\mapsto\lambda x$ gives an ordinary ion of charge $Z/\lambda$
+with energy multiplier $\lambda^2$. Exchange and the Dirac
+integral scale by $\lambda$. Thus the positive ratio to
+$Z\log Z/(3\pi^2)$ for the magnitude of the correction
+converges to $b(\lambda)$. As $\lambda\uparrow1$ it tends to
+$17/36$, in agreement with \emph{Neutral}. As
+$\lambda\downarrow0$ it tends to $5/9$. At exactly zero,
+filled principal shells give one \cite{bohr}. In this last
+comparison the nuclear and surface terms pass continuously
+to their unscreened values. The return of all Kepler ellipses
+at the same time supplies the missing $4/9$ \cite{p}.
+Taking the large-charge limit at fixed screening is essential.
+
+\section{Reference field and classical motion}
+Use length $h=Z^{-1/3}$ and energy $h^{-4}$, and write
+$L=1+\log(1/h)$. Below, a number density has integral $N$
+unless it is multiplied by $h^3$. Minimize
+\[
+ \E(B)=\Tr(-h^2\Delta/2-1/r)B+h^3J(n_B)
+\]
+over one-body contractions of trace $N$. As in \emph{Neutral}
+take a spin-symmetric radial minimizer $F$, its shifted
+Hamiltonian $A=-h^2\Delta/2+V$, $P=\one_{A<0}\le F\le\one_{A\le0}$,
+and put
+\[
+ V(r)=\mu-U(r),\quad
+ U(r)=1/r-h^3(n_F*|\cdot|^{-1})(r),\quad
+ q(r)=1-h^3\int_{|x|<r} n_F(x)\dd x .
+\]
+The first variation and existence argument are unchanged.
+Since $1-N/Z\le q\le1$, Newton's theorem gives $V'=q/r^2$
+and $(1-N/Z)/r\le U\le1/r$. The chemical shift $\mu$ can
+be taken as minus the last occupied energy. It is bounded
+above and bounded away from zero by comparison with the two
+pure Coulomb spectra, whose number of states through shell
+$m$ is $m(m+1)(2m+1)/3$. Therefore $V$ has a unique zero
+$R_h$ bounded above and bounded away from zero.
+The slopes $g_h=V'(R_h)$ obey the same bounds.
+
+Away from $0$ the coarse spectral bound of \emph{Neutral}
+and $\Delta V=-4\pi h^3 n_F$ give local $C^{1,1}$ control.
+The attraction at zero has bounded screening by the same
+kinetic inequality as for neutral atoms. The number of states
+of $A$ below a small fixed positive constant is $O(h^{-3})$ by
+the Coulomb comparison. On a strictly forbidden compact
+interval their occupied mass is smaller than any power of
+$h$ by local elliptic inversion. Beyond a fixed larger radius
+the positive gap persists, so the integrated occupied mass
+has the same bound there by testing the eigenvalue equation
+with an exterior cutoff. Near zero the normalized mass in a
+ball of radius $r$ is $O(r^{3/2}+h^3)$.
+It follows by local weak convergence of the spectral step
+and the radial equation that $V$ converges locally in $C^1$
+off zero to $V_\nu$, where
+\begin{align}
+ V_\nu&=\mu_\nu-1/r+\rho_\nu*|\cdot|^{-1},&
+ \rho_\nu&=\frac{(-2V_\nu)_+^{3/2}}{3\pi^2},&
+ \int\rho_\nu&=\nu. \label{TF}
+\end{align}
+Uniqueness follows from strict convexity of the Thomas--Fermi
+functional at fixed mass. Thus $R_h\to R_\nu$, the zero of
+$V_\nu$, and $R_\nu^2 V_\nu'(R_\nu)=1-\nu$.
+
+\subsection{Why any fixed amount of screening removes the common return}
+Put $W=-V_\nu$, $\chi=rW$ on $0<r<R_\nu$ and
+$\alpha=4\cdot 2^{3/2}/(3\pi)$. Then
+$\chi''=\alpha r^{-1/2}\chi^{3/2}$, $\chi(0)=1$,
+$\chi(R_\nu)=0$ and $\chi'(R_\nu)<0$. Hence $\chi'<0$.
+Use a dot for differentiation in $\log r$ and set
+\[
+ a=-r\chi'/\chi,\qquad b=\alpha r^{3/2}\sqrt{\chi},
+ \qquad \dot a=a(1+a)-b,\quad \dot b=(3-a)b/2.
+\]
+The function $a$ starts at zero, initially increases and tends
+to infinity. While $a<3$ a zero of $\dot a$ is a strict
+maximum since $\ddot a=-\dot b<0$ there. It follows that
+$a$ reaches one precisely once and with positive derivative:
+a downward crossing could not be followed by a minimum
+below one. The function $K(r)=r\sqrt{2W(r)}$ therefore has
+one nondegenerate maximum $K_*$ at $r_c$.
+
+For angular momentum $0<J<K_*$ let $r_-,r_+$ be the
+two turning radii. The angular advance in a radial period is
+\[
+ \Theta(J)=2\int_{r_-}^{r_+}
+         \frac{J}{\sqrt{K(r)^2-J^2}}\,\frac{\dd r}r.
+\]
+It is analytic on the open interval: the potential is analytic
+inside the allowed region, and the two simple square roots can
+be removed by the cosine substitution between the turning points.
+At the lower end $\Theta\to2\pi$. In fact near zero
+$K^2=2r+O(r^2)$, so with $u=K/J$ the inner half integral
+tends to $\int_1^\infty 2\dd u/(u\sqrt{u^2-1})=\pi$.
+At the outer simple zero of $K^2$, changing to $K^2$
+bounds the remaining endpoint by $O(J)$. The compact middle
+also contributes $O(J)$.
+At the upper end the limit is
+\[
+ \frac{2\pi}{\sqrt{1+r_c q_\nu'(r_c)/q_\nu(r_c)}}>2\pi,
+ \qquad q_\nu=r^2 V_\nu'.
+\]
+Indeed linearization at the circle gives the squared radial
+frequency $V_\nu''(r_c)+3 V_\nu'(r_c)/r_c$ and squared
+angular frequency $V_\nu'(r_c)/r_c$. Their ratio is positive
+by the nondegenerate maximum, and smaller than one since
+$q_\nu'=-4\pi r^2\rho_\nu<0$ there. This calculation also
+follows by factoring out the two turning roots in the integral
+and taking their common limit.
+
+Thus rational multiples of $2\pi$ occur only on a null set
+of angular momenta. For every other $J$, a return with the
+same radial velocity would require a whole number of radial
+periods. A return with reversed radial velocity imposes a
+nonconstant angular condition on the initial radius. On each
+radial branch the advance to the opposite branch at that
+radius is strictly monotone, and whole intervening periods
+only add constants. The countable set of possible angles
+therefore excludes at most a null set of radii. The circular,
+radial and turning data have zero shell measure. This proves
+the position-nonreturn hypothesis used in the regular bulk.
+
+\section{Estimates near a finite turning sphere}\label{est}
+On a dyadic allowed layer of inward depth $d\ll1$ from the
+\emph{actual} sphere, use the following units and counting
+parameters:
+\begin{equation}\label{parameters}
+ p=\sqrt d,\quad l=h/p,\quad \epsilon=l/d,\quad
+ M=d(p/h)^3,\qquad M\epsilon=d h^{-2}.
+\end{equation}
+Here $M$ counts the whole layer, including its $O(d^{-2})$
+patches of diameter $d$. A patch contains at most $C\epsilon^{-3}$
+states in a local energy interval of size $p^2$.
+Stop at $d=C_0 h^{2/3}$ for a sufficiently large fixed
+$C_0$. Fixed enlargements of patches in the allowed region
+keep the inward depth comparable to $d$.
+
+\subsection{Local smoothing and narrow windows}
+In length $d$ and energy $d$ the magnitude of the potential
+is comparable to one on each enlarged patch and its gradient
+is bounded. The scaled Poisson equation of \emph{Neutral} has
+factor $d^{5/2}$. In the normal radial coordinate $s$ the
+radial first-derivative coefficient is $2d/(R_h+ds)$,
+with all fixed derivatives bounded. The proof of the local
+diagonal and smooth comparison in that paper applies on
+these intervals. In particular, for all fixed sufficiently
+large $m$ one obtains a $C^m$ comparison of bounded norm
+with scaled error
+\[
+  \|V_{\rm sc}-V_0\|_{C^1}
+      +\epsilon\|V_{\rm sc}-V_0\|_{C^2}
+            \le C_m d^{5/2}\epsilon^{1+\delta_0}.
+\]
+Here $V_{\rm sc}$ is the translated and scaled field and
+$\delta_0>0$ may depend on $m$. To see that the small
+prefactor is preserved, match value and first derivative
+on each short interval in the radial equation, using its
+exact radial first-derivative coefficient also for the
+comparison solution. The difference is driven solely by
+the Poisson source error. The smooth comparison can be
+patched after subtracting the local radial harmonic function
+matching the field and slope at the turning sphere.
+Its difference from that harmonic function, with all fixed
+scaled derivatives up to $m$, is $O_m(d^{5/2})$.
+For the value and slope this follows by integrating the
+radial source from the sphere, where
+$h^3 n_F\le C(d^{3/2}+h)$ at depths up to $Cd$ by the
+coarse bound at the local or turning scale. Higher derivatives
+follow using the smooth equation on the comparison intervals
+and the derivative estimates on their overlaps.
+
+Consequently on such a patch the occupied diagonal is
+$(-2V)^{3/2}/(3\pi^2 h^3)+O(h^{-2})$. On a window
+$|A|\le p^2 u$, $0<u\le1$, the diagonal and its version
+with $l\nabla$ on each side are at most
+\begin{equation}\label{regdiag}
+               C(p/h)^3\max(u,\epsilon).
+\end{equation}
+The localized ball estimate and first-variation factorization
+of \emph{Neutral} apply with these units. In particular for
+a smooth cutoff on one patch
+$\|[P,\chi]\|_{\HS}^2\le C\epsilon^{-2}$.
+
+For the gain at the narrowest window and for the finite
+term we need the comparison on an enlarging tube. Set
+$D=\min(d^{-\alpha_0},\epsilon^{-\alpha_0})$ with a small
+fixed exponent $\alpha_0>0$. Take a fixed test patch, and cap
+off the initial directions with tangential speed $<C/D$
+in patch units. At energy within $O(D^{-4})$ of zero the
+remaining trajectories of the comparison stay on the allowed
+side at rescaled depth $\gtrsim D^{-2}$ through times
+$|t|\le C D$. Indeed the limiting force is the constant
+normal force $-g_h e_3$, with $g_h$ bounded above and below.
+In a ball of radius $C'D^2$ the difference of forces is
+$O(d\,\poly(D))$. This follows from the harmonic field and
+the preceding Poisson estimate, with a power fixed independently
+of $\alpha_0$. Up to a first exit, integrating twice gives
+position error $O(d\,\poly(D))$, much less than $D^{-2}$.
+The constant-force motion has the asserted minimum depth
+by its transverse kinetic energy. A slightly wider tube and
+a first-exit argument give the claim for the comparison flow.
+The displacement in position for $c\le|t|\le CD$ is at least
+$c'/D$ by the tangential component.
+
+
+We spell out the uniformity of the sharp step comparison.
+In a slightly larger tube apply the radial smoothing on
+overlapping strips where the depth is $ds$,
+$cD^{-2}\le s\le C'D^2$. The small parameter is now
+$\epsilon_s=\epsilon s^{-3/2}$. On reverting to the first
+patch units the potential error is bounded by
+$Cs(ds)^{5/2}\epsilon_s^{1+\delta_0}$, with additional factors
+$s^{-1}$ and $s^{-2}/\epsilon_s$ for one and two derivatives.
+Multiply the perturbation by a smooth cutoff in the enlarged
+tube, leaving the field unchanged outside. Its tangential
+extent in patch units is at most $C''D^2$. These bounds,
+including the derivatives of the cutoffs, cost at most a
+fixed power of $D$. In particular if $B$ denotes the auxiliary
+operator in patch units, $H=A/d$, then
+\[
+ \|H-B\|_\infty+\|\nabla(H-B)\|_\infty
+       +\epsilon\|\Delta(H-B)\|_\infty
+       \le C\epsilon^{1+\delta_0}\poly(D),
+\]
+where the norms are those of the potential difference.
+The window estimates throughout the support, for widths
+$\epsilon\le v\le1$ in patch energy, cost at most
+$C\epsilon^{-3}v\,\poly(D)$ on the diagonal. Indeed, in
+the strips use width $\max(v/s,\epsilon_s)$ if $v\le s$.
+For $v>s$ the coarse bound costs
+$C\epsilon^{-3}v^{3/2}$, by enlarging the spatial scale to
+$v$ in patch units. Derivative and volume losses are again
+polynomial, including in the cutoff transition by the local
+resolvent comparison of \emph{Neutral}. On the initial patch
+there is no such loss.
+
+The linearized force has norm $O(d\,\poly(D))$ on this tube.
+Integration against the free variation kernel gives polynomial
+bounds for the flow derivatives, by absorbing
+$O(d\,D^2\poly(D))$ times the unknown supremum and repeating
+for higher derivatives. Thus the separated-time argument
+of \emph{Neutral}, on times up to $D$, has at most polynomial
+losses. More explicitly, the scaled trace of the positive
+majorant of $|B|\le\epsilon/D$ on the test patch is $O(1/D)$.
+Time zero gives $O(1/D)$, the removed cap has area $O(D^{-2})$
+and can be estimated at resolution $\epsilon$. In detail,
+the positive majorant $m(D\,\cdot)$ is bounded by a fixed
+nonnegative Schwartz envelope $m_*$, so for a source cutoff
+$C_D$ supported on the enlarged cap the short-time estimate
+of \emph{Period} gives
+\[
+ \epsilon^2\Tr C_D^* m_*(B/\epsilon)C_D
+                   \le C D^{-2}+C'\epsilon D^j
+\]
+for a fixed $j$. The estimate comes from the area only
+in the principal term. Elsewhere
+propagation is off the position diagonal for separated times
+by at least $c'/D$, with error $O(\epsilon^k D^{C_k})$
+for a fixed sufficiently large $k$. This uses the local
+cutoff construction on a wider tube from the shrinking
+nuclear annulus proof, with the separation just derived in
+place of the angular momentum estimate. Choose $\alpha_0$
+after all finite orders, so these errors are smaller than
+$1/D$ and the polynomial losses in the far-block comparison
+are absorbed into half its positive exponent.
+
+For clarity, use the comparison width $u=\epsilon^{1+\delta_1}$
+with $0<\delta_1<\delta_0/4$ and $\alpha_0\ll\delta_1$.
+At the initial patch the scaled trace of $u^2/(B^2+u^2)$
+is $O(D^{-1}+D^2\epsilon^{2\delta_1})$, by splitting at
+$\epsilon/D$ and $\epsilon$. The same bound holds for $H$
+by the resolvent identity, since $\|H-B\|_\infty=o(u)$.
+These are precisely the near-block and far-block estimates
+used by the transfer proposition of \emph{Neutral}. In
+particular, the cost to replace the projector in the local
+exchange residual is $O((d^\beta+\epsilon^\beta)L_d)$
+for some $\beta>0$, where $L_d=1+\log(1/\epsilon)$.
+
+Write $X(P)=\frac12\iint\|P(x,y)\|_{\HS}^2/|x-y|\dd x\dd y$
+and use $X(P;w),\JJ(n_P;w)$ to weight the first coordinate
+by a test function $w$. The position and momentum variables
+in the following display are in patch units, with $z_3$
+increasing outwards from the tangent plane. The local
+formula of \emph{Period}, applied to $B$ and transferred
+back, gives
+\begin{equation}\label{patch}
+ \pi^2\epsilon^2[X(P;w)-\JJ(n_P;w)]
+  =-\int\frac{g_h w(z)}{24|z_3|}\frac{\dd z}{4\pi}
+       +o(1)+O((d^\beta+\epsilon^\beta)L_d).
+\end{equation}
+The $o(1)$ is joint as $d,\epsilon\to0$. The fixed-separation
+part of that formula uses only smooth propagation inside
+the allowed region after removing the nearly normal rays.
+First fix the positive lower bound on chord length, the
+target radius and the time cutoff. Excise the normal cap
+at a fixed small angular radius and use the smooth tube
+for the retained trajectories only. The excluded part is
+bounded by the unit-window Hilbert--Schmidt estimate above
+and Cauchy--Schwarz, since the Coulomb weight is bounded
+at this separation. Passing to the limit and removing the
+cap at fixed cutoffs therefore requires no estimate for the
+individual rays at $z_3=0$. The target, time and separation
+cutoffs can now be removed as in the patch proof there. For the direct wave the scaled Laplacian
+of the smooth comparison is $O(d^{5/2})$ on the test patch,
+so its ordinary bulk logarithm belongs to the power error.
+Uniformity for bounded families of smooth tests follows from
+the same finite derivative bounds.
+
+Take a small fixed $0<\sigma<1/8$, $0<\kappa\le1$ and
+$f_d=\kappa d^\sigma$. By taking $\alpha_0<\sigma/2$
+and using the positive majorant also at a fixed multiple
+of width $\epsilon/D$ for $H$ (resolvent comparison at this
+width, with a positive Fourier majorant for the central
+interval and a dyadic tail), we find for the entire layer
+\begin{equation}\label{narrow}
+ S_d=\one_{|A|\le p^2\epsilon f_d},\qquad
+ \Tr_{\rm layer}S_d\le M\epsilon m_d,\qquad
+ m_d\le C(d^\beta+\epsilon^\beta).
+\end{equation}
+Here and below a smaller $\beta$ is allowed. For the dyadic
+tail one can equivalently use a resolvent at
+$\epsilon D^{-1}$ on the interval of interest, and the
+majorant on the larger interval $\epsilon D^{-1/2}$, costing
+$O(D^{-1/2}+D^{-1})$ in scaled trace. Fixed multiples of the
+window are allowed. On a fixed layer
+$\limsup_{h\to0}m_d\le C_d\kappa$ by the position-nonreturn
+argument and compact bulk comparison. Hence for every $\theta>0$
+\begin{equation}\label{sum}
+ \lim_{\kappa\downarrow0}\limsup_{h\downarrow0}
+     \frac1L\sum_d L_d m_d^\theta=0.
+\end{equation}
+
+\subsection{Windows reaching the sphere and the exterior}
+Let $d_0=h^{2/3}$. In the strip of depth at most $Cd_0$
+on either side, the diagonal for $A\le C'd_0$ is bounded
+by $C d_0^{3/2}h^{-3}$ by the coarse estimate at this scale.
+Further outside at distance $s\gg d_0$ up to a fixed constant
+the same diagonal is bounded by
+$C_k s^{3/2}h^{-3}(d_0/s)^k$ for every fixed $k$.
+Indeed, in units of $s$ the potential on a smaller strip
+has a positive gap above the upper spectral endpoint.
+Local elliptic inversion costs arbitrary powers of
+$h s^{-3/2}$ by iteration on nested strips, with the
+deep negative tail summed as in \emph{Period}. Equivalently,
+one can first integrate the localized energy identity for
+each eigenfunction, gaining $(h s^{-3/2})^2$ at each
+localization, then use the coarse estimate on the enlarged
+strip. The pointwise version uses the scaled interior
+Laplacian estimate. At a fixed positive distance use a
+fixed gap and the global bound $O(h^{-3})$ on the count.
+In particular, in the region $r\ge R_h-Cd_0$, the localized
+trace and $h$-kinetic trace cost at most $Ch^{-4/3}$ and
+$Ch^{-2/3}$ respectively, the latter by the energy identity.
+
+For a strip $|r-R_h|\le Cd$, $d\ge C_0 d_0$, the upper
+bound \eqref{regdiag} continues to hold at every point.
+For an energy width $du$ and allowed depth $s\gtrsim d_0$
+with $du\le c s$, the bound is $Ch^{-3}(\sqrt{s}\,du+h)$.
+For $s\lesssim\max(du,d_0)$ use coarse scaling at that
+maximum. The exterior estimate at $s\gg\max(du,d_0)$
+follows as above. This also proves the analogous diagonal
+for $A\le C'd$ at cost $C(p/h)^3$. The narrow trace
+\eqref{narrow} holds on the full strip, since the physical
+width $h f_s/\sqrt s$ increases towards the sphere.
+Take $\beta<2/3$, sum $h^{-2}s m_s$ over $s\le Cd$ and add the cost of the
+final strip, bounded by $Ch^{-4/3}=CM\epsilon\epsilon^{2/3}$.
+At fixed $d$, split off a small inner strip next to the
+sphere, use its vanishing relative size, then take the
+regular nonreturn limit, giving
+$\lim_{\kappa\downarrow0}\limsup_{h\to0}m_d=0$.
+Indeed $\sum_d L_d\epsilon^{\beta\theta}=O(1)$, and for
+$d<\delta$ the $d^{\beta\theta}$ terms cost
+$O(L\delta^{\beta\theta})$. This proves \eqref{sum} also in
+this convention.
+
+\subsection{The Fock correction of the spectral step}
+In the nuclear ball the smooth shift $\mu$ is bounded,
+so all the estimates for shrinking nuclear annuli of
+\emph{Neutral} hold without change. On compact allowed
+annuli any compact subset of the regular classical shell
+with angular momentum bounded away from zero travels on
+a compact subset of the allowed region. This proves the
+smooth tube hypothesis there after discarding an arbitrarily
+small set. The bulk formula contributes
+$\int\Delta V_\nu\dd x/(36\pi)=-\nu/9$ as the cutoffs are
+removed. The nucleus contributes $7/12$.
+
+For the boundary contribution multiply \eqref{patch} by
+$h^2/(d\epsilon^2)=d^2$ and use a partition with bounded
+overlap. This cancels the number of patches. The principal
+normal measure is $-g_h\,\dd s/(24s)$ times area divided
+by $4\pi$, at inward depth $s$. Curvature in passing from the
+tangent plane to the sphere introduces summable $O(d)$ errors.
+The interval $[C_0 h^{2/3},\delta]$ has logarithmic length
+$\frac23\log(1/h)+O_{\delta,C_0}(1)$. The normalized sum of
+the power errors has limsup at most $C\delta^\beta$,
+and the joint remainder is taken care of by first making
+$\delta$ small and $C_0$ large. Since $g_h R_h^2\to1-\nu$
+by the exterior trace estimate, the contribution is
+$-(1-\nu)/36$. Here the charge outside $R_h$ is bounded
+by $C h^3 h^{-4/3}$ in normalized units. The innermost ball and final turning strip
+cost $O(1)$ in this normalization, by the end estimates
+given below. Thus
+\begin{equation}\label{field}
+ \lim_{h\to0}\frac{\pi^2 h^2[X(P)-\JJ(n_P)]}{\log(1/h)}
+                       =\frac59-\frac{\nu}{12}.
+\end{equation}
+
+
+\section{Transferring the coefficient to the interacting density}
+We give the details of the layer sums for the many-electron
+argument, since the number of patches now enters the answer.
+For an arbitrary state or ensemble with one-body matrix
+$\gamma$ define
+\begin{align*}
+ Q&=1-P,\quad D_\gamma=\gamma-P,\quad
+ D_p=Q\gamma Q,\quad D_h=P(1-\gamma)P,\\
+ G&=\Tr A(\gamma-F)=\Tr|A|(D_p+D_h),\qquad
+ U_\gamma=h^3J(n_\gamma-n_F),\\
+ I&=\langle\VV\rangle-J(n_\gamma),\qquad
+ \cR=h^3(I+X(\gamma)).
+\end{align*}
+The scaled energy is $\E(F)+G+U_\gamma+h^3I$.
+We keep the nuclear and compact regular annuli of
+\emph{Neutral} unchanged, using the estimates proved above
+for their spectral hypotheses. In particular the occupation
+ordering for a spin and rotation invariant kinetic minimum
+holds with $N$ in place of $Z$. The one-body comparisons in
+this section apply also to contractions without a many-body
+state specified.
+
+\subsection{Ends and one-body comparisons}
+Counting holes within energy $h$ of zero and using $G$
+on the rest gives
+\begin{equation}\label{count}
+ \Tr D_p=\Tr D_h+\Tr(F-P)\le C(h^{-2}+G/h).
+\end{equation}
+Indeed on each surface layer the width $h$ is bounded by
+$p^2\epsilon$ and $\sum_d M\epsilon=O(h^{-2})$.
+The nuclear sum is the same, the innermost ball costs $O(1)$
+and the turning strip and exterior cost $O(h^{-4/3})$.
+
+For rows localized to $r\ge R_h-Cd_0$ use the end estimate
+of \emph{Neutral}. For a contraction $B$ of squared
+Hilbert--Schmidt norm $t$ and squared kinetic norm
+$s=\|h\nabla B\|_{\HS}^2$ it reads
+\[
+       h^3(X(B)+\JJ(n_{BB^*}))\le C h^2\sqrt{ts}.
+\]
+With an exterior cutoff applied to the left of
+$\gamma^{1/2}$, the spectral part $A\le d_0$ has
+$t\le C h^{-4/3},\ s\le C h^{-2/3}$ as above.
+On $v\le A\le2v$, $v\ge d_0$, use $t\le G/v$ and $s\le CG$.
+The latter follows by localizing the equation on the band,
+since the potential is bounded below by $-Cd_0$ on the
+support and $h^2/d_0^2=d_0$. The geometric sum, also
+after taking the fractional powers for the norm triangle
+inequalities, costs $O(h+h^{5/3}G)$. This controls the
+density and the exchange of $\gamma$, by multiplying on
+the right by $\gamma^{1/2}$ for exchange. It controls
+$P,F$ in the same way. The nuclear end costs $O(h+h^3G)$.
+For the linear terms Cauchy--Schwarz on the exchange
+rows and H\"older on the densities cost respectively
+$C\sqrt{h(h+h^{5/3}G)}$ and $Ch^{1/4}(h+h^{5/3}G)^{3/4}$,
+both $o(hL+G)$.
+
+Define $K_P(x,y)=P(x,y)/|x-y|$ and $v_P=(3n_P/\pi)^{1/3}$.
+The estimates we need are
+\begin{align}
+ h^3 X(D_\gamma)+h^3\left|\JJ(n_\gamma)-\JJ(n_P)
+         -\int v_P(n_\gamma-n_P)\right|
+                     &=o(hL+G), \label{q}\\
+ h^3|\Tr (K_P-v_P)D_\gamma|&=o(hL+G),\label{b}\\
+ h^3\left|\int v_P(n_\gamma-n_F)\right|
+          &\le C\sqrt{hL U_\gamma}+ChL+o(G).
+                                                    \label{v}
+\end{align}
+We interpret $O(h)$ terms as part of $ChL$ in \eqref{v}.
+For \eqref{q} and \eqref{b} use a square partition of unity.
+On a layer put
+\[
+ a_d=m_d,\qquad b_d=\frac{h^2 G}{d p^2\epsilon f_d}
+                        =\frac{hG}{\sqrt d f_d}.
+\]
+The localized squared Hilbert--Schmidt mass of $D_\gamma$
+is at most $Cd h^{-2}(a_d+b_d)$, since $D_\gamma^2\le D_p+D_h$.
+In applying the patch estimates, $M$ counts the layer, whereas
+$\epsilon^{-3}$ is the unit patch diagonal bound in patch
+coordinates. In particular the density Taylor coefficient
+on one patch is $O(\epsilon^2)$ in those coordinates.
+
+For specificity, in the local ball proof for the kernel
+term in \eqref{q}, summing the enlarged patch norms of the
+low columns costs $CM\epsilon m_d$. With their scaled equation
+errors squared it costs $C(\epsilon f_d)^2 M\epsilon m_d$.
+For a high band at distance $u$ in units of $p^2$, subdivide
+into widths $\epsilon$ as in \emph{Neutral}. For each subband
+the sum of the squared local column norms and $\epsilon^{-2}$
+times the squared local equation errors about its own band
+center is bounded by the corresponding global norms times a
+fixed overlap constant. Thus the band costs at most
+$CL_d(1+u/\epsilon)G/(p^2u)$ before multiplying by $h^3/d$,
+up to a small fixed distance. For the higher dyadic bands use
+Hardy at cost $CG/(\epsilon p^2\sqrt u)$ in the same units.
+Here one may localize to the whole enlarged layer at once.
+In the density part, a regular rectangle with farther leg at
+$u$ costs at most $C\epsilon^{-1}\max(u,\epsilon)G/(p^2u)$
+in patch units summed over the layer, by the diagonal of its
+nearer leg and the integrated excitation of its farther one.
+The low square uses $C\epsilon^{-2}$ on the diagonal and
+$CM\epsilon m_d$ integrated. The far squares use the same
+Hardy bound as for the kernel. Taking the norm sums proves
+the layer estimate
+\[
+                       Ch(L_d a_d+L_d^3 b_d)
+\]
+for \eqref{q}. The factor $h$ here is $h^3 M\epsilon/d$.
+
+In \eqref{b} replacing the row partition by a cutoff on
+each side costs $Ch\sqrt{a_d+b_d}$ on the layer by the
+commutator estimate summed over the patches. For the
+localized operator in patch units use the two factorizations
+of \emph{Neutral}
+\[
+       B=\Dloc H+\Rloc=H\Dloc+\Rloc^*,
+       \qquad \epsilon\|\Dloc\|+\|\Rloc\|\le CL_d ,
+       \qquad H=A/p^2 .
+\]
+These also hold for the sum on the layer, since the factors
+are supported on the enlarged patches on both sides.
+Localization of $\Rloc$ on a regular band of width $u$ costs
+$CL_d\sqrt{M\max(u,\epsilon)}$ in Hilbert--Schmidt norm.
+Consequently the low square costs $ChL_d a_d$, and one low
+leg paired with a high leg costs $ChL_d\sqrt{a_d b_d}$.
+For a pair of high bands at distances $u,v$ the equal-sign
+bound uses $CG/(p^2\sqrt{uv})$ in trace norm paired with
+$CL_d(1+\min(u,v)/\epsilon)$, giving $ChL_d b_d$.
+For opposite signs the two factorizations eliminate $\Dloc$
+by spectral multipliers bounded by one on Hilbert--Schmidt
+kernels. Use the narrower localization and
+$C\sqrt{G/(p^2\max(u,v))}$ on the excitation, at cost
+$ChL_d\sqrt{b_d}$. As in the compact case truncate both
+indices at one, using the full occupied leg against an
+unbounded positive band and $\|B\|\le C/\epsilon$ for a
+pair of equal-sign far bands. All terms sum to $o(hL+G)$
+by \eqref{sum} and
+$\sum b_d\le C_\kappa h^{(2-2\sigma)/3}G$.
+In particular, no high-band energy has been charged
+independently to each patch.
+
+For \eqref{v} replace $v_P$ by $\sqrt{-2V}/(\pi h)$
+with cutoffs at the ends. The squared gradient costs
+$O(h^{-2})$ per layer since $|\nabla V|\le C$ and
+$|V|\asymp d$. Coulomb duality gives the first term.
+The replacement error is $O(1/d)$, and the layer mass of
+$|n_\gamma-n_F|$ is bounded by
+$C(M\epsilon+\sqrt{MLG}/p+G/p^2)$ as in the compact case,
+by testing against bounded multipliers supported on the
+whole layer. After multiplying by $h^3/d$ this gives
+\[
+                 Ch+Ch^{3/2}d^{-1/4}\sqrt{LG}
+                    +Ch^3 G/d^2.
+\]
+The sum proves \eqref{v} by Young's inequality. Subtracting
+the one-body Taylor formulas gives the useful consequence
+\begin{equation}\label{cmp}
+ h^3[X(\gamma)-\JJ(n_\gamma)]
+   =h^3[X(P)-\JJ(n_P)]+o(hL+G).
+\end{equation}
+
+
+\subsection{Pair fluctuations at a finite edge}
+For every $\theta>0$ we claim
+\begin{align}
+ \cR&\ge-\theta G-C_\theta hL&&\text{for arbitrary ensembles},\label{rough}\\
+ \cR&\ge-o(hL+G)&&\text{at a rotation and spin averaged
+ kinetic minimum}.\label{thin}
+\end{align}
+We use the positive probe decomposition, current identity
+and angular restriction of \emph{Neutral}. Here are the
+details that depend on dimension of the turning set.
+Write $g(x)=g_0((x-y)/a)$ for a nonnegative smooth radial
+probe in the unit ball, $0\le g_0\le1$, and
+$\dd\nu_a=\dd y/a^3$. Normalize
+$\dd\omega=c\dd\nu_a\dd a/a^2$ so that integrating $g(x)g(x')$
+gives the Coulomb kernel. With
+\[
+ R_g=\var(\dG(g))-\Tr\gamma g^2+\Tr PgPg+2\Tr D_\gamma gPg
+\]
+we have $\cR=h^3 X(D_\gamma)+\tfrac12h^3\int R_g\dd\omega$.
+Let $H_g=\|QgP\|_{\HS}^2$ and $N_g=\Tr(D_p+D_h)g^2$.
+Dropping the variance gives $R_g\ge-C(H_g+N_g)$.
+
+Probes supported within the enlarged end regions of the
+preceding subsection can be summed using
+\[
+ R_g\ge-\min\{(\Tr\gamma g)^2,\Tr\gamma g^2\}-\Tr PgPg .
+\]
+The maximal function bound and restricted exchange integral
+of \emph{Neutral} use only the end estimates just proved.
+For all other probes distinguish ordinary centers, farther
+than $8a$ from both endpoints, and crossing centers, within
+$8a$ of one endpoint. Here the endpoints are the origin and
+the entire sphere. Take the groups in the following order:
+large radii above a fixed small constant, crossing probes
+with $a$ above the relevant end scale, probes confined to
+enlarged ends, and ordinary probes. The nuclear crossing
+groups are unchanged from \emph{Neutral}.
+
+For large radii $a\gtrsim1$ the integrated excitation count
+costs $C(h^{-2}+G/h)$ by \eqref{count}. We have
+$\int H_g\dd\nu_a\le Ch^{-2}$ as well. Indeed partition
+the multiplier $g$ radially. For an allowed layer of depth
+$s\lesssim a$ with a cutoff $\chi_s$, the commutator estimate
+integrated in $y$ gives
+\begin{equation}\label{comm}
+ \int\|Q g\chi_s P\|_{\HS}^2\dd\nu_a\le C h^{-2}s .
+\end{equation}
+To see this split the occupied spectrum at $p_s^2\epsilon_s$
+with $p_s=\sqrt s,\ \epsilon_s=h/s^{3/2}$. Use the trace
+for the narrower band, and $[A,g\chi_s]$ for the dyadic
+bands at distance $p_s^2u$ above this width. The integrated
+squared derivatives of order $j$ of the multiplier are
+bounded pointwise by $Cs^{-2j}$, since $a\gtrsim s$.
+Thus the differentiated diagonal bound costs
+$C M_s u (\epsilon_s/u)^2$ on such a band, using $u=1$
+on the deep sea, where $M_s=s(p_s/h)^3$. The sum gives
+\eqref{comm}. Its square root sums geometrically. The last
+strip and exterior use the trace $Ch^{-4/3}$.
+Use the same argument with the nuclear units on that side,
+and fixed units on the compact middle. The resulting large
+radius cost is $O(h)+o(G)$. In particular this argument
+does not presume bounded measure of the possible centers.
+
+For crossing probes at the sphere with $a\asymp d\gtrsim d_0$
+we can sum \eqref{comm} up to $s=Cd$, using the same end
+bound, since $g$ vanishes beyond this strip. The narrow
+and ordinary trace estimates on the full strip then give
+\begin{equation}\label{cross}
+ \int H_g\dd\nu_a\le CM\epsilon,\qquad
+ \int N_g\dd\nu_a\le C(M\epsilon+G/(p^2\epsilon)).
+\end{equation}
+For $a\ge L^{-10}$ these bounds cost $O(h\log L)+o(G)$,
+since the cost per dyadic interval is
+$O(h+h^2G/\sqrt d)$. For ordinary probes at depth $d$ put
+$t=l/a$. The same argument gives
+\[
+ \int H_g\dd\nu_a\le C M\min(1,t),\qquad
+ \int N_g\dd\nu_a\le C(M\epsilon+G/(p^2\epsilon)).
+\]
+The commutator here costs derivatives on length $a$ and
+one splits at $u=t$ if $t<1$. Use these bounds for
+$a\ge a_*=\eta\sqrt{d^\sigma/p}\,d^{1/8}$ with small fixed
+$\eta>0$. This range occurs only on a fixed finite number
+of layers since $a_*/d\to\infty$ at zero. Its cost is
+$O_\eta(h)+o(G)$.
+
+\paragraph{Short probes.}
+On either remaining group use the middle subspace $S_d$
+and the high subspaces below and above it. Follow the
+three-block current calculation of \emph{Neutral}. The
+off-diagonal upper current $Y=\dG(y_g)$ uses the three
+strictly upper blocks of $g$ in order of increasing
+spectral energy. The diagonal current is its complementary
+diagonal second quantization centered at $\Tr\gamma g$.
+The estimates below apply to the normal ordering identity
+in that paper before any assumption about $G$.
+For the middle terms we have
+\[
+ \left\|\int gS_d g\dd\omega\right\|\le C L_d/d,\qquad
+ h^3\int\Tr S_d gS_d g\dd\omega\le Ch L_d m_d .
+\]
+Indeed on ordinary groups use the ball bound at $a\ge l$
+and the pointwise diagonal below $l$. On crossing groups
+use $gS_dg\le g^2$, $\int g^2\dd\nu_a\le C$ and the full
+strip trace, which even remove $L_d$ in these estimates.
+With a high leg in a mixed block the cost has upper bound
+\[
+ C\frac{h^3 L_d}{d}\sqrt{\frac{MG}{p^2\epsilon f_d}}
+        =Ch\sqrt d\,L_d\sqrt{G/f_d}
+\]
+by the same operator norm estimate with an arbitrary phase
+inside the integral. This suffices even after fixed powers
+of $L$ from spectral subdivisions.
+
+In controlling the product of diagonal and upper currents
+by squares, take $\delta=\tfrac12\min(1,(a/l)^{3/2})$ on the
+ordinary groups. The high diagonal loss, including the
+localized maximal function bound on the positive block,
+is at most $Ch\sqrt L\,d G/f_d$. In fact the high count
+is at most $G/(p^2\epsilon f_d)$ and the kinetic trace on
+an enlarged strip is at most $CL(G+G/(\epsilon f_d))$,
+by the same dyadic energy identity as at the ends. The
+other losses use $h^3G/(l p^2\epsilon f_d)$ as in the
+compact case. On crossing groups use $\delta=1/2$ and
+bound those diagonal losses by
+$C h^3G/(d p^2\epsilon f_d)=Ch^2G/(\sqrt d f_d)$.
+All of them sum to $o(G)$ at fixed $\kappa$.
+
+For the remaining products write the upper current as a sum
+$Y=\sum_jY_j$ of the spectral rectangles of \emph{Neutral},
+chosen by the greater of the two distances from zero, with
+priority to the upper energy in a tie. The distance in
+units of $p^2$ is $u=u_j$ from $\epsilon f_d$ through one,
+truncated at one, $\bar u=\max(u,\epsilon)$ and $G_j$ is
+the excitation energy on the chosen leg. Thus
+$\sum G_j\le CG$ per layer. Denote
+$B_j=\int\|Y_j\Psi\|^2\dd\nu_a$ for a purification $\Psi$
+and $B_*=(\sum_j\sqrt{B_j})^2$.
+On ordinary groups the spectral gap argument gives
+\begin{equation}\label{current}
+ B_j\le Ca^3h^{-3}p\,(\bar u/u)G_j\min(1,t/u)^2.
+\end{equation}
+This uses only the pointwise spectral bounds with one
+derivative on the spectator and the integrated count on
+the chosen leg. On crossing groups use the undifferentiated
+version on the whole strip, with the last minimum replaced
+by one. The factor $a^3$ still follows from Cauchy--Schwarz
+on the support of each probe and integration in the centers.
+The chosen excitation count is taken only once, since
+$\int\one_{|x-y|\le a}\dd\nu_a$ is bounded independently
+of $x$.
+
+On ordinary groups this yields
+\[
+ \sum_d h^3\int_{a<a_*}\delta^{-1} B_*\frac{\dd a}{a^2}
+           \le C_\kappa\eta^2(1+|\log\eta|)G .
+\]
+Indeed the weight after summing \eqref{current} and integrating
+is bounded by $Cp\,a_*^2(1/f_d+1+\log_+(d/a_*))$,
+and $p a_*^2=\eta^2 d^{\sigma+1/4}$. In applying the
+reverse current estimate to the product $YY$, the integrated
+squared Hilbert--Schmidt norm of the prefix through $j$ is
+at most $CM\bar u$. Its product with the forward estimate,
+per $\dd a/a$, therefore costs
+\[
+ \frac{Ch^3}a\sqrt{M\bar u B_j}
+      \le C\sqrt h\,d^{5/4}\sqrt{G_j}
+                \frac{\bar u}{\sqrt{tu}}\min(1,t/u).
+\]
+The last factor integrates to at most $C\sqrt{\bar u/u}$,
+giving $C\sqrt h\,d^{5/4}\sqrt{(L+1/f_d)G}$ per layer.
+On crossing groups $a\asymp d\lesssim L^{-10}$ we have
+\[
+     h^3 B_*/d\le C d^{5/2}(L+1/f_d)G .
+\]
+The corresponding prefix uses \eqref{cross} and the middle
+trace, hence costs $CM\epsilon$ in the integrated squared
+norm. The paired cost is bounded by the geometric mean of
+the last display with $Ch$. Both costs sum to $o(hL+G)$.
+
+These prove \eqref{rough} by Young's inequality. For
+\eqref{thin} first take $\kappa$ small in \eqref{sum} and
+then $\eta$ small in the squared current bound. In the
+ordinary paired cost the coefficient of $\sqrt{hLG}$
+outside a fixed collection can be made arbitrarily small.
+On the remaining compact allowed annuli, the one-leg
+restriction of \emph{Neutral} applies. Explicitly, for the
+radial occupation blocks the numbers $q_j,p_j'$ of positive
+and fully occupied eigenvalues (before multiplicities)
+satisfy $q_{j+1}\le p_j'$ and
+$\sum_{j\ge1}j^2(q_j-p_j')\le N/2$. These follow by
+lowering the angular momentum of a radial vector while
+keeping the density unchanged. In the connected four-field
+term the spectator can therefore be restricted to the
+image of the fractional occupation space under its spectral
+projection. The radial trace estimate in that paper uses
+only a strictly negative potential on an enlarged compact
+annulus and a bounded derivative there. Both bounds hold
+uniformly here. Its gain $(h/\bar u)^{1/3}$ in the prefix
+norm and the two disconnected estimates give $O(\sqrt{hG})$
+on each of these annuli in addition to the squared current
+terms. All implicit constants on the chosen compact annuli
+can depend on $\kappa,\eta$ and the compact region. The
+small $h$ limit is always taken with those choices fixed.
+This proves \eqref{thin}.
+
+\subsection{The fixed-density derivative}
+The right derivative is the least pair repulsion among
+kinetic minima at this density, by the compactness argument
+of \emph{Neutral}. Use a spin and rotation averaged
+minimizer there. Rounding $F$ with nonpositive covariances
+gives a determinant trial with energy at most
+$\E(F)-h^3 X(F)$. Thus for the interacting ground state
+\[
+ G+U_\gamma\le h^3(X(\gamma)-X(F))-\cR
+   \le C\sqrt{hL U_\gamma}+C_\theta hL+\theta G+o(hL+G),
+\]
+by \eqref{q}--\eqref{v} and \eqref{rough}.
+Consequently $G+U_\gamma=O(hL)$, and the kinetic minimizer
+at the same density has no larger $G$. Rounding its
+one-body matrix preserves its density and kinetic energy.
+Since we selected the least repulsion among kinetic minima
+this gives $I\le-X(\gamma)$ there, while
+\eqref{thin} bounds the error in this inequality by
+$o(hL)$ after multiplication by $h^3$. Apply \eqref{cmp},
+\eqref{field} and restore physical units with
+$h^{-3}=Z$, $\log(1/h)=\frac13\log Z$. This proves
+\eqref{ionic}.
+
+\section{Exchange-only orbital minimization}\label{orb}
+There is a separate way to compare the coefficient with
+calculations on orbitals. It does not require that the
+resulting density agree to high precision with the
+interacting density. Write the orbital functional in scaled
+units as $\mathcal F(B)=\E(B)-h^3 X(B)$.
+
+\begin{corollary}\label{orbcor}
+For $N=Z$ or $N/Z\to\nu\in(0,1)$, let $B$ be any contraction
+of trace $N$ with
+\[
+        \mathcal F(B)\le\mathcal F(F)+O(hL).
+\]
+In physical units the correction
+$X(B)-\JJ(n_B)$ has the coefficient $b(\nu)/(3\pi^2)$ of
+$Z\log Z$, with $b(1)=17/36$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{q}--\eqref{v} or their neutral versions directly
+to $B$, taking $\cR=0$ in the energy comparison and adding
+$O(hL)$ on the right. Then $G_B+U_B=O(hL)$.
+Equation~\eqref{cmp} or its neutral version gives the result.
+\end{proof}
+
+This includes global Hartree--Fock minimization over
+determinants. It also includes minimization over determinants
+that are ground states of some common local scalar potential,
+if all ground determinants in the degenerate space are
+admitted. Indeed every rounding of $F$ occupies the full
+negative sea and fills the remaining orbitals at energy zero.
+At least one such determinant has energy no larger than
+$\mathcal F(F)$. The same criterion covers an ensemble
+orbital model using the Fock square of a contraction if the
+reference $F$ itself is admissible. Additional restrictions
+on the potential, a prescribed shell filling or a stationarity
+condition alone require a separate trial or energy estimate.
+In particular the corollary gives no bound on the quality
+of a local stationary point reached by a numerical iteration.
+
+\section{A finite-size test on the auxiliary fields}
+For $x=Z^{1/3}$ put
+$D=\pi^2(X-J_x)/Z$, where $X$ and $J_x$ are the positive
+exchange square and Dirac integral in physical units.
+We tested the dependence on $\log x$ in two radial calculations.
+In the Thomas--Fermi field we filled the levels below the
+specified chemical potential, allowing the count to fluctuate.
+In the reduced Hartree--Fock calculation the count was fixed at
+the nearest integer to $\nu Z$. Partial occupations enter the
+one-body square. Both energies in each difference use the same
+orbitals. These calculations test the underlying spectral
+formulas. They do not evaluate the constrained-search derivative
+of a finite interacting atom.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/ion_fixed.pdf}
+\end{center}
+The upper row subtracts the predicted logarithm from each
+measurement. The dotted vertical line locates
+$\nu(3\nu/2)^{1/3}x=5.00368$, a shell-overlap scale from
+the separate small-$\nu$ calculation. It is only a guide here.
+The lower row fits $D$ against $\log x$ with a free intercept,
+retaining all samples at or above the displayed lower end.
+The black and dashed purple lines mark $5/9-\nu/12$ and
+$1-\nu/4$. Short intervals are visibly sensitive to the shells.
+
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+&\multicolumn{2}{c}{TF field}&\multicolumn{2}{c}{rHF}
+ &\multicolumn{2}{c}{Predicted slopes}\\
+$\nu$ & $x_{\max}$ & slope & $x_{\max}$ & slope &
+ this work & Eq.~(18) of \cite{ARCB}\\
+\midrule
+$1/8$ &181&0.651&144&0.798&0.545&0.969\\
+$1/2$ &152&0.525&108&0.543&0.514&0.875\\
+$7/8$ &126&0.506&92 &0.532&0.483&0.781\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses the same lower end $x=36$ in every column.
+The 431 primary calculations use a mapped radial Lobatto
+grid with order $\lfloor5.5x+38\rfloor$ and length $1.42$.
+Changing the order to $7x+47$ and the length to $0.98$
+at 30 points changed $D$ by at most $5.35\,10^{-5}$.
+The largest drift comes from the window at $\nu=1/8$.
+For example the rHF slope changes from $0.957$ to $0.798$
+when the upper end moves from 80 to 144.
+The finite samples do not discriminate reliably in this regime.
+The meshes and all intervals are specified in
+\texttt{code/ion\_atom.py} and \texttt{code/ion\_summary.py}.
+
+\begin{thebibliography}{9}
+\bibitem{ARCB}
+N. Argaman, J. Redd, A. C. Cancio and K. Burke,
+\emph{Leading correction to the local density approximation
+for exchange in large-$Z$ atoms}, Phys. Rev. Lett.
+\textbf{129}, 153001 (2022),
+\href{https://arxiv.org/abs/2204.01030}{arXiv:2204.01030}.
+\bibitem{n} Z. Wen, \emph{The logarithmic exchange
+correction at the interacting density of a neutral atom},
+companion proof draft, \texttt{neutral.tex}.
+\bibitem{p} Z. Wen, \emph{The exchange logarithm at a regular
+turning surface and the contribution of closed orbits},
+companion proof draft, \texttt{period.tex}.
+\bibitem{bohr} Z. Wen, \emph{Exchange beyond the local
+density approximation in the closed-shell Bohr atom},
+companion proof draft, \texttt{main.tex}.
+\end{thebibliography}
+\end{document}
+

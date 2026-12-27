@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+
+\newcommand{\Phys}{\mathrm{phys}}
+\newcommand{\Df}{\mathcal D}
+\newcommand{\Fmin}{\mathfrak F}
+\newcommand{\Kmin}{\mathfrak K}
+\newcommand{\Jx}{J_{\rm x}}
+\newcommand{\Nr}{R_{\rm out}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\ellR}{L_R}
+\newcommand{\Rng}{\mathcal I}
+\newcommand{\qrl}{\mathfrak q}
+\newcommand{\Fr}{\mathsf F}
+\newcommand{\Middle}{\mathsf S}
+\newcommand{\Em}{\mathsf E}
+\newcommand{\mminus}{\mathsf S_{-}}
+\newcommand{\mplus}{\mathsf S_{+}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\ddr}{\frac{\dd x}{4\pi}}
+\newcommand{\dnu}{\dd\nu_a}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\bad}{\rm bad}
+\newcommand{\good}{\rm good}
+\newcommand{\annx}{\mathfrak a}
+\newcommand{\db}[1]{\langle #1\rangle}
+\newcommand{\sstat}{\mathsf S}
+\newcommand{\Flight}{\mathcal J}
+\title{The logarithmic exchange correction at the\\
+interacting density of a neutral atom}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Proof draft for independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the right derivative of the fixed-particle-number
+constrained search at zero coupling. The density is that of a
+spherically averaged ground ensemble of the nonrelativistic
+neutral Coulomb atom. Our result for the difference from Dirac
+exchange is $-17Z\log Z/(108\pi^2)+o(Z\log Z)$.
+Qiu previously proposed this coefficient and the same
+nuclear and screening terms. We derive them here using a
+self-consistent Hartree reference with exactly $Z$ electrons.
+Two effects enter with opposite signs. In the exchange-hole
+convention the unscreened nuclear region contributes $7/12$
+and the smooth screening charge contributes $-1/9$ in units of
+$-Z\log Z/(3\pi^2)$. A many-electron comparison is needed:
+a kinetic minimizer at this density can have fractional
+occupations, and the pair repulsion in its fractional space
+is not determined by its one-particle matrix. We prove that
+ordering the radial occupations by angular momentum removes
+a logarithmic contribution from these pair correlations.
+The comparison does not require an asymptotic formula for the
+correlation energy or a local potential representing the
+interacting density. We also exclude a term of order $Z^{4/3}$
+in absolute exchange before charge averaging.
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Exchange at one and the same density}
+\label{introN}
+In atomic units the Hamiltonian of a neutral atom of charge $Z$
+with a fixed nucleus is
+\[
+ H_Z=T-\sum_{i=1}^Z\frac Z{|x_i|}+V_{\rm ee},\quad
+ T=-\frac12\sum_i\Delta_i,\qquad
+ V_{\rm ee}=\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+There are two spin states. Average any ground ensemble over
+spatial and spin rotations, and let $n_Z$ be the resulting
+number density. A different ensemble may give a different
+radial density. All estimates in the theorem hold for every
+such choice, including a choice varying with $Z$. We first
+fix the averaged density. Our convention for exchange is
+\begin{align}
+ \Fmin_\lambda[n]&=\inf_{\Gamma\mapsto n}\Tr\Gamma(T+\lambda V_{\rm ee}),
+     & E_{\rm x}[n]&=\partial_+\Fmin_0[n]-J(n),\label{excdef}\\
+ J(n)&=\tfrac12\iint \frac{n(x)n(y)}{|x-y|}\dd x\dd y,
+     & E_{\rm x}^{\rm LDA}[n]&=-\Jx(n)=-\tfrac34(3/\pi)^{1/3}\!\int n^{4/3}.
+ \nonumber
+\end{align}
+The infimum is over normalized mixed states on the antisymmetric
+$Z$-particle space, at the prescribed spin-summed density. In
+particular the density in the local expression is exactly the
+one in the constrained search.
+
+\begin{theorem}\label{atomic}
+For integer $Z$ tending to infinity,
+\begin{equation}\label{answer}
+ E_{\rm x}[n_Z]-E_{\rm x}^{\rm LDA}[n_Z]
+       =-\frac{17}{108\pi^2}Z\log Z+o(Z\log Z).
+\end{equation}
+\end{theorem}
+
+In a noninteracting external field with a completely filled
+isolated last shell the ground state is a determinant. Exchange
+at its density is quadratic in the occupied projector. In \eqref{excdef} it is the smallest
+repulsion, less $J$, among kinetic minimizers. To see this, a
+kinetic bound at a fixed density gives trace-norm compactness
+of the many-body states. The probability of finding any electron outside a ball is at
+most the integral of the density there. After smooth spatial
+cutoff the Dirichlet Laplacian on a larger many-body box gives
+a finite-rank approximation with discarded trace $O(1/\Lambda)$
+at kinetic cutoff $\Lambda$. Cauchy--Schwarz controls the
+off-diagonal blocks by the square root of that trace.
+The constraints pass to the limit against bounded multipliers
+and both positive energies are lower semicontinuous.
+
+Write $K$ for the minimum kinetic energy and $V_0$ for the
+least repulsion on the set of kinetic minimizers. Compactness
+gives both minima and Hardy's inequality gives finite repulsion.
+For a minimizer $\Gamma_\lambda$ at $\lambda>0$, testing with
+a state attaining $K,V_0$ gives
+\[
+ 0\le\langle T\rangle_{\Gamma_\lambda}-K\le\lambda V_0,\qquad
+ \langle V_{\rm ee}\rangle_{\Gamma_\lambda}
+ \le\frac{\Fmin_\lambda[n]-K}{\lambda}\le V_0.
+\]
+Every limit point at zero has kinetic energy $K$. Lower
+semicontinuity therefore gives the reverse lower limit $V_0$.
+The resulting minimizing ensemble may be averaged over the
+two rotation groups since its prescribed density is already
+radial.
+
+For comparison with the conjecture of Argaman, Redd, Cancio and
+Burke \cite{ARCB}, the proposed magnitude $1/(4\pi^2)$ equals
+$27/(108\pi^2)$. If \eqref{answer} holds, the difference from
+this proposal, divided by $Z$, grows as $5\log Z/(54\pi^2)$.
+A change of the linear constant cannot remove it. The
+distinction between exchange at the interacting density and
+an exchange-only optimized potential matters when interpreting
+finite-atom fits.
+
+\subsection{Relation to Qiu's argument}
+
+Qiu \cite{qiu1,qiu2} proposed precisely Theorem~\ref{atomic}
+with the same order of limits. The allocation $7/12-1/9$
+in the exchange-hole convention is also in those preprints.
+The three estimates called (B), (T) and (G) are hypotheses in
+the Lean implication to (I). Both manuscripts give analytical
+arguments for them. Mathematical review of those arguments
+is a separate question from the scope of the formalization.
+
+\paragraph{Screened spectral projection (B).}
+Qiu uses the negative spectral projection of the fixed neutral
+Thomas--Fermi field. Its rank can differ from $Z$. Sections B1--B3
+of \cite{qiu2} derive a short-time Laplacian term, a joint estimate
+on shrinking annuli and a zero-energy Kepler contribution.
+Our proof also uses these two spatial regimes. The extra issue
+here is the potential generated by the occupied states themselves.
+Part~\ref{part:field} derives the exterior scale from the radial
+Poisson equation, constructs smooth local comparisons and transfers
+the sharp projector estimates to the $h$-dependent field, including
+a possible partial last shell. We compute the nuclear contribution
+using a cutoff in flight time. The regular calculation also gives
+the coefficient for a midpoint allocation.
+
+\paragraph{One-body replacement (T).}
+Sections E, O, Y, W and L of \cite{qiu2} control the change from
+the fixed model projector to the kinetic minimizer at the specified
+density. Both proofs cancel the first variation at the Fermi
+surface. Here the comparison uses the excitation and electrostatic
+costs above the trace-$Z$ Hartree reference. Factorization on
+either side of the local energy shell controls the cross terms.
+
+\paragraph{Ensemble remainder (G).}
+Sections S, R, P, J, M and G of \cite{qiu2} use a radial multiplier
+common to the partially occupied shells and estimate their
+zero-mode mass. Our logarithmic comparison uses occupation ordering
+and a variance estimate with a spectral restriction on one leg.
+It does not require reconstruction of that potential.
+Part~\ref{part:many} proves the replacement and ensemble estimates
+from stated one-body bounds, then Part~\ref{part:field} supplies
+the bounds. No estimate (B), (T) or (G) from the preprints is
+invoked as a hypothesis here.
+
+At this precision the remainder is $o(Z\log Z)$. A linear
+coefficient for the same-density difference requires separate
+control on the scale $o(Z)$. The smooth-profile linear term of
+\cite{qiu2}, Eq.~(F), concerns evaluation of a model enhancement
+on a Thomas--Fermi density. The same-density linear term is
+treated separately in the companion \texttt{transfer.pdf}.
+Its last section gives the precise weighted normalization for
+PC-006156. For the present theorem, positivity of the weights
+already transfers the leading term with an error
+$o(\sum_Z w(Z/M)Z\log Z)$.
+
+\subsection{The three comparisons}
+Put $h=Z^{-1/3}$ and $L=1+\log(1/h)$. Use length $h$ and
+energy $h^{-4}$ from here on. The scaled Hamiltonian has
+one-body part $T_1=-h^2\Delta/2-1/r$ and pair coefficient $h^3$.
+For a one-body density matrix $B$ write $n_B$ for its spin-summed
+diagonal and define
+\begin{align}
+ \En(B)&=\Tr T_1 B+h^3J(n_B),&
+ X(B)&=\tfrac12\iint\frac{|B(x,y)|_{\HS}^2}{|x-y|}\dd x\dd y .
+\end{align}
+The spin indices are included in the kernel norm. Let $F$ be
+the radial spin-symmetric minimizer of $\En$ among contractions
+$0\le B\le1$ of trace $Z$. Its shifted one-body Hamiltonian and
+strict negative projector are
+\begin{equation}\label{Aref}
+ A=T_1+h^3 n_F*|\cdot|^{-1}+\lambda_F,\qquad
+ P=\one_{A<0}\le F\le\one_{A\le0},\quad Q=1-P .
+\end{equation}
+This is the reduced Hartree--Fock reference, without the Fock
+operator in $A$. Part~\ref{part:field} establishes its properties.
+
+For a normalized pure or mixed state with one-body matrix
+$\gamma$, write expectations on a purification $\Psi$. Define
+\begin{align}
+ G&=\Tr A(\gamma-F),\quad U=h^3J(n_\gamma-n_F),\qquad
+ I=\db{V_{\rm ee}}-J(n_\gamma),\label{G}\\
+ D&=\gamma-P,\quad D_p=Q\gamma Q,\quad D_h=P(1-\gamma)P .
+\end{align}
+Thus $G=\Tr |A|(D_p+D_h)\ge0$ and
+$D^2\le D_p+D_h$, with difference $\gamma(1-\gamma)$.
+The exact scaled energy is
+$\En(F)+G+U+h^3 I$. When applied to another matrix we attach
+its name as a subscript on $G$. All statements below comparing
+one-body densities use a common choice of length units.
+
+The proof separates three questions.
+\begin{enumerate}
+ \item How close is the ground state to the Hartree sea in
+ one-body excitation energy? We will obtain $G+U=O(hL)$,
+ although no smallness of the distance between the two states
+ in the many-body Hilbert space is assumed.
+ \item How much can the constrained derivative differ from the
+ Fock square? We prove a bound on the negative part of $I+X(\gamma)$.
+ At a kinetic minimum, the occupation ordering makes this
+ bound $o(hL)$ after multiplying by $h^3$. The error in replacing
+ $X(\gamma)-\Jx(n_\gamma)$ by $X(P)-\Jx(n_P)$ has the same
+ precision. The two terms in this last subtraction separately
+ have a large first variation.
+ \item Which parts of the one-body field give a logarithm?
+ We compute the coefficient of $\pi^2 h^2[X(P)-\Jx(n_P)]$
+ by resolving the Coulomb center and the rest of the screened
+ atom on different scales.
+\end{enumerate}
+Part~\ref{part:many} proves the first two assertions under an
+explicit list of one-body estimates. Part~\ref{part:field}
+proves the estimates and computes the coefficient.
+\input{neutral_many}
+\input{neutral_field}
+\input{absolute}
+\input{neutral_refs}
+\end{document}

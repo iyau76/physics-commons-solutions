@@ -1,0 +1,711 @@
+
+\section{The difference on a smooth regular patch}\label{sec:inputs}
+We first work with a smooth potential and use the letter $h$
+for a general local semiclassical parameter. Its value will be
+$\epsilon$ on a rescaled annulus. Momentum $p(x)$ below is the
+local speed in this problem, not the dyadic unit from
+Section~\ref{loc}. The functional needed here is the one with
+weight on an electron position, denoted by $S$. We keep the
+midpoint weight $W$ to exhibit the effect of changing the
+spatial convention.
+In three space dimensions take $H_h=-h^2\Delta/2+V$, $P=\Id_{(-\infty,E)}(H_h)$
+for one spin, and $p(x)=\sqrt{2(E-V(x))}$ in the allowed region.
+Allow arbitrary filling between zero and one on a possible eigenspace
+at $E$. On the smooth part of the energy surface put
+$\dd\Sigma=\delta(|\xi|^2/2+V(x)-E)\dd x\dd\xi$. We work in a
+relatively compact open patch $U$ with smooth potential and $p$
+bounded away from zero there and on a slightly larger patch. Let
+$f\in C_c^\infty(U)$ be real. Define $t=|x-y|$, $X=(x+y)/2$,
+$w_f^W(x,y)=f(X)$, $w_f^S(x,y)=(f(x)+f(y))/2$. Write
+\begin{equation}\label{eq:def}
+ \cD_h^i(P,f)=\pi^2h^2\left[
+ \iint\theta(t) w_f^i(x,y)\frac{|P(x,y)|^2}{t}\dd x\dd y
+ -\frac34(3/\pi)^{1/3}\int f(x)(2P(x,x))^{4/3}\dd x\right].
+\end{equation}
+Here $i=W,S$ labels the midpoint and the exchange-hole convention,
+respectively. A smooth cutoff $\theta$ equals one for small separations
+and keeps both arguments in the regular patch. In the $S$ convention
+one may omit the cutoff altogether.
+
+We assume a self-adjoint Schr\"odinger realization, with the usual
+interior differential expression on its smooth locus and lower bound
+$-Ch^{-m}$ for some fixed $m$. This includes smooth confining
+Hamiltonians and Coulomb Hamiltonians with finitely many point
+singularities and a bounded background. Assume that for
+$\dd\Sigma$-almost every $(x,\xi)$ over $U$ the classical trajectory
+exists in the smooth locus for every finite time and
+\begin{equation}\label{eq:return}
+ x(\tau;x,\xi)\ne x\qquad\text{for all }\tau\ne0.
+\end{equation}
+This concerns return to the initial \emph{position}, even with changed
+momentum. No time-uniform lower bound on the displacement is required.
+
+\begin{theorem}[Regular bulk]\label{thm:bulk}
+Under these assumptions, writing $\ell=\log(1/h)$,
+\begin{align}
+ \lim_{h\downarrow0}\frac{\cD_h^W(P,f)}{\ell}
+ &=\frac5{18}\int f\,\Delta V\,\frac{\dd x}{4\pi},\label{eq:mid}\\
+ \lim_{h\downarrow0}\frac{\cD_h^S(P,f)}{\ell}
+ &=\frac1{9}\int f\,\Delta V\,\frac{\dd x}{4\pi}.\label{eq:sla}
+\end{align}
+Without \eqref{eq:return} both quantities in \eqref{eq:def} are
+$O(1+\ell)$, with a constant controlled by local regularity data.
+\end{theorem}
+
+In particular, a neutral Thomas--Fermi screening potential satisfies
+$\Delta V=-4\pi\rho_{\rm TF}$ away from the nucleus in units of
+nuclear charge one. Its regular bulk contribution has negative sign.
+We discuss the nonreturn hypothesis for such a potential below. A
+test supported away from the nucleus does not measure a possible
+point mass there. The order of limits matters when inferring a
+global law.
+
+\section{The short-time calculation}\label{sec:short}
+Choose an even real $\chi\in C_c^\infty(\RR)$, $\chi(0)=1$, supported
+in a sufficiently short time interval. Define
+\[
+ \rho(s)=(2\pi)^{-1}\int e^{\ii s\tau}\chi(\tau)\dd\tau,\quad
+ q(s)=\int_s^\infty\rho(u)\dd u,\qquad
+ Q=q((H_h-E)/h).
+\]
+For the sharp-projection argument we will take $\chi=1$ near zero.
+Allowing arbitrary $\chi''(0)$ here makes the effect of a change in
+spectral resolution explicit. $Q(x,x)>0$ on the patch at small $h$
+by the expansion below.
+
+We record the localization used in this paper. Smooth fixed energy
+cutoffs admit interior semiclassical functional calculus. Near $E$
+one can sandwich the propagator with such cutoffs and use the
+short-time Hamilton--Jacobi parametrix, as in
+\cite[Propositions 2.9, 2.11--2.12]{DL}. We detail why only the smooth
+locus is needed. For a compact spectral cutoff, construct the local
+resolvent symbol to arbitrary order on nested patches. The remainder
+is controlled by $\|(z-H_h)^{-1}\|\le|\Im z|^{-1}$, with polynomial
+losses in $|\Im z|^{-1}$ from interior elliptic estimates. Terms that
+cross disjoint cutoffs gain arbitrary powers of $h$ by repeated
+resolvent commutation. An almost analytic extension then gives the
+interior calculus. Equivalently the parametrix on a smaller patch
+can be multiplied by a larger cutoff before the global resolvent is
+applied. Its errors away from the diagonal are smoothing to arbitrary
+order. Localizing an input near the patch and taking adjoints gives
+the corresponding one-sided bounds. The mixed-phase parametrix
+along a compact smooth segment of the flow follows by short steps
+and Duhamel's formula with unitarity. With compact energy cutoffs,
+interior elliptic estimates provide the required kernel seminorms
+on smaller patches. These arguments also apply to a bounded family
+of smooth local potentials and regular energy intervals with a
+common positive lower bound on $p$.
+
+For clarity, energies far below the local potential contribute
+$O(h^\infty)$ on a smaller patch even if the lower spectral bound
+moves. Split them into unit bands with left ends $-j$.
+On each such band one can use a translated smooth majorant.
+In the patch the resolvent symbol is elliptic with denominator bounded
+below by a constant times $1+j+|\xi|^2$ on the support of its
+almost analytic extension. All integrated local symbol terms vanish.
+The cutoff errors gain arbitrary powers of $h$ uniformly in $j$,
+since the local inverse and its differentiated versions have uniform
+symbol bounds there. Only a fixed polynomial in $1+j$ is needed
+for a fixed output Sobolev norm. Summing over $O(1+h^{-m})$ bands
+gives the assertion, by positivity and Cauchy--Schwarz for the
+kernel. At large positive energies, local spectral masses through
+energy $L\ge 1$ grow at most polynomially in $1+L$ and $h^{-1}$
+by interior elliptic estimates and the spectral theorem, sufficient
+for every rapidly decreasing tail used here.
+
+
+\subsection{Two expansions with an overlap}
+Write $x=X+tn/2$, $y=X-tn/2$, $|n|=1$, and for this calculation
+evaluate $p,V$ and their derivatives at $X$. Put $V_{nn}=n^t V''n$,
+$G=|\nabla V|^2$. Denote by $\phi(x,y)>0$ the action at energy $E$
+along the short path, equivalently the length in the metric
+$p^2\dd x^2$. Thus $|\nabla_y\phi|=p(y)$ and $\phi/t$ is smooth
+down to $t=0$ in $(X,n,t)$.
+\begin{lemma}[Direct wave]\label{lem:wave}
+For small fixed $t_0$ the following representation holds on $h\le
+t\le t_0$:
+\begin{equation}\label{eq:wave}
+ 2\pi^2Q(x,y)=\frac1{ht^2}\left[
+ -a\cos(\phi/h)+\frac ht b\sin(\phi/h)
+ +\sum_\pm e^{\pm\ii\phi/h} O(h^2)\right],
+\end{equation}
+where
+\begin{align}
+ \phi&=pt-t^3\left(\frac{V_{nn}}{24p}+\frac{G}{24p^3}\right)+O(t^5),\\
+ a&=p+\frac{t^2}{p}\left(\frac{\Delta V}{12}
+                  -\frac{V_{nn}}{24}+\frac{\chi''(0)}2\right)+O(t^4),
+ \qquad b=1+O(t^2).\label{eq:ampl}
+\end{align}
+The estimates on amplitudes allow any prescribed finite number of
+derivatives in $X,n,t\partial_t$. At $0\le t\le h$ one has
+\begin{equation}\label{eq:free}
+ Q(x,y)=Q_{\rm flat}(X,t)+O(h^{-1}),\qquad
+ Q_{\rm flat}(X,t)=\frac{\sin(pt/h)-(pt/h)\cos(pt/h)}{2\pi^2 t^3}.
+\end{equation}
+In the intermediate part of \eqref{eq:wave} we may use a smoothly
+matched $b$ depending on $h$ with these bounds.
+\end{lemma}
+
+\begin{proof}
+First suppose $t\ge h^{1-\eta}$ for fixed small $\eta>0$.
+In the Fourier formula for $q$ use the physical time $\tau$.
+Away from zero the positive-time amplitude of the step is
+$\chi(\tau)/(2\pi\ii\tau)$ for the propagator
+$e^{\ii\tau(E-H_h)/h}$, with its conjugate at negative time.
+One may insert a fixed smooth energy cutoff equal to one near $E$,
+absorbing the remaining smooth symbol into $O(h^\infty)$ off the
+diagonal at these distances. The singularity at $\tau=0$ causes
+no boundary term there. Indeed, for $|\tau|\ll t$, the derivative
+in initial momentum of the mixed phase has length at least $t/2$.
+Repeated integration by parts gains $(h/t)^N$, and one additional
+time derivative controls the principal value at a fixed polynomial
+loss. For $|\tau|\gg t$ within the short interval the time and
+momentum derivatives cannot vanish simultaneously. After scaling time
+on each dyadic interval of size $T$, the lower bound for the scaled
+gradient follows from the positive lower bound for $p$. One gains
+$(h/T)^N$. The same arguments control any fixed number of derivatives
+and justify using ordinary stationary phase near the two short paths.
+
+For positive time the action $S$ of a path of duration $\tau\asymp t$
+and the mixed determinant have expansions
+\begin{align}
+ S&=\frac{t^2}{2\tau}-\tau V-\frac{\tau t^2 V_{nn}}{24}
+                         -\frac{\tau^3G}{24}+O(t^5),\\
+ |\det(-S_{xy})|^{1/2}
+ &=\tau^{-3/2}\left(1+\tau^2\Delta V/12+O(t^4)\right).
+\end{align}
+For the first line expand about the chord. The first correction to the
+position at fractional time $u$ is $\tau^2u(1-u)\nabla V/2$.
+In the action its kinetic and potential contributions are
+$\tau^3G/24$ and $-\tau^3G/12$. The chord average of the Hessian
+gives the $V_{nn}$ term. For the second line differentiate the chord
+average in the two endpoints, using $\int_0^1u(1-u)\dd u=1/6$.
+Endpoint symmetry eliminates odd chord corrections. Stationarity
+of $S+\tau E$ gives
+\[
+ T=\frac tp\left[1+\frac{t^2V_{nn}}{24p^2}
+                        +\frac{t^2G}{8p^4}+O(t^4)\right],
+ \qquad S_{\tau\tau}(T)=t^2/T^3-TG/4+O(t^3).
+\]
+This yields the displayed $\phi$. The leading stationary coefficient
+of the propagator is
+\[
+ (2\pi\ii h)^{-3/2}|\det(-S_{xy})|^{1/2},
+\]
+by the transport equation with the free initial condition.
+Stationary phase in time and the factor $1/\tau$ therefore give
+\[
+ a=\frac{t^2\chi(T)|\det(-S_{xy})|^{1/2}}{T\sqrt{S_{\tau\tau}(T)}}
+   =\frac tT\left(1+\frac{T^2\Delta V}{12}
+             +\frac{T^4 G}{8t^2}+\frac{T^2\chi''(0)}2+O(t^4)\right).
+\]
+The two $G$ terms cancel in $a$. The phase sign and normalization
+also follow by setting $V$ constant.
+
+To check the size of the higher stationary coefficients, scale about
+$X$ by the chord length, so the operator has parameter $h/t$ and
+potential $V(X+t z)$ at position $z$ in the scaled coordinates.
+The time cutoff becomes $\chi(tu)$, and the stationary points lie
+in a fixed compact set of the scaled time $u$. The coefficients
+are smooth at $t=0$. Reflection $z\mapsto-z$ interchanges the
+endpoints and sends $t$ to $-t$ in the potential. Symmetry of the
+propagator kernel and evenness of $\chi$ therefore give even
+coefficients. At zero they are exactly those of the flat formula.
+The first correction is purely in the sine quadrature by reality of
+the transport recursion. Thus $b=1+O(t^2)$ and every coefficient
+from order $(h/t)^2$ on is $O(t^2)$. After a prescribed number of
+derivatives the stationary remainder can be made $O(h^2)$ in the
+bracket by taking sufficiently many orders, since $h/t\le h^\eta$.
+Indeed after factoring out the stationary exponential each scaled
+derivative costs at worst one fixed power of $t/h$. The nonstationary
+time intervals allow arbitrarily high fixed powers, pairing opposite
+times first at zero to control the principal value by a time derivative.
+
+For $t/h=u\le 2h^{-\eta}$ a direct expansion at the diagonal avoids
+any loss of uniformity in stationary phase. In units $2\pi^2h^3$ put
+$F=(\sin(pu)-pu\cos(pu))/u^3$. Then
+\begin{equation}\label{eq:micro}
+ 2\pi^2h^3 Q=F+h^2\left[
+ -\left(\frac{\Delta V}{12}+\frac{\chi''(0)}2\right)\partial_E^2
+ +\frac G{24}\partial_E^3-\frac{u^2 V_{nn}}{24}\partial_E
+ \right]F+O(h^3(1+u)^M).
+\end{equation}
+Here the energy derivatives are at fixed $V,u$. We give details on
+the use of a step in this expansion. Split off a smooth low-energy
+function, leaving the transition in a regular energy interval.
+Write the latter as an integral of spectrally smoothed energy
+densities, by integrating $h^{-1}\rho((H_h-E')/h)$ in $E'$.
+For instance take a fixed smooth lower transition by averaging the
+lower integration endpoint over an interval below $E$ where $p>0$.
+Treat the subtracted smooth function, convolved with the same
+mollifier, by smooth functional calculus. In the mixed phase formula
+for each energy density the two stationary variables at $t=0$ are
+time and radial momentum. Their mixed derivative has magnitude $p$
+and the time is zero. The angular variables range over a compact
+sphere. Keep the factor for the displacement $hu n$ in the
+amplitude, by Taylor expanding the mixed phase about coincident
+positions before stationary phase. A fixed number of amplitude
+derivatives then costs only a polynomial in $1+u$, as do the
+Taylor remainders in the phase exponential. This gives an expansion
+with the indicated remainder, including any fixed number of
+$X,n,u\partial_u$ derivatives, with $M$ enlarged as necessary.
+
+For the coefficients, one may test first against smooth compactly
+supported functions of energy. The time and radial momentum argument
+makes the coefficients smooth in the regular energy interval, so
+this identifies them pointwise. At the center of a chord the
+order-$h^2$ multiplier of the flat heat kernel at time $\beta$ is
+\[
+ -\beta^2\Delta V/12+\beta^3 G/24-\beta u^2V_{nn}/24 .
+\]
+Indeed the centered bridge has component covariance
+$\min(v,w)-vw$ on $[0,1]$, with diagonal integral $1/6$ and
+double integral $1/12$. The deterministic displacement has mean
+square $u^2/12$ along $n$. Expanding the potential through the
+Hessian gives these coefficients, or equivalently one can use the
+local heat transport equation. The calculation can be made for a
+smooth bounded extension of the potential. In the smooth spectral
+calculus the coefficient at each order is a finite sum of energy
+derivatives applied to the flat momentum multiplier (including its
+chord Fourier factor). Testing with $e^{-\beta E}$ identifies the
+corresponding energy distributions by uniqueness of the Laplace
+transform on a half-line. Each power of $\beta$ on the kernel side
+amounts to a positive energy derivative of the spectral cumulative
+on inversion. The mollifier adds $-\chi''(0)\partial_E^2/2$.
+This proves \eqref{eq:micro}.
+
+In \eqref{eq:micro}, $\partial_E F=\sin(pu)/u$ and
+$\partial_E^2F=\cos(pu)/p$. In particular the coefficient
+of $h^2$ is
+\[
+ -\left(\frac{\Delta V}{12p}+\frac{\chi''(0)}{2p}
+         +\frac{G}{24p^3}\right)\cos(pu)
+ -\frac{u}{24}\left(V_{nn}+\frac{G}{p^2}\right)\sin(pu).
+\]
+When the phase of the sine term in \eqref{eq:wave} is
+expanded, it supplies a cosine term that cancels the
+$V_{nn}$ dependence of the cosine amplitude at this order.
+Thus the displayed
+terms are precisely the expansion of \eqref{eq:wave} with $b=1$
+and the indicated $\phi,a$. Choose $\eta$ small enough that all
+errors, after multiplication by $u^2$ and removal of a phase, are
+$O(h^2)$ for $1\le u\le 2h^{-\eta}$ in the necessary seminorms.
+A smooth partition in $h^\eta u$ completes the proof.
+\end{proof}
+
+
+\begin{proposition}[Effect of a time cutoff]\label{prop:short}
+For $\eta_W=0,\eta_S=1$ one has
+\begin{equation}\label{eq:direct}
+ \cD_h^i(Q,f)=\ell\int f\left[
+ \left(\frac5{18}-\frac{\eta_i}{6}\right)\Delta V
+                         +2\chi''(0)\right]\frac{\dd x}{4\pi}+O(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The full flat integral at each $X$ is the Dirac term at density
+$p^3/(3\pi^2h^3)$, by direct integration of \eqref{eq:free}. For
+example $\int_0^\infty(\sin u-u\cos u)^2\dd u/u^5=1/4$
+by integration by parts. Cutting its tail at fixed separation costs
+$O(1)$. The error in the local term is $O(1)$ by \eqref{eq:free}.
+The same estimate on $t<h$ allows us to subtract the flat kernel
+there. At fixed nonzero separations the short-time formula contributes
+only $O(1)$ by stationary phase, or one may take a smaller time
+support as needed.
+
+In units $\dd X/(4\pi)$ the squared cosine part of \eqref{eq:wave}
+has weight $4a^2\cos^2(\phi/h)\dd t/t^3$ averaged over $n$.
+Only the mean can produce a logarithm. To see this for all the
+oscillating terms, change variables to $v=\phi/p=t+O(t^3)$ before
+subtracting the flat term. In particular
+$\dd t/t^3=(v^{-3}+O(v))\dd v$, so the phase change cannot
+produce another $1/v$ term from $t^{-3}$. The lower limit at $h$ moves by $O(h^3)$,
+which costs $O(1)$. Each singular amplitude now differs from the
+flat one by a relative $O(v^2)$ in dyadic seminorms, with the
+direct meaning of a difference of coefficients if a coefficient
+vanishes. Thus the worst error is a smooth symbol of size $1/v$
+times $e^{\pm 2\ii pv/h}$. One integration by parts gives $O(1)$.
+The $O(h^2)$ error in \eqref{eq:wave} contributes only $O(1)$ by
+absolute integration. The mean sine square difference is also
+integrable, with bound $C h^2\int_h^{t_0}t^{-3}\dd t$.
+It remains to take the average of $2(a^2-p^2)/t^2$ at zero. Since
+$\langle V_{nn}\rangle=\Delta V/3$, this gives
+$5\Delta V/18+2\chi''(0)$. Finally $w_f^S-f(X)=t^2 f_{nn}/8+O(t^4)$,
+giving the extra coefficient $p^2\Delta f/12$ under the integral.
+Twice integrating by parts gives \eqref{eq:direct}.
+\end{proof}
+
+\section{A cancellation at the Fermi surface}\label{sec:cancel}
+A width-$h$ transition changes the diagonal by as much as $O(h^{-2})$.
+In the two separate energies this would allow a change of order
+$h^{-1}$, larger than the logarithm of interest. We use the variation
+of both energies at once. In this section fix $\chi=1$ near zero.
+
+\begin{lemma}[Linear variation]\label{lem:operator}
+Let $w(x,y)$ be a smooth symmetric weight with $w(x,x)=f(x)$
+supported near the diagonal of the patch. There exist operators
+$D_h,R_h$ supported in a slightly larger compact subset such that
+\begin{equation}\label{eq:id}
+ \frac{w(x,y)Q(x,y)}{t}-\frac{f(x)p(x)}{\pi h}\delta(x-y)
+    =(H_{h,y}-E)D_h(x,y)+R_h(x,y),
+ \qquad h\|D_h\|+\|R_h\|\le C(1+\ell)
+\end{equation}
+in $L^2$ operator norms.
+\end{lemma}
+\begin{proof}
+Take
+\[
+ D_h(x,y)=-\frac{w(x,y)\sin(\phi(x,y)/h)}{2\pi^2 h^2t^2}.
+\]
+For constant $p$ and $w=1$ the identity holds with $R_h=0$ and
+$Q$ replaced by the sharp $Q_{\rm flat}$, by radial
+differentiation. The short-time smoothing in the actual $Q$
+is retained in the remainder estimate below. The singular part is
+$-p(x)/(\pi h)$ times the delta because
+$\Delta_y(t^{-1})=-4\pi\delta(x-y)$. This accounts for precisely
+one half of the first derivative of the local energy in
+\eqref{eq:def} at the flat diagonal.
+
+For the variable phase the eikonal equation cancels the term
+with two phase derivatives and no amplitude derivative. Away from
+$t=0$, the remaining sine coefficient in $(H_{h,y}-E)D_h$ is
+$(4\pi^2)^{-1}\Delta_y(w/t^2)$, equal to
+$w/(2\pi^2 t^4)+O(t^{-3})$. The cosine coefficient is
+\[
+ \frac{1}{2\pi^2h}
+ \left(\nabla_y(w/t^2)\cdot\nabla_y\phi+
+                         \frac{w}{2t^2}\Delta_y\phi\right)
+ =-\frac{wp(x)}{2\pi^2 ht^3}+O((ht^2)^{-1}).
+\]
+For $t<h$ the $t^{-3}$ error in the sine coefficient gains $t/h$
+from the sine. Comparing with \eqref{eq:free} there also costs
+$O((ht^2)^{-1})$, since $\phi=p(X)t+O(t^3)$.
+This is an integrable Schur bound on that ball for $R_h$. For
+$hD_h$ use $C/(h^2t)$ there.
+
+On any dyadic shell $t\asymp d\ge h$, \eqref{eq:wave} and the last
+two displays give for both $R_h$ and $hD_h$ phases $\pm\phi/h$
+with amplitudes bounded by $C/(hd^2)$, including a fixed sufficient
+number of derivatives in coordinates rescaled by $d$. Split into
+boundedly overlapping pairs of boxes of side a small multiple of
+$d$. For the rescaled phase $\phi/d$ the mixed Hessian in the two
+directions transverse to the central chord is invertible with
+bounded inverse. Indeed it is a small perturbation of the transverse
+Hessian of $p(X_0)|x-y|/d$ in the boxes. Holding the two longitudinal
+coordinates fixed, the two-dimensional oscillatory operator on scaled
+boxes has norm $O(h/d)$ with unit amplitude. This follows by forming
+the product with its adjoint and integrating by parts in the two
+transverse coordinates, giving a kernel bounded by
+$C_N(1+d|z-z'|/h)^{-N}$ in scaled variables. Longitudinal integration
+is over a fixed interval. Restoring the factor $d^3/(hd^2)$ gives
+$O(1)$ per shell. Bounded overlap and summation prove \eqref{eq:id}.
+\end{proof}
+
+
+\begin{lemma}[Quadratic variation]\label{lem:quad}
+For $u$ in the domain of $H_h$, $x$ in a compact regular patch,
+and $h\le d\le d_0$ with $d_0$ sufficiently small,
+\begin{equation}\label{eq:ball}
+ \int_{|x-y|\le d}|u(y)|^2\dd y
+ \le C d\big(\|u\|_2^2+h^{-2}\|(H_h-E)u\|_2^2\big).
+\end{equation}
+Consequently for $A$ with $A,(H_h-E)A$ Hilbert--Schmidt, and any
+source cutoff $\zeta$ in the patch,
+\begin{equation}
+ \int_{h<t<d_0}\frac{|(A\zeta)(y,x)|^2}t\dd y\dd x
+ \le C(1+\ell)\left(\|A\zeta\|_{\rm HS}^2+
+                    h^{-2}\|(H_h-E)A\zeta\|_{\rm HS}^2\right).
+ \label{eq:quad}
+\end{equation}
+Here it suffices to assume finite norms on the right.
+\end{lemma}
+\begin{proof}
+Put $g=(H_h-E)u$. Localize in the patch by a smooth fixed
+semiclassical partition. Off the characteristic surface, an elliptic
+parametrix bounds the localized norm by $C(\|g\|+h\|u\|)$.
+The square of this bound is at most
+$2C^2h^2(\|u\|^2+h^{-2}\|g\|^2)$, sufficient for \eqref{eq:ball}. On the characteristic surface some
+momentum component, say $\xi_1$, is separated from zero. In a small
+neighborhood factor the symbol as
+$b(y,\xi)(\xi_1-a(y,\xi'))$, $b$ elliptic and $a$ smooth and real.
+For a microlocal cutoff $u_1$ of $u$ therein, composition with
+$b^{-1}$ gives
+\[
+ \|(hD_{y_1}-a^w(y_1,y',hD_{y'}))u_1\|_2
+        \le C(\|g\|_2+h\|u\|_2)
+\]
+with $a$ extended as a bounded real symbol and $D_{y_1}=-\ii\partial_{y_1}$.
+All localization errors use interior cutoffs and the ordinary order-$h$
+symbol commutator. The transverse Weyl operator is self-adjoint.
+Integration of the derivative of $\|u_1(y_1,\cdot)\|_2^2$ and
+Cauchy--Schwarz bound its supremum by
+$C(\|u\|+h^{-1}\|g\|)^2$. Integrate over a longitudinal interval
+of length $2d$ and sum the finitely many charts. Applying this result
+to each column and summing dyadic shells proves \eqref{eq:quad}.
+\end{proof}
+
+\section{Removing the short-time cutoff}\label{sec:remove}
+We spell out the spectral localization, since a leading local Weyl
+law for the diagonal alone would not suffice for this step.
+Write $L_h=(H_h-E)/h$. For a symbol cutoff $B=\Opn(b)$ based in the
+patch, or a spatial cutoff there, a fixed rapidly decreasing function
+$m$ with sufficiently short Fourier support gives
+\begin{equation}\label{eq:bump}
+ h^2\Tr B^*m(L_h)B
+ \longrightarrow (2\pi)^{-3}\int m(u)\dd u
+                         \int |b|^2\dd\Sigma .
+\end{equation}
+The same estimate holds locally on the diagonal before spatial
+integration. The statement allows sums of spatial cutoffs and compact
+momentum cutoffs. In a small fixed energy interval one may insert
+a compact momentum cutoff equal to one over the local energy shell,
+by elliptic regularity. Outside the interval the spectral tail gives
+arbitrary powers in the localized Hilbert--Schmidt norm. Indeed in mixed coordinates for the propagator, at
+$x=y$ the stationary variables for fixed direction are time zero
+and radial momentum $p$. Their Hessian has determinant $-p^2$.
+Insertion of $B$ contributes the symbol square, giving
+\eqref{eq:bump} by stationary phase. This is uniform with $E$ in
+a sufficiently small fixed interval. With $B$ spatial, take a
+nonnegative Schwartz function $m$ bounded below by one on $[-1,1]$
+with this Fourier support, obtained by squaring a rescaled real
+band-limited function. It follows that the local spectral mass
+of every unit window in $L_h$ near $E$ is $O(h^{-2})$ on the
+diagonal. Hence with $A=P-Q$, which is bounded by a rapidly
+decreasing envelope in $L_h$, one has
+\begin{equation}\label{eq:crude}
+ |A(y,x)|\le Ch^{-2},\qquad
+ h^2\Tr \zeta (1+L_h^2)|A|\zeta\le C_\zeta .
+\end{equation}
+Use positivity of $|A|$ and sum unit bands. Outside a fixed
+neighborhood of $E$ the decreasing envelope absorbs the polynomial
+bounds in Section~\ref{sec:short}. This proof also covers a
+non-scalar contraction on the eigenspace at zero of $L_h$.
+
+For clarity, a microlocal version of the upper estimate will be used.
+For any fixed $B$ as in \eqref{eq:bump} and any fixed nonnegative
+rapidly decreasing envelope $m_*$ (no smoothness required),
+\begin{equation}\label{eq:micupper}
+ \limsup_{h\to0} h^2\Tr B^*m_*(L_h)B
+       \le C_{m_*}\int |b|^2\dd\Sigma .
+\end{equation}
+Use a rapidly decreasing weighted sum of translates of the short
+Fourier support majorant of a unit interval. This is again a Schwartz
+majorant with short Fourier support. In particular the constant in
+the limit does not depend on derivatives of $b$. We choose all
+cutoffs properly supported with spatial supports in the given patch,
+and may interchange $B,B^*$ in the upper bound.
+
+We first deduce a uniform logarithmic upper bound. By the diagonal
+estimate the local energy admits linearization at $Q$ with an $O(1)$
+error in \eqref{eq:def}: its second derivative before the factor
+$\pi^2h^2$ is $O(h^2)$ and $A(x,x)=O(h^{-2})$. Half the first
+derivative is $p/(\pi h)+O(h)$. Thus the linear term in the
+difference of the two functionals is twice $\pi^2h^2$ times
+the pairing of $A$ with the left side of \eqref{eq:id}, up to
+$O(1)$. Choose a spatial $\zeta=1$ on both arguments of the kernel
+there. By \eqref{eq:id} this pairing, including its scaling, is
+bounded by
+\begin{equation}\label{eq:nuclear}
+ C(1+\ell) h^2\big(\|\zeta A\zeta\|_1+\|\zeta L_h A\zeta\|_1\big),
+\end{equation}
+where $\|\cdot\|_1$ denotes trace norm. Indeed $H_{h,y}$ acts on
+$A(y,x)$ by distributional integration by parts, with spatial cutoffs
+inserted \emph{after} differentiation. Both norms are controlled by
+\eqref{eq:crude} through Hilbert--Schmidt factorization. For the
+quadratic term use \eqref{eq:quad}, since $A^2\le C|A|$. For $t<h$
+the bound $Ch^{-2}$ on the kernel of $A$ gives $O(1)$ directly.
+This proves the uniform upper bound on a sufficiently small
+neighborhood of the diagonal. Outside any such fixed neighborhood
+the exchange mass with one argument in a compact regular patch is
+$O(1)$ in scaled units. Indeed the row norm squared of $A$ is at
+most $Ch^{-2}$, and one can start with a shorter time cutoff for
+which $Q$ from that patch to the exterior is rapidly small in local
+row $L^2$ by the short propagator construction. To obtain a one-sided bound,
+take nested spatial cutoffs $\zeta,\zeta_1$ with $\zeta_1=1$ near
+the support of $\zeta$. The smooth low-energy part is negligible
+between $\zeta$ and $1-\zeta_1$ by resolvent commutation. For the
+compact transition band, trajectories from the source stay where
+$\zeta_1=1$ for sufficiently short times. The cutoff parametrix
+has $O(h^\infty)$ residual in global output $L^2$ by Duhamel,
+including any fixed number of source derivatives. The compact source
+then gives $\|(1-\zeta_1) Q\zeta\|_{\rm HS}=O(h^\infty)$, using a
+slightly shorter time support if needed. This proves the
+claim about dropping $\theta$ for $S$, and also allows shrinking the
+other cutoffs.
+
+\subsection{The small set of returning rays}
+Fix a large $T$ and write $Q_T=q(T L_h)$, corresponding to
+$\chi(\tau/T)$. For every fixed $T$ and every $\delta>0$ there is
+a good microlocal cutoff, with values in $[0,1]$, covering all
+but $\delta$ of the energy surface over $\supp\zeta$ in
+$\dd\Sigma$ measure, such that for times in the support of
+$\chi(\tau/T)-\chi(\tau)$ the classical trajectories from this
+cutoff remain in the smooth locus and are separated from the
+initial position. To construct it use \eqref{eq:return}, inner
+regularity, compactness of the time window away from zero, and
+continuous dependence on initial data. Let $B_g$ be its quantization
+with right spatial cutoff $\zeta$, and $B_b=\zeta-B_g$.
+Then $\int |b_b|^2\dd\Sigma\le C\delta$.
+
+We need the long-time analogue of \eqref{eq:bump} only for a fixed
+spatial cutoff and fixed Fourier support. For any Schwartz function
+$m$ with compact Fourier support it holds under \eqref{eq:return}.
+To verify this, keep the short-time part of its Fourier transform
+unchanged near zero. The remaining multiplier $m_1$ has zero
+integral. For fixed support choose the good cutoff for its nonzero
+times. The kernel of $m_1(L_h) B_g$ is $O(h^\infty)$ near $x=y$,
+since the phase relation of the propagator requires exactly a
+trajectory of energy $E$ from the input to the output. This follows
+by inserting a smooth energy cutoff around $E$, composing finitely
+many short phase parametrices, and integrating by parts on the
+complement of their stationary set. The good trajectories have
+compact neighborhoods where the construction applies. For the bad
+term use trace Cauchy--Schwarz with $|m_1|(L_h)$ and
+\eqref{eq:micupper}. This bounds
+$h^2|\Tr\zeta m_1(L_h) B_b|$ in the limit by
+$C_{m_1}\sqrt\delta$. Let $\delta\downarrow0$ at fixed support.
+In particular for $A_>=P-Q_T$ we obtain
+\begin{equation}\label{eq:far}
+ \limsup_{h\to0}h^2\Tr\zeta(1+L_h^2)|A_>|\zeta\le C/T.
+\end{equation}
+Indeed the absolute spectral weight is bounded by $m(TL_h)$
+for a fixed nonnegative band-limited Schwartz majorant as in
+\eqref{eq:micupper}, independent of $T\ge1$.
+
+
+For the intermediate times put $A_<=Q_T-Q$. Its spectral profile has
+smooth compact Fourier support separated from zero. The good piece
+$A_<B_g$ is rapidly small in a fixed neighborhood of the diagonal
+depending on $T,\delta$. Elsewhere its scaled quadratic contribution
+is bounded, since $\|A_<B_g\|_{\rm HS}=O_{T,\delta}(h^{-1})$.
+Its linear pairing is also $O_{T,\delta}(1)$ after scaling,
+by Cauchy--Schwarz with $Q$ away from the diagonal.
+For the bad piece the two bounds needed are
+\begin{align}
+ \limsup h^2\sum_{j=0}^1\|\zeta L_h^j A_< B_b\|_1
+       &\le C_T\sqrt\delta,\\
+ \limsup h^2\sum_{j=0}^1\| L_h^j A_< B_b\|_{\rm HS}^2
+       &\le C_T\delta .
+\end{align}
+These follow from \eqref{eq:micupper} by factoring with $|A_<|^{1/2}$
+in the first line and squaring directly in the second. Since the
+source cutoff is on the right, $L_h$ never has to differentiate it.
+We apply \eqref{eq:nuclear} to these linear terms, and
+\eqref{eq:quad} to the three pieces of
+$A\zeta=A_>\zeta+A_<B_b+A_<B_g$ on $t\ge h$, using the sum of
+three squares as an upper bound with factor three. Below $h$ the
+estimate for the unsplit $A$ suffices. With \eqref{eq:far} we obtain
+\[
+ \limsup_{h\to0}
+ \frac{|\cD_h^i(P,f)-\cD_h^i(Q,f)|}{\ell}
+       \le C/T+C_T(\sqrt\delta+\delta).
+\]
+First let $\delta$ tend to zero and then let $T$ tend to infinity.
+Proposition~\ref{prop:short} with $\chi''(0)=0$ proves
+Theorem~\ref{thm:bulk}.
+
+
+
+\section{A neutral Thomas--Fermi field}\label{sec:tf}
+Use length and energy units $Z^{-1/3}$ and $Z^{4/3}$, so that
+$h=Z^{-1/3}$. Consider the fixed one-particle potential of the
+neutral Thomas--Fermi atom with unit charge and Fermi energy zero,
+\[
+ V(r)=-\varphi(r)/r,\qquad
+ \varphi''=a\,r^{-1/2}\varphi^{3/2},\qquad
+ a=4\,2^{3/2}/(3\pi),\qquad
+ \varphi(0)=1,\quad \varphi(\infty)=0 .
+\]
+Indeed $\Delta V=-4\pi\rho_{\rm TF}$ for $r>0$, with
+$\rho_{\rm TF}=(-2V)^{3/2}/(3\pi^2)$ and integral one.
+This is the limiting field in Lemma~\ref{lem:tail} with the
+opposite sign to the positive attraction.
+
+\begin{proposition}\label{prop:tf}
+The nonreturn condition \eqref{eq:return} holds at $E=0$ on every
+compact annulus of this field. Consequently if $0\le f_j\le1$ are
+smooth cutoffs on compact annuli converging to one for all $r>0$,
+\begin{equation}\label{eq:TF}
+ \lim_{j\to\infty}\lim_{h\to0}
+ \frac{\cD_h^W(P,f_j)}{\log(1/h)}=-\frac5{18},
+ \qquad
+ \lim_{j\to\infty}\lim_{h\to0}
+ \frac{\cD_h^S(P,f_j)}{\log(1/h)}=-\frac19 .
+\end{equation}
+In the first formula use a separation cutoff allowed for each $j$.
+\end{proposition}
+\begin{proof}
+Put $s=\log r$, $C=(12/a)^2$ and $y=r^3\varphi/C$.
+We use the existence, positivity and Sommerfeld limit of the neutral
+solution \cite{LS,Solovej}. Then $y$ goes from zero to one and
+\begin{equation}
+ y''-7y'=12(y^{3/2}-y)
+\end{equation}
+with primes now in $s$. In particular $0<y<1$. An interior maximum
+above one contradicts this equation, and contact at one with zero
+derivative would give the constant solution. Thus $e^{-7s}y'$ is
+decreasing and $y'>0$ since a negative value would preclude the
+finite limit. Linearization at $(1,0)$ gives eigenvalues
+$(7\pm\sqrt{73})/2$, and hence
+\begin{equation}\label{eq:tail}
+ \varphi=C r^{-3}(1-c r^{-\sigma}+o(r^{-\sigma})),\quad
+ \sigma=(\sqrt{73}-7)/2,\qquad c>0 .
+\end{equation}
+Indeed $y'\to0$ by integrating the equation with factor $e^{-7s}$
+from $s$ to infinity, using boundedness of $y$.
+The local stable manifold tangent to the decaying eigendirection
+gives $(1-y)'=-\sigma(1-y)+O((1-y)^2)$. First this gives exponential
+decay, then integration of the logarithmic derivative gives a finite
+nonzero coefficient. The equation gives bounds for derivatives in
+$s$ of every fixed order. At zero $\varphi=1+O(r)$ by integrating
+its original equation.
+
+Write $w=-d\log\varphi/ds$ and $z=a r^{3/2}\sqrt{\varphi}$.
+Then $0<w<3$ by monotonicity of $\varphi$ and $y$, and
+\[
+ w'=w+w^2-z,\qquad z'=z(3-w)/2.
+\]
+At a zero of $w'$ one has $w''<0$. Since $w$ goes from zero to
+three it follows that $w'>0$ everywhere. Thus
+$U(s)=2r\varphi(r)$ has a single nondegenerate maximum $M$,
+where $w=1$, and is analytic at every finite $s$.
+
+For angular momentum $0<L<\sqrt M$ the two simple turning radii
+trap a regular trajectory. Conservation of angular momentum gives
+its angular advance per radial period:
+\begin{equation}
+ \Theta(L)=2L\int_{U(s)>L^2}\frac{\dd s}{\sqrt{U(s)-L^2}} .
+\end{equation}
+It depends analytically on $L$ in this interval. Factor out the
+two simple zeros of $U-L^2$ and transform the interval affinely
+to $[-1,1]$, leaving a fixed integrable arcsine weight.
+We check that the function is not constant. Denote the width of
+$\{U>v\}$ in the $s$ coordinate by $W(v)$. If $\Theta$ were
+constant $\Theta_0$, Abel inversion would give
+\[
+ W(v)=\frac1\pi\int_v^M
+     \frac{\Theta(\sqrt u)}{2\sqrt u\sqrt{u-v}}\dd u
+      =\frac{\Theta_0}{\pi}\operatorname{arcosh}\sqrt{M/v}.
+\]
+The first equality follows by changing integration order and using
+the beta integral. The two roots at small $v$ instead give
+\[
+ W(v)=C_0-\tfrac32\log v-\frac c2(v/(2C))^{\sigma/2}
+                                     +o(v^{\sigma/2})
+\]
+by \eqref{eq:tail}. Here $0<\sigma/2<1$, whereas the correction
+to the constant and logarithm in the proposed inverse is $O(v)$.
+
+It follows that the $L$ for which $\Theta(L)/(2\pi)$ is rational
+form a null set. At a fixed remaining $L$, return with the original
+radial direction is impossible. Return with the opposite radial
+direction requires an integral multiple of $2\pi$ to equal a whole
+number of angular advances plus twice the angle to an apsis. That
+last angle is strictly monotone in the starting radius between
+turning points. Only countably many starting radii can work.
+The energy-surface measure is absolutely continuous in radius and
+$L$ away from the radial and circular orbits and turning points,
+themselves null. This proves \eqref{eq:return}. Apply
+Theorem~\ref{thm:bulk} and then dominated convergence to get
+\eqref{eq:TF}.
+\end{proof}

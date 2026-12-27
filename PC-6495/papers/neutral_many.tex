@@ -1,0 +1,1033 @@
+
+\part{Reduction to one occupied projector}\label{part:many}
+\section{What is needed about the Hartree operator}\label{loc}
+Every spectral bound used in this part concerns $A$ from
+\eqref{Aref}. In particular no regularity theorem for a
+Kohn--Sham potential at $n_Z$ enters the reduction.
+On each dyadic annulus of radius $R$ in
+$C_0 h^2\le R\le\Nr=h^{-1/2}$, put
+\begin{gather*}
+ p=R^{-1/2}\ (R\le1),\qquad p=R^{-2}\ (R\ge1),\\
+ l=h/p,\quad\epsilon=l/R,\quad M=\epsilon^{-3},
+ \quad w_R=Rp^2,\quad L_R=1+|\log\epsilon|.
+\end{gather*}
+Fixed enlargements and changes by constant factors at the ends
+are understood. Take $C_0$ sufficiently large.
+
+Let $V$ denote the potential of $A$. We use the following
+estimates, proved in Part~\ref{part:field}. A localization
+to an annulus allows fixed enlargements. All cutoffs are
+smooth with uniformly bounded derivatives in annular coordinates.
+\begin{enumerate}
+\item The potential of $A$ is of size $O(p^2)$ and negative
+with magnitude comparable to $p^2$ on the annulus. Throughout
+the exterior of its outermost radius it is bounded in absolute
+value by $C h^2$. For $1\le R\lesssim\Nr$ the full exterior trace satisfies
+$\int_{|x|\ge R} n_F\le Ch^{-3} R^{-3}$, including the region
+beyond $\Nr$.
+The local spectral diagonal on $A\le C p^2$ is at most
+$C(p/h)^3$. On $|A|\le p^2 u$ it is at most
+$C(p/h)^3\max(u,\epsilon)$ for $u\le1$.
+These estimates also hold with $l\nabla$ applied on both sides
+on a slightly larger set. Also
+$|\nabla V|\le Cp^2/R$ and
+$n_P=(-2V)^{3/2}/(3\pi^2 h^3)+O((p/h)^3\epsilon)$.
+\item For $0<\kappa\le1$, set
+\[
+ \phi_R=\begin{cases}
+   \max(R,\epsilon)^\sigma,&R\le1,\\ 1,&R>1,
+ \end{cases}
+ \qquad f_R=\kappa\phi_R,\quad d_R=\epsilon f_R,\quad
+ S_R=\one_{|A|\le p^2d_R}.
+\]
+Here $\sigma$ is a sufficiently small positive constant,
+less than $1/8$. The local trace of $S_R$ is at most
+$M\epsilon m_R$ where, for some $\beta>0$,
+\begin{align}
+ m_R&\le C(R^\beta+\epsilon^\beta)\quad(R\le1),\qquad
+ m_R\le C\quad(R\ge1),\label{m}\\
+ \limsup_{h\to0}m_R&\le C_R\kappa\quad(R\text{ fixed}).
+ \nonumber
+\end{align}
+We use the same bounds with a fixed multiple of the window
+and with the spectral point zero included.
+\item In units of $R,p^2$ set $H=A/p^2$. We use the local ball
+bound and first-variation factorization for the sharp projector
+below. A band of width $\epsilon$ at a regular energy
+has at most $Cb$ of its squared mass on a ball of radius
+$b\in[\epsilon,1]$. The local version uses the squared mass
+and $\epsilon^{-2}$ times the squared equation error on an
+enlargement. For a smooth cutoff $\chi$ in the annulus,
+\begin{equation}\label{fac}
+ \chi(K_P-v_P)\chi=\Dloc H+\Rloc=H\Dloc+\Rloc^*,\qquad
+ \epsilon\|\Dloc\|+\|\Rloc\|\le C L_R .
+\end{equation}
+Here $K_P$ has kernel $P(x,y)/|x-y|$,
+$v_P=(3n_P/\pi)^{1/3}$ and both are in annular units in
+\eqref{fac}. Here $\Dloc=\Dloc^*$. The factors have enlarged local supports. The
+localized difference has norm $O(1/\epsilon)$, and
+$\|[P,\chi]\|_{\HS}^2\le CM\epsilon$.
+\end{enumerate}
+
+Multiplication by $h^3$ restores the pair coefficient throughout.
+For $0<\theta\le1$, the inner and outer tails of \eqref{m} give
+\begin{equation}\label{summass}
+ \lim_{\kappa\downarrow0}\limsup_{h\downarrow0}
+     \frac1L\sum_R L_R w_R m_R^\theta=0 .
+\end{equation}
+Indeed $R^{\beta\theta}$ is summable towards zero and
+$L_R\epsilon^{\beta\theta}$ has bounded sum there. Outside
+one, $w_R=R^{-3}$ is summable. On a remaining finite collection
+take the second limit in \eqref{m}. The small remainders
+$o(hL+G)$ below are uniform over states, by taking first the
+small $h$ limit and then the indicated auxiliary limits.
+\subsection{Counting excitations and removing both ends}
+First, a useful count independent of any upper bound on $G$ is
+\begin{equation}\label{count}
+ \Tr D_p=\Tr D_h+\Tr(F-P)
+       \le C(h^{-2}+h^{-4/3}G).
+\end{equation}
+Split the holes at distance $h^{4/3}$ from zero. Above it
+use $G$. The others and $F-P$ are bounded jointly by $F$.
+Beyond $h^{-1/3}$ use exterior charge. Inside that radius
+sum $C M(\epsilon+h^{4/3}/p^2)$ over the annuli, with
+bounded mass at the very center.
+
+If an operator $B$ has norm at most one, mass
+$t=\|B\|_{\HS}^2$ and kinetic norm $s=\|h\nabla B\|_{\HS}^2$,
+then
+\begin{equation}\label{Hardy}
+ h^3\left(\iint\frac{|B(x,y)|_{\HS}^2}{|x-y|}\dd x\dd y+
+                   \int n_{BB^*}^{4/3}\right)
+       \le C h^2\sqrt{ts}.
+\end{equation}
+Use translated Hardy for the first part and the fermionic
+kinetic inequality with interpolation for the second.
+For a localized contraction use rows of $\chi\gamma^{1/2}$
+for density and multiply on the right by $\gamma^{1/2}$
+for exchange. Splits of the left side into finitely many bands
+cost a fixed factor by the triangle inequality, using the
+$L^{8/3}$ norm of the row length for density.
+
+At $|x|\le C_0 h^2$ the part $A\le h^{-2}$ has $t\le C$
+and $s\le C h^{-2}$ after localization. Indeed, in units $h^2$
+of length the spectral upper and lower bounds are fixed, and
+translated Hardy gives an $H^2$ graph bound. The diagonal
+estimate follows by Sobolev, the kinetic trace by localization
+of the energy identity. Above that band the bounds are $h^2G$
+and $C G$, using $-h^2\Delta\le C(A+C h^{-2})$. The total
+cost at this end is $O(h+h^3G)$.
+
+For $|x|\gtrsim \Nr$ use a single smooth exterior cutoff.
+The negative sea has localized trace at most $Ch^{-3/2}$ and
+$s\le Ch^2 h^{-3/2}$ by the potential bound there. On
+$0\le A\le h^2$ use $t\le\Tr D_p$ and
+$s\le Ch^2\Tr D_p$ by localization of the equation on that
+band. Explicitly, on $E_v=\one_{[v,2v)}(A)$,
+$\|h\nabla\chi E_v\|\le C\sqrt{v+h^2}$ by testing the
+equation with $\chi^2$ and using $\|A E_v\|\le2v$.
+The same bound with $v=h^2$ applies to $[0,h^2]$.
+This acts on the left of the trial matrix, which need not
+commute with $A$. Above $h^2$ take $t\le G/v$ and
+$s\le C G$ by the same argument. The \eqref{Hardy} costs
+of the latter bands sum geometrically even after taking
+the powers $1/2$ or $3/8$ for the triangle inequalities.
+The result, using \eqref{count}, is $O(h+hG)$.
+The same end estimates hold for $D$ in the kernel bound and
+for $P,F$ in both bounds. For the linear terms use
+Cauchy--Schwarz in the two-row integral or H\"older in
+the density integral. Thus either end costs $o(hL+G)$.
+
+\section{Uniform one-body comparisons}
+
+We need the following estimates before knowing the magnitude of
+$G$. We include the bookkeeping since the central-band cost on
+a single nuclear annulus can be as large as $hL$ if one ignores
+its small mass. In original scaled coordinates,
+\begin{align}
+ h^3 X(D) + h^3\left|J_x(n_\gamma)-J_x(n_P)-
+                          \int v_P(n_\gamma-n_P)\right|
+          &=o(hL+G),\label{quad}\\
+ h^3|\Tr(K_P-v_P)D|&=o(hL+G).\label{lin}
+\end{align}
+
+In particular
+\begin{equation}\label{cmp}
+ h^3[X(\gamma)-\Jx(n_\gamma)]=h^3[X(P)-\Jx(n_P)]+o(hL+G).
+\end{equation}
+This estimate will also be applied to the matrix $F$, for
+which $G_F=0$.
+
+On an annulus abbreviate
+\[
+ a_R=w_R m_R,\qquad b_R=\frac{h^2 G}{R p^2 d_R}
+                         =\frac{hG}{p f_R}.
+\]
+The localized squared Hilbert--Schmidt mass of $D$ is at most
+$C R h^{-2}(a_R+b_R)$, since the low part is controlled by
+the trace of $S_R$ and the high part by $G/(p^2d_R)$.
+The two terms in \eqref{quad} on this annulus cost at most
+\begin{equation}\label{qcost}
+   C h\big(L_R a_R + L_R^3 b_R\big).
+\end{equation}
+Indeed in annular units each column of $S_R D$ in the
+kernel estimate costs $CL_R$ times its enlarged local
+squared norm plus $C L_R\epsilon^{-2}$ times the squared
+norm of $H S_R D$ there, by summing the local ball bound
+and using Hardy at the smallest distance. More explicitly, let
+$u$ be one column, $A_u$ the enlarged local squared norm plus
+$\epsilon^{-2}$ times the local squared equation error. The
+mass in a ball of radius $3\epsilon$ is $O(\epsilon A_u)$.
+The local equation tested against a cutoff on that ball
+bounds $\int_{2\epsilon}|\epsilon\nabla u|^2$ by the same
+quantity. Thus Hardy on a cutoff of radius $2\epsilon$ and
+Cauchy--Schwarz cost at most $C A_u$ for the Coulomb integral
+below $\epsilon$. The sum over
+columns uses $M\epsilon m_R$ and $C d_R^2 M\epsilon m_R$,
+respectively. For a band $|H|\asymp u$ between $d_R$ and
+a small fixed constant, use the global ball bound after
+subdivision, at cost $C L_R(1+u/\epsilon) G/(p^2u)$.
+Above that constant use Hardy and the energy identity at
+cost $C G/(\epsilon p^2\sqrt u)$ on a dyadic band.
+Sum the square roots and restore the factor $h^3/R$.
+
+For the local density Taylor remainder the integrand is
+bounded by $C\min(M^{-2/3}|\delta n|^2,|\delta n|^{4/3})$
+in annular units. On the low square use the diagonal bound
+$CM\epsilon$ and integrated mass $CM\epsilon m_R$.
+On a rectangle with one leg at distance $u$ and the other no
+farther than $2u$, the integral of the first bound costs
+at most
+\[
+ C M^{1/3}\max(\epsilon,u)G/(p^2u)
+\]
+for regular bands, by pointwise Cauchy--Schwarz on the two
+legs. If one leg is far from zero and the other in
+$H\le c$ for fixed small $c>0$, use the entire diagonal
+$CM$ and mass $CG/p^2$ on the far leg. The remaining
+positive square above $c$ uses the second bound by the
+localized kinetic estimate in \eqref{Hardy} and geometric
+summation. This proves \eqref{qcost} also for density.
+
+In \eqref{lin} insert a partition by squares and replace the
+symmetric row weights by the product of the two cutoffs.
+The cost $C h\sqrt{w_R(a_R+b_R)}$ follows from
+$(\chi(x)-\chi(y))^2/|x-y|\le C|\chi(x)-\chi(y)|/R$
+and the commutator estimate. For the remaining localized
+operator $B$ of \eqref{fac}, the low square costs
+$C h L_R a_R$. One low leg and one high leg cost at most
+$C h L_R\sqrt{a_R b_R}$ by the localized Hilbert--Schmidt
+bound on $BS_R$ obtained from \eqref{fac}. For two high
+legs with equal sign use positivity of the diagonal
+excitation block. At distances $u,v$ its trace norm between
+the bands is bounded by $C G/(p^2\sqrt{uv})$.
+Pair with the bound $C L_R(1+\min(u,v)/\epsilon)$ for $B$,
+grouping all sufficiently large distances into one block on
+each sign, with index one. For two far equal-sign blocks use
+$\|B\|\le C/\epsilon$ and the trace norm $CG/p^2$ directly. This
+costs $C h L_R b_R$ per pair. For opposite signs
+$\alpha<0<\beta$ use both factorizations. On the space of
+Hilbert--Schmidt kernels in spectral variables,
+\[
+ B(\alpha,\beta)=\frac{-\alpha}{\beta-\alpha}
+                  \Rloc(\alpha,\beta)+
+              \frac{\beta}{\beta-\alpha}\Rloc^*(\alpha,\beta).
+\]
+Hence its Hilbert--Schmidt norm on the pair is at most
+$C L_R\sqrt{M\max(\epsilon,\min(u,v))}$ by localization
+on the narrower band, or on the negative leg for two large
+bands. The norm of the opposite block of $D$ is at most
+$C\sqrt{G/(p^2\max(u,v))}$. The resulting cost is
+$C h L_R\sqrt{w_R b_R}$ per pair. The multipliers in this
+elimination have modulus at most one, including on increasing
+bounded truncations of a positive continuum band.
+
+
+For the sum use \eqref{summass}, $\sum_R w_R=O(L)$ and
+$\sum_R b_R\le C_\kappa G$. Indeed
+$\sum_{R>1} hR^2\le C$ up to $\Nr$, while the interior
+sum is bounded by $C h\sum_{R\le1}\sqrt R/R^\sigma$.
+In particular a fixed power of $L$ times $h(G+\sqrt G)$ is
+$o(hL+G)$ uniformly, since
+$\sup_{G\ge0}\sqrt G/(hL+G)=1/(2\sqrt{hL})$. This proves \eqref{quad}--\eqref{lin}.
+The large term from the linear potential itself obeys
+\begin{equation}\label{lp}
+ h^3\left|\int v_P(n_\gamma-n_F)\right|
+       \le C\sqrt{hL U}+C hL+o(G).
+\end{equation}
+Indeed replace $v_P$ on the annuli by $\sqrt{-2V}/(\pi h)$
+with $V$ the potential of $A$, cutting off at the two ends.
+Its squared gradient integrates to at most
+$C h^{-2}\sum w_R=O(h^{-2}L)$. Use duality for the Coulomb
+form. The pointwise replacement error $O(1/R)$ uses
+\[
+ \int_{|x|\asymp R}|n_\gamma-n_F|
+       \le C(M\epsilon+\sqrt{M L G}/p+G/p^2).
+\]
+For this estimate test against bounded multipliers, grouping
+the dyadic blocks by the farther leg down to width $\epsilon$
+and using Cauchy--Schwarz over the bands. The square with both
+legs far uses excitation trace $CG/p^2$ for its two same-sign
+parts and the bounded local negative trace for its cross terms.
+The localized trace on the nearer leg is
+$O(Mu)$ at width $u\ge\epsilon$, and the farther one uses its
+share of $G$. Multiplying by $h^3/R$ gives the three costs
+$C h w_R$, $C h^{3/2}\sqrt{Rp L G}$, $C h^3 G/(Rp^2)$.
+Their sums and the end estimates give \eqref{lp}.
+
+\section{Lower bounds on the pair correction}\label{sect:pairs}
+Define $\cR_\Psi=h^3(I+X(\gamma))$. We need only two estimates:
+\begin{align}
+ \cR_\Psi&\ge -\theta G-C_\theta h L
+             &&\text{for arbitrary states, for each $\theta>0$},\label{rough}\\
+ \cR_\Psi&\ge -o(hL+G)
+             &&\text{at a rotationally averaged kinetic minimum}.
+             \label{thin}
+\end{align}
+In the second line the spatial and spin averages are both
+understood. The first estimate pays for particle and hole
+excitations. The second exploits the limited space in which a
+kinetic minimizer can actually correlate two excitations. The
+difference between the proofs will be a single estimate on one
+leg of one of two density operators.
+
+\subsection{Resolving the repulsion by length scale}
+For a fixed nonzero radial $0\le g_0\le1$ smooth and supported on
+the unit ball, put $g(x)=g_0((x-y)/a)$. Write
+\[
+ \dd\nu_a=\dd y/a^3,\qquad
+ \dd\mu=c_{g_0}\dd\nu_a\dd a/a^2,\qquad
+ \int g(x)g(x')\dd\mu=|x-x'|^{-1}.
+\]
+The last identity fixes the normalization. Use a purification
+$\Psi$ for a mixed state. Define
+\begin{align}
+ R_g&=\|(\dG(g)-\Tr\gamma g)\Psi\|^2-\Tr\gamma g^2+
+                 \Tr PgPg+2\Tr DgPg,\label{probe}\\
+ \int R_g\dd\mu&=2(I+X(P)+\Tr K_P D).\nonumber
+\end{align}
+
+Indeed integration in $y$ yields the autocorrelation of $g_0$
+at separation $|x-x'|/a$, so a change of variables fixes $c_{g_0}$.
+Take cutoffs in $a$ before cancelling the particle self term.
+The remaining pair and density integrals converge by positivity
+or Cauchy--Schwarz. Thus
+\begin{equation}\label{Rprobe}
+ \cR_\Psi=h^3 X(D)+\tfrac12h^3\int R_g\dd\mu .
+\end{equation}
+The first term can be dropped for a lower bound.
+Write $H_g=\|QgP\|_{\HS}^2$ and
+$N_g=\Tr (D_p+D_h)g^2$. Dropping the variance gives
+\begin{equation}\label{coarse}
+ R_g\ge-H_g+\Tr Dg(2P-1)g\ge -C(H_g+N_g).
+\end{equation}
+For the mixed blocks split $Pg(2P-1)gQ$ into $PgPgQ-PgQgQ$.
+In each term pair the crossing factor of norm $\sqrt{H_g}$
+with an end of squared norm at most $N_g$, using
+$P D Q D P\le D_h$ and $Q D P D Q\le D_p$.
+
+\paragraph{Ends.}
+The two bounds obtained from positivity of the pair count
+and of the variance give
+\[
+ R_g\ge-\min\{(\Tr\gamma g)^2,\Tr\gamma g^2\}-\Tr PgPg .
+\]
+Use this for $|y|>8a$ outside the annuli in the statement, and
+for $|y|\le8a$ at $a\lesssim C_0h^2$. The cost is $o(hL+G)$
+by Section~\ref{loc}. Indeed restrict both densities to the
+enlarged region containing the probe supports in each of the
+two end groups. For the first term integrate
+$C\min(a^6 m(y)^2,a^3 m(y))$ in $\mu$, where $m$ is the
+Hardy--Littlewood maximal function of the restricted density.
+This gives at most $C\int n_\gamma^{4/3}$ there. The second
+term costs at most twice the restricted Fock square.
+
+\paragraph{Ordinary probes.}
+Group the centers $|y|>8a$ in dyadic annuli $|y|\asymp R$.
+At fixed $R,a$ all $\nu_a$ integrals below restrict the centers
+to this group unless otherwise specified. Put $t=l/a$.
+The bounds behind \eqref{coarse} are
+\begin{equation}\label{crossing}
+ \int H_g\dnu\le CM\min(1,t),\qquad
+ \int N_g\dnu\le C(M\epsilon+G/(p^2\epsilon)).
+\end{equation}
+For the second, split the two rows at width $p^2\epsilon$,
+using local trace and excitation energy, respectively.
+For the first, the local trace suffices when $t\gtrsim1$.
+Otherwise take occupied energies within $p^2 t$ of zero
+directly. At dyadic distance $p^2 u\ge p^2t$ below zero,
+use $[A,g]$ instead of $g$ between this band and $Q$, at a
+cost $(p^2u)^{-1}$ in Hilbert--Schmidt norm by the spectral
+theorem. The differentiated diagonal bound on the occupied
+band gives $CMu(t/u)^2$ for the integrated square. Here
+$[A,g]=-h^2(\nabla g\cdot\nabla+\Delta g/2)$, with the
+derivative on the occupied band. The entire deep sea uses
+$u=1$ and the full diagonal estimate. This proves the
+summable bound.
+
+Split off $a\ge a_*$ where, for a small fixed $\eta>0$,
+\begin{equation}\label{astar}
+ a_*=\eta\sqrt{\phi_R/p}\,\min(R,1/R)^{1/8}.
+\end{equation}
+For small enough $h$ we have $l\le a_*$ throughout these
+annuli. If $a_*$ exceeds the available radius all probes
+are short. With the factor $h^3$, the losses from
+\eqref{crossing} above $a_*$ are bounded by
+\[
+ C h R^3p^2/a_*^2+C h(Rp)^2/a_*+C h^2 RG/(p a_*).
+\]
+The first two sums are $O_\eta(h)$ since $\sigma<1/8$.
+In the last one the highest power of $R$ outside one is
+$17/8$, so its sum to $\Nr$ is $o(G)$.
+
+\paragraph{Central probes.}
+For $|y|\le8a$, $a\ge1$, use \eqref{count} and
+$\int H_g\dnu\le Ch^{-2}$ in \eqref{coarse}. For the latter,
+multiply $g$ by a partition on annuli $r\lesssim a$.
+On each annulus the crossing norm is at most $C r p(r)/h$
+by the cutoff commutator bound in Section~\ref{loc}, summable
+toward one from either side. The innermost ball has bounded
+mass. For $r\gtrsim\Nr$ use the exterior trace and a single
+cutoff. The normalized center measure here is bounded. At
+$C_0h^2\le a\le1$ the same argument gives
+$\int H_g\dnu\le Ch^{-2}a$. On summing the excitation bound
+in \eqref{crossing} on smaller annuli and using the core bound,
+$\int N_g\dnu\le C(h^{-2}a+G a^{3/2}/h)$. Thus the loss
+from $a\ge r_0=L^{-10}$ is $O(h\log L)+o(G)$.
+
+The remaining central probes have dyadic size $a\asymp R$
+between $C_0h^2$ and $r_0$. They admit the same spectral
+trace bounds on $|x|\le C R$ as ordinary probes on their
+annulus. To check this, sum over the smaller annuli $r$.
+At width $p^2u=u/R$, $u\le1$, the local traces are at most
+\[
+ C(h^{-2}r+h^{-3}r^{5/2}u/R).
+\]
+The small window $d_R/R$ stays within a fixed multiple of
+the corresponding window on every smaller annulus because
+$(r/R)^{3/2} f_R\le f_r$. Thus the two ball traces are
+$CM\max(\epsilon,u)$ and $CM\epsilon m_R$, respectively,
+using \eqref{m} and summing geometrically. At the core use
+the bounded trace, increasing $m_R$ by $C\epsilon^\beta$
+if needed. We can take $0<\beta<1$. We will use just the integrated, undifferentiated trace
+on this ball. The small upper cutoff $r_0$ lets us dispense
+with derivatives at the nucleus.
+
+
+\section{The particle and hole currents}
+For both short groups, fix the three spectral spaces
+\begin{equation}
+ \Fg=\Id_{A<-p^2d_R},\quad
+ \Sg=\Id_{|A|\le p^2d_R}=\Fglo+\Eglo,\quad
+ \Eg=\Id_{A>p^2d_R},
+ \quad \Fglo=P\Sg,\quad\Eglo=Q\Sg .
+\end{equation}
+Here $\Sg=S_R$. The middle block is kept intact so that no energy denominator
+is needed for two states arbitrarily near the Fermi level.
+In this section subscripts on $g$ denote its compressions or
+rectangular blocks. Put
+\[
+ y_g=\Fg g\Sg+\Fg g\Eg+\Sg g\Eg,\qquad
+ c=\Fg g\Fg+\Sg g\Sg+\Eg g\Eg,
+ \quad Y=\dG(y_g),\quad C_g=\dG(c)-\Tr\gamma g.
+\]
+In particular $g=y_g+y_g^*+c$. Since
+$[\dG(s),\dG(t)]=\dG([s,t])$, expansion of the variance yields
+\begin{align}
+ R_g={}&2\|Y\Psi\|^2+\|C_g\Psi\|^2+
+  2\Re\langle YY\rangle+4\Re\langle C_gY\rangle
+   +\Tr\gamma B-\Tr PgPg,\label{normal}\\
+ B={}&[y_g,y_g^*]+[y_g-y_g^*,c]-g^2+2gPg .\nonumber
+\end{align}
+For example in the mixed term one moves $Y$ to the right and
+$Y^*$ to the left. The commutator of $Y$ with $Y^*$ is the
+one-body matrix commutator, so the formula also holds for a state
+which is not quasi-free.
+
+The table gives the blocks of $B$, omitting the outer projectors
+of each block. The opposite blocks are adjoints.
+\[
+\begin{array}{c|ccc}
+ &\Fg&\Sg&\Eg\\ \hline
+ \Fg& g\Fg g+2g\Fglo g& 2g\Fglo g&g(\Fglo-\Eglo)g\\
+ \Sg& &g(\Fglo-\Eglo)g&-2g\Eglo g\\
+ \Eg& & &-g\Eg g-2g\Eglo g
+\end{array}
+\]
+Consequently $\Tr\Fg B-\Tr PgPg=-\Tr\Fglo g\Fglo g$.
+The latter and the $\Sg,\Sg$ term cost at most
+$2\Tr\Sg g\Sg g$. For ordinary probes
+\begin{align}
+ \left\|\int g\Sg g\dd\mu\right\|&\le C L_R/R,\qquad
+ h^3\int\Tr\Sg g\Sg g\dd\mu\le C h L_R w_R m_R .\label{shell}
+\end{align}
+For the first, $\|\sqrt g\Sg\sqrt g\|$ is at most $Ca/R$
+between $l$ and a small multiple of $R$ by the ball estimate,
+and $C\epsilon(a/l)^3$ below $l$ by the diagonal. At larger
+scales use one. Integrating first in $y$ leaves an integral
+against $\dd a/a^2$, since $\int g\dnu$ is bounded.
+The second estimate follows by tracing the first against
+$\Sg$ localized on the enlarged annulus. For short central
+probes the corresponding estimates hold even with $L_R$
+replaced by one, by the bounded center measure and the
+trace on the whole ball. All these losses sum to $o(hL)$
+in the sense of \eqref{summass}.
+\paragraph{Mixed one-body traces.}
+Every off-diagonal entry is a sum of terms with a central leg
+between the probes. The following bound applies also if the
+outer blocks are further restricted to spectral subbands on
+their respective sides. Write $J_1,J_2$ for two such disjoint
+projections, $J_0\le\Sg$ a spectral projection. Then
+\begin{equation}\label{mixed}
+ h^3\int |\Tr D J_1 g J_0 g J_2|\,\dd\mu
+ \le C h^3\frac{L_R}{R}\sqrt{M G/(p^2d_R)}
+ =C h Rp L_R\sqrt{G/f_R}.
+\end{equation}
+Here and below in an annular estimate the integral includes
+only the group at that $R$. At least one exterior leg lies in
+$\Fg$ or $\Eg$ with energy cost at least $p^2d_R$ and the
+other has a bounded upper endpoint in local units. Indeed
+use the $\Eg$ leg for the energy whenever present.
+The corresponding Hilbert--Schmidt factors are bounded by
+$\sqrt{G/(p^2d_R)}$ for $D$ on the energetic leg and by
+$C\sqrt M$ for the spatial localization of the other.
+The operator between them has norm bounded by $C L_R/R$
+by \eqref{shell}, even when an arbitrary phase of modulus one
+is inserted under the integral, by Cauchy--Schwarz.
+Since $(Rp)/\sqrt{\phi_R}$ is summable, even $O(L^2)$
+such terms sum to $o(hL+G)$ at fixed $\kappa$.
+
+\paragraph{Ultraviolet loss.}
+Use $\delta=\tfrac12\min(1,(a/l)^{3/2})$ in
+$4\Re\langle C_gY\rangle\ge
+-\delta\|C_g\Psi\|^2-4\delta^{-1}\|Y\Psi\|^2$.
+For a bounded-upper spectral block the loss has factor
+$C\min(1,(a/l)^3)$ from the diagonal. For the positive high
+block let $\gamma_E=\Eg\gamma \Eg$, $N_E=\dG(\Eg g\Eg)$
+and $s=\Tr\gamma g$. When $s\le1$, retain the part of
+$C_g^2$ that dominates $N_E^2-2sN_E$. Indeed the sum $N_B$
+of the other diagonal number operators is positive and commutes
+with $N_E$. In $(N_B+N_E-s)^2$ one can drop both $(N_B-s)^2$
+and $2N_BN_E$. Here
+$N_E^2\ge\dG(\Eg g\Eg g\Eg)$. When $s>1$ drop this square and
+use $\dG(\Eg g\Eg g\Eg)\le N_E$. In particular, even with an
+arbitrary trial density, the resulting coefficient of
+$\Tr\gamma_E g$ is bounded by
+\[
+ C\big(\delta+\min(1,(a/l)^3)+\min(1,\Tr\gamma_E g)\big),
+\]
+since $\gamma\le2(1-\Eg)+2\gamma_E$.
+The first two terms and the hole costs integrate to at most
+$C h^3G/(lp^2d_R)=C hRG/f_R$. The last term uses the
+maximal-function argument on the enlarged annulus for
+$\gamma_E$. With a smooth cutoff $\chi$ there, the mass
+and kinetic estimates are
+\[
+ \|\chi\gamma_E^{1/2}\|_{\HS}^2\le G/(p^2d_R),\qquad
+ \|h\nabla(\chi\gamma_E^{1/2})\|_{\HS}^2
+                      \le C L(G+G/d_R).
+\]
+Split into dyadic bands through $h^{-2}$ and one upper tail,
+using the energy identity locally and the global form bound
+on the tail. On a band $E_v$ of positive energies comparable to
+$v$ in operator units, localization gives
+$\|h\nabla\chi E_v\|^2\le C(v+p^2)$, since $h/R\le Cp$.
+Its contribution to the squared norm before summing the bands
+is at most $C(1+p^2/v)\Tr |A| E_v\gamma$.
+Cauchy--Schwarz on the sum costs at most $C L$. Thus \eqref{Hardy} costs
+$C h\sqrt L\, R G/f_R$. The sum is $o(G)$
+\emph{up to} $\Nr$. This is why the clipping at the local
+wavelength, in place of a fixed upper bound on $n_\gamma$,
+also simplifies the exterior estimate.
+For a short central group use $\delta=1/2$ and drop the
+remaining square. All high diagonal losses there have the
+bound $Ch^3G/(R p^2d_R)=C h^2\sqrt R G/f_R$ by spectral
+support and bounded center measure. They have sum $o(G)$.
+
+\section{A gain on either side of the transfer scale}
+Write $t=l/a$. In particular $t\gtrsim\epsilon$. Decompose the
+upper triangular $y_g$ into rectangles $y_j=J^-_j g J^+_j$ as
+follows. Split the two high subspaces $\Fg,\Eg$ by dyadic distance
+$u$ to zero in local units from $d_R$ through one, with the
+last interval including the rest. Assign each matrix element to
+the larger of its two band indices, giving the positive band priority in
+ties (in particular at the unbounded end). The central subspace $\Sg$ has lowest priority and is never
+chosen as the larger band. For each chosen side and index, group
+all eligible other bands into one spectator. Thus the last positive
+band can be paired with the entire negative sea outside $\Sg$
+and with $\Sg$, the last negative band only with a bounded-above
+spectator. There are at most a constant number of rectangles per
+scale. Order them by increasing $u=u_j$. Define
+\[
+ Y_j=\dG(y_j),\quad Y_{\le j}=\sum_{i\le j} Y_i,\quad
+ B_j=\int\|Y_j\Psi\|^2\dd\nu_a,\quad
+ H_{\le j}=\int\Big\|\sum_{i\le j} y_i\Big\|_{\HS}^2\dd\nu_a .
+\]
+Here $G_j$ denotes the excitation energy in the chosen high
+band of the rectangle. We have $\sum_j G_j\le CG$ at each $R$.
+Put $\bar u=\max(u,\epsilon)$.
+\begin{lemma}\label{current}
+Uniformly on ordinary annular groups,
+\begin{align}
+ H_{\le j}&\le CM\bar u,\label{hs}\\
+ B_j&\le C a^3 h^{-3}p\,(\bar u/u)G_j
+                     \min(1,t/u)^2.\label{ann}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the squared Hilbert--Schmidt norm the rectangles are orthogonal.
+For the $\bar u$ bound use the occupied trace in the corresponding
+band up to the largest included distance and the trace on $\Sg$,
+with $\|g\|\le1$.
+
+The chosen band annihilates a particle if it is on the right,
+or a hole if on the left. In the latter case the left creation
+operator is a hole annihilator. The two fields on the disjoint
+bands anticommute. Place the chosen field next to $\Psi$ and
+estimate the other by its operator norm at each spatial point.
+Its squared norm is bounded by $C(p/h)^3\bar u$ by the
+spectral diagonal. The squared $L^2$ norm in $x$ of the chosen
+field on the state is at most $CG_j/(p^2u)$. Cauchy--Schwarz
+in the support of $g$ gives the factor $Ca^3$ on integrating
+in the centers. This proves the first option in \eqref{ann}.
+An unbounded positive band is understood in the $L^2$ sense
+by monotone spectral truncation on its chosen leg.
+
+When $u\le C_1t$ the preceding bound suffices with a fixed
+constant loss. For $u>C_1t$, with $C_1$ sufficiently large, the gap between the two blocks is at least $cp^2u$,
+since the only same-sign spectator allowed is in $\Sg$.
+Use the separated spectra to write the rectangle as a
+Sylvester integral of the matching rectangle of $[A,g]$.
+In detail, shift $A$ by the middle of the gap, insert
+$\exp(s A_{\rm left})$ on the left and
+$\exp(-s A_{\rm right})$ on the right of $-[A,g]$, and integrate
+over $s>0$. Each factor costs at most $\exp(-csp^2u)$.
+Use
+\[
+ [A,g]=-h^2(\nabla g\cdot\nabla+\Delta g/2)
+\]
+with the derivative on the spectator, taking the adjoint
+form when the spectator is on the left. Its differentiated
+diagonal bound has the extra factor $C/l^2$. The same weighted
+bounds hold after the spectral exponentials, retaining the
+exponential decay, by positivity in spectral calculus. Hence
+the commutator gives a factor $C p^2(t+t^2)$ in norm before
+the $s$ integration. Use Minkowski in $L^2(\dd\nu_a;\mathcal F)$,
+where $\mathcal F$ denotes the purified fermion Hilbert space.
+The integral of the exponential costs $C/(p^2u)$. An unbounded
+chosen band can first be cut off, then restored by convergence
+of its excitation energy tail in the same estimate. Since $t\lesssim1$
+in this case, this proves the second option in \eqref{ann}.
+\end{proof}
+
+\subsection{Summing the current estimates}
+Write $B_*=(\sum_j\sqrt{B_j})^2$. With
+$\delta=\frac12\min(1,(a/l)^{3/2})$, we claim that
+\begin{equation}\label{squared}
+ \sum_R h^3\int_{a<a_*}\delta^{-1}B_*\frac{\dd a}{a^2}
+ \le C_\kappa\eta^2(1+|\log\eta|)G .
+\end{equation}
+Here ordinary centers only are included. Indeed by
+Cauchy--Schwarz and \eqref{ann},
+\[
+ B_*\le C a^3h^{-3} pG
+  \left(f_R^{-1}+1+\log_+(R/a)\right).
+\]
+The bands from $d_R$ through $\epsilon$ use the geometric
+sum of $\epsilon/u$. For the other bands the count up to
+$t$ is $O(1+\log_+(t/\epsilon))$ and the rest use the
+summable gain. Now integrate $a^2$ times these weights
+against $\dd a/a$, with an extra factor $(l/a)^{3/2}$
+below $l$. Since $l\le a_*$, the result is at most a constant
+times $a_*^2$ times the same weights at $a_*$. Substitute
+\eqref{astar} and use $\phi_R\ge\min(1,R^\sigma)$ to get
+\eqref{squared}.
+
+There remains the product $YY$ in \eqref{normal}. Commute the
+larger index to the right:
+\[
+ \db{YY}=\sum_j\db{(Y_{\le j}+Y_{<j})Y_j}
+               +\sum_{i<j}\db{[Y_j,Y_i]} .
+\]
+Every commutator is a one-body term of type \eqref{mixed},
+from $\Fg$ to $\Eg$ in block notation, with a common
+subprojection of $\Sg$ between the probes. The sum of their
+integrated absolute values is $o(hL+G)$. The estimate
+\begin{equation}\label{reverse}
+ \|\dG(b)^*\Psi\|^2\le\|\dG(b)\Psi\|^2+\|b\|_{\HS}^2
+\end{equation}
+follows from the one-body commutator and $0\le\gamma\le1$.
+Apply it to the prefix operators. By Cauchy--Schwarz, the
+cost at fixed $a$, measured per $\dd a/a$, is bounded by
+$C h^3 B_*/a$ plus the sum over $j$ of
+\begin{equation}\label{pair}
+ \frac{C h^3}{a}\sqrt{M\bar u B_j}
+ \le C\sqrt h\,(Rp)^{3/2}\sqrt{G_j}\,
+   \frac{\bar u}{\sqrt{tu}}\min(1,t/u).
+\end{equation}
+Here $u=u_j$. Integration of the last factor for
+$t\gtrsim\epsilon$ against $\dd t/t$ gives
+$C\sqrt{\bar u/u}$: split at $t=u$ when $u\gtrsim\epsilon$.
+The sum of \eqref{pair} on this annulus is therefore bounded by
+\begin{equation}\label{anyann}
+ C\sqrt h\,(Rp)^{3/2}\sqrt{(L+1/f_R)G}.
+\end{equation}
+It sums to $O(\sqrt{hLG})+O_\kappa(\sqrt{hG})$. Moreover
+the coefficient of $\sqrt{hLG}$ outside a fixed collection
+of annuli can be taken arbitrarily small by enlarging it.
+
+\paragraph{Short central groups.}
+Here no derivative or pointwise bound on an occupied vector at
+the nucleus is needed. In the proof of \eqref{ann} use
+Cauchy--Schwarz in $x$ with the spectator's integrated trace
+$CM\bar u$ on the full ball and the chosen excitation count.
+The center measure is bounded. This gives
+$B_j\le C M\bar u G_j/(p^2u)$ without a gain. Consequently
+\[
+ \frac{h^3}R B_*\le C R^{3/2}(L+1/f_R)G.
+\]
+The prefix in \eqref{reverse} has integrated squared
+Hilbert--Schmidt norm at most $CM\epsilon$, by the crossing
+bound $Ch^{-2}R$ and the middle trace (every rectangle
+outside the crossing touches the middle). Thus on each such
+group the paired cost is controlled by the preceding estimate
+and its geometric mean with $Ch^3 M\epsilon/R=Ch$.
+Both sum to $o(hL+G)$ since $R\lesssim L^{-10}$ and
+$f_R\ge\kappa R^\sigma$.
+
+We have now proved \eqref{rough}. In detail, for any prescribed
+loss $\theta G$, choose $\kappa$ fixed and $\eta$ small enough
+in \eqref{squared}. Absorb \eqref{anyann} by Young's inequality.
+The narrow trace terms cost at most $ChL$ even before taking
+$\kappa$ small. For \eqref{thin} only the contribution of
+\eqref{pair} on fixed ordinary annuli requires improvement.
+
+\section{Pair correlations and radial occupation numbers}
+\label{angularN}
+For $\gamma$ a kinetic minimizer we now exploit that moving an
+occupation between angular momenta can leave the density unchanged.
+We use the following elementary representation fact as well.
+\begin{lemma}\label{round}
+Any positive contraction of integer trace admits an ensemble
+of determinants with that one-body matrix. In its eigenbasis
+the occupation indicators in the ensemble can be taken to
+have nonpositive covariances on distinct orbitals.
+\end{lemma}
+\begin{proof}
+For a finite list with integer sum, pick two fractional entries,
+move their values in opposite directions to the endpoints
+of the allowed segment, and choose the two outcomes with
+probabilities preserving the means. At least one new entry is
+integral and the conditional expectation of every distinct
+product can only decrease. Iterate. For infinitely many entries
+round a finite initial segment with the missing trace in
+auxiliary entries (as many ones as possible and at most
+one fractional entry), then pass to a weak limit on the countable
+product of the original coordinates. Every finite partial count is
+at most the given integer and Tonelli's theorem gives this integer
+as the mean of the full count. The count is therefore preserved
+almost surely. The product inequalities pass to the limit.
+\end{proof}
+
+Thus kinetic minimization with ensemble density is also
+minimization over one-body contractions. We record the resulting
+restriction on the fractionally occupied space
+$\mathcal A_\gamma=\one_{(0,1)}(\gamma)$, denoting its
+projection by the same symbol.
+
+For a kinetic minimizer averaged over space and spin rotations
+write $\gamma_l$ for its radial block in $L^2(\dd r)$, with
+multiplicity $2(2l+1)$. Let $q_l$ count its positive eigenvalues
+and $p_l$ those equal to one, without multiplicities from spin
+or angle. The elementary ordering argument gives
+\begin{equation}\label{order}
+ q_{l+1}\le p_l,\qquad
+ \sum_{l\ge1}l^2(q_l-p_l)\le Z/2 .
+\end{equation}
+Indeed, if the first inequality fails, some normalized radial
+vector in a finite positive spectral subspace at $l+1$ is
+orthogonal to the fully occupied radial space at $l$. Move a
+small occupation of that vector down by one unit of angular
+momentum, sharing the amount equally within each multiplet.
+The compact lower block has operator norm strictly below one
+on the complement of its filled space. The density is unchanged
+and the centrifugal energy strictly decreases, a contradiction.
+Now sum $l^2(p_{l-1}-p_l)$ and use
+$2\sum_{l\ge0}(2l+1)p_l\le Z$. This proof allows even infinitely
+many fractionally occupied $s$ orbitals.
+
+\subsection{Restricting one of the two operators}
+Fix an ordinary annulus, independent of $h$, so $p\asymp1$,
+$M\asymp h^{-3}$ and $\epsilon\asymp h$. Constants in what
+follows may depend on this annulus and on $\kappa$.
+For each $y_i$ let $J_i$ be the spectral projection on its
+spectator side. Replace this projection by the orthogonal
+projection $W_i$ onto the closure of the range of
+$J_i\mathcal A_\gamma$. Denote the new rectangle by $z_i$.
+Then
+\begin{equation}\label{restrict}
+ \mathcal A_\gamma z_i\mathcal A_\gamma
+ =\mathcal A_\gamma y_i\mathcal A_\gamma .
+\end{equation}
+The estimate \eqref{ann} still holds with the same right hand
+side for $z_i$. Indeed in the Sylvester formula for $y_i$
+apply $W_i$ on the outside of the spectator leg, after the
+exponential. This contraction can only shorten each column
+of the differentiated or undifferentiated spectator. No
+commutation of $W_i$ with $A$ is required. For example, on a
+right spectator the field vector is
+$W_i e^{-s(A-\lambda)} J_i\delta_x$, with $\lambda$ in the
+gap. A derivative replaces $\delta_x$ by its derivative.
+In either case remove $W_i$ in the Hilbert space norm before
+estimating the spectral exponential. The adjoint handles the
+other orientation.
+
+\begin{lemma}\label{oneleg}
+On this fixed annulus, excluding the last scale,
+\[
+ \int\|z_i\|_{\HS}^2\dnu
+       \le C M\bar u_i (h/\bar u_i)^{2/3}.
+\]
+\end{lemma}
+\begin{proof}
+Write $K_i$ for the chosen projection. Then $z_i$ or its
+adjoint is $K_i g W_i$. Dropping $K_i$ and using
+$\int g^2\dd\nu_a\le C\chi^2$ bounds the left side by
+$C\Tr\chi W_i\chi$ with $\chi$ radial on an enlarged annulus.
+Positivity allows this estimate before knowing the rank of $W_i$.
+The projection $W_i$ preserves angular momentum. Split at
+$h(l+1)=\Delta_0$, where $2h\le\Delta_0$ is sufficiently small.
+By \eqref{order}, including spin and angular multiplicities,
+the high angular part has rank at most $C h^{-2}/\Delta_0$.
+For the rest we can use the whole spectator projection.
+Except at the last dyadic scale, it is in a band $|A|\le
+C u_i$. We claim
+\begin{equation}\label{radtrace}
+ \Tr \chi J_i\one_{h(l+1)<\Delta_0}\chi
+             \le C h^{-3}\bar u_i\Delta_0^2 .
+\end{equation}
+For clarity, fix a normalized reduced radial vector $u$ in
+the indicated spectral band at this $l$. Its equation on the
+annulus has the form
+$h^2u''+v_l(r)u=b$, with $\|b\|_2\le C u_i$.
+Here $v_l$ is minus twice the radial potential including
+the centrifugal term. It is uniformly positive on a further
+enlargement with bounded first derivative, since the limiting
+potential there is strictly negative. The local kinetic
+identity with a smooth cutoff bounds $\int(|u|^2+|hu'|^2)$ on
+that enlargement by a constant. The derivative of
+$|hu'|^2+v_l(r)|u|^2$ is bounded in $L^1$ there by $C(1+u_i/h)$,
+by cancellation of the two homogeneous terms. The energy
+density is therefore at most $C\bar u_i/h$ throughout the smaller
+annulus. Taking the supremum over all unit vectors bounds the
+reduced radial spectral diagonal. Summing the multiplicities
+below $\Delta_0/h$ proves \eqref{radtrace}.
+
+For the last scale, which can include the deep negative sea,
+we shall use the unrestricted estimate throughout, since its
+contribution to the sum in \eqref{pair} is already $O(\sqrt{hG})$.
+For the other scales choose $\Delta_0=(h/\bar u_i)^{1/3}$,
+using the unrestricted estimate if this is too large.
+This gives the assertion.
+\end{proof}
+
+\paragraph{An alternative using degeneracy.}
+For readers using the rotation-invariant local kinetic equations
+we record a stronger bound. It does not enter the rest of this
+proof. On an annulus with positive smooth density the kinetic
+minimum admits a common local equation on the fractional
+space. Here is the short argument when that positivity holds
+for every $r>0$. Separate the pairs $(D,\Tr TD)$ for all
+positive matrices of the prescribed density and finite kinetic
+energy, without an occupation cap, from
+$\{(B,e):\sup\sigma(B)<1,\ e<\Tr T\gamma\}$
+in compact self-adjoint operators times the reals. Here
+$T=-h^2\Delta/2$. The energy coefficient of the separator is
+positive. Indeed the operator coefficient is nonnegative
+trace class, and a strict contraction is feasible by distributing
+the mass over more than $Z$ orthogonal orbitals of identical
+modulus, using distinct integer Fourier phases in the cumulative
+coordinate of a normalized marginal. The marginal density is
+bounded by its finite square-root kinetic energy. At equality
+the operator coefficient is supported on the filled space.
+After normalizing and averaging it gives a finite-rank $B_0$
+for which $\gamma$ minimizes $\Tr(T+B_0)D$ without a cap
+at fixed density.
+
+Write $\gamma=\sum_i|\psi_i\rangle\langle\psi_i|$ in weighted
+natural orbitals diagonalizing $B_0$, with prices $b_i$.
+Vary one column by a compactly supported test and multiply
+the whole list by the square root of the density ratio
+restoring $n$. In the first variation the multiplier contributes
+the common potential
+\[
+ V_s=\frac{h^2\Delta n}{4n}
+       -\frac{\sum_i(h^2|\nabla\psi_i|^2/2+b_i|\psi_i|^2)}{n}.
+\]
+The formula follows by integration by parts, since the
+multiplier variation is in $H^1\cap L^\infty$ on its support
+and the sum of the squared moduli there is bounded. It yields
+$(T+V_s)\psi_i=-b_i\psi_i$, with $b_i=0$ on the fractional
+space. The radial potential is locally integrable on $r>0$.
+Two reduced radial solutions at the same energy and $l$
+have constant Wronskian, integrable on the tail by their
+finite kinetic energies, so are linearly dependent.
+In particular $q_l-p_l\le1$ even at $l=0$. Splitting
+\eqref{order} at $l=h^{-1}$ shows
+$\operatorname{rank}\mathcal A_\gamma\le Ch^{-2}$.
+This gives $\int\|z_i\|_{\HS}^2\dnu\le Ch^{-2}$ directly
+by $\operatorname{rank} W_i\le\operatorname{rank}\mathcal A_\gamma$.
+The proof of Lemma~\ref{oneleg} above avoids the positivity
+and smoothness conditions altogether.
+
+\subsection{Connected and disconnected terms}
+For two bounded one-body operators $b,c$ define
+\begin{align*}
+ \mathcal W(b,c)
+   &=\Tr(\gamma b)\Tr(\gamma c)+\Tr(\gamma b(1-\gamma)c),\\
+ \mathcal K(b,c)&=\db{\dG(b)\dG(c)}-\mathcal W(b,c).
+\end{align*}
+The canonical anticommutation relations give
+\begin{equation}\label{cumulant}
+ \mathcal K(b,c)=
+ \mathcal K(\mathcal A_\gamma b\mathcal A_\gamma,
+             \mathcal A_\gamma c\mathcal A_\gamma).
+\end{equation}
+For a direct proof use the natural orbitals. If the occupation
+of a mode is zero its annihilator kills $\Psi$, and if the
+occupation is one its creator does. The two squared norms
+on the purification are precisely $\gamma_{ii}$ and
+$1-\gamma_{ii}$, respectively. In a product of four
+fields, move this distinguished field toward the corresponding
+end. Every surviving term is its contraction times the
+two-point function of the two remaining fields, with the
+permutation sign. These are exactly the terms subtracted by
+$\mathcal W$, including the contraction from commuting the
+two inner fields. This proves \eqref{cumulant} for finite
+matrices. Finite-rank compressions along the same eigenbasis
+converge strongly with bounded norm, as do their second
+quantizations on the fixed particle space. The adjoints converge
+strongly as well, and each two-point trace passes to the limit
+by the trace-class property of $\gamma$. This proves the identity.
+
+Consider one of the two prefixes $b=\sum_{i\le j}y_i$ or
+$\sum_{i<j}y_i$, and let $b'$ denote the corresponding sum
+of $z_i$. After ordering the product with the larger index $j$ on
+the right, we treat the bounded number of final indices $j$
+by \eqref{pair}, including all their cross terms. We hence
+can assume that every rectangle is covered by
+Lemma~\ref{oneleg}. By \eqref{restrict} and \eqref{cumulant},
+\begin{equation}\label{swap}
+ \db{\dG(b)Y_j}=\db{\dG(b')Y_j}
+               +\mathcal W(b,y_j)-\mathcal W(b',y_j).
+\end{equation}
+We give the estimates on the three terms to make explicit where
+the logarithmic gain occurs.
+
+For the first term the reverse estimate \eqref{reverse} applies
+with the same annihilation bounds as before. For the other part
+of that estimate we have
+\[
+ \left(\int\|b'\|_{\HS}^2\dnu\right)^{1/2}
+ \le C \sqrt{M\bar u_j}\,(h/\bar u_j)^{1/3}.
+\]
+Indeed the triangle inequality sums $\bar u_i^{1/6}$
+geometrically, apart from a bounded number of terms below
+$\epsilon$ on the fixed annulus. Thus \eqref{pair} now
+acquires the factor $(h/\bar u_j)^{1/3}$. Including the original weight, the square sum is bounded by
+\[
+ \sum_j\frac{\bar u_j}{u_j}
+          \left(\frac{h}{\bar u_j}\right)^{2/3}
+                 \le C_{R,\kappa}.
+\]
+Above $\epsilon$ this is a geometric series. Below $\epsilon$
+the smallest band is a fixed multiple of $\epsilon$ for fixed
+$R,\kappa$. This part therefore costs only $O_{R,\kappa}(\sqrt{hG})$
+by Cauchy--Schwarz.
+
+For both $\mathcal W$ terms the products of one-point means,
+summed in $j$, are covered by \eqref{squared}, by applying
+the annihilation estimates to the means themselves. The
+remaining trace needs care since $b$ is unrestricted.
+By cyclicity and the Hilbert--Schmidt inequality it suffices
+to bound
+\[
+ T_j=\int\|(1-\gamma)y_j\gamma\|_{\HS}^2\dnu .
+\]
+Here there are two direct estimates,
+\begin{equation}\label{wj}
+ T_j\le C\frac{G_j}{p^2u}
+      \min(1,a^3 h^{-3}p^3\bar u).
+\end{equation}
+If the chosen band is positive, retain $\gamma$ on the right,
+drop $1-\gamma$ on the left, and bound the resulting square
+using $\gamma^2\le\gamma$. The two alternatives come from
+$gJ_j g\le g^2$ and
+$gJ_j g\le\|\sqrt g\,J_j\sqrt g\|g$, followed by integration in
+the centers. For the second use
+$\|\sqrt g\,J_j\sqrt g\|\le C a^3 h^{-3}p^3\bar u$ for the
+spectator. With a negative chosen band interchange left and
+right and retain $1-\gamma$. This proves \eqref{wj}.
+Pairing $T_j$ with the unrestricted bound $CM\bar u$ for
+the integrated squared norm of either prefix replaces
+$\min(1,t/u)$ in \eqref{pair} by $\min(1,t^{3/2}/\sqrt{\bar u})$.
+The integral of the new factor including the power of $t$ is
+\[
+ \int_0^\infty
+  \frac{\bar u}{\sqrt{tu}}\min(1,t^{3/2}/\sqrt{\bar u})
+   \frac{\dd t}{t}
+ =3\sqrt{\bar u/u}\,\bar u^{1/3}.
+\]
+Its square is summable over the bands. This part too costs only
+$O(\sqrt{hG})$.
+
+To conclude \eqref{thin}, divide every loss by $hL+G$.
+First make \eqref{summass} as small as desired by the choice
+of $\kappa$, then \eqref{squared} by the choice of $\eta$.
+Choose a finite collection so that the tail in
+\eqref{anyann} is arbitrarily small. With all these choices
+fixed, the bounds on \eqref{swap} not already included in
+\eqref{squared} tend to zero after division, since
+$\sqrt{hG}/(hL+G)\le1/(2\sqrt L)$. This proves the claimed
+uniform lower bound. In particular it is unnecessary to place
+a bound on the number of fractional radial $s$ modes.
+
+\section{Returning to the fixed-density derivative}\label{closureN}
+Let $\gamma_*$ denote the one-body matrix of the ground
+ensemble and $\gamma_0$ that of the averaged kinetic minimizer
+with the least pair repulsion at the same density.
+We average the minimizing many-body state before taking its
+one-body matrix. Rotations preserve the density, kinetic energy
+and pair energy and do not change the particle number. The
+Hartree matrix $F$ can be rounded by Lemma~\ref{round}.
+Each direct minus exchange coefficient is nonnegative, being
+an expectation of $|x_1-x_2|^{-1}$ on an antisymmetric pair.
+Consequently rounding gives the upper bound
+$\En(F)-h^3X(F)$ on the scaled ground energy. The same
+reasoning at the kinetic minimum gives $I_0\le-X(\gamma_0)$.
+All sums can be passed to the limit by positivity of the
+pair coefficients and finiteness of the direct integral.
+
+By the energy identity, the first comparison gives
+\[
+ G_*+U_*\le h^3(X(\gamma_*)-X(F))-\cR_{\Psi_*}.
+\]
+Apply \eqref{quad}--\eqref{lin} to $\gamma_*$ and $F$,
+then \eqref{lp} and \eqref{rough}. It follows that
+\[
+ G_*+U_*\le C\sqrt{hL U_*}+C_\theta hL+\theta G_*+
+ o(hL+G_*).
+\]
+Young's inequality and $\theta=1/4$ give $G_*+U_*=O(hL)$.
+Because the potential part is fixed at this density,
+$G_0\le G_*$. By \eqref{thin} and the rounding upper bound,
+$h^3 I_0=-h^3 X(\gamma_0)+o(hL)$. Together with
+\eqref{cmp} this proves the reduction
+\begin{equation}\label{reduction}
+ E_{\rm x}[n_Z]-E_{\rm x}^{\rm LDA}[n_Z]
+ =-h^{-1}\,[X(P)-\Jx(n_P)]+o(h^{-3}L),
+\end{equation}
+where the left side is in atomic units and the bracket in
+scaled length units. No correlation-energy asymptotic has
+been used.
+

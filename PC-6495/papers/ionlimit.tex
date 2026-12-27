@@ -1,0 +1,1041 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\VV}{V_{\rm ee}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\hh}{h_0}
+\newcommand{\SH}{\mathsf S}
+\title{Exchange in highly charged ions and the\\first overlap of principal shells}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Proof draft for independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+We take $N$ electrons around a nucleus of charge $Z$,
+with $N\to\infty$ and $N/Z\to0$ at arbitrary relative rates.
+A single classical orbit average controls two effects.
+It splits a nearly degenerate principal shell. It also
+displaces an orbit on its return to its initial position.
+We compute the resulting exchange logarithm at the
+interacting density, using the local projection and
+many-body estimates of three companion papers. A continuously
+varying fraction of the closed-orbit contribution survives.
+At $Z$ of order $N^{4/3}$ we obtain a critical value for
+shell overlap and a limiting occupation law. We distinguish
+one-particle energies of the reference field from trace
+statements on the true ground state.
+\end{abstract}
+
+\section{Two limits of the same ion}
+In atomic units take the Hamiltonian
+\[
+ H_{N,Z}=\sum_i(-\Delta_i/2-Z/|x_i|)+\VV,\qquad
+ \VV=\sum_{i<j}|x_i-x_j|^{-1},
+\]
+with two spin states and a fixed point nucleus. Let $n$ be
+a ground ensemble density. Write $J(n)$ for its Hartree
+energy and
+\begin{align*}
+ I_*&=\langle\VV\rangle_*-J(n),&
+ E_{\rm x}^{\rm LDA}[n]&=-\JJ(n)=-\tfrac34(3/\pi)^{1/3}\int n^{4/3},\\
+ F_s[n]&=\min_{\Gamma\mapsto n}\Tr\Gamma(T+s\VV),&
+ E_{\rm x}[n]&=\partial_{s,+} F_s[n]\big|_{s=0}-J(n).
+\end{align*}
+Here $T$ is the total kinetic energy and the search is over
+fixed-$N$ ensembles. The value $I_*$ uses the physical
+ground ensemble defining $n$. All logarithms are natural.
+Throughout this paper put
+\[
+ \nu=N/Z,\quad k=(3N/2)^{1/3},\quad \hh=k^{-1},\qquad
+ b_{N,Z}=\frac59+\frac49\min\left(1,\frac{\log(1/\nu)}{\log k}\right).
+\]
+
+\begin{theorem}\label{exchange}
+As $N\to\infty$ and $\nu\to0$,
+\begin{equation}\label{result}
+ E_{\rm x}[n]-E_{\rm x}^{\rm LDA}[n]
+    =-\frac{Z\log N}{3\pi^2}\, b_{N,Z}+o(Z\log N).
+\end{equation}
+The same formula holds with $I_*$ in place of $E_{\rm x}[n]$.
+Both conclusions apply without angular or spin averaging
+of the interacting ensemble.
+\end{theorem}
+
+Thus $Z=N^{1+\delta}$ for fixed $0<\delta<1/3$ gives
+$5/9+4\delta/3$, whereas $Z\gtrsim N^{4/3}$ gives one.
+Taking $N\to\infty$ first at a fixed small $\nu>0$ yields
+$5/9-\nu/12$ by \emph{Ions} \cite{i}. Sending $\nu$ to zero
+after that limit gives only $5/9$. An interpolation based
+solely on the limiting charge fraction, as suggested by
+a comparison of the neutral atom and the unscreened limit
+in \cite{ARCB}, cannot describe all these paths.
+
+The second question concerns which shells are filled.
+Let $N_K=K(K+1)(2K+1)/3$ and take $N=N_K$ in the next
+statement. Shell labels refer to the central reduced
+Hartree--Fock field, defined in Section~\ref{field}, by
+continuation from the Coulomb field at fixed radial quantum
+number and angular momentum. They do not refer to poles of
+a many-body Green function. Denote by $\Pi_{>K}$ the
+complement of the orbitals of the first $K$ principal
+shells of this field. Define
+\begin{equation}\label{crit}
+ w=\frac{112}{9\pi^2}-\frac{10}{3\pi},\qquad
+ c_*=\frac1w=5.00368053\ldots .
+\end{equation}
+
+\begin{theorem}\label{overlap}
+Suppose $c_N=\nu k\to c\in[0,\infty)$. Measure one-body
+energies in units $Z^2/k^2$. The minimum energy of shell
+$K+1$ minus the maximum energy of shell $K$, divided by
+$\hh$, converges to $1-cw$.
+\begin{enumerate}
+\item If $c<c_*$ every ground ensemble of the interacting
+Hamiltonian has probability $1-O(\nu\log k)$ of being in
+the determinant filling the first $K$ shells of the
+self-consistent reference field.
+\item For $0\le c<2c_*$, the one-body matrix $\gamma_*$
+of any such ensemble satisfies
+\[
+             \frac{\Tr\Pi_{>K}\gamma_*}{2K^2}\longrightarrow m(c).
+\]
+Here $m=0$ for $c\le c_*$. For $c_*<c<2c_*$ it is the unique
+solution in $(0,1/2)$ of
+\begin{equation}\label{cross}
+       c\big[\av(\sqrt{1-m})-\av(\sqrt{m})\big]=1 ,
+\end{equation}
+where $\av$ is the orbit average in \eqref{av}. In particular
+\[
+ m(c)=\frac{w-1/c}{8/(3\pi^2)+1/(2\pi)}
+              +o(c-c_*)\qquad(c\downarrow c_*) .
+\]
+\end{enumerate}
+\end{theorem}
+
+At this overlap the exchange logarithm still has its full
+closed-orbit value. Overlap is detected by the ordering of
+levels. The logarithm counts a range of electron separations
+and loses a finite fraction only when the missed return is
+larger than the quantum resolution by a power of $k$.
+
+We use the local estimates and one-body comparison
+of \emph{Neutral} \cite{n}, their boundary versions in
+\emph{Ions}, and the return calculation of \emph{Transition}
+\cite{t}. We give the changes required for the self-consistent
+field, for a chemical potential not centered in a gap,
+and for an arbitrarily small ratio $\nu/\hh$.
+
+\section{The scaled field}\label{field}
+Start with length $(Z\hh^2)^{-1}$ and energy $Z^2\hh^2$.
+The coefficient of the interaction is $1/Z=\nu/N$. Minimize
+the direct energy
+\[
+ \mathcal E(B)=\Tr(-\hh^2\Delta/2-1/r)B+Z^{-1}J(n_B)
+\]
+over one-body contractions of trace $N$, taking a radial,
+spin-symmetric minimizer $F$. Choose the additive shift
+placing its last occupied level at zero. In these units
+the effective potential is
+\[
+       V_0^{(N)}(r)=-1/r+\mu_0+\nu\big((n_F/N)*|\cdot|^{-1}\big)(r).
+\]
+Newton's theorem bounds the unshifted field between $-1/r$
+and $-(1-\nu)/r$. Consequently $\mu_0\to1/2$ by counting
+Coulomb levels, and the unique turning radius $R_0$ tends
+to two. Occupied and unoccupied levels are counted with
+their spin multiplicity. Existence and the first variation
+follow exactly the positive-ion argument.
+
+For the spectral proof use length $(Zh^2)^{-1}$ instead,
+where $h=\hh\sqrt{2/R_0}$. Thus $h/\hh\to1$, the turning
+radius is exactly two, $Nh^3\to2/3$ and the energy unit
+becomes $Z^2h^2$. We use the same letters for operators in
+these coordinates. Put
+\begin{align}
+ A&=-h^2\Delta/2+V,\qquad
+ V=1/2-1/r+\nu W_h(r),\qquad P=\one_{A<0}\le F\le\one_{A\le0},\\
+ W_h&=U_h(r)-U_h(2),\qquad U_h=(n_F/N)*|\cdot|^{-1} .
+\end{align}
+The reference energy $\mathcal E$ now uses $h$ in the kinetic
+term. The coefficient of $J$ is unchanged.
+The coarse estimates of \emph{Ions} are uniform, since
+the turning radius and slope are bounded above and below
+and $(Nh^3)^{-1}$ stays bounded. In particular for $r\le1$
+the normalized mass inside $r$ is $O(r^{3/2}+h^3)$,
+and the diagonal is bounded by $C h^{-6}$ in the core
+$r\le C h^2$. Hence $U_h$ is bounded also at zero, with
+the contribution to the potential there from $r<\delta$
+at most $C(\sqrt\delta+h)$. Indeed the core costs $O(h)$
+by its diagonal and on $[h^2,\delta]$ one integrates the
+enclosed mass against $\dd r/r^2$, including the endpoint
+term. On compact allowed annuli
+the local diagonal formula and the convergence of $V$
+give
+\begin{equation}\label{rho}
+ n_F/N \ \longrightarrow\ \rho_B(r)=
+               \frac{(2/r-1)_+^{3/2}}{2\pi^2}.
+\end{equation}
+The limit has integral one. By Newton's theorem $U_h$
+converges uniformly to $U=\rho_B*|\cdot|^{-1}$, in $C^1$
+on compact sets off the origin, and $W_h\to W=U-1/2$.
+In the field at the original length $\hh$ the corresponding
+unshifted perturbation divided by $\nu$ converges to $U$.
+
+On every compact subannulus of $0<r<2$ use radial smoothing
+on a slightly larger one, to any fixed sufficiently high
+finite order. For the smooth comparison $B$ one has on
+the inner annulus
+\begin{equation}\label{smooth}
+ V_B=1/2-1/r+\nu(W+o_{C^j}(1)),\qquad
+ \|A-B\|_\infty+\|\nabla(A-B)\|_\infty
+       +h\|\Delta(A-B)\|_\infty\le C\nu h^{1+\eta_0}
+\end{equation}
+for some $\eta_0>0$ depending on the order. The last bound
+is global for the difference of the potentials, which is
+supported on the larger annulus. Indeed in the radial
+Poisson construction of \emph{Neutral} the source prefactor
+is $4\pi\nu/(Nh^3)$. Match value and slope before solving
+the smooth radial equation. Thus its absolute source error
+and the integrated errors carry the full factor $\nu$.
+After subtracting $1/2-1/r$ and dividing by $\nu$, the
+smooth equations give bounded derivatives to any prescribed
+finite order. Convergence in lower orders follows by compactness.
+The common harmonic part can be subtracted before patching.
+In particular this is a relative comparison even when
+$\nu$ is smaller than every power of $h$.
+
+\section{Coulomb ellipses and angular splitting}\label{split}
+For a Kepler ellipse at zero shifted energy, let
+$j=|x\times \xi|$ with $0\le j\le1$. The semimajor axis is
+one and $e=\sqrt{1-j^2}$ is the eccentricity. In eccentric
+anomaly $t$, the radius is $r=1-e\cos t$ and physical time
+in the scaled problem has differential $r\dd t$.
+Consequently the time average of $W$ is
+\begin{equation}\label{av}
+ \av(j)=\frac1\pi\int_0^\pi F_B(1-e\cos t)\dd t,\qquad
+ F_B(r)=r\big(U(r)-1/2\big).
+\end{equation}
+Poisson's equation gives
+\[
+ F_B''(r)=-g(r),\qquad
+ g(r)=\frac2\pi r^{-1/2}(2-r)^{3/2},\qquad 0<r<2.
+\]
+Concavity makes the average smaller on a more eccentric
+orbit. Quantitatively, differentiating and integrating by
+parts gives
+\begin{equation}\label{der}
+ \frac{d}{dx}\av(\sqrt x)=\frac{1}{2\pi}\int_0^\pi
+             \sin^2 t\,g(1-\sqrt{1-x}\cos t)\dd t>0 .
+\end{equation}
+This derivative extends continuously to $[0,1]$ by dominated
+convergence, since the integrand is $O(t)$ at the potentially
+singular endpoint, uniformly in $x$. Its two extreme-argument
+values are $8/(3\pi^2)$ at zero and $1/(2\pi)$ at one.
+In particular it has a positive minimum.
+
+At $r=2$ the value and derivative of $F_B$ are $0,-1/2$.
+Thus $F_B(r)=1-r/2-\int_r^2(u-r)g(u)\dd u$. Substituting
+$u=1-\cos t$ gives $g(u)\dd u=(2/\pi)(1+\cos t)^2\dd t$.
+In the circular and radial limits respectively we find
+\begin{align*}
+ \av(1)&=\tfrac12+\tfrac2\pi\int_{\pi/2}^\pi
+             \cos t\,(1+\cos t)^2\dd t
+          =\tfrac32-\frac{10}{3\pi},\\
+ \av(0)&=\tfrac12-\tfrac2{\pi^2}\int_0^\pi
+             (1+\cos t)^2(\sin t-t\cos t)\dd t
+          =\tfrac32-\frac{112}{9\pi^2}.
+\end{align*}
+Their difference gives \eqref{crit}.
+
+\begin{lemma}\label{splitW}
+Let $E_{nl}$ be the eigenvalue of $A$ in angular channel
+$l$ at principal index $n$ (radial index $n-l-1$ starting
+at zero). Uniformly along $hn\to1$, $0\le l<n$,
+\begin{equation}\label{pert}
+ E_{nl}=\frac12-\frac{1}{2h^2 n^2}
+           +\nu\big(\av(l/n)+o(1)\big).
+\end{equation}
+It holds also for the radial comparison $B$. For the
+unshifted field in units $\hh$ the formula is
+$-1/(2\hh^2 n^2)+\nu(\av(l/n)+1/2+o(1))$ for
+$\hh n\to1$.
+\end{lemma}
+\begin{proof}
+Interpolate linearly by adding $s\nu W_h$ to the shifted
+Coulomb field, $0\le s\le1$. Bound radial eigenvalues are
+simple and remain within $O(\nu)$ of their original
+values by the uniform bound on $W_h$. This keeps them a
+fixed distance below the continuum. The field is held fixed
+during the interpolation. Hellmann--Feynman reduces the
+claim to convergence of the expectation of $W_h$ in each
+intermediate eigenvector, uniformly in $s,n,l$ as stated.
+
+Extract a sequence with $h\sqrt{l(l+1)}\to j\in[0,1]$.
+The three-dimensional kinetic energies are bounded in
+scaled units. Indeed the virial identity gives
+$2\langle T\rangle=\langle 1/r+s\nu r W_h'\rangle$.
+This identity follows by dilation of the eigenvector, or
+by a cutoff dilation and passage to the limit using its
+$H^2$ regularity and exponential exterior decay. Since
+$|rW_h'|\le1/r$, the eigenvalue identity implies a uniform
+bound on $\langle 1/r\rangle$ and on $\langle T\rangle$.
+For the smoothed field the compactly supported difference
+has the same uniform bounds up to a constant.
+The radial probability inside $\delta$ is therefore
+$O(\delta)$, even for $l=0$, and the exterior is tight
+by the fixed forbidden gap.
+
+For a normalized reduced radial vector $u=rR$,
+$u\in H^1_0(0,\infty)$ and
+$\|hu'\|^2\le 2\langle T\rangle$ including when $l=0$.
+In measure $\dd r$ these bounds
+make every limiting phase-space measure a probability
+on the open half-line times momentum space. Testing the
+radial equation and its commutator divided by $h$ on
+compact interior symbols gives support and invariance on
+\[
+                 \xi_r^2/2+j^2/(2r^2)-1/r+1/2=0 .
+\]
+Here invariance is local on the half-line. In the commutator
+the perturbation is $O(\nu)$ by its uniform local Lipschitz
+bound and the first moment of the test kernel. At $0<j<1$
+this is a single periodic orbit with two simple turning
+points. At $j=0$ it is a single open orbit, joined through
+the outer turning point. On a connected nonsingular curve
+the invariant measure is a constant times flow time, since
+its derivative in time is zero in distributions. The open
+orbit has finite time length $2\pi$ and there is no lost mass
+at the puncture. At $j=1$ the measure is concentrated at
+the unique circular radial point. All cases give \eqref{av}.
+Uniform convergence of the perturbations and continuity in
+$j$ now prove the assertion, including at the endpoints.
+The proof for the other energy convention uses $U$ in
+place of $W$.
+\end{proof}
+
+
+\section{Resolving the last partially occupied shell}\label{narrow}
+Put $\ell=\log(1/h)$, $L=1+\ell$ and
+$\tau=\min(1,\nu/h)$. We need, on every fixed compact
+allowed annulus with smooth cutoff $\chi$,
+\begin{equation}\label{small}
+ \lim_{\kappa\downarrow0}\limsup_{h\downarrow0}
+      h^2\Tr\chi\one_{|A|\le\kappa h\tau}\chi=0 .
+\end{equation}
+At $\nu\ll h$ a unit semiclassical window may contain a
+whole principal shell. The choice of width in \eqref{small}
+resolves the much smaller splitting inside it.
+
+If $\nu/h$ stays bounded, there are only a bounded number
+of relevant principal indices by the min--max principle.
+In any one, \eqref{pert} and \eqref{der} put all the angular
+momenta of this window in a set of $(l/n)^2$ of interval
+length $O(\kappa)+o(1)$. Counting $2(2l+1)$ states gives
+the assertion even without localization. This also proves
+it for $B$ and for windows with arbitrary fixed multiples of
+$\kappa$. No rate of convergence in \eqref{pert} is needed.
+
+If $\nu/h\to\infty$, work first on a compact family of
+ellipses avoiding collision. For a fixed time cutoff the
+comparison $B$ can be chosen smooth on all their trajectories
+and a surrounding tube. The resolved-return trace of
+\emph{Transition} applies there. To see the modification,
+near $nT$ with $T=2\pi$ and $n\ne0$ the phase on the position
+diagonal, in the initial momentum direction $\omega$, is
+\begin{equation}\label{return}
+ 2\pi n-nT\nu\,\av(|x\times p(x)\omega|)+o_{C^j}(\nu),
+            \qquad p(x)=\sqrt{2/|x|-1}.
+\end{equation}
+Indeed the first variation of the mixed action at the
+return is minus the integrated perturbation. Equation
+\eqref{smooth} gives the stated error in any fixed necessary
+number of derivatives. Outside the radial and tangential
+directions the angular gradient of the coefficient of $\nu$
+is nonzero by \eqref{der}. Remove arbitrarily small
+neighborhoods of those directions and of the mixed
+projection singularities for the finitely many periods
+under consideration. Angular integration gains $O(h/\nu)$
+for their complements. The removed portion costs arbitrarily
+little in normalized trace by the short-time unit-window
+estimate. Apply this phase-space cutoff to the spectral
+multiplier before subdividing its time integral. Away from the periods the flow is separated from
+the starting position. Thus for each fixed smooth time
+cutoff the only surviving trace term is the time-zero
+Liouville integral.
+
+Here is the order of comparisons if the smooth tube depends
+on the removed directions. At fixed $\kappa$ and fixed time
+cutoff take the limit for the chosen $B$ with arbitrarily
+small exceptional measure. For $A$ one can use the trace
+of the positive resolvent window
+$(\kappa h)^2/(A^2+(\kappa h)^2)$, which is bounded by the
+corresponding localized trace for $B$ times $1+o(1)$ since
+$\|A-B\|=o(\kappa h)$. Indeed for $t=\kappa h$ the localized
+resolvent norm $t\|(A-\ii t)^{-1}\chi\|_{\HS}$ is bounded by
+its $B$ version times $(1-\|A-B\|/t)^{-1}$, and the sharp
+indicator is at most $2t^2/(A^2+t^2)$. To estimate the $B$
+trace, cover
+the interval $|B|\le \sqrt\kappa h$ by a nonnegative smooth
+majorant with compact time support, of integral
+$O(\sqrt\kappa)$ in energy divided by $h$. On its complement
+the normalized trace is $O(\kappa)$ by the unit-window and
+high-energy estimates. The resulting bound on $A$ implies
+\eqref{small}. It also applies to any other comparison
+differing from $A$ by $o(h)$, by the same resolvent estimate.
+These subsequence arguments together prove \eqref{small}.
+
+\subsection{Changing the potential inside the step}
+For $u=h^{1+\delta}\tau$, $0<\delta<\eta_0/3$, the normalized
+trace of $u^2/(B^2+u^2)$ on any compact allowed annulus
+tends to zero. This follows by first splitting at
+$\kappa h\tau$, then using \eqref{small} on the inner piece,
+the ordinary unit-window bound up to $h$ and the dyadic
+estimate above $h$. The latter two errors are bounded in
+normalized trace by $C\kappa^{-2}h^{2\delta}$ and
+$C\tau^2 h^{2\delta}$ respectively.
+The transfer proposition of \emph{Neutral} now gives an
+$o(\ell)$ error for the local scaled exchange residual on
+replacing $A$ by $B$.
+
+We justify this last use at very small $\tau$. For the far
+part of the proof group $[u,h]$ into one band on each sign.
+When the two absolute energies are at most $h$ and one is
+at least $u$, the retained products have gap at least $u$.
+By one Sylvester inversion their trace norm multiplied by
+$h^2$ costs
+\[
+             C\|A-B\|_\infty/u
+        \le C(\nu/\tau)h^{\eta_0-\delta}=o(1).
+\]
+The same power bound holds with either energy divided by $h$
+inserted. Their operator norms with the insertion are
+bounded. The higher bands use the original two inversions
+and the commutator in \eqref{smooth}, without subdividing the
+lower leg below $h$. This proves the far-block estimates
+with positive powers independent of $\tau$, also in squared
+Hilbert--Schmidt norm by trace interpolation. In the near
+block only $u\le h$ and $\|A-B\|=o(u)$ are used. In particular
+the number of bands never scales as $|\log\nu|$.
+
+\section{The exchange of the reference projection}\label{step}
+For a spin matrix use the positive Fock square
+$X(P)=\tfrac12\iint\|P(x,y)\|_{\HS}^2/|x-y|\dd x\dd y$.
+Each spin block here is identical. We claim
+\begin{equation}\label{stepres}
+  \frac{\pi^2h^2}{\ell}\big(X(P)-\JJ(n_P)\big)
+          = b_{N,Z}+o(1).
+\end{equation}
+The nuclear annuli and turning layers of \emph{Ions}
+give $7/12$ and $-1/36$, respectively. The estimates are
+uniform as $\nu\to0$. Put $a_h=1/(Nh^3)$. On a nuclear
+annulus of radius $d$ and a surface layer of depth $d$
+the normalized Poisson prefactors, apart from $4\pi$, are
+$\nu a_h d^{3/2}$ and $\nu a_h d^{5/2}$ respectively.
+The derivative bounds after subtracting the radial harmonic
+field carry these same factors, as in \eqref{smooth}.
+In the enlarged propagation tubes the force errors
+relative to the parabolic and constant-force models are
+thus bounded by $O(d^{3/2}\operatorname{poly}(D))$ and
+$O(d\operatorname{poly}(D))$ in patch units for time $D$.
+These are precisely the hypotheses of the growing-time
+estimates of \emph{Neutral} and \emph{Ions}. The surface
+flux $4V'(2)=1-(\nu/N)\int_{r<2}n_F$ tends to one. Only the parabolic Kepler and constant-force
+problems enter these end estimates. Neither uses nonreturn
+on the original compact bulk. On a fixed compact allowed
+annulus the ordinary Laplacian term is $O(\nu\ell)$.
+It remains to compute the contribution of the nonzero
+periods there. We give the modifications to the two
+arguments of \emph{Transition}.
+
+\paragraph{Resolved returns.}
+When $\nu/h\to\infty$ the approximation of the step by a
+fixed long time cutoff is justified by the trace argument
+of Section~\ref{narrow}. More precisely, for each time support
+of size $M$ and each exceptional measure $\delta'$ choose
+the comparison $B$ on a tube for the retained rays. Use a
+positive band-limited majorant of
+$(1+s^2)|\one_{s<0}-q_M(s)|$ of integral $O(1/M)$ for the
+smoothed step $q_M$ of \emph{Transition}. The unit-window
+estimate and trace Cauchy--Schwarz cost
+$O_M(\sqrt{\delta'})$ on the discarded part, with the same
+choice of $B$ in the sharp comparison to $A$. Take $h\to0$,
+then $\delta'\to0$, then $M\to\infty$. The mixed return kernel of
+\emph{Transition} now has \eqref{return} as its diagonal
+phase, with the same limiting amplitude. At separations
+$b=|x-y|\ll\nu$ the angular derivative remains bounded below
+by a constant times $\nu$ after the fixed angular exclusions.
+Both the kernel and its version multiplied spectrally by
+$B/h$ are $O_q(h^{-2}(h/\nu)^q)$, hence $o(1/(hb))$
+uniformly here for $b\ge h$ and $q>1$.
+At $b\gg\nu$ the two stationary phases are
+\[
+  2\pi n \ \pm\phi_B(x,y)
+       - nT\nu\,\av(|x\times p(x)\widehat{x-y}|)
+       + O(\nu b+\nu^2/b)+o(\nu)
+\]
+where $\phi_B$ is the short action and the error also
+holds under fixed angular and logarithmic distance
+derivatives. This follows by expanding the critical value
+at the Kepler stationary directions, whose inverse Hessians
+are $O(1/b)$, and using \eqref{smooth}. At equal signs and
+unequal periods one uses the full phases. The angular error
+relative to the derivative of the term of order $\nu$ is
+$O(b+\nu/b)+o(1)$, even when the phase error divided by $h$
+is large. Angular integration gains $O(h/\nu)$.
+For opposite signs the radial derivative of the short
+action separates the phases. Thus the constant phase
+$2\pi n/h$ need never be fixed modulo $2\pi$.
+The two signed squares, with the first variation treated
+by the same factorization as in \emph{Transition}, contribute
+per unit $\dd x/(4\pi)$
+\[
+         2\sum_{n\ne0}\frac1{(nT)^2}\log(1/\nu)+o(\ell)
+                =\tfrac16\log(1/\nu)+o(\ell).
+\]
+The implicit comparison uses fixed large and small multiples
+of $\nu$ for the separation cutoffs. Between them only a
+bounded number of dyads contribute. One first keeps a fixed
+time support, discards a set of arbitrarily small shell
+measure for that support, and finally increases the time
+support, using the positive trace majorant for the step error.
+
+
+\paragraph{Splittings of order $h$ or smaller.}
+Suppose $\nu/h\to c<\infty$. Take a nearest integer $n_0$
+to $1/h$, pass to a subsequence, and write
+$n_0-1/h\to\theta\in[-1/2,1/2]$. In the bounded window
+of eigenvalues of $B/h$, the levels of principal index
+$n_0+i$ obey
+\begin{equation}\label{lattice}
+             E^B_{n_0+i,l}/h=i+\theta+c\av(j)+o(1),
+                \qquad j=h\sqrt{l(l+1)} .
+\end{equation}
+At the endpoints extend $\av$ continuously by its endpoint
+values if necessary. For each fixed interior angular
+interval this follows uniformly by Lemma~\ref{splitW}.
+Except if $c=0$ and $\theta=0$, the limiting lattice meets
+zero for at most finitely many $j$, by \eqref{der}. Put
+\[
+ d(j)=\theta+c\av(j)-\lfloor\theta+c\av(j)\rfloor-\tfrac12 .
+\]
+After subtracting this shift, every limiting level lies
+on the half-integer lattice with unchanged sign away from
+the exceptional angular momenta.
+
+If $c=\theta=0$, an entire principal level collapses to
+zero in \eqref{lattice}. Pass to a further subsequence along
+which $(1/2-1/(2h^2 n_0^2))/\nu\to a$ in the extended real
+line. By \eqref{pert} the $i=0$ level is filled precisely on
+the side $a+\av(j)<0$, away from the possible single
+threshold. Use $d(j)=1/2$ on that side and $d(j)=-1/2$
+on the empty side. Then the limiting shifted levels again
+have the desired signs on the half-integer lattice. This
+second choice of displacement uses a splitting of order
+$\nu$, even if the absolute energy errors required are
+much smaller than a fixed power of $h$.
+
+For clarity, the comparison is by the scalar interpolant
+$q_*$ of \emph{Transition} with $q_*(i+1/2)=\one_{i<0}$,
+whose differentiating multiplier has support strictly
+inside the first return time. Smooth the above displacements
+in small exceptional angular intervals, also cutting off
+near $j=0,1$. As $B$ is radial the two arguments
+$B/h$ and $\widehat j=h\sqrt{-\Delta_{\mathbb S^2}}$ commute.
+Replace the filled step by $q_*(B/h-d(\widehat j))$.
+For each bounded energy window in units $h$ the absolute
+error in each retained eigenvalue of this multiplier is
+$o(1)$ by continuity, even in the collapsing case just
+treated. The discarded angular intervals have arbitrarily
+small normalized rank by counting $2(2l+1)$ in each of
+finitely many shells. The energy tail is bounded by a common
+rapidly decreasing envelope using $|d|\le1/2$. The
+unit-window estimate therefore gives the small normalized
+local trace error, also with weight $1+(B/h)^2$, needed for
+the step comparison in \emph{Transition}. First take $h\to0$
+at fixed cutoffs, then remove the angular and energy cutoffs.
+
+Because there is no nonzero period in the interpolating time
+support, only the short-time calculation remains. If $q$ is
+the unshifted short-time step cut from $q_*$, the change
+$q(s-d)-q(s)$ has first two moments $d$ and $d^2/2$.
+In the local exchange residual its square contributes
+$2d^2$ and its first variation contributes $-4(d^2/2)$
+per normalized direction and position, in logarithmic
+units, by the angular multiplier formula of
+\emph{Transition}. Their cancellation is pointwise.
+The unshifted short-time step has differentiating time
+multiplier $t/(2\sin(t/2))$ near zero, with second
+derivative $1/12$ there, giving the closed-orbit term
+$\ell/6$ by the direct-wave formula. Thus the result is
+the full $\ell/6$ per unit $\dd x/(4\pi)$,
+independently of the chemical phase or the angular selection.
+This argument would not apply to a uniform fractional
+occupation of a macroscopic degenerate shell.
+
+In either regime the regular region exhausts a normalized
+volume $8/3$. The two end contributions give $5/9$, and
+$\log(1/h)=\log k+o(1)$. This proves \eqref{stepres}.
+
+\section{Ground-state and constrained-search comparisons}
+We now reinstate the coupling. All energies until the
+last conversion are in units $Z^2h^2$. Let
+\[
+ a_h=\frac1{Nh^3},\qquad \lambda=\nu a_h,\quad
+ G=\Tr A(\gamma-F),\quad U_\gamma=h^3J(n_\gamma-n_F),\quad
+ \cR_\gamma=h^3(I+X(\gamma)).
+\]
+Here $\gamma$ is the one-body matrix of the chosen state and
+$I=\langle\VV\rangle-J(n_\gamma)$ in scaled length units.
+The subscript on $\cR_\gamma$ also involves the state.
+The energy equals
+$\mathcal E(F)+G+\lambda U_\gamma+\lambda h^3 I$.
+Since $a_h\to3/2$, constants below are independent of $\nu$.
+
+\subsection{A first bound without resolving the shell}
+The comparison and pair inequalities of \emph{Ions} first
+give, uniformly over states, for every fixed $\delta>0$,
+\begin{align}
+ h^3|X(\gamma)-X(F)|
+   &\le C\sqrt{hL U_\gamma}+ChL+o(G),\label{first}\\
+ \cR_\gamma&\ge-\delta G-C_\delta hL .\label{rough}
+\end{align}
+The reason no separation of an individual principal shell
+is required here is as follows. Use the original width
+$p^2\epsilon f$ in each patch group, with $\kappa=1$ in
+the definition of $f$. On compact allowed annuli the
+normalized trace of this window is bounded, without
+being small. In the shrinking nuclear and surface layers
+the power bounds still hold by their scaled propagation.
+Thus the sum of low-window terms costs $O(hL)$.
+The estimates involving one or two energetic legs, the
+linear potential comparison and the rough pair inequality
+in \emph{Ions} are unchanged. In \eqref{first} apply the
+Taylor comparisons to $\gamma$ and $F$ with the same
+projection $P$, so the remaining first variation is just
+the term with $v_P(n_\gamma-n_F)$.
+
+A determinant trial obtained by rounding $F$ has energy at
+most $\mathcal E(F)-\lambda h^3 X(F)$. Consequently for
+the interacting ground ensemble
+\[
+ G_*+\lambda U_*\le
+    \lambda \left(C\sqrt{hL U_*}
+                    +C_\delta hL+\delta G_*+o(G_*)\right).
+\]
+Absorption gives
+\begin{equation}\label{budget}
+                    G_*\le C\nu hL,\qquad U_*\le ChL .
+\end{equation}
+At the same density a kinetic minimum has $G_0\le G_*$.
+All bounds up to this point allow nonsymmetric states.
+
+
+\subsection{A second bound with the actual energy budget}
+For any state with $G\le C\nu hL$ we prove
+\begin{align}
+ h^3\big[X(\gamma)-\JJ(n_\gamma)\big]
+        &=h^3\big[X(P)-\JJ(n_P)\big]+o(hL),\label{cmp}\\
+ \cR_\gamma&\ge-o(hL).\label{thin}
+\end{align}
+The key is to narrow the central spectral interval in the
+comparison but keep the unit semiclassical resolution in
+all a priori estimates. We give the details because no
+lower bound on $\nu$ as a function of $N$ is assumed.
+
+Use the units of \emph{Ions}. Near the nucleus $d$ is
+radius, $p=d^{-1/2}$ and $M=(dp/h)^3$. Near the surface
+$d$ is depth, $p=\sqrt d$ and $M=d(p/h)^3$ for the full
+layer. In either case $\epsilon=h/(dp)$ and
+$M\epsilon=dh^{-2}$. Compact regular annuli can be included
+by taking all geometric factors comparable to one.
+Let $f=\kappa\max(d,\epsilon)^\sigma$ near the nucleus,
+$f=\kappa d^\sigma$ at the surface, and $f=\kappa$ in
+the compact middle, with $0<\sigma<1/8$. Use middle width
+\[
+                     p^2\epsilon f\tau .
+\]
+The normalized trace
+$m_d=(M\epsilon)^{-1}\Tr_{\rm layer}\one_{|A|\le p^2\epsilon f\tau}$
+satisfies
+\[
+ \lim_{\kappa\downarrow0}\limsup_{h\to0}
+ \frac1L\sum_d (1+|\log\epsilon|)\,m_d^a=0\qquad(a>0).
+\]
+This follows from \eqref{small} on compact sets and the
+same power bounds as in \emph{Ions} at both ends, since
+the width has only decreased. The statement for crossing
+balls or strips follows by the same geometric summation
+inward, since $\tau$ is common to all groups.
+
+In the high bands include the entire interval between
+$\epsilon f\tau$ and $\epsilon$ on each side of the middle
+in one band. Its excitation count is at most
+$G/(p^2\epsilon f\tau)$, its upper spectral distance in
+local units is $\epsilon$ and its unweighted local
+spectral trace is at most $CM\epsilon$. In particular the
+total number of rectangles is still bounded by a fixed
+power of $L$. For the one-body estimates this interval
+needs no positivity of the gap to the middle. The ball
+bound uses one unit window. The two-sided factorization
+on the interval costs $O(1+|\log\epsilon|)$ in local units,
+and on opposite signs the spectral multipliers eliminating
+the common symmetric factor have modulus at most one.
+Thus all the high costs of the quadratic and first-variation
+bounds are dominated by their former expressions with
+\[
+             G\quad\hbox{replaced by}\quad
+ G'=G/\tau\le C hL\max(\nu,h)=o(hL).
+\]
+For example the new dimensionless upper cost is
+$b_d=hG'/(pf)$, with $\sum b_d\le
+C_\kappa h^{(2-2\sigma)/3} G'$ on surface layers and
+$\sum b_d\le C_\kappa hG'$ on nuclear annuli.
+The mixed bound is proportional to $h\sqrt{b_d}$
+times powers of $L$. Since the purely low terms satisfy the
+preceding trace sum, these estimates prove \eqref{cmp}.
+
+Here is a check of the same replacement in the pair estimate.
+The low trace and operator bounds for the probe against the
+middle projector are unchanged. In the mixed traces and high
+diagonal estimates use the count just given, replacing $G$
+by $G'$ only in upper bounds. The localized kinetic energy
+of the combined band uses the upper distance $\epsilon$,
+hence is at most $CG'/(\epsilon f)$ on an enlarged layer by
+the local energy identity. For a current rectangle chosen
+in this first band the spectator lies within $C\epsilon$.
+With $a$ now denoting probe radius, the undifferentiated
+bound for its integrated forward square is
+\[
+                   C a^3 h^{-3}p\,G'_j/f ,
+\]
+where $G'_j$ is its excitation divided by $\tau$.
+Use $C M G'_j/(p^2 f)$ instead for nuclear crossing probes,
+by the integrated trace on their ball. The prefix bound
+uses $CM\epsilon$ on this band. No Sylvester gain is
+needed since the transfer scale $h/(pa)$ is at least a
+constant times $\epsilon$ on short ordinary probes.
+All larger dyads therefore sum as in \emph{Ions}, with
+the same transfer gain and $G'$ in place of $G$.
+In particular the ordinary squared current bound is
+$O_\kappa(G')$ at fixed probe cutoff parameter, and its
+paired bound summed over all groups is
+$O_\kappa(\sqrt{hLG'})$. Both are $o(hL)$.
+The short crossing bounds use $d^{3/2}(L+1/f)G'$ at
+the nucleus and $d^{5/2}(L+1/f)G'$ at the sphere,
+$d\lesssim L^{-10}$, and the geometric means with $Ch$.
+The remaining long and end losses are $O(h\log L)+o(G')$.
+This proves \eqref{thin} after decreasing $\kappa$,
+without the angular restriction on the four-field cumulant.
+The small physical coupling has supplied the gain.
+
+By compactness of bounded-kinetic ensembles with the fixed
+density and lower semicontinuity, the right derivative at
+zero is the least repulsion over kinetic minimizers
+(\emph{Neutral}, first section). For both the true ground
+ensemble and the kinetic minimum
+of least pair repulsion at the same density, rounding the
+one-body matrix while preserving it gives $I\le-X(\gamma)$.
+For the ground ensemble this uses that no competing state
+can lower the repulsion at fixed one-body matrix. Therefore
+\eqref{thin} is a two-sided estimate on these two values.
+Using \eqref{cmp} and \eqref{stepres}, the exchange residual
+in physical units for either prescription is
+\[
+             -Zh^2\big[X(P)-\JJ(n_P)\big]+o(Z\ell).
+\]
+Since $\ell=\frac13\log N+O(1)$ this proves
+Theorem~\ref{exchange}.
+
+\section{A shell occupation law}
+\begin{proof}[Proof of Theorem~\ref{overlap}]
+Return to units $\hh$, omitting the chemical shift.
+If $N=N_K$ then $k=K+1/2+O(1/K)$. For bounded $c_N$
+only a bounded number of shells can exchange places across
+the Fermi energy, by the uniform $O(\nu)$ perturbation.
+In the shell $K+i$ with fixed $i$, Lemma~\ref{splitW} gives
+the energy, after adding $1/2$ and dividing by $\hh$, as
+\[
+                i-1/2+c\big(\av(l/(K+i))+1/2\big)+o(1)
+\]
+uniformly in $l$. This proves the first gap formula. If
+$c<c_*$ the shells are separated there by at least
+$\delta\hh$ with $\delta>0$. The occupied space is exactly
+the first $K$ shells, with full occupation. At fixed total
+number the excitation energy is at least this gap times
+$\Tr\Pi_{>K}\gamma_*$. By \eqref{budget} this trace is
+$O(\nu\log k)$, since the two energy conventions have
+ratio tending to one. Its value bounds the probability of
+any excitation, and the complementary fixed-number space
+is the line of the stated determinant.
+
+For $c\ge c_*$ the angular counting measure in a shell,
+divided by $2K^2$, converges in $x=(l/(K+i))^2$ to Lebesgue
+measure on $[0,1]$, by the multiplicities $2(2l+1)$.
+There is no point mass at any energy of the limiting bands
+by \eqref{der}. Therefore the occupations of the reference
+step are given, up to $o(K^2)$ in count, by filling the
+translated intervals of this distribution up to a common
+level. This follows also by extracting a convergent
+subsequence of the scaled last occupied energy. For
+$c_*<c<2c_*$, only the last and next shell participate,
+since the top of $K-1$ is strictly below the bottom of
+$K+1$ and the bottom of $K+2$ is above the top of $K$.
+At the bottom of $K+1$ there is a deficit of particles,
+and at the top of $K$ there is a surplus. The common
+level must thus lie in their overlap, and is unique.
+The holes in $K$ occupy the fraction $x>1-m$ and the
+new particles in $K+1$ the fraction $x<m$ (the two shell
+capacities differ by only $O(K)$), so equality
+of the two threshold energies gives \eqref{cross}. At
+$c=c_*$ the intervals only touch, and the limiting fraction
+is zero.
+
+This count passes to any true ground ensemble. Outside a
+window $\delta\hh$ about the reference threshold the
+particle and hole counts are at most $CG_*/(\delta\hh)$, since
+$G=\Tr A_+\gamma+\Tr A_-(1-\gamma)$ with $A_\pm\ge0$.
+Inside the window the limsup of the relative count is
+$O(\delta)$ by \eqref{der}. Let $\delta$ decrease after
+taking $K\to\infty$. Finally the derivative of the bracket
+in \eqref{cross} at $m=0$ is the negative sum of the two
+endpoint derivatives in \eqref{der}, giving the stated
+linear onset.
+\end{proof}
+
+
+\subsection{Occupation across any number of shells}
+The same argument gives a continuous description of all
+subsequent overlaps. Let $a(x)=\av(\sqrt x)$ for $0\le x\le1$.
+The counting variable $x$ is uniform, so the filling rule
+takes a particularly simple form.
+
+\begin{proposition}\label{bands}
+If $N=N_K$ and $c_N\to c>c_*$ is finite, choose $b$ by
+\[
+        \int_0^1 d_c(x)\dd x=0,\qquad
+        d_c(x)=\lfloor b-c a(x)\rfloor.
+\]
+Then $b$ is unique and
+\[
+        \lim_{K\to\infty}\frac{\Tr\Pi_{>K}\gamma_*}{2K^2}
+                        =\int_0^1(d_c(x))_+\dd x .
+\]
+If instead $c_N\to\infty$ with $\nu\to0$, then
+\begin{equation}\label{many}
+        \lim_{K\to\infty}\frac{\Tr\Pi_{>K}\gamma_*}{2K^2c_N}
+           =\int_0^1(\overline a-a(x))_+\dd x,\qquad
+        \overline a=\tfrac32-\frac{512}{45\pi^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For finite $c$ the limiting bands in energy with a common
+offset removed are $i+c a(x)$ for integer $i$. At each
+$x$ the highest filled index minus $K$ is $d_c(x)$ up to
+a zero-measure exceptional set. Only a bounded number of
+indices can differ from the closed-shell count. The mean
+is continuous in $b$ by strict increase of $a$, and for
+$cw>1$ every open energy interval has positive counting
+measure since the translated bands overlap. This proves
+existence and uniqueness by the unit shift of the mean
+under $b\mapsto b+1$. As in the two-band argument distances
+less than $\delta\hh$ cost $O_c(\delta)$ in relative count,
+and greater distances use \eqref{budget}.
+
+For diverging $c_N$, the same min--max bound confines changes
+of the reference occupations to $|i|\le C c_N=o(K)$.
+In these shells the unshifted energy after adding $1/2$
+and dividing by $\nu$ is, uniformly,
+$i/c_N+1/2+a(x)+o(1)$ by Lemma~\ref{splitW}. The errors
+from Taylor expansion are $O(1/c_N+\nu)$.
+Count with measure $\dd x\dd y$, $y=i/c_N$, by Riemann
+summation, since the shell capacities divided by $2K^2$
+tend uniformly to one. At scaled threshold $1/2+b$ the
+count relative to the old edge $y=0$ is the integral of
+$b-a(x)$ in $x$. Thus $b=\int_0^1a(x)\dd x$ and the new
+population above zero gives \eqref{many}. The discarded
+window of width $\delta\nu$ has relative count $O(\delta)$,
+while the total number of defects outside it costs only
+$CG_*/(\delta\nu)$.
+
+To evaluate the mean, averaging first in the eccentricity
+and anomaly gives the density $2\sqrt{1-t^2}/\pi$ on
+$-1<t<1$ for the displacement $t=r-1$ in the integral of
+$F_B$. Therefore the mean is
+\[
+ \tfrac12-\frac4{\pi^2}\int_0^\pi(1+\cos u)^2
+    \left[\frac{\sin^3u}{3}
+               -\frac{\cos u}{2}(u-\sin u\cos u)\right]\dd u .
+\]
+Integration gives the value in \eqref{many}.
+\end{proof}
+
+The count in these results refers to a specified one-body
+observable in the interacting state. The estimates neither
+order all neighboring angular energies at finite $K$ nor
+identify the many-electron excitation gap. At $c=c_*$
+the relative promoted count vanishes and the scaled
+reference gap tends to zero. A sign for that gap along
+critical finite sequences requires finer asymptotics.
+
+\section{Numerical resolution of the first overlap}
+We tested the spectral part of Theorem~\ref{overlap} by setting
+$N=N_K$, $k=(3N/2)^{1/3}$, $\nu=c/k$ and $Z=N/\nu$.
+The nuclear charge in this test is real. For each of nine
+shell numbers and six values of $c$ we solved the spherical
+reduced Hartree--Fock equations with the exact electron count.
+The data are the reference spectrum and its occupations.
+The transfer from this reference to an interacting ground
+ensemble in the theorem is a separate variational argument.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/ion_split.pdf}
+\end{center}
+In panel a we subtract the bare Coulomb level, divide by
+$\nu$ and subtract $1/2$ in the units of Section~\ref{field},
+before any chemical shift. The curve is the orbit average
+$\av$ with no fitted offset. In b the plotted gap is $k$ times
+the bottom of shell $K+1$ minus the top of $K$, with the
+factor $k$ applied to the difference. In c the symbols
+count reference electrons in shell $K+1$. The two smaller
+$c$ values in b have zero promotion for the large $K$ shown
+except for finite crossings and are omitted in c.
+Diamonds are the respective limits $1-cw$ and $m(c)$.
+No vacancies below $K$ or occupations above $K+1$ occurred.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ &\multicolumn{2}{c}{Scaled gap}&\multicolumn{2}{c}{Promotion fraction}\\
+$c$&$K=84$&limit&$K=84$&limit\\
+\midrule
+3    & 0.37660& 0.40044&0&0\\
+4.75 & 0.02832& 0.05070&0&0\\
+5    &$-0.01994$&0.00074&0.01715&0\\
+5.25 &$-0.06782$&$-0.04923$&0.03887&0.02206\\
+6    &$-0.21037$&$-0.19912$&0.09297&0.07930\\
+8    &$-0.58093$&$-0.59882$&0.20281&0.18209\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $c=4.75$ the gap changes sign between $K=32$ and $40$.
+At $c=5$ the positive limiting gap is so small that all
+displayed finite gaps have the other sign. This is a test
+where extrapolating the sign directly from the last shell
+would be misleading. The main grids have order
+$\lfloor4.8K+42\rfloor$ and length $1.2$. On twelve
+comparisons at order $\lfloor6.3K+60\rfloor$ and length
+$0.95$ the largest shift of the scaled gap was below
+$4.3\,10^{-12}$. See \texttt{code/split\_ion.py} and
+\texttt{code/ion\_summary.py} for the spectrum and the
+predictions.
+
+\begin{thebibliography}{9}
+\bibitem{ARCB}
+N. Argaman, J. Redd, A. C. Cancio and K. Burke,
+\emph{Leading correction to the local density approximation
+for exchange in large-$Z$ atoms}, Phys. Rev. Lett.
+\textbf{129}, 153001 (2022),
+\href{https://arxiv.org/abs/2204.01030}{arXiv:2204.01030}.
+\bibitem{n} Z. Wen, \emph{The logarithmic exchange
+correction at the interacting density of a neutral atom},
+companion proof draft, \texttt{neutral.tex}.
+\bibitem{i} Z. Wen, \emph{The exchange logarithm of positive
+ions and the limit of vanishing screening}, companion proof
+draft, \texttt{ions.tex}.
+\bibitem{t} Z. Wen, \emph{The loss of the Kepler contribution
+to exchange under vanishing screening}, companion proof
+draft, \texttt{transition.tex}.
+\end{thebibliography}
+\end{document}
+

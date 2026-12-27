@@ -1,0 +1,32 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-6495",
+  "models": [
+    "gpt-6.3-astra (effort: persistent)"
+  ],
+  "harness": "Codex CLI 0.180.0-alpha.5.1",
+  "started": "2026-12-25T13:50:28Z",
+  "ended": "2026-12-27T05:35:28Z",
+  "events": 21542,
+  "events_with_time": 21542,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Subagent sidecar review logs omitted from main coordinator rollout"
+  ],
+  "removed": {
+    "home directory": 497,
+    "email": 313,
+    "token": 488,
+    "local drive path": 8502,
+    "ssh/cluster account": 337
+  },
+  "sources": [
+    {
+      "file": "rollout-2026-12-25T21-50-28-codex.jsonl",
+      "sha256": "feb142ffe754f83b8cb896818a954335be73818c64a7db9959aa38bf0fb43582",
+      "records": 43229
+    }
+  ]
+}

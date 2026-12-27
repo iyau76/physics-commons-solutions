@@ -1,0 +1,145 @@
+\section{Absolute exchange up to order four thirds}\label{abs43}
+
+In the residual the local exchange energy is evaluated at the actual
+density. Replacing this local term by its Thomas--Fermi limit requires
+a separate estimate. In particular, the first-order local Weyl bound
+alone would still allow a term of order $Z^{4/3}$. We show that this
+term is absent even before averaging over integer charges.
+
+\begin{corollary}\label{fourthirds}
+With $c_{\rm x}=\tfrac34(3/\pi)^{1/3}$, let
+$A_{\rm x}=c_{\rm x}\int n_{\rm TF}^{4/3}$, where $n_{\rm TF}$ is
+the neutral Thomas--Fermi density of mass one. Then
+\[
+ E_{\rm x}^{\rm LDA}[n_Z]=-A_{\rm x}Z^{5/3}+o(Z^{4/3}),\qquad
+ E_{\rm x}[n_Z]=-A_{\rm x}Z^{5/3}+o(Z^{4/3}).
+\]
+These statements are uniform in the ground ensembles of
+Theorem~\ref{atomic}.
+\end{corollary}
+
+\begin{proof}
+We use $n=h^3 n_F$ in the coordinates of \eqref{eq:field}.
+The estimates \eqref{quad} applied to $\gamma_*$ and $F$, followed by
+\eqref{lp} and $G_*+U_*=O(hL)$, give
+\[
+ h^3\big|\Jx(n_{\gamma_*})-\Jx(n_F)\big|=O(hL).
+\]
+Indeed the two expansions have the same tangent at $n_P$.
+In physical units
+\[
+ E_{\rm x}^{\rm LDA}[n_Z]=-h^{-1}\Jx(n_{\gamma_*})
+     =-c_{\rm x} h^{-5}\int(h^3n_{\gamma_*})^{4/3}.
+\]
+The bound above is therefore multiplied by $h^{-4}$,
+giving a replacement cost $O(h^{-3}L)=o(Z^{4/3})$.
+For the exchange residual the bound $O(h^{-3}L)$ in
+\eqref{answer} suffices. Its precise coefficient is not needed.
+The remaining assertion is
+\begin{equation}\label{abstf}
+ \int n^{4/3}=\int n_{\rm TF}^{4/3}+o(h).
+\end{equation}
+
+\paragraph{The error in the local equation of state.}
+Write $g_+(s)=(2\max(s,0))^{3/2}/(3\pi^2)$ and
+$e=n-g_+(W)$, with $W=U-\lambda$ as in \eqref{eq:projector}.
+We first claim that on any fixed compact annulus away from zero
+\begin{equation}\label{absbulk}
+ \int |e|=o(h).
+\end{equation}
+It matters that the limiting field is nonreturning almost everywhere.
+For clarity we give the diagonal argument behind the little-oh.
+
+Fix the time cutoff $T$ and discarded surface measure $\delta$.
+Use the same smooth field from \eqref{eq:small} throughout, on
+the enlarged tubes of Section~\ref{sec:apply}. The change of the classical density is
+$o(h)$. The integrated absolute diagonal of a localized trace-class
+operator is bounded by its trace norm, by testing against bounded
+multipliers. The far block in \eqref{eq:F1} and the localized
+near block in Section~\ref{sec:compare} therefore cost at most
+$Chm+C_{T,\delta}h^{1+\nu_1}$ after multiplying by $h^3$.
+Here $m$ is the fixed-annulus mass in \eqref{eq:mass}. Its
+upper limit is bounded by $C/T+C_T\sqrt{\delta}$ by the
+argument preceding \eqref{eq:fixed}. The local trace of a
+partially filled zero level is $o(h^{-2})$ by \eqref{m}
+on sending $\kappa$ to zero.
+
+For the smooth field, evaluate \eqref{eq:micro} at separation
+$u=0$ and multiply the one-spin diagonal by $2h^3$.
+Since $F(0)=p^3/3$ there, the result is $g_+$ of the smooth
+attraction with error $O(h^2)$. To remove the time cutoff use the decomposition of
+Section~\ref{sec:remove}. For a cutoff $\zeta$ equal to one on the test annulus, the
+integral of the absolute diagonal of $P_0-Q$ there is bounded by
+\[
+ \Tr\zeta |P_0-Q_T|\zeta+\|\zeta(Q_T-Q)B_b\|_1+o_{T,\delta}(h^{-2}),
+\]
+where $P_0$ is the strict step of the smooth field, $Q$ and $Q_T$
+are its smoothing at short and extended times, and $B_b$ selects
+the exceptional part of the initial data.
+By \eqref{eq:far} the far-time contribution to
+$\limsup h^{-1}\int|e|$ is at most $C/T$. The good
+intermediate-time kernel is negligible near the diagonal. The bad
+part costs at most $C_T h\sqrt{\delta}$ by the trace-norm estimate
+there.
+Thus the upper limit of $h^{-1}\int|e|$ is bounded by
+$C/T+C_T\sqrt{\delta}$. Take $\delta$ to zero first, then
+increase $T$. This proves \eqref{absbulk}.
+
+To sum the annuli, let $R_*=h^{-1/2}$. On $r\asymp R$ between
+$C_0h^2$ and $R_*$ the bounds of Section~\ref{loc} give
+\[
+ \int_{r\asymp R}|e|\le C hR^2p^2,\qquad
+ \int_{r\asymp R}|n^{4/3}-g_+(W)^{4/3}|\le C hR^2p^3 .
+\]
+Here $p=R^{-1/2}$ inside the unit sphere and $p=R^{-2}$ outside.
+The first estimate uses the unit-window bound for any filling at
+zero. The second uses $n+g_+(W)\le Cp^3$.
+Both coefficients of $h$ are summable on dyadic annuli. The
+innermost ball costs $O(h^3)$ in mass and $O(h^2)$ in the second
+integral by the nuclear bound after \eqref{Hardy} and $W\le1/r$.
+Dominated summation therefore gives
+\begin{equation}\label{absstate}
+ \int_{r<R_*}\left(|e|+|n^{4/3}-g_+(W)^{4/3}|\right)=o(h).
+\end{equation}
+
+\paragraph{Electrostatic feedback.}
+An error in the local density changes the potential at all radii.
+The sign of screening lets us compare this change with the bare
+Coulomb field of $|e|$. Let $u=W-U_{\rm TF}$. The singular nuclear
+sources cancel and
+\[
+ (-\Delta+4\pi c)u=-4\pi e,\qquad
+ c=\int_0^1 g_+'(U_{\rm TF}+\theta u)\dd\theta\ge0 .
+\]
+By Lemma~\ref{lem:tail}, $|u|\le C h^2$ at $R_*$.
+The weak maximum principle on this ball gives
+\[
+ |u|\le C h^2+(\one_{r<R_*}|e|)*|\cdot|^{-1}.
+\]
+The difference of the two attractions has finite local Dirichlet
+energy and $c=O(r^{-1/2})$ near zero, so the positive-part tests
+apply across the nucleus.
+Since $g_+(s)^{4/3}$ is proportional to $(s_+)^2$, on the ball
+\[
+ |g_+(W)^{4/3}-n_{\rm TF}^{4/3}|
+ \le C b(r)|u|,\qquad b(r)=\min(r^{-1},r^{-4}).
+\]
+Indeed \eqref{eq:field} and \eqref{eq:qbound} give
+$U\le C(r^{-4}+h^3/r)$ outside the unit sphere, where
+$h^3r^3\le h^{3/2}$ inside the chosen ball. The function $b$ is integrable
+and its Coulomb potential is bounded by $4\pi\int_0^\infty rb(r)\dd r$.
+Integrating the comparison and using \eqref{absstate} now costs $o(h)$.
+Outside $R_*$, the estimate after \eqref{Hardy} for $F$ gives
+$\int n^{4/3}\le C h^3\sqrt{h^{-3/2}h^{1/2}}=O(h^{5/2})$
+on this exterior, and the Thomas--Fermi
+tail costs $O(R_*^{-5})$. This proves \eqref{abstf}.
+\end{proof}
+
+For a nonnegative weight supported in $1<Z/M<2$, summing the
+two remainders after division by $Z^{4/3}$ preserves the little-oh
+relative to $\sum_Z w(Z/M)Z^{4/3}$. To reach order $Z$ in
+\emph{absolute} exchange would require finer control of both
+the response of $n$ and the change from $F$ to $\gamma_*$.
+The cancellation in the exchange residual avoids precisely
+these two errors.
+
