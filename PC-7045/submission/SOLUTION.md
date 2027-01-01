@@ -1,7 +1,7 @@
 # Complete Analytical Resolution of Physics Commons Problem PC-7045
 
 **Problem:** Analytic large-$Z$ coefficients of the beyond-LDA exchange residual in neutral atoms (`PC-7045`).  
-**Claim:** Full solution (leading logarithmic coefficient $\Delta B_X = \frac{17}{108\pi^2}$, obtained concurrently with J. Qiu, Dec 15 & 17, 2026 and proved independently in `papers/neutral.pdf`; plus the new analytical linear coefficient $\Delta C_X = \frac{C_*}{\pi^2} = 0.1291 \pm 0.0002\ \mathrm{Ha}$, uniform $o(Z)$ remainder proving cancellation of $O(Z^{4/3})$ and $O(Z)$ shell oscillations across all integer $Z \to \infty$, and full spherical Hartree–Fock test along the closed-shell noble-gas sequence).  
+**Claim:** Full solution (leading logarithmic coefficient $\Delta B_X = \frac{17}{108\pi^2}$, obtained concurrently with J. Qiu, Dec 15 & 17, 2026 and proved independently in `papers/neutral.pdf`; plus the new analytical linear coefficient $\Delta C_X = \frac{C_*}{\pi^2}$ with `Arb`-enclosed core constant $C_S$ and high-resolution classical travel-time sampling range $0.129049\text{--}0.129304\ \mathrm{Ha}$, uniform $o(Z)$ remainder proving cancellation of $O(Z^{4/3})$ and $O(Z)$ shell oscillations across all integer $Z \to \infty$, and full spherical Hartree–Fock test along the closed-shell noble-gas sequence).  
 **Author:** Zekai Wen (Department of Physics, Tsinghua University; ORCID [`0009-0005-7698-3685`](https://orcid.org/0009-0005-7698-3685)), with AI-assisted derivation and verification via OpenAI Codex (`gpt-6.3-astra`).
 
 ---
@@ -20,9 +20,9 @@ where:
 1. **Exact logarithmic coefficient:**
    $$\Delta B_X = \frac{17}{108\pi^2} \approx 0.0159487048325902,$$
    strictly smaller than both the unscreened Bohr-atom value $\Delta B_o = \frac{1}{3\pi^2} = \frac{36}{108\pi^2}$ (`PC-11182`) and the empirical conjecture $\Delta B_X^{\mathrm{conj}} = \frac{1}{4\pi^2} = \frac{27}{108\pi^2}$ of Argaman et al. (*Phys. Rev. Lett.* **129**, 153001 (2022)).
-2. **Exact analytical formula for the linear $O(Z)$ coefficient $\Delta C_X = C_*/\pi^2$ (new addition beyond Qiu):**
-   $$C_* = C_S + \int_0^\infty \left[r^2 \mathfrak{x}(r) - \frac{7}{24r}\,\mathbf{1}_{r < 1}\right] dr = 1.274 \pm 0.002 \qquad \Longrightarrow \qquad \Delta C_X = \frac{C_*}{\pi^2} = 0.1291 \pm 0.0002\ \mathrm{Ha}$$
-   *(finest two-grid mesh `off6` at $\delta = 0.003$: $C_* = 1.273734$, $\Delta C_X = 0.129056\ \mathrm{Ha}$; combined mesh, phase-shift, and nuclear-cutoff envelope across `off4..off6` and $\delta \in [10^{-4}, 10^{-2}]$: $C_* \in [1.27367, 1.27617]$, or $[1.27000, 1.27617]$ including the coarser single-grid `off3`)*.
+2. **Exact analytical formula and high-resolution sampling range for the linear $O(Z)$ coefficient $\Delta C_X = C_*/\pi^2$ (new addition beyond Qiu):**
+   $$C_* = C_S + \int_0^\infty \left[r^2 \mathfrak{x}(r) - \frac{7}{24r}\,\mathbf{1}_{r < 1}\right] dr \approx 1.2737 \qquad \Longrightarrow \qquad \Delta C_X = \frac{C_*}{\pi^2} \approx 0.12906\ \mathrm{Ha}$$
+   *(finest two-grid mesh `off6` at $\delta = 0.003$: $C_* = 1.273734$, $\Delta C_X = 0.129056\ \mathrm{Ha}$. Across all 15 high-resolution two-grid mesh/shift/cutoff samples `off4..off6` with $\delta \in [10^{-4}, 10^{-2}]$, $C_* \in [1.273666, 1.276174]$ and $\Delta C_X \in [0.129049, 0.129304]\ \mathrm{Ha}$; this is a high-resolution numerical sampling range, **not** a rigorous error bound, whereas $C_S$ below carries a rigorous outward-rounded 192-bit `Arb` enclosure; including the coarser single-grid `off3` widens $C_*$ to $[1.270004, 1.276174]$)*.
    Here $C_S$ is the universal infinite-shell hydrogenic Scott core exchange constant, enclosed without fitting by outward-rounded `Arb` ball arithmetic (`../papers/scott.pdf`, `../code/core_cert.py`, `../results/core_bounds.json`) to
    $$C_S \in \big[0.0432013401546200056 \pm 4.30\times 10^{-20}\big],$$
    and $\mathfrak{x}(r)$ is the convergent zero-energy classical Fermi-surface travel-time finite-part density in the neutral Thomas–Fermi potential $V_{\mathrm{TF}}(r)$ (`Eqs. (1.3)–(1.4)` of [`../papers/finite.pdf`](../papers/finite.pdf), defined explicitly in Section 3.3 below).
@@ -54,9 +54,9 @@ Panel **b** of the overview figure above and `Stage 4` of [`../verify.py`](../ve
 
 ---
 
-## 3. Cross-Paper Proof Architecture, Notation Table, and Detailed Walkthrough
+## 3. Cross-Paper Proof Architecture, Theorem Dependency Index, and Walkthrough
 
-The 345-page proof package in [`../papers/`](../papers/) contains **all 19 companion PDFs** in full transitive closure (zero external unpublished dependencies).
+The **478-page** proof package in [`../papers/`](../papers/) contains **all 27 PDFs** and full LaTeX sources in **100% transitive bibliography closure** (`verify.py` Stage 1 programmatically asserts 0 unshipped local `.pdf` citations across every `.tex` file in `papers/`).
 
 ### 3.1 Unified Notation, Scaling, and Gauge Table
 
@@ -66,22 +66,23 @@ The 345-page proof package in [`../papers/`](../papers/) contains **all 19 compa
 | Interacting neutral ground density | $n_Z(\mathbf{r})$ | Rotationally and spin-averaged exact $Z$-electron ground density ($n_\uparrow = n_\downarrow = \frac{1}{2}n_Z$) |
 | Exact Kohn–Sham exchange & LDA | $E_x[n_Z]$, $E_x^{\mathrm{LDA}}[n_Z]$ | $E_x[n] = \partial_{\lambda,+}F_\lambda[n]\big|_{\lambda=0} - J(n)$, $E_x^{\mathrm{LDA}}[n] = -\frac{3}{4}(3/\pi)^{1/3}\int n^{4/3} = -J_x(n)$ |
 | Normalized residual (`finite.pdf`, `transfer.pdf`) | $\mathcal{D}_h$ | $\mathcal{D}_h = -\frac{\pi^2}{Z}\big(E_x - E_x^{\mathrm{LDA}}\big) = \frac{17}{36}\ln(1/h) + C_* + o(1)$ |
-| `PC-7045` coefficients | $\Delta B_X$, $\Delta C_X$ | $\Delta B_X = \frac{17/36}{3\pi^2} = \frac{17}{108\pi^2}$, $\Delta C_X = \frac{C_*}{\pi^2} = 0.1291 \pm 0.0002\ \mathrm{Ha}$ |
+| `PC-7045` coefficients | $\Delta B_X$, $\Delta C_X$ | $\Delta B_X = \frac{17/36}{3\pi^2} = \frac{17}{108\pi^2}$, $\Delta C_X = \frac{C_*}{\pi^2}$ (sampling range `0.129049–0.129304 Ha`, not a rigorous bound) |
 | Scott core radial densities (`scott.pdf`) | $X_1(s)$, $X_{\mathrm{av}}(s)$, $L(s)$ | Scaled at $s = Zr$: $L(s) = s^2(3\pi G(s))^{4/3}$, $X_1(s) - L(s) = \frac{7}{24s} + O(s^{-1-\delta/2})$ |
 | Core gauge conversion (`scott.pdf`, `finite.pdf`) | $C_S$, $n_D$, $H_*$ | $C_S = n_D + H_* + \frac{\ln(4\sqrt{2}) + \gamma_E - 3/2}{6} = 0.0432013401546200056 \pm 4.3\times 10^{-20}$ |
 
-### 3.2 Transitive Proof Dependency Map
+### 3.2 Theorem-by-Theorem Proof Dependency Index
 
-```
-[hartree.pdf] ──► [order.pdf] ──► [shell.pdf] & [weight.pdf] & [frontier.pdf] & [bridge.pdf]
-      │                                               │
-      ▼                                               ▼
-[screen.pdf] ──► [scott.pdf] ──► [finite.pdf] ──► [transfer.pdf]  (Main O(Z) Theorem 1)
-      │               │                │                │
-      └───────────────┴────────────────┴──► [neutral.pdf] & [profile.pdf] & [scalar.pdf]
-```
+Crucially, the **main exchange theorem** (`transfer.pdf` Theorem 1 $\Delta E_X(Z) = -\frac{17}{108\pi^2}Z\ln Z - \frac{C_*}{\pi^2}Z + o(Z)$) forms a closed acyclic proof graph that **does not invoke `constant.pdf`, `relax.pdf`, or `phase.pdf`** (`verify.py` Stage 1 verifies this programmatically). Those three drafts enter solely via the auxiliary companion papers `scalar.pdf` and `minimum.pdf`, and are now bundled with full TeX sources and zero-warning PDFs so that **every** citation across all 27 files is self-contained:
 
-*(Auxiliary correlation/moment/Bohr inputs cited for localized kinetic bounds, turning-point factorization, and Bohr constant matching are bundled directly in `correlation.pdf`, `logcorr.pdf`, `matching.pdf`, `main.pdf`, `design.pdf`, and `represent.pdf`.)*
+| Target Theorem / Result | Source File & Label | Direct Companion Inputs (all shipped in `papers/`) |
+|---|---|---|
+| **Main $O(Z)$ interacting exchange theorem & $o(Z)$ shell cancellation** | `transfer.pdf` Theorem 1 (`physical`), Prop. 2 (`trans`), Lemmas 3–5 (`potential`, `Scott`, `bump`) | `finite.pdf` (Thm 1), `hartree.pdf` (Thm 1, Lemmas 2–8), `order.pdf` (Thm 1), `shell.pdf` (Thms 1 & 5), `weight.pdf` (Thm 1), `frontier.pdf` (Thm 1), `bridge.pdf` (Thm 1), `logcorr.pdf` |
+| **Classical Fermi-surface travel-time formula for $C_*$** | `finite.pdf` Theorem 1 (`result`), Lemma 2 (`return`) | `scott.pdf` (Thms 1 & 4, Prop. 6), `screen.pdf` (Thms 1 & 8), `hartree.pdf`, `shell.pdf`, `main.pdf` |
+| **Core shell-oscillation cancellation & Clausen gauge shift $C_S$** | `scott.pdf` Theorems 1 & 4, Props. 5–6 | **Self-contained** (0 internal PDF dependencies) |
+| **Independent trace-$Z$ Hartree proof of $-\frac{17}{108\pi^2}Z\ln Z$** | `neutral.pdf` Theorem 1 (`atomic`), Lemmas 2–5, Cor. 6 | **Self-contained** (0 internal PDF dependencies) |
+| **Spatial distribution $+\frac{7}{12}\delta_0 - \frac{1}{9}\rho_{\mathrm{TF}}$** | `profile.pdf` Theorems 1–3 (`spatial`, `mellin`, `radial`) | `neutral.pdf`, `finite.pdf` |
+| **One-body foundation & nuclear-weighted thin-shell bounds** | `hartree.pdf`, `screen.pdf`, `weight.pdf`, `shell.pdf`, `order.pdf`, `bridge.pdf`, `frontier.pdf` | Leaf papers `hartree.pdf`, `screen.pdf`, `weight.pdf` have 0 internal PDF dependencies; remaining items use only `correlation.pdf`, `design.pdf`, `matching.pdf` |
+| **Auxiliary chemical-potential-free & orbital-minimization companions** *(not used by `transfer.pdf` Theorem 1)* | `scalar.pdf` (cites `constant.pdf`); `minimum.pdf` (cites `relax.pdf`, `constant.pdf`) | **Now fully closed** by bundled `constant.pdf` (40 pp), `relax.pdf` (19 pp), and `phase.pdf` (10 pp), plus `represent.pdf`, `gradient.pdf`, `working.pdf`, `diagonal.pdf`, `partial.pdf` |
 
 ### 3.3 Step-by-Step Mathematical Walkthrough
 
@@ -114,7 +115,7 @@ Away from the nucleus, the $O(Z)$ linear coefficient records **arbitrarily long 
   $$\mathfrak{F}(r) = \lim_{\sigma\downarrow 0}\left\{p(r)\left\langle\int_{|\tau| > \sigma}\frac{d\tau}{\tau^2 |X_\tau - x|}\right\rangle - \frac{1}{\sigma^2} - \frac{d(r)}{9}\ln\frac{1}{\sigma}\right\},$$
   $$\mathfrak{x}(r) = \mathfrak{F}(r) + \frac{d(r)}{9}\big(\ln(2p(r)^2) + \gamma_E - 3\big).$$
 - **Why travel time instead of pair distance (`finite.pdf` Secs. 3 & 5 / `kepler.tex`):** Cutting off at short travel time $|\tau| > \sigma$ rather than short chord length $|X_\tau - x| > t_0$ cancels a divergent local $|\nabla V|^2$ counterterm and allows exact evaluation on zero-energy parabolic Kepler orbits as $r \to 0$, proving $\mathfrak{x}(r) = \frac{7}{24 r^3} + O(r^{-2})$ so that $r^2\mathfrak{x}(r) - \frac{7}{24r}\mathbf{1}_{r<1}$ is integrable on $(0, \infty)$!
-- Evaluating the classical anomaly integral (`../code/exchange_flight.py off1..off3` for single-grid runs with `shift = H_* = 0.22359765618941155`, `../code/flight_batch.py off4..off6` for high-resolution two-grid runs, `../code/kepler_tf.py`, and `../results/flight_manifest.json`) yields $C_* = 1.274566$ (`off4`), $1.274186$ (`off5`), and $1.273734$ (`off6`) at $\delta = 0.003$, with combined mesh + phase-shift + nuclear-cutoff envelope $[1.27367, 1.27617]$ across `off4..off6` and $\delta \in [10^{-4}, 10^{-2}]$ — i.e., **$C_* = 1.274 \pm 0.002$** ($\Delta C_X = 0.1291 \pm 0.0002\ \mathrm{Ha}$), matching the independent quantum residual $\mathcal{D}_h - \frac{17}{36}\ln(1/h) = 1.2723\text{--}1.2740$ at $k = 448, 512, 576$ ($Z$ up to $1.91\times 10^8$) without a single fitted parameter!
+- Evaluating the classical anomaly integral (`../code/exchange_flight.py off1..off3` for single-grid runs with `shift = H_* = 0.22359765618941155`, `../code/flight_batch.py off4..off6` for high-resolution two-grid runs, `../code/kepler_tf.py`, and `../results/flight_manifest.json`) yields $C_* = 1.274566$ (`off4`), $1.274186$ (`off5`), and $1.273734$ (`off6`) at $\delta = 0.003$, with high-resolution 15-point mesh/shift/cutoff sampling range $C_* \in [1.273666, 1.276174]$ and **$\Delta C_X \in [0.129049, 0.129304]\ \mathrm{Ha}$** (explicitly a numerical sampling range, not a rigorous error bound), matching the independent quantum residual $\mathcal{D}_h - \frac{17}{36}\ln(1/h) = 1.2723\text{--}1.2740$ at $k = 448, 512, 576$ ($Z$ up to $1.91\times 10^8$) without a single fitted parameter!
 
 ![Two-resolution matching of quantum residuals D_h - (17/36)ln(1/h) against the classical Fermi-surface constant C_* across global and Gaussian-localized windows]( ../figures/matching.png )
 
@@ -133,7 +134,7 @@ Away from the nucleus, the $O(Z)$ linear coefficient records **arbitrarily long 
 |---|---|---|---|
 | Outward-rounded `Arb` core constant $C_S$ | 192-bit ball arithmetic (`core_cert.py`) | Rigorous interval enclosure | **$0.0432013401546200056 \pm 4.3\times 10^{-20}$** |
 | Core shell-oscillation cancellation | Infinite-shell Laguerre (`scott24.csv`, $s \le 6051$) | $s(X_1 - L) \to \frac{7}{24} = 0.29167$ | **Mean $0.29098$ ($s \ge 400$)** vs peak-to-peak $2.75$ in $s(L-4)$ & $2.83$ in $s(X_{\mathrm{av}}-L)$ |
-| Classical travel-time finite part $C_*$ | Live `off1` (`40×8` exact) + `off4..off6` × 5 cutoffs | Reproducible tables & mesh+cutoff uncertainty | **`off1` live diff `0.00`**, **$C_* = 1.274 \pm 0.002$** (`[1.27367, 1.27617]`), **$\Delta C_X = 0.1291 \pm 0.0002\ \mathrm{Ha}$** |
+| Classical travel-time finite part $C_*$ | Live `off1` (`40×8` exact) + `off4..off6` × 5 cutoffs | Reproducible tables & high-res sampling range | **`off1` live diff `0.00`**, sampling range **$C_* \in [1.273666, 1.276174]$**, **$\Delta C_X \in [0.129049, 0.129304]\ \mathrm{Ha}$** (not a rigorous bound) |
 | Closed-shell noble gases ($\mathrm{He}\text{--}\mathrm{Og}$, $Z\le 460$) | Full spherical HF (`partial == 0`, 12 noble gases) | Explains $\mathrm{Ar}\text{--}\mathrm{Og}$ fit & climbs to $C_*$ | $\mathrm{Ar}\text{--}\mathrm{Og}$ fit $= 0.7675 \approx \frac{3}{4}$; $\mathcal{D}_h - \frac{17}{36}\ln k$ climbs **$0.590 \to 1.100$** |
 | Full spherical HF & frozen-rHF transfer | 52 atoms ($10^3 \le Z \le 1{,}404{,}928$) | $3\pi^2\Delta B_X = \frac{17}{36} = 0.47222$ | Late HF slope **$0.50261$** (excludes $0.75$ by $>0.247$), $\Delta_{\mathrm{relax}} \le 0.0083$ |
 | Spatial probe split & $k=576$ plateau | Neutral TF ($Z \le 1.91\times 10^8$) & rHF ($Z \le 4.10\times 10^6$) | $+\frac{7}{12} - \frac{1}{9}m_R \to \frac{17}{36}$, $C_* \approx 1.27373$ | **$+0.58305 - 0.10670\,m_R \to 0.47626$**; at $k=576$, **$\mathcal{D}_h - \frac{17}{36}\ln k = 1.27226$** |

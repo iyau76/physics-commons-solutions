@@ -1,0 +1,550 @@
+\newcommand{\Om}{\Omega}
+\section{The shared kinetic constraint}\label{s:release}
+The full excitation budget $G/h$ would include the cost
+$G_0/h$ already paid by the kinetic minimizer. We now use
+only the excess $\money$. A second issue is that a leg of
+a large quartet can lie in the same interval as one of the
+collective modes. This will be resolved in the Hilbert space
+of the three remaining legs.
+
+\subsection{Local release down to a thin spectral window}
+We recall from \cite{logc,trans} the local supporting form
+$\Hs=-h^2\Delta/2+V_s$ of the kinetic minimum. On compact
+annuli the support and sign inequalities are
+\begin{align}
+ h\money&\ge\Tr\Hs(\gamma-B),\label{suppk}\\
+ \Re\langle\gamma_0 v,\Hs v\rangle&\le0,\qquad
+ \Re\langle(1-\gamma_0)v,\Hs v\rangle\ge0 .
+\end{align}
+Here $B$ is a contraction obtained from $\gamma$ by a local
+change with compactly supported radial mean density difference
+in $H^1$, without requiring equal traces. The trace is the
+kinetic change and the potential pairing. The slope at unequal
+traces is fixed as in the support argument of \cite{logc}.
+If there is no fractional occupation, choose a slope once
+for the union of all compact annuli. The variational set of
+trace and energy pairs on this union is still convex, since
+any two perturbations fit into a larger annulus. Both trace
+signs are already available on one fixed annulus.
+On every fixed polynomial annulus
+$\Om_b=\{L^{-b}<r<L^b\}$,
+\begin{equation}\label{quiet}
+ \|\Hs-A\|_{H^1_h\to H^{-1}_h}=h O(\lgp)
+\end{equation}
+in local forms by \cite{trans}, where $H^1_h$ measures derivatives
+as $h\nabla$. This precision is important for excitations with
+energy comparable to $h$.
+
+Choose angular threshold $J_*=L^{-k}$ below the angular
+thresholds retained in Proposition~\ref{large} and
+Lemma~\ref{wavepack}; let $R_J$ be the projection above it.
+Realize $\Hs$ with Dirichlet conditions on a much larger
+polynomial annulus, extending columns by zero. Let $\chi$
+be a smooth radial cutoff equal to one on an enlarged annulus
+containing the retained probe supports, apart from an arbitrarily
+small inner ball for the low modes. Its two transition regions
+are far enough out to be classically forbidden for
+$J\ge J_*$ and energies $|E|\le 10\sqrt h$. In fact on
+enlargements of those transitions and all the way to the two
+Dirichlet boundaries the sum of the angular barrier and the
+potential of $A$ is bounded below by an inverse polynomial:
+use $J_*^2/(2r^2)$ against $1/r$ at the inner edge and
+$C/r^4$ at the outer one. One may retain a fixed fraction
+of the angular kinetic energy in this inequality.
+The form bound \eqref{quiet} gives the corresponding statement
+for $\Hs$.
+
+Here the radii can be chosen after all polynomial mode
+refinements. On the forbidden collars both operators, on the
+indicated low spectral and angular bands, have local $H^1_h$
+operator norm $O(h^\infty)$. For $\Hs$ this holds up to
+the boundaries beyond the collars. Indeed test the localized
+equation with a squared cutoff. For a spectral projection
+$E$ in this band and either operator $D_1$,
+$\|\chi_1 D_1 E\|\le 10\sqrt h\,\|\chi_1 E\|$
+for any intermediate cutoff $\chi_1$, since $D_1E=E D_1E$.
+Take operator norms here. In detail let $\alpha_j=\|\chi_j E\|$
+for nested cutoffs, each subsequent one equal to one on the
+support of its predecessor. The energy identity applied to each
+unit input, followed by a supremum, gives
+\[
+ b_L\alpha_j^2\le 10\sqrt h\,\alpha_j^2+C h^2 L^C\alpha_{j+1}^2
+\]
+for a positive inverse-polynomial barrier $b_L$.
+Absorb the first term and iterate. Reserving part of the kinetic
+form in the same estimate controls the gradient. This proof works also for
+the continuous spectrum of $A$ on the collars.
+
+Use smooth sign filters $f_1,f_2$ on the positive line with
+$0\le f_1+f_2\le1$, sum one from $hL^{-d}$ to $\up$,
+vanishing below $hL^{-d}/2$ and above $2\up$. Only $f_1$
+is used below $\sqrt h$ and only $f_2$ above $2\sqrt h$.
+They have bounded dyadic derivatives. On the two sign inputs
+consider the maps
+\[
+ \LL_\pm=\sqrt{|\Hs|/h}\,[ f_1(\pm\Hs)R_J+ f_2(\pm\Hs)]\chi
+\]
+on the full spatial Hilbert space. The positive input is
+restricted to $Q$ and the negative input to $P$ when forming
+excitation fields. We claim the estimates
+\begin{align}
+ \|\gamma_0^{1/2}\LL_+\|_{\HS}+
+ \|(1-\gamma_0)^{1/2}\LL_-\|_{\HS}&=O(h^\infty),\label{wrongk}\\
+ (1-L^{-4})\big(\|\gamma^{1/2}\LL_+\|_{\HS}^2+
+ \|(1-\gamma)^{1/2}\LL_-\|_{\HS}^2\big)
+    &\le\money+O(h^\infty),\label{releasek}\\
+ \|\LL_\pm-\chi\sqrt{|A|/h}
+     [f_1(\pm A)R_J+ f_2(\pm A)]\|&=O(\lgp).\label{cmpk}
+\end{align}
+
+
+For \eqref{cmpk} use the almost analytic calculus at dyadic
+energy $u$. In the resolvent identity the potential part
+costs $L^C h O(\lgp)/u$ by \eqref{quiet}, before the factor
+$\sqrt{u/h}$. For the local derivative norms in the resolvents
+one uses the energy identity with a cutoff in the annulus as
+in \cite{logc}. In the high part the commutator with $\chi$
+costs $L^C h/u$, adequate since $u\gtrsim\sqrt h$.
+In the low part the same commutator has arbitrary power saving.
+Indeed split the two outer spectra at $10\sqrt h$ in absolute
+value. If both are outside this range the difference of the
+functional calculi vanishes on this block. Otherwise at least
+one resolvent, with its small-band restriction, has the
+forbidden collar gain at the commutator. The bound on the
+remaining resolvent and the differentiated cutoff is polynomial
+in $h^{-1}$ with fixed powers of the inverse imaginary part,
+absorbed by the smooth formula. The angular projection commutes
+with both operators and the cutoff. Summing proves \eqref{cmpk}.
+
+\paragraph{A proof using spectral filling.}
+There is a direct way to charge these columns to just the
+excess over the prescribed kinetic minimum. We give it first
+because it makes the role of the common density explicit.
+Use the spectral identity in \cite{repr} for the radial
+density $n$, in our scaled units. This identity uses only
+interior regularity, positivity and finite kinetic energy.
+Choose the local potential above to be the restriction of
+the resulting Friedrichs operator $H$ with the highest
+occupied level at zero. This choice also supports our
+$\gamma_0$ if the construction in \cite{repr} started from
+a different kinetic minimizer. At the same density the
+kinetic excess of $\gamma_0$ is zero, so the nonnegative
+particle and hole terms in the cost identity must both
+vanish. The resulting operator satisfies the support inequality
+by spectral filling, including for a change of trace on an
+annulus. Indeed the potential term in a difference of form
+traces is just its local pairing with the density change,
+by the quotient formula in \cite{repr} and integration by parts
+there. The stress equation on each annulus follows by testing
+the occupied eigenfunctions with a compactly supported
+infinitesimal displacement. Thus the proof of \eqref{quiet},
+including its choice of additive constant by the signs, applies
+to this choice.
+
+Temporarily define $\widehat{\LL}_\pm$ by using this whole-space
+operator instead of the Dirichlet realization. Write
+$H_\pm=\max(\pm H,0)$. Fixed density and spectral filling give
+\[
+ h\money=\|\gamma^{1/2}H_+^{1/2}\|_{\HS}^2
+             +\|(1-\gamma)^{1/2}H_-^{1/2}\|_{\HS}^2 .
+\]
+Composing the two legs on the right by the sign filters,
+angular projections and $\chi$ costs at most one in norm.
+Hence \eqref{releasek} holds for the hatted maps with coefficient
+one and zero error, and the left side of \eqref{wrongk}
+vanishes exactly.
+
+To return to the finite-rank columns we only need
+$\|\widehat{\LL}_\pm-\LL_\pm\|=O(h^\infty)$ in operator norm.
+For the positive sign the matrix multiplying the difference
+from the left has Hilbert--Schmidt norm $\sqrt Z$. For the
+negative sign the global band has rank at most $Z$ by filling,
+and the Dirichlet band has rank $O(h^{-3}L^C)$ by
+\eqref{quiet}. These estimates give the required trace errors.
+Here are details of the operator comparison. Insert a smooth
+cutoff equal to one near $\supp\chi$ with both gradients in
+the forbidden collars, separated from $\supp\chi$. Apply
+the same two-resolvent formula as in \eqref{cmpk}, now
+intertwining $H$ and $\Hs$ by this cutoff. The two potentials
+agree exactly on its support. In the low band the commutator
+has the collar gain on either small-spectrum side, since the
+nested-cutoff proof on a collar also holds for $H$. In the
+high band commute across the spatial gap on the Dirichlet
+side. Each additional resolvent and commutator costs at most
+$L^C h/u$ times a power of $u/|\Im z|$ at dyadic energy $u$,
+with $z$ the complex integration variable. Taking enough
+commutators and then enough orders of almost analytic extension
+gives arbitrary powers of $h$. The same two bounds remove
+the extra cutoff on the Dirichlet output. Explicitly, writing $\eta$ for this
+cutoff and $g$ for a dyadic multiplier including its energy
+weight, the compared terms are
+\[
+ g(H)\chi-g(\Hs)\chi
+ =\big[g(H)\eta-\eta g(\Hs)\big]\chi-(1-\eta)g(\Hs)\chi .
+\]
+For the bracket the commutator is
+$(H-z)^{-1}[H,\eta](\Hs-z)^{-1}\chi$ up to sign,
+where each Dirichlet column is extended by zero. Thus the high
+band needs off-diagonal resolvent bounds only to the right of
+the differentiated cutoff. No estimate for
+$H$ outside the collars is used beyond self-adjointness.
+
+\paragraph{A proof using only compact variations.}
+For the first two estimates we detail why localization here is
+accurate to powers of $h$, not merely inverse powers of $L$.
+Let $T_\pm=f_1(\pm\Hs)R_J+f_2(\pm\Hs)$ and $D=|\Hs|$ on
+each finite sign band. All columns of $T_\pm\chi$ are localized
+away from the Dirichlet boundaries modulo $O(h^\infty)$ in
+$H^1_h$. This remains true after smooth dyadic multipliers of
+polynomial size with polynomially bounded derivatives. For the
+low part it follows directly from the collar estimate.
+For $u\gtrsim\sqrt h$ the resolvent localization of
+\cite{logc} gives a gain $C_N L^{C_N}(h/u)^N$ by inserting
+successive spatial commutators across a gap.
+All sign bands together have rank at most $h^{-3}L^C$ by
+comparison with the Dirichlet Laplacian. Apply the sign
+inequalities to the columns of
+$\zeta_1\exp(\mp s\Hs)\LL_\pm$, where the spatial cutoff
+$\zeta_1$ equals one on a neighborhood of the column supports.
+The cutoff commutator error in the derivative of the
+corresponding occupied or unoccupied mass is integrable with
+cost $O(h^\infty)$. This follows by the same estimates with
+extra factors $(1+su)^N\exp(-c_1su)$ on each piece.
+The masses vanish at $s=\infty$, proving \eqref{wrongk}.
+
+To obtain \eqref{releasek}, take
+$W=(1-L^{-4}) T_\pm\chi^2 T_\pm$ separately on each sign,
+and form
+\[
+ B_\pm=D^{-1/2}\sqrt{D(1-W)D}\,D^{-1/2},\qquad
+ K_\pm=1-B_\pm^2 .
+\]
+Extend $B_\pm$ by identity outside its band. Then
+$L^{-2}\le B_\pm\le1$ by operator monotonicity and
+$D-B_\pm D B_\pm=(1-L^{-4})h\LL_\pm\LL_\pm^*$ on the
+corresponding sign. With $B_*=B_+B_-$,
+$B_*\gamma B_*+K_-$ is a contraction and realizes the
+desired release because the negative block acts on holes.
+To justify this formal calculation in \eqref{suppk}, the
+localization argument of \cite{logc} applies as follows.
+Expand the square-root resolvent for $1-B_\pm$ in $W$.
+The factors at its ends are $D^{1/2}/(D^2+s)$ and the
+intervening multipliers $D^2/(D^2+s)$ have norm at most one.
+Localize the first outside multiplier times $T_\pm\chi$ using
+the estimates just proved. The remaining series costs at most
+a polynomial in $L$, and the two end bounds cost
+$O(h^{-C})(1+s)^{-2}$ against $s^{1/2}\dd s$.
+Hence $1-B_\pm$ and $K_\pm$ have the same localization.
+Replace $K_\pm$ by $\zeta_1 K_\pm\zeta_1$ and take the
+square root of one minus their sum to define the new $B_*$.
+The square-root series costs at most polynomial factors in
+$L$ on telescoping since the norm of the sum is at most
+$1-L^{-4}$. All changes are $O(h^\infty)$ in the localized
+form traces by the rank and kinetic bounds. The localized
+change is admissible in \eqref{suppk}. In detail, take a further
+cutoff $\zeta_2=1$ on a neighborhood of $\supp\zeta_1$,
+still supported inside the annulus. Compute the changed
+form trace on the Dirichlet space with $\zeta_2\gamma\zeta_2$.
+The change is a finite sum of products of compactly supported
+$H^1$ orbitals, since $\gamma$ has finite kinetic energy and maps $L^2$ to $H^1$.
+On this compact annulus each orbital belongs to $H^1$ in
+radius with values in angular and spin $L^2$. The radial average
+of its product with another such orbital is therefore in $H^1$
+by one-dimensional Sobolev embedding. This permits the local
+density pairing in \eqref{suppk}. The form difference
+is exactly the same difference as for $\gamma$, by locality
+on the changed columns. For the uncut operators the discrepancy
+is $O(h^\infty)$ by Cauchy--Schwarz using their localization
+on both sides and the polynomial rank and kinetic bounds.
+This proves \eqref{releasek}.
+
+\paragraph{Accuracy on the collective modes.}
+For either sign take a mode leg on its rectangle, composed
+if needed with the multiplier $\sqrt{u/e}$, where $u$ is
+the lower endpoint of that leg. On the resulting matrix
+$F$ (or its adjoint) the difference between $\LL_\pm$ and
+$\sqrt{e/h}$ has Hilbert--Schmidt norm smaller than any
+required inverse polynomial. By \eqref{cmpk} it suffices to
+control the output of $(1-\chi)$ on the leg. For the proof
+use the singular-vector representation of Lemma~\ref{wavepack},
+which gives, writing $E_p,E_h$ for the two sign intervals,
+\[
+ F_j=h\int_{\aq} \alpha_j(g)\, E_p R_J g R_J E_h\dd\mu ,
+ \qquad \|\alpha_j\|_{L^2(\aq)}\le L^C .
+\]
+Here the angular projections are those of the construction
+of the mode (a larger projection in the field leaves them
+unchanged). If an inner spatial cutoff was used in constructing
+the mode, keep it in $g$. The squared error from removing the
+part of a probe within radius $s<1$ is bounded before these
+polynomial losses by $C(\splt s^{5/2}+s+h^2)$, from the
+diagonal bound for the two bands integrated in the ball.
+Thus choose $s=L^{-k'}$ after fixing all modes. In the
+weighted term, $\sqrt{e/h}\sqrt{u/e}=\sqrt{u/h}$ is constant
+on the rectangle. Smooth the sharp energy intervals on that
+leg at width $h L^{-D}$, for arbitrarily large fixed $D$.
+The loss is controlled in Hilbert--Schmidt norm by the
+thin-window estimate of \cite{sh} at both endpoints, after
+cutting away a sufficiently small inner ball in the probes by
+the same inner mass estimate as before. In particular no
+operator-norm localization of a sharp interval through a
+tunneling barrier is assumed. For the smooth multiplier the
+commutator with an intermediate radial cutoff across either
+collar is $O(h^\infty)$ on the indicated angular space by the
+two-resolvent argument of \eqref{cmpk}, now with $A$ on
+both sides. This gives the asserted bound using the local
+trace on the other leg. The error can beat the number of
+modes, since it is chosen after fixing those modes.
+
+
+\subsection{Four-vector and collective tests}
+With a real orthonormal excitation basis $v_i$ respecting both
+signs define the column in one-excitation space tensored with
+physical Fock space (including purification)
+\[
+ \mathbf C_i=
+ \begin{cases}a(\LL_+v_i)\Psi&\text{on the particle input},\\
+ a^*(\LL_-v_i)\Psi&\text{on the hole input},\end{cases}
+ \qquad
+ \Xi_i=(c(\sqrt{e/h}\,v_i)\Theta)\otimes\Psi_{0,\sigma}.
+\]
+Conjugations of the hole space are implicit. The operators
+$a,a^*$ are physical electron fields. Then
+\begin{align}
+ \|\mathbf C\|^2&\le\money+o(1),&
+ \|\Xi\|^2&\le\Vs,\label{cols}\\
+ \langle\Xi,\mathbf C\rangle
+  &=\langle S\otimes\Psi_{0,\sigma},\Psi\rangle+o(1).
+                                                       \label{cols2}
+\end{align}
+The first line follows from \eqref{releasek}, $\money=O(L)$
+and the energy norm of $\Theta$. Replacing $\mathbf C_i$ by
+$c(\sqrt{e/h}\,v_i)\Psi$ gives the right side of
+\eqref{cols2} exactly by the sum over four leg energies.
+We verify the error in this replacement.
+
+First use the smooth approximation of Proposition~\ref{large}
+in that error. Its cost is $O(\sqrt L L^{-m})$, by the two
+field norms on $\Psi$. We can perform the approximation with
+a compact upper cutoff inside $\up$ and with lower support
+at least $\sigma$. Group the tested leg dyadically at $u$.
+On each group the other three legs are in a common band
+$I$ above $\sigma$ with energies in $[u/L^{c'},u L^{c'}]$,
+increasing $c'$ if necessary. The smooth lower approximation
+at the maximal threshold may be used. On those tensor columns
+the one-body map error $E=\LL_\pm-\sqrt{e/h}$ has
+Hilbert--Schmidt error after contraction at most
+$\sqrt{u/h}\,L^{-d_2}$, with $d_2$ as large as needed relative
+to the ratio exponent. Indeed use \eqref{cmpk} and the spatial
+and angular localization of that proposition, with a smooth
+dyadic partition of the free leg. More explicitly this is
+the Hilbert--Schmidt norm of $E$ applied to the free index of
+the three-vector column, before tensoring with the environment.
+The localization argument is unchanged by the extra dyadic
+cutoff. In fact apply this dyadic multiplier to the column
+already weighted by $\sqrt{e/h}$. For a smooth enlarged annular
+cutoff $\chi_0$ its commutator with the band multiplier
+$q_u(A)$ is bounded in operator norm by $C L^C h/u$:
+use the almost analytic formula with one $[A,\chi_0]$, the
+local resolvent derivative estimate and the dyadic derivative
+bounds on $q_u$. The cutoff radially encloses the smaller
+one on which the column is localized. The commutator beats
+the desired error because $u\gtrsim hL^{\rho/2}$ and the
+cutoff powers are fixed before $\rho$. On the dyadic range
+the removal of the weight then costs $C\sqrt{h/u}$.
+The $\chi$ transition collars in this comparison can
+be farther out than in Proposition~\ref{large}.
+
+There are three cases as in the free-leg argument of \cite{logc}.
+After the three spectator indices have been fixed, the test has
+exactly three excitations in $I$. The sectors of the state that
+survive the pairing with this test have four, three and two
+excitations, respectively. Each has norm at most
+$\sqrt{G L^{c'}/u}$ by the excitation energy on $I$.
+For a same-sign annihilation in $I$, move $E$ to the free
+index of the tensor and contract with the four-excitation
+component in $I$. The latter field column has norm at most
+$2\sqrt{G L^{c'}/u}$. For an action outside $I$ move $E$
+in the same way and use that the matrix coefficients of
+$a^{(*)}(v)$ between a fixed environment vector of norm at
+most one and any vector have squared sum at most the latter
+squared norm, by CAR and Parseval. Indeed, for a fixed environmental vector
+$\xi$ the map $v\mapsto a^{(*)}(v)\xi$ has norm at most
+$\|\xi\|$. Apply its adjoint to each coefficient vector of the
+three-excitation component in an orthonormal exterior basis,
+then sum their squared norms. This costs at most
+$\sqrt{G L^{c'}/u}$ before the tensor norm. The last case
+is opposite-sign creation in $I$. Here use instead
+\[
+ \|\one_{\rm opp,I}\LL_\pm\one_{e\sim u}\|_{\HS}
+      \le C\sqrt{L^{c'}G_0/h}+O(h^\infty).
+\]
+For instance, on the opposite negative band insert $\gamma_0$
+and $1-\gamma_0$. Use \eqref{wrongk} for the first and
+$\|\one_{I,-}(1-\gamma_0)\|_{\HS}^2\le L^{c'}G_0/u$
+for the second, with $\|\LL_\pm\one_{e\sim u}\|\le C\sqrt{u/h}$
+by \eqref{cmpk}. Multiply this Hilbert--Schmidt bound by
+$\sqrt{G L^{c'}/u}$ for the two-excitation component and
+$O(\sqrt L)$ for the column. Since $u\ge\sigma$ and $\rho$
+can be taken large after $c'$, all errors sum to $o(1)$.
+For the order of these choices, fix the leg-ratio exponent
+$c'$ first with the smooth approximation. The spatial
+localization accuracy and the angular cap in the free-index
+estimate can then be chosen to give $d_2>c'/2+3$.
+The first two costs per dyadic group are bounded by
+$C L^{-d_2+(c'+1)/2}$, whereas the last is at most
+$C L^{c'+3/2}\sqrt{h/u}\le C L^{c'+3/2-\rho/4}$.
+Since there are $O(L)$ groups, require also $\rho/4>c'+5/2$.
+At this point only the spatial margin for $\chi_0$ and the
+angular exclusion $J_{\rm hard}$ for the large quartets have
+been used to set lower bounds on $\rho$. These are fixed
+before choosing $\rho$. The subsequent collective approximation
+can require a larger common annulus and a smaller common $J_*$.
+Choose $\chi=1$ on $\supp\chi_0$, $J_*\le J_{\rm hard}$.
+Then $(1-\chi)q_u(A)$ on the localized column is still estimated
+by commuting through $\chi_0$, and $1-R_J$ removes a subset of
+the excluded angular modes. The later collars in \eqref{cmpk}
+use arbitrary inverse powers of $L$ or positive powers of $h$,
+so these choices impose no new condition on $\rho$.
+The three cases use only vacuum of the whole factor above
+$\sigma$ in the environment of the test. This proves
+\eqref{cols2}.
+
+Write $b_j$ now for the fermion pair annihilator
+$\sum_{a,i}(F_j)_{ai}c_i c_a$, where $a$ indexes particles
+and $i$ holes. Set
+\[
+ \beta_j=\langle\psi,b_j\psi\rangle/\|\psi\|^2,\qquad
+ \eta_j=(b_j-\beta_j)\psi.
+\]
+The subscript $a$ as a particle index is local to these formulas.
+For each $j$ define two lifts into the column space. Before a
+weight on the free index they are
+\[
+ (V_{jp}\eta)_a=c^*(F_j^* v_a)\eta,\qquad
+ (V_{jh}\eta)_i=-c^*(F_j v_i)\eta .
+\]
+Multiply each output on the free index by
+$\sqrt{u_{j,s}/e}$ for $s=p,h$, with $u_{j,s}$ the corresponding
+lower energy endpoint. In each fixed free-leg band this is a
+common contraction. Let $\mathcal Y$ be the space of vectors
+with no excitations above $\tau$ and $N_a\le 2M_0+2$.
+The map
+\begin{equation}\label{lift}
+ (\xi_{js})_{j,s}\longmapsto
+       \sum_{j,s} V_{js} J \xi_{js}
+\end{equation}
+on copies of $\mathcal Y$ has squared norm
+$\le1+O(h^2M_0 L^C)$ and range orthogonal to $\Xi$.
+Indeed before the free weight, the blockwise Gram matrix
+of the lifts is identity minus entries of second quantizations
+of products of two mode matrices. The latter have operator
+norm at most $C(M_0+1)h^2L^C$ on these inputs, using only
+the active number. The number of modes is polynomial.
+Particle and hole outputs are disjoint in the free index.
+Moreover every lift has free leg below $\tau$ and no
+excitations above it, while in $\Xi$ one of the four legs
+must be above $\tau$. This uses the exact $\Theta$.
+
+
+For any $\xi\in\mathcal Y$ orthogonal to $\psi$,
+\begin{equation}\label{vpair}
+ \langle V_{js} J\xi,\mathbf C\rangle
+     =\sqrt{u_{j,s}/h}\,\langle\xi,b_j\psi\rangle
+                       + O(L^{-d_3})\|\xi\|,
+\end{equation}
+with $d_3$ as large as needed relative to the fixed family.
+To prove this, for the unmodified fields the free weight exactly
+removes the square root of the free energy on its rectangle.
+Move $J$ through $b_j$ at error $O(M_0^{-1/2})$ by the
+active number cutoff estimate, since both legs are active
+and low. For the error from changing a field, anticommute
+the field in the lift past this change. The scalar contraction
+multiplies $\langle J\xi,\Psi\rangle=0$. The remaining expression
+contains a physical field on the left and a single active
+annihilator on $\Psi$ on the right. Its norm is bounded by
+\[
+ \left\|(\LL_\pm-\sqrt{e/h})
+        \sqrt{u_{j,s}/e}\, F\right\|_{\HS}
+                  \langle\Psi,N_a\Psi\rangle^{1/2}
+\]
+where $F$ is $F_j$ or $F_j^*$. This is Cauchy--Schwarz in
+the active index after contracting the other index.
+All manipulations can first be made on finite-rank matrices;
+the scalar contraction exists also in the limit, since the
+new physical leg has finite rank and the old one has zero
+anticommutator with the other annihilator. The norm is as
+small as required by the preceding mode estimate and
+$\langle N_a\rangle_\Psi\le C L^{d+1}$.
+This proves \eqref{vpair}. Centering is essential: operator
+norm smallness on a band alone would not control an uncentered
+trace over that band.
+
+By \eqref{cols}--\eqref{cols2}, completing a square in the
+column space gives
+\begin{align}
+ \money+2\Re\langle S\otimes\Psi_{0,\sigma},\Psi\rangle
+  &\ge -\Vs+\|\mathbf C+\Xi\|^2-o(1)\nonumber\\
+  &\ge -\Vs+\sum_j\omega_j\|\eta_j\|^2-o(1).\label{combined}
+\end{align}
+For the last step use the adjoint of \eqref{lift} on the
+components orthogonal to $\psi$ and \eqref{vpair}. All
+$\eta_j$ lie in the test space. The error in the squared norm
+is small since $\|\mathbf C+\Xi\|=O(\sqrt L)$.
+
+\subsection{A covariance inequality}
+We finish the lower bound without an identification of the
+operator $Z_g$ with a linear oscillator coordinate. Only its
+commutators are needed. In the state $\psi$,
+\begin{align}
+ \langle[b_i,b_j^*]\rangle_\psi
+     &=\|\psi\|^2\delta_{ij}+O(h^2 L^C), \nonumber\\
+ \langle[b_j,Z_g]\rangle_\psi
+     &=\|\psi\|^2 M_j(g)+O(\lgp) .\label{respcomm}
+\end{align}
+The brackets are unnormalized. The first assertion uses CAR,
+$\|F_j\|_{\rm op}\le hL^C$ and the active count in $\psi$,
+bounded in mean by $L^{d+1}$. For the second, $b_j$ is
+the physical $\dG(F_j^*)$. In the trace of
+$h[F_j^*,z_g]$ one may replace the state matrix by
+$\|\psi\|^2P$: the test has Hilbert--Schmidt norm $O(h)$,
+whereas the difference has norm $h^{-1}O(\lgp)$ by
+\eqref{transfer} and commutation of $J$ with excitation count.
+In particular $J$ preserves physical particle number, commutes
+with the excitation energy, and $\|\psi\|^2=1-o(1)$. Thus
+the normalized state matrix obeys the trace and excitation
+hypotheses. The low particle--hole block of $z_g$ is unchanged, giving
+the stated $M_j$. All bounds hold in the probe norm since
+the measure is polynomial.
+
+Define the centered self-adjoint coordinates
+$X_j=(b_j-\beta_j+b_j^*-\bar\beta_j)/\sqrt2$,
+$P_j=(b_j-\beta_j-b_j^*+\bar\beta_j)/(\ii\sqrt2)$.
+Use columns of vectors
+\[
+ U=(\sqrt\omega X\psi,\, Z_g\psi),\qquad V=\sqrt\omega P\psi.
+\]
+In the second slot of $U$ use the $L^2(\dd\mu)$ norm on $\aq$.
+By \eqref{respcomm} the matrix $2\Im\langle U_i,V_j\rangle$
+equals
+\[
+ \|\psi\|^2
+ \begin{pmatrix}\omega\\ \sqrt{2} M^*\sqrt\omega\end{pmatrix}
+\]
+up to trace norm $o(1)$. In the upper block $[b_i,b_j]=0$ holds exactly by CAR, as
+both factors are products of two annihilators. The lower block uses both
+$[b_j,Z_g]$ and its adjoint. The real polar factor and
+Cauchy--Schwarz bound this trace norm by
+$\|U\|^2+\|V\|^2$. On subtracting the commutator trace
+$\|\psi\|^2\Tr\omega$ and the vacuum cost of \eqref{keepZ}
+using \eqref{massall}, we obtain
+\[
+ \sum_j\omega_j\|\eta_j\|^2+
+ \tfrac12\int_{\aq}\left(\|Z_g\psi\|^2
+                   -\|\psi\|^2 h^2 H_\ell(g)\right)\dd\mu
+ \ \ge\ \|\psi\|^2\cB(1)-o(1)\ \ge\ \cB(1)-o(1).
+\]
+The last step uses $\cB(1)\le0$. Equations
+\eqref{comblow}, \eqref{keepZ}, \eqref{combined} and
+Lemma~\ref{wavepack} prove \eqref{lowergoal}.
+

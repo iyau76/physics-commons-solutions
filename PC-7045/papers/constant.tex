@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\scrM}{\mathsf M}
+\newcommand{\scrH}{\mathsf H}
+\newcommand{\lgp}{L^{-\infty}}
+\newcommand{\splt}{\Lambda}
+\newcommand{\up}{U_{\max}}
+\newcommand{\Kfour}{\mathcal K_4}
+\newcommand{\act}{\mathrm{ac}}
+\newcommand{\omg}{\mathfrak o}
+\newcommand{\soft}{\mathsf C}
+\newcommand{\hterm}{\mathsf H}
+\newcommand{\Dens}{\mathfrak n}
+\newcommand{\Rho}{\mathfrak r}
+\newcommand{\Wgt}{\mathsf W}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\Fred}{\mathfrak l}
+\title{A comparison at order $Z$ for the correlation energy\\of a large neutral atom}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+The scale of the atom lies inside the range of spatial separations
+sampled by Coulomb correlation. We study a reduction in which very
+short wavelengths use the curved Fermi ball of a uniform gas, whereas
+the collective fluctuations move along classical orbits in the screened
+atomic field. The separation is made on the largest of four excitation
+energies. Its location cancels between a second-order energy and
+a ring integral. We give the estimates needed at the interface, including
+a kinetic comparison at fixed density. This is a proposed proof relying
+on the companion one-body and semiclassical estimates.
+\end{abstract}
+
+\section{Normalization and comparison}
+Use the nonrelativistic Coulomb Hamiltonian, a fixed nucleus of
+charge $Z=N$, spin multiplicity two and atomic units. For any
+rotation and spin averaged ground density $n_Z$, write
+$E_c[n_Z]=F_1[n_Z]-F_0[n_Z]-\partial_+F_0[n_Z]$ with the
+fixed-particle-number ensemble constrained search and coupling
+multiplying the pair interaction. Let $h=Z^{-1/3}$,
+$L=1+\log(1/h)$. The constants used here are those of \cite{match}.
+In particular $\gamma_{\rm g}=(1-\log 2)/\pi^2$ and $B_{\rm loc}$
+uses the explicit uniform-gas integral $\beta$ in the
+matching theorem of \cite{match}. No theorem identifying that
+integral with a thermodynamic limit is needed for this definition.
+\begin{theorem}\label{th:constant}
+Under the companion estimates specified below, the candidate
+expansion is
+\[
+ E_c[n_Z]/Z=-2\gamma_{\rm g}\log(1/h)+B_{\rm loc}+\mathfrak d+o(1).
+\]
+Here $\mathfrak d$ is the integral of the difference of ring
+energies in \cite{match}, taken at equal imaginary frequency on
+the unit neutral Thomas--Fermi shell and in the locally uniform gas.
+\end{theorem}
+We keep the single-electron normalization of \cite{logc}, but
+divide \emph{energy differences} there by one additional $h$.
+Thus a bounded error here is of order $Z$ in physical units.
+In coordinates $x=Z^{1/3}x_{\rm phys}$ set
+\begin{align*}
+ T&=-h^2\Delta/2-1/|x|,\qquad
+ J(n)=\tfrac12\iint n(x)n(x')|x-x'|^{-1}\dd x\dd x',\\
+ \cE(B)&=\Tr TB+h^3 J(n_B),\qquad
+ A=T+h^3n_F*|\cdot|^{-1}+\lambda_F,\\
+ P&=\one_{A<0},\quad Q=1-P,\quad D_B=B-P,\qquad
+ D_{B,p}=QBQ,\quad D_{B,h}=P(1-B)P,\\
+ G_B&=\Tr A(B-F)=\Tr |A|(D_{B,p}+D_{B,h}),\\
+ \cR(B)&=\cE(B)-h^3[X(P)+\Tr K_P D_B].
+\end{align*}
+Here $F$ minimizes $\cE$ on contractions of trace $Z$, the
+shift gives $P\le F\le\one_{A\le0}$, $X$ denotes the positive
+Fock square with factor $1/2$, and $K_P(x,y)=P(x,y)/|x-y|$.
+Densities integrate to the matrix trace. Let $\Psi$ purify the
+true state, $\gamma$ be its matrix and $\gamma_0$ a rotation,
+spin and conjugation averaged kinetic minimizer at its density $n$,
+realizing the exchange derivative. Write $G=G_\gamma$,
+$G_0=G_{\gamma_0}$, $\money=(G-G_0)/h$ and let $I$ be the
+pair expectation in $\Psi$ less $J(n)$. For either the true
+state or the constrained kinetic minimizer, define
+\begin{equation}\label{defC}
+ \cC(\Psi)=h^2(I+X(P)+\Tr K_P D_\gamma).
+\end{equation}
+Our one-body inputs from \cite{ord,sh,trans} are
+\begin{align}
+ &0\le G_0\le G,\quad G+h^3J(n-n_F)\le ChL,\qquad
+    n(x)\le C h^{-3}(|x|+h^2)^{-3/2},\label{budget}\\
+ &h^2\Tr(1+r^{-1})(D_{B,p}+D_{B,h})
+    +h^2 X(D_B)+h^2|\Tr(K_P-v_P)D_B|=O(\lgp),\label{transfer}
+\end{align}
+where $r=|x|$, $v_P=(3n_P/\pi)^{1/3}$ and the last estimate
+holds for contractions of trace $Z$ with $G_B\le h L^d$
+for any fixed $d$. The absolute energy of the true state divided
+by $Z$ is
+\[
+ \cR(\gamma_0)/h+\money+\cC(\Psi)
+              -h^2\Tr K_P(\gamma-\gamma_0).
+\]
+For the physical ground energy $E_{\rm gs}$ and the constrained
+minimizer $\Psi_0$ with matrix $\gamma_0$, the exact subtraction is
+\[
+ E_c[n_Z]/Z=E_{\rm gs}/Z-\cR(\gamma_0)/h-\cC(\Psi_0).
+\]
+The external potential cancels at the prescribed density and the
+physical pair energy per electron carries $h^2$, since lengths
+in physical coordinates have the additional factor $h$.
+The exchange term $-h^2\Tr K_P(\gamma-\gamma_0)$ in the
+ground energy is $O(\lgp)$ by \eqref{transfer} because
+$\gamma$ and $\gamma_0$ have the same density. For the
+first use of the lower bound we need only $\cC(\Psi)\le CL$.
+To see this directly, round $\gamma_0$ with nonpositive
+occupation covariances. The expected energy divided by $Z$
+is at most $\cR(\gamma_0)/h-h^2X(D_{\gamma_0})$.
+The ground-state inequality and $\money\ge0$ now give
+$\cC(\Psi)\le O(\lgp)$. The same upper bound for the minimizing
+kinetic ensemble follows by applying rounding at its own density.
+
+\paragraph{Where the pair density enters.}
+The one-body statements alone would not justify replacing
+$\cC$ by zero at a kinetic minimum. The example in \cite{phase}
+has identical one-body matrices at two distinct values of
+$\cC$ whose separation stays strictly positive. In the proof
+below the local supporting form for the kinetic variation
+excludes such a change of phase. Section~\ref{s:sat} derives
+the exchange identity after this use of stationarity and
+before the trial-state argument. It thus supplies an alternative
+to the fractional-space proof in \cite{trans}.
+
+Use excitation Fock space relative to $P$, with annihilators $c$
+and one-excitation space $Q\cH\oplus\ov{P\cH}$. Write $e=|A|$
+on the corresponding factors and
+$\tauF_j=\sum_{i\le j} e_i/h$ on $j$-vectors. A negative-energy
+electron creator annihilates a hole. The vacuum $\Vac$ need not
+have the physical number $Z$. We use exterior products of norm
+one on orthonormal factors and denote the annihilator of a
+four-vector $S$ by $\ann(S)$. All spaces can be taken real before
+complexifying. We shall use
+\begin{equation}\label{scales}
+ \splt=L^\rho,\qquad \tau=h\splt,\qquad
+ \sigma=h\sqrt{\splt},\qquad \up=L^q .
+\end{equation}
+The exponents are fixed as $h\to0$. A bound called polynomial
+is $O(L^C)$ for a fixed $C$. The notation $O(\lgp)$ means
+smaller than every inverse power of $L$.
+A fixed precision $L^{-m}$ will be used for removing the distant
+and short-distance parts of the hard source. It may be taken, for
+example, with $m$ larger than 100. In estimates with this precision,
+first choose a large spatial exponent $b$, then a large upper energy
+exponent $q$, then sufficiently large exponents for ratios of
+transfers and spectral smoothing, and finally $\rho$ much larger
+than all the preceding ones. Further polynomial refinements in
+the soft problem and the local kinetic comparison may depend on
+$\rho$. We specify below where uniformity in this order is needed.
+
+Let $0\le g_0\le1$ be nonzero, radial and smooth with support in
+the unit ball. Set $g(x)=g_0((x-y)/a)$ and use the positive
+resolution of the Coulomb kernel
+\[
+ \dd\nu_a=\dd y/a^3,\qquad \dd\mu=c_0\dd\nu_a\dd a/a^2,\qquad
+ \int g(x)g(x')\dd\mu=|x-x'|^{-1}.
+\]
+Translation, rotation and dilation give the last identity on
+choosing $c_0$ to give equality at unit distance.
+Define $S$ by projecting
+\begin{equation}\label{source}
+ S_{\rm all}=\tfrac{h^2}2\int(\dG(QgP))^2\Vac\dd\mu
+\end{equation}
+onto four legs in $(\sigma,\up]$ with at least one above $\tau$.
+Use $\Theta=\Kfour^{-1}S$ and $\Vs=\langle S,\Theta\rangle$.
+Write $\soft(\splt)$ for the classical shell ring integral
+with triangular multiplier in \cite{match}. Our comparisons are
+\begin{align}
+ -\Vs&=\int n_{\TF}(H_{\rm d}+H_{\rm x})(\tau,p_{\TF})\dd x+o(1),
+                 \label{hardgoal}\\
+ \money+\cC(\Psi)&\ge -\Vs+\soft(\splt)-o(1),\label{lowergoal}\\
+ E_{\rm gs}/Z&\le \cR(\gamma_0)/h-\Vs+\soft(\splt)+o(1).
+                 \label{uppergoal}
+\end{align}
+Here $E_{\rm gs}$ is in physical units,
+$p_{\TF}=\sqrt{-2V_{\TF}}$, $n_{\TF}=p_{\TF}^3/(3\pi^2)$,
+and $H_{\rm d},H_{\rm x}$ are the direct and crossed integrals
+of \cite{match}. That paper proves that the right sides match
+to the coefficient in Theorem~\ref{th:constant}.
+
+There are two reasons for splitting by the largest individual
+energy. First, the hard vector can be tested on a vacuum with
+probability close to one. Its three remaining legs, when the
+tested leg is soft, must still contain a high excitation. This
+leaves an orthogonal set of tests for the collective variables.
+Second, for a pair of frequency $\nu>0$, two distances limited
+by $\splt$ occupy a segment of length
+$\nu$ for $\nu\le\splt$, $2\splt-\nu$ for
+$\splt<\nu\le2\splt$ and zero thereafter. This is exactly
+the triangular factor of the classical response. A gap between
+two independently chosen transfer cutoffs could lose a finite
+term.
+
+
+\input{hard}
+\input{collective}
+\input{separation}
+\input{release}
+\input{saturation}
+\input{prepare}
+\input{lift}
+\input{hfdef}
+\begin{thebibliography}{20}
+\bibitem{repr} Z. Wen, A local Kohn--Sham potential for the spherical
+ground-state density of a Coulomb atom, \texttt{represent.pdf},
+proposition on the exact cost of excitations.
+\bibitem{phase} Z. Wen, Identical one-body data and an
+order-$Z$ difference in Coulomb repulsion, \texttt{phase.pdf}.
+\bibitem{ord} Z. Wen, A logarithmic upper bound for the magnitude of
+atomic correlation energy, \texttt{order.pdf}.
+\bibitem{logc} Z. Wen, The correlation logarithm of a neutral atom
+at its interacting density, \texttt{logcorr.pdf}.
+\bibitem{hr} Z. Wen, Neutral Hartree atoms, \texttt{hartree.pdf}.
+\bibitem{sc} Z. Wen, Exchange in a screened field, \texttt{screen.pdf}.
+\bibitem{sh} Z. Wen, Spectral estimates in the neutral field,
+\texttt{shell.pdf}.
+\bibitem{trans} Z. Wen, The finite part at the physical density,
+\texttt{transfer.pdf}.
+\bibitem{match} Z. Wen, A finite screening correction on the
+neutral Thomas--Fermi energy shell, \texttt{matching.pdf}.
+\bibitem{br} Z. Wen, Transfer of the Fock logarithm, \texttt{bridge.pdf}.
+\bibitem{var} Z. Wen, A particle--hole variance estimate, \texttt{correlation.pdf}.
+\bibitem{fr} Z. Wen, Fractional orbitals of a radial kinetic
+minimizer, \texttt{frontier.pdf}.
+\end{thebibliography}
+\end{document}
+

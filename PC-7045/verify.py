@@ -19,6 +19,7 @@ import csv
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -74,16 +75,35 @@ def _linfit(xs: np.ndarray, ys: np.ndarray) -> tuple[float, float]:
 
 
 def stage1_pdfs_and_algebraic_closure() -> None:
-    print("[Stage 1] Transitive 19-paper proof closure, gauge identities & Arb bump moments...")
-    required_pdfs = [
+    print("[Stage 1] Full 27-paper transitive closure, core DAG isolation & Arb bump moments...")
+    core_exchange_pdfs = [
         "transfer.pdf", "finite.pdf", "scott.pdf", "neutral.pdf", "profile.pdf",
         "hartree.pdf", "screen.pdf", "frontier.pdf", "shell.pdf", "weight.pdf",
-        "order.pdf", "bridge.pdf", "scalar.pdf", "correlation.pdf", "logcorr.pdf",
-        "matching.pdf", "main.pdf", "design.pdf", "represent.pdf",
+        "order.pdf", "bridge.pdf", "correlation.pdf", "logcorr.pdf", "matching.pdf",
+        "main.pdf", "design.pdf",
     ]
+    companion_pdfs = [
+        "constant.pdf", "relax.pdf", "phase.pdf", "scalar.pdf", "minimum.pdf",
+        "represent.pdf", "gradient.pdf", "working.pdf", "diagonal.pdf", "partial.pdf",
+    ]
+    required_pdfs = core_exchange_pdfs + companion_pdfs
     for pdf in required_pdfs:
         p = PAPERS_DIR / pdf
         assert p.is_file() and p.stat().st_size > 30_000, f"Missing/corrupt PDF: {pdf}"
+
+    # Programmatically assert 0 unshipped local .pdf citations across ALL .tex files in papers/
+    shipped = {p.name for p in PAPERS_DIR.glob("*.pdf")} | {p.name for p in (PAPERS_DIR / "figures").glob("*.pdf")}
+    external_urls = {"55.pdf", "ARCB22s.pdf", "semiclassGuilleminSternberg.pdf"}
+    for tex in sorted(PAPERS_DIR.glob("*.tex")):
+        txt = tex.read_text(encoding="utf-8", errors="replace")
+        for ref in sorted(set(re.findall(r"([a-zA-Z0-9_-]+\.pdf)", txt))):
+            assert ref in shipped or ref in external_urls, f"Unshipped PDF {ref} cited by {tex.name}"
+
+    # Confirm core exchange papers (transfer, finite, scott, neutral) do NOT depend on constant/relax/phase
+    for core_tex in ("transfer.tex", "finite.tex", "scott.tex", "neutral.tex"):
+        txt = (PAPERS_DIR / core_tex).read_text(encoding="utf-8", errors="replace")
+        for aux in ("constant.pdf", "relax.pdf", "phase.pdf"):
+            assert aux not in txt, f"Unexpected reference to {aux} in {core_tex}"
 
     # Verify exact regional gauge decompositions of b = 3*pi^2 * Delta B_X = 17/36
     b_slater = 7.0 / 12.0 - 1.0 / 9.0
@@ -105,9 +125,9 @@ def stage1_pdfs_and_algebraic_closure() -> None:
     assert (3 * I0 - 2 * I1).contains(0)
 
     print(
-        f"  PASS: All {len(required_pdfs)} transitive proof PDFs verified; "
-        f"Delta B_X = 17/(108*pi^2) = {delta_bx:.10f} (gap to 1/(4*pi^2) = {disproof_gap:.8f}); "
-        f"Arb bump offset J1/I1 = {float(offset.mid()):.12f}."
+        f"  PASS: All {len(required_pdfs)} PDFs verified (0 unshipped local refs across all .tex; "
+        f"constant/relax/phase bundled and absent from transfer/finite/scott/neutral); "
+        f"Delta B_X = 17/(108*pi^2) = {delta_bx:.10f}; Arb bump offset J1/I1 = {float(offset.mid()):.12f}."
     )
 
 
@@ -216,12 +236,14 @@ def stage3_fermi_surface_flight_constant() -> None:
     assert abs(c_star_ref - 1.2737338651) < 1e-6
     assert 1.272 < env_min and env_max < 1.277
     delta_cx = c_star_ref / (math.pi ** 2)
+    dcx_min, dcx_max = env_min / (math.pi ** 2), env_max / (math.pi ** 2)
 
     print(
         f"  PASS: Live exchange_flight(off1) matches flight_off1.csv (40x8) to {max_off1_diff:.2e}; "
         f"off4..off6 at delta=0.003 = ({at_003['off4']:.6f}, {at_003['off5']:.6f}, {at_003['off6']:.6f}, "
-        f"mesh spread {mesh_spread_003:.2e}), full mesh+cutoff envelope [{env_min:.5f}, {env_max:.5f}] "
-        f"-> C_* = 1.274 +/- 0.002, Delta C_X = {delta_cx:.5f} +/- 0.0002 Ha."
+        f"mesh spread {mesh_spread_003:.2e}); high-res sampling range (not a rigorous bound): "
+        f"C_* in [{env_min:.6f}, {env_max:.6f}], Delta C_X in [{dcx_min:.6f}, {dcx_max:.6f}] Ha "
+        f"(off6 ref = {delta_cx:.6f} Ha)."
     )
 
 

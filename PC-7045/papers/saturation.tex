@@ -1,0 +1,110 @@
+\section{Pair repulsion at a fixed-density kinetic minimum}\label{s:sat}
+
+To obtain the exchange derivative we use the preceding lower-bound
+estimates a second time. In
+\cite{trans} retain only the linear comparison
+\eqref{transfer} and the estimate \eqref{quiet} on the
+multiplier, through its determination by the two sign tests.
+Those parts use the Hartree estimates, the excitation budget,
+the thin-window estimate and the local stress comparison.
+They do not use the row estimate or the rank of the fractional
+space. The slope in \eqref{suppk} may always be chosen by
+the convex argument with unequal traces in \cite{logc}.
+
+Let $\Psi_0$ purify the rotation and spin averaged kinetic
+minimizer with least pair repulsion at $n$. By occupation rounding
+at fixed number its indirect energy $I_0$ satisfies
+$I_0\le-X(\gamma_0)$. Indeed the rounded mixture preserves
+the matrix and minimizes the kinetic energy at the same density,
+and the covariance of each pair of distinct occupations is
+nonpositive. Each direct minus exchange pair integral is
+nonnegative. Thus $\cC(\Psi_0)\le-h^2X(D_{\gamma_0})\le0$.
+\begin{lemma}[Saturation at zero coupling]
+For this same $\Psi_0$ use the local occupation estimate
+\eqref{wrongk}, the column and mode tests
+\eqref{cols2}, \eqref{vpair}, and the density estimates
+\eqref{keepZ}, \eqref{massall} of the preceding section.
+Then
+\begin{equation}\label{altcov}
+          \cC(\Psi_0)\ge-o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+
+Apply Sections~\ref{s:lower} and \ref{s:release} with this
+state, hence $\money=0$. Their inputs are the density bound,
+$G_0\le ChL$, \eqref{transfer}, the local supporting form,
+and an upper bound on $\cC$ for \eqref{coarseC}. All hold
+independently of the exchange conclusion. In this application
+the column $\mathbf C$ of \eqref{cols} is $O(h^\infty)$
+by \eqref{wrongk}. Thus the high scalar in \eqref{comblow}
+is $o(1)$ by \eqref{cols2}. Here the necessary size estimate
+$\|\Xi\|\le\sqrt{\Vs}=O(\sqrt L)$ follows from \eqref{cols}
+and Proposition~\ref{large}, via the independent high-energy
+integral in \eqref{hardgoal}. For the low part there is more
+information than the single weighted inequality
+\eqref{combined}. Equation \eqref{vpair} gives
+\[
+  \sum_j\|(b_j-\beta_j)\psi\|^2=O(L^{-D})
+\]
+for any prescribed $D$ after the finite family has been fixed.
+Indeed, if $\eta_j\ne0$, insert $\xi=\eta_j/\|\eta_j\|$
+in \eqref{vpair}. By \eqref{lift} and $u_{j,s}/h\ge L^{-d}$,
+\[
+ \|\eta_j\|\le C L^{d/2}(\|\mathbf C\|+L^{-d_3}).
+\]
+Once the modes and $d$ have been fixed, $d_3$ can absorb
+the degree of their number as well as the desired accuracy.
+
+Put $u_j=(b_j^*-\bar\beta_j)\psi$. By \eqref{respcomm} the
+Gram matrix has entries
+$\|\psi\|^2\delta_{ij}+\langle\eta_j,\eta_i\rangle+O(h^2L^C)$
+and hence differs from $\|\psi\|^2 I$ by any required
+inverse-polynomial accuracy. Also
+\[
+ \langle u_j,Z_g\psi\rangle
+ =\|\psi\|^2 M_j(g)+
+     \langle Z_g\psi,(b_j-\beta_j)\psi\rangle+O(\lgp).
+\]
+One uses the convention that the second argument is linear.
+Since $\|Z_g\psi\|_{L^2(\aq)}$ is polynomial, the extra
+terms in this vector identity have arbitrarily small
+inverse-polynomial norm. To keep the normalization in the
+vacuum term, put $m=\|\psi\|^2$, $Q=\Tr MM^*$, write the Gram
+matrix as $mI+E$ and the vector of overlaps as $mM(g)+R(g)$.
+Bessel's inequality gives
+\[
+ \int_{\aq}\|Z_g\psi\|^2\dd\mu
+ \ge \frac{m^2Q-2m\sqrt Q\,\|R\|_{L^2(\aq;\ell^2)}}{m+\|E\|}
+ \ge mQ-o(1).
+\]
+Here $m=1-o(1)$ keeps the denominator positive. We choose
+$d_3$ after bounding $Q$ by a polynomial, so that
+$Q\|E\|+\sqrt Q\,\|R\|=o(1)$.
+By \eqref{massall} this cancels the entire vacuum subtraction
+of \eqref{keepZ} up to $o(1)$, proving \eqref{altcov}.
+\end{proof}
+To justify differentiation, keep $Z$ fixed and denote the
+physical kinetic and pair energies of a constrained minimizer
+at coupling $\lambda>0$ by $T_\lambda,V_\lambda$. Use at zero
+the kinetic minimizer of least pair energy. Then
+$0\le T_\lambda-T_0\le\lambda(V_0-V_\lambda)$.
+The fixed marginal gives tightness and the kinetic bound gives
+compactness in trace norm by local finite-mode approximation.
+Any limit minimizes the kinetic energy. Lower semicontinuity
+of the nonnegative Coulomb form gives $\liminf V_\lambda\ge V_0$.
+The difference quotient lies between $V_\lambda$ and $V_0$.
+Thus the right derivative at zero of the physical constrained search is $h^{-1}[J(n)+I_0]$ in
+total energy, hence $h^2[J(n)+I_0]$ per electron. Subtract this derivative and the kinetic minimum
+from the physical constrained energy. The direct energy
+cancels exactly, giving
+\begin{equation}\label{basic}
+ E_c[n_Z]/Z=\money+h^2(I-I_0)
+             =\money+\cC(\Psi)+o(1).
+\end{equation}
+In the last step we used \eqref{altcov}, the rounding upper
+bound and $h^2\Tr K_P(\gamma-\gamma_0)=O(\lgp)$.
+In particular, the comparison uses no asymptotic value of the
+exchange coefficient or its linear term.
+
+

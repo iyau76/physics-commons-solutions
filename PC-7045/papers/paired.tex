@@ -1,0 +1,75 @@
+\section{What changes when occupations can relax}\label{paired}
+
+The orbital trial moves occupied states continuously. To test which
+part of the energy this describes, we solved two radial problems on
+identical grids at $k=Z^{1/3}=10,12,\ldots,112$. For each of these
+52 charges we formed the same spin-paired reduced Hartree--Fock
+matrix $F$ in both calculations. Each angular multiplet has capacity
+$4l+2$. The first calculation retains the radial level populations
+of $F$ in each angular sector while updating the orbitals in the
+full Fock field. The second allows populations to move between
+subshells. Both calculations preserve spherical and spin symmetry.
+The resulting matrices can be fractional, so their energies are
+values of the matrix functional. Convergence of this iteration
+does not certify an unrestricted Hartree--Fock minimum.
+
+For a trial matrix $B$ we measure the energy gain in hartree
+per electron,
+\[
+ g(B)=h^2[X(B)-X(F)]-G_B/h-h^2 J(n_B-n_F).
+\]
+This is the decrease from $E_{\rm ref}$ divided by $h$.
+The same gains computed by subtracting total energies and by
+adding the three terms serve as a cancellation check. On repeating
+the 52 calculations with free occupations, the largest discrepancy
+between gains was $1.5\times10^{-8}$ hartree per electron. This
+check concerns reproducibility at matched radial resolution.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\linewidth]{figures/relax.pdf}
+ \caption{Energy lowering in the spherical Fock calculations.
+ (a) Each vertical segment joins calculations with the same charge
+ and reference. The lines give the numerical values of the orbital,
+ static and electrostatic tests. They refer to asymptotic variational
+ problems. (b) The one-body and Coulomb costs of the same changes.
+ (c) An enlargement of the fixed-population sequence.
+ (d) Extra gain upon releasing the populations versus the change
+ of the moment \eqref{momentprobe} at $d=4$.}
+ \label{fig:pair}
+\end{figure}
+
+The last 17 charges, $80\le k\le112$, illustrate the difference
+in Figure~\ref{fig:pair}. With fixed populations the mean and
+population standard deviation of $1000g$ are $37.145$ and $0.015$.
+The orbital trial gives $37.123$. With free populations the same
+statistics are $39.790$ and $1.944$. The mean one-body cost
+falls from $19.454$ to $17.067$ millihartree, while the mean
+Coulomb cost rises from $17.690$ to $22.993$. Thus even in the
+same basis there is a second source of relaxation with an
+irregular dependence on the integer charge.
+
+On a subset $k=12,18,\ldots,96$ we also stored the change of
+the one-particle matrix in successively thinner spectral windows.
+For $R_d=\one_{|A|\le hL^{-d}}$ our moment was
+\begin{equation}\label{momentprobe}
+ M_d(B)=h^2\Tr\left[(3n_F/\pi)^{1/3}R_d(B-F)R_d\right].
+\end{equation}
+The difference of the two moments has sample correlation
+$0.995$ with the extra gain for $d=4$, across the 15 charges.
+The corresponding scaled trace norm $h\|R_d(B-F)R_d\|_1$ for
+the free solution has correlation $0.392$. The sign and location
+of the redistributed density carry information that is lost on
+taking an absolute value. This specific potential and finite
+sequence give a diagnostic of the thin-shell mechanism.
+The existence statement of Theorem~\ref{tangent} uses a smooth
+test and does not predict these correlations.
+
+The tables \texttt{phase\_pairs.csv} and
+\texttt{phase\_trace.csv} record the paired comparison.
+The calculation uses rationally mapped Legendre--Lobatto nodes
+and angular multipoles for the Coulomb and Fock operators.
+The script \texttt{code/phase\_pair.py} checks the charges, grids,
+Hartree energies, occupation restrictions, iteration residuals
+and both evaluations of the gains before drawing the figure.
+

@@ -1,0 +1,62 @@
+\section{The unrestricted Hartree--Fock deficit}
+The determinant comparison can be made at the same precision
+as the constrained-search comparison. In this statement the
+Hartree--Fock minimum uses arbitrary spinors and the density
+of an actual minimizer need not be spherical.
+
+\begin{corollary}\label{hflinear}
+With the hypotheses of Theorem~\ref{th:constant}, in physical units
+\begin{align*}
+ E_{\rm HF}(Z)-E_{\rm gs}(Z)
+ &= 2\gamma_{\rm g} Z\log(1/h)-(B_{\rm loc}+\mathfrak d)Z+o(Z),\\
+ J(n_{\rm HF}-n_Z)&=o(Z)
+\end{align*}
+for the density of any minimizing determinant. In particular
+$E_{\rm HF}-E_{\rm gs}+E_c[n_Z]=o(Z)$.
+\end{corollary}
+\begin{proof}
+Use the scaled units of Section 1. Put $H=h^4 E_{\rm HF}(Z)$
+and let $\Pi_*$ minimize over rank-$Z$ projections. Denote by
+$B_*$ its average under space and spin rotations and conjugation.
+The density subsolution and excitation argument in the last
+section of \cite{logc} give
+\[
+ G_{\Pi_*}=G_{B_*}\le ChL,\qquad
+ h^3J(n_{B_*}-n_F)\le ChL .
+\]
+For clarity, it is the mixture of rotated determinants, with
+its unchanged many-body energy, to which the budget is applied.
+The first equality follows from invariance of $A$. No spherical
+bound on individual orbitals is needed in \eqref{transfer}.
+Rounding gives $H\le\cR(B)$ for every finite-kinetic-energy
+contraction of trace $Z$. On the other hand only the Coulomb
+square is nonlinear in $\cR$, and
+\[
+ H=\cR(\Pi_*)-h^3X(\Pi_*-P)
+   =\cR(B_*)+h^3J(n_{\Pi_*}-n_{B_*})-h O(\lgp)
+\]
+by \eqref{transfer}. Here the density average is orthogonal
+projection in the Coulomb norm. In particular $\cR(B_*)=H+o(h)$
+and $h^3J(n_{\Pi_*}-n_{B_*})=o(h)$.
+
+Apply Lemma~\ref{detbase} with $B_*$ in place of $\gamma_0$.
+The proof uses only reality, rotation invariance, trace and the
+two budget bounds above. In conditioning on the good set use
+the determinant lower bound $H$ directly. All other trial
+estimates are unchanged. Consequently
+\[
+ E_{\rm gs}/Z\le H/h-\Vs+\soft(\splt)+o(1).
+\]
+The lower bound gives the reverse inequality with
+$\cR(\gamma_0)$ in place of $H$. Since $H\le\cR(\gamma_0)$,
+we have $\cR(\gamma_0)=H+o(h)$ and the first assertion.
+Finally
+\[
+ H\le\cR((\Pi_*+\gamma_0)/2)
+ =\tfrac12[\cR(\Pi_*)+\cR(\gamma_0)]
+               -\tfrac14 h^3J(n_{\Pi_*}-n).
+\]
+Both terms in brackets equal $H+o(h)$. Rescaling the direct
+energy by $h^{-1}$ gives the density assertion.
+\end{proof}
+

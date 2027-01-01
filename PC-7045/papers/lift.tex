@@ -1,0 +1,309 @@
+\section{Lifting the oscillator ground state}
+\label{s:upper}
+Use the upper modes of Lemma~\ref{wavepack}. In this section
+$a_j$ are canonical boson annihilators. The fermionic pair
+annihilator associated to a matrix $D$ is denoted by $b(D)$,
+with $b(B_g)=Y_g$. All matrices can be real.
+
+\subsection{Size and sign of the Gaussian}
+Let $\varphi$ be the ground state of \eqref{osc} for $s=1$.
+In coordinates $X_j=(a_j+a_j^*)/\sqrt2$ it is a centered
+Gaussian with exponent $-X^T H X/2$, where
+\[
+ H=\omega^{-1/2}\sqrt{\omega^2+2\sqrt\omega M M^*\sqrt\omega}
+         \,\omega^{-1/2}\ \ge1 .
+\]
+Thus for every real vector $u$ the expectation of the
+vacuum-subtracted square of $\sum_j u_j(a_j+a_j^*)$ is
+nonpositive. We use this sign also after projecting any subset
+of the bosons onto its vacuum. In fact integration against
+the vacuum Gaussian gives the Schur complement
+\[
+ H_{11}-H_{12}(H_{22}+1)^{-1}H_{21}\ge1
+\]
+on the remaining coordinates, by $H\ge1$ and the variational
+formula for the Schur complement. These assertions include
+unnormalized projections with the vacuum subtraction multiplied
+by their mass.
+
+Concavity in $s$, or simply testing $\scrH(2)$ in $\varphi$,
+yields
+\begin{equation}\label{bosnum}
+ \left\langle\sum\omega_j a_j^*a_j\right\rangle_\varphi
+    \le 2\cB(1)-\cB(2)\le C(1+\log\splt).
+\end{equation}
+Since $\omega_j\ge 2/L$, the expected number is $O(L\log L)$.
+Truncate to at most $L^5$ bosons, keeping the notation
+$\varphi$. This changes norm and every fixed polynomial number
+moment by $O(h^\infty)$. To see this diagonalize $H$ by an
+orthogonal change preserving number. In each independent
+oscillator with mean $n_i$ the moment generating function
+of number is $(1-n_i(e^{2t}-1))^{-1/2}$, obtained by expanding
+the squeezed Gaussian in even Hermite functions. At
+$t=c_1/(1+\sum n_i)$ their product is bounded. This proves
+the stated tail by the exponential moment estimate and also
+gives the tail for any partial vacuum projection. There are
+only even total boson numbers.
+
+\subsection{Pair representation}
+Replace each $F_j$ by $(1-\Pi)F_j\Pi$ and orthonormalize
+the resulting matrices. Keep the four classes according to
+which legs are above $\sigma$ separate; they remain orthogonal
+since $\Pi$ commutes with this split. Write $D_j$ for the result.
+Then
+\begin{align}
+ &\|D_j-F_j\|_{\HS}=O(\lgp),\quad \|D_j\|_{\rm op}\le h L^C,
+       \qquad D_j=\one_{e\le\tau}D_j\one_{e\le\tau},\label{liftD}\\
+ &\left\|h\Tr (D_j-F_j)^* g\right\|_{L^2(\dd\mu)}
+                                      =O(\lgp).\label{liftM}
+\end{align}
+The first loss follows from \eqref{transfer} and
+$\|F_j\|_{\rm op}\le hL^C$. Inverse square root of the Gram
+matrix costs a further $O(\lgp)$ in the coefficients. For
+\eqref{liftM} telescope the two projections, using
+\eqref{wrongdens} on the changed leg and \eqref{transnorm}.
+Indeed the changes before orthonormalization are
+$-(\Pi-P)F_j\Pi$ and $F_j(\Pi-P)$. In both terms put
+$U=\Pi-P$ in \eqref{transnorm}, taking the adjoint in the
+first. The other factor has Hilbert--Schmidt norm at most one.
+The unaltered coefficient functions are polynomial even
+on the full measure space by \eqref{densneg} with $u=\tau$.
+All changes preserve reality. Above $\sigma$ we may use the
+original particle and hole coordinates.
+
+Map a boson polynomial to a fermion vector by
+\[
+ W a_{j_1}^*\cdots a_{j_n}^*|0\rangle
+  = b(D_{j_1})^*\cdots b(D_{j_n})^*|\Pi\rangle .
+\]
+The pair creators commute. Two estimates will be useful.
+Uniformly up to $L^5$ bosons,
+\begin{equation}\label{Gram}
+ \|W^*W-1\|\le h^2 L^C,\qquad
+ \|W-W_F\|=O(\lgp).
+\end{equation}
+In the second, embed both excitation spaces into the one
+over two full spatial copies, one for particles and one for
+holes. $W_F$ uses the matrices $F_j$ in this common space.
+No identification of the physical vacua is involved.
+
+For detail, the following exact formula on polynomials follows
+by commuting one annihilator through the creators:
+\begin{align}
+ b(B)Wv={}& W\sum_j\Tr(B^*D_j)a_j v \nonumber\\
+ &-\tfrac12\sum_{i,j} b(D_i B^* D_j+D_j B^*D_i)^*
+                                 W a_i a_j v .\label{intertwine}
+\end{align}
+It is the double commutator formula: the first commutator is
+a scalar minus the two one-body substitutions, and the next is
+a pair creator. For $B=D_k$ the matrix in the second line has
+Hilbert--Schmidt norm at most $2h^2 L^C$, and its creator on
+the sectors in question has norm at most this times $L^5+1$
+by exterior multiplication. On $n$ particles and $n$ holes
+the two normalized antisymmetrizations are contractions and
+the two creation factors multiply to $n+1$. With $W_n$ the map in sector $n$,
+use
+$W_n v=n^{-1}\sum b(D_j)^* W_{n-1}a_j v$ and
+\eqref{intertwine} in its scalar product with $W_n v$.
+In fact, for $\|v\|=1$ the difference between
+$\|W_nv\|^2$ and $n^{-1}\sum_j\|W_{n-1}a_jv\|^2$ is at most
+$h^2 L^C\|W_{n-1}\|\|W_{n-2}\|$ by that formula.
+The second term in the scalar product pairs $W_{n-1}a_jv$
+with the pair creator on $W_{n-2}a_i a_k v$.
+Then $n^{-1}\sum_j\|a_jv\|^2=1$ gives a uniform bound, say two,
+on the norms by induction up to $L^5$ sectors, and summing
+the errors proves the first estimate without a factor
+involving the dimension of any sector. The proof is unchanged along the segment from
+$D_j$ to $F_j$, allowing $O(\lgp)$ Gram errors.
+Differentiation on this segment gives
+$\sum b(F_j-D_j)^* W_{\rm seg}a_j$.
+Its norm is $O(\lgp)$ by \eqref{liftD}. Integrating proves
+the second estimate. We use the same arguments on a fixed
+number of additional sectors.
+
+Set $\xi=W\varphi$. Its norm squared is $1+O(h^2 L^C)$.
+In the common excitation space the absolute energy on these
+sectors is bounded by $2L^5\splt$. For $W_F$ we can bound
+each leg by its upper band energy. The resulting diagonal
+second quantization intertwines exactly with
+$\sum\omega_j a_j^*a_j$ because each unmodified mode has
+a definite rectangle. We use throughout this section
+$\omega_j=(u_{j,p}^{+}+u_{j,h}^{+})/h$ with both \emph{upper}
+endpoints, as specified in Lemma~\ref{wavepack}. Thus
+\begin{equation}\label{trialkin}
+ \langle\xi,\dG_{\rm ex}(A_\Pi/h)\xi\rangle
+ \le\langle\xi,\dG_{\rm ex}(|A|/h)\xi\rangle
+ \le\left\langle\sum\omega_j a_j^*a_j\right\rangle_\varphi+o(1).
+\end{equation}
+The middle notation refers to compression of the absolute
+operator, which has the same expectation in the common
+space. This avoids estimating individual orbital energies
+after the low projection has changed.
+
+
+\subsection{The whole Coulomb form on the lifted state}
+For a boson polynomial $v$ of norm at most one in the
+above sectors set
+$T_g=h Y_g$, $\ell_g=\sum h\Tr(B_g^*D_j)a_j$.
+Then
+\begin{align}
+ &\int \left(\|T_g Wv\|^2+
+             \Re\langle Wv,T_g^2 Wv\rangle\right)\dd\mu
+   \nonumber\\
+ &\hspace{17mm}=\int \left(\|\ell_g v\|^2+
+             \Re\langle v,\ell_g^2 v\rangle\right)\dd\mu
+                    +o(1).\label{boslift}
+\end{align}
+Both integrals are over all lengths and centers. We give the
+estimates because the norm of an unsmeared pair creation field
+on the vacuum would have an ultraviolet divergence here.
+
+First, the coefficient functions of $\ell_g$ have polynomial
+squared integral as noted above. Also
+\begin{equation}\label{smalldouble}
+ h^2\int\|D_i g D_j\|_{\HS}^2\dd\mu=O(h^{\delta_3})
+\end{equation}
+for some $\delta_3>0$. Indeed the left side is the integrated
+trace of $D_i^*D_i g D_jD_j^* g$ with prefactor $h^2$.
+Bound each positive kernel by the geometric mean of its two
+diagonals and use \eqref{hardybetter} on the resulting normalized
+densities. The same argument works for the transposed choices
+of legs. Formula \eqref{intertwine} now gives
+$\|T_g Wv-W\ell_g v\|_{L^2(\dd\mu)}\le h^{\delta_4}$
+for some $\delta_4>0$, by the polynomial number and mode
+bounds. This and \eqref{Gram} prove the assertion for the
+first square in \eqref{boslift}.
+
+For the second, apply $T_g$ again in \eqref{intertwine}.
+In $T_g W\ell_g v$ the same error estimate holds in integrated
+matrix element by Cauchy--Schwarz with the coefficient functions
+of $\ell_g$. In the remaining terms commute $T_g$ through the
+extra pair creator in that formula. The term with $T_g$ on
+the right is bounded by \eqref{smalldouble} and the first
+square estimate applied to $a_i a_j v$. The scalar commutator
+has entries of the form
+\[
+ h^2\int \Tr(g D_i g D_j)\dd\mu
+  =h^2\iint\frac{\tr D_i(x,y)D_j(y,x)}{|x-y|}\dd x\dd y
+       =O(h^{\delta_3})
+\]
+after reducing $\delta_3$ if needed. The one-body commutators
+contain the operator $h^2\int gD_i g\dd\mu$ on one side of
+another pair matrix, with possible transposes and projections.
+Its Hilbert--Schmidt norm is bounded by
+$2h^2\|\nabla_x D_i\|_{\HS}$ by Hardy, small by
+\eqref{hardybetter}. These estimates work also for a part
+of the probe integral by domination of its kernel by
+$1/|x-y|$. This proves \eqref{boslift}.
+
+Take $v=\varphi$. On $\aq$ the right side of \eqref{boslift}
+is the expectation of the interaction in \eqref{osc} with
+$s=1$, up to $o(1)$ by \eqref{liftM}. Its complement is
+nonpositive up to $o(1)$: for each real coefficient vector
+the expression is half the vacuum-subtracted coordinate
+square. Apply the Gaussian sign and the superpolynomial
+number tail against the polynomial integrated coefficient
+bound. In view of \eqref{trialkin} and \eqref{bmatch}, the
+net contribution of $\xi$ above the determinant is thus at
+most $\soft(\splt)+o(1)$.
+
+Let $\xi_0$ denote the component of $\xi$ in vacuum above
+$\sigma$ with that factor removed. In the polynomial map
+its computation is exact: any mode containing a leg above
+$\sigma$ is projected away, and all other creators have
+both legs at or below $\sigma$. In particular this is the
+lift of the partial vacuum projection discussed above.
+Its transition contribution on the remaining legs is
+$\le o(1)$ by \eqref{boslift} and the sign of the compressed
+Gaussian, with no vacuum subtraction missing. Its absolute
+kinetic expectation is bounded by that of $\xi$, since this
+vacuum projection commutes with the absolute energy. In
+particular
+\begin{equation}\label{normzero}
+ \|\xi_0\|^2=1+O(h^2L^C)+O((1+\log\splt)/\sqrt{\splt}).
+\end{equation}
+
+\subsection{Dressing by the high vector}
+The final unnormalized trial state is
+\[
+             \Phi=\xi-\Theta\otimes\xi_0 ,
+\]
+using the excitation space above $\sigma$ first. These two
+terms are orthogonal since the second contains at least
+one leg above $\tau$, whereas the first contains none.
+Both have exactly $Z$ electrons, and all excitation numbers
+are multiples of four. There is no one-body kinetic cross
+term. The kinetic cost in the second term is
+$\Vs\|\xi_0\|^2$ plus the low cost times
+$\|\Theta\|^2\le\Vs/\splt$.
+The latter is $o(1)$ by \eqref{bosnum} and \eqref{trialkin}.
+
+We verify the transition contributions in \eqref{trialnormal}.
+On $\Theta\otimes\xi_0$, the part with both annihilated
+legs low gives the low expression already bounded above,
+times $\|\Theta\|^2$. Terms of $Y_g^2$ with any high
+annihilation have zero diagonal expectation in this component,
+by its fixed high number. In the square norm the parts of
+$Y_g$ removing zero, one or two high legs have orthogonal
+outputs. The last is bounded by \eqref{smallYhard}. The part
+with one leg in each factor has squared integral, with $h^2$
+included, $O(h^{\delta_4})$ after reducing $\delta_4$:
+the squared norm of each such contraction factors into a
+trace $\Tr \rho_1 g\rho_2 g$ with the two reduced one-leg
+matrices, and the proof of \eqref{smalldouble} applies with
+polynomial traces. The cross term in the square with $\xi$
+requires removing a leg above $\tau$ on the dressed side.
+It is $o(1)$ by Cauchy--Schwarz using \eqref{polyy} and the
+two small bounds just proved.
+
+
+Finally $Y_g^2$ cannot take $\xi$ to the high component.
+In the opposite direction it must remove at least one large
+leg. When all four removed legs are above $\sigma$, the
+scalar term with the minus sign in $\Phi$ is exactly
+\[
+ -2\Re\langle S,\Theta\rangle\|\xi_0\|^2
+          =-2\Vs\|\xi_0\|^2 .
+\]
+Indeed their annihilation polynomial is twice
+$\ann(S)$ on the support in question by \eqref{source}.
+When at least one removed leg is at most $\sigma$,
+Lemma~\ref{hardest} gives $O(L^{-m})$ in the $*$ norm.
+For completeness, if $T_4$ is such a four-tensor and $w$
+has at most $n$ excitations, then
+\[
+ \|\ann(T_4)w\|\le C (n+1)^{3/2}\|T_4\|_*
+     \langle w,\dG_{\rm ex}(\one_{e>\tau}e/h)w\rangle^{1/2}.
+\]
+On each sector integrate the four selected variables by
+weighted Cauchy--Schwarz. The squared contraction costs
+$\binom n4$ and the sum of the four high energies has
+expectation $4/n$ times the total by antisymmetry. This
+proves the bound, also on summing the orthogonal output
+sectors. Thus the mixed scalar costs $o(1)$ with
+$n\le L^6$, since the high energy of the dressed component
+is at most $O(L)$.
+
+Subtract the determinant energy times the norm squared before
+normalizing. The remaining numerator is bounded above by
+$\soft(\splt)-\Vs\|\xi_0\|^2+o(1)$. Equations
+\eqref{normzero}, $\Vs=O(L)$ and
+$\|\Phi\|^2=1+O(h^2 L^C)+O(L/\splt)$ show that division
+costs $o(1)$ on this expression. Lemma~\ref{detbase} and
+the variational principle prove \eqref{uppergoal}. Together
+with \eqref{lowergoal}, \eqref{hardgoal} and the matching
+theorem of \cite{match}, this gives Theorem~\ref{th:constant}.
+\hfill$\square$
+
+\paragraph{Scope of the argument.}
+The orbits used here are on the limiting screened energy
+surface. The proof uses the absence of a positive-measure
+family of returns through a quantitative thin-window theorem.
+It would not justify inserting the Coulomb or oscillator
+orbits of an unscreened, fully periodic model. The same
+restriction matters for replacing a reference Fock square by
+exchange at the physical density. The comparison is for the
+ensemble constrained-search definition. No inference about
+the pointwise accuracy of a correlation potential follows
+from the two energy coefficients.
+

@@ -1,0 +1,184 @@
+\section{A near-Fermi test for excess over the classical orbital gain}\label{activegain}
+
+The excess over the classical displacement problem can be
+detected in the one-body matrix without naming individual
+orbitals. Use the Hartree
+spectral window
+\[
+ R_h=\one_{|A|\le h L^{-d}},\qquad d>0\ \text{fixed}.
+\]
+For a contraction $B$ of trace $Z$ write $D_0=B-F$ and denote its
+gain, in hartree per electron, by
+\[
+ d_h(B)=\big(E_{\rm ref}-{\cal E}(B)+h^3 X(B)\big)/h .
+\]
+Here a fractional $B$ is evaluated by its matrix energy. Let
+$\mathcal P$ denote orthogonal projection onto the closure of
+the range of $D$, classical differentiation on the surface
+introduced in Section~\ref{canonical}.
+
+\begin{theorem}\label{tangent}
+In addition to the assumptions of Theorem~\ref{sandwich}, use
+the two-energy trace formula and the global excitation count
+of \cite{thin}. Among sequences of contractions with
+$G_B+U_B=O(h)$ and
+\begin{equation}\label{nogap}
+               h\,\|R_h D_0 R_h\|_1\longrightarrow0 ,
+\end{equation}
+the supremum of the upper limits of $d_h(B)$ is $\mathcal L$.
+In particular, if a sequence with the energy budget gains at
+least $\mathcal L+c$ for some fixed $c>0$, then, for every
+fixed $d>0$,
+\begin{equation}\label{manynear}
+  \liminf_{h\to0} h\,\|R_h D_0 R_h\|_1 >0.
+\end{equation}
+In fact there is a fixed smooth radial probe $w$ of compact
+support in an annulus, independent of $d$, with
+\begin{equation}\label{localwitness}
+ \liminf_{h\to0} h\Tr w R_hD_0 R_h \ge c/2
+                              \qquad(d>0).
+\end{equation}
+\end{theorem}
+
+The trace norm sums absolute changes of the matrix in a shrinking
+energy interval and is invariant under basis changes inside it.
+Because $-1\le D_0\le1$, the rank of this change must then be
+at least of order $Z^{1/3}$. This does not say that whole
+electrons jump between a prescribed list of orbitals.
+Infinite rank is allowed. Even a rotation through angle $\theta$
+between one filled and one empty level in the window changes the
+projection by trace norm $2|\sin\theta|$ while preserving its
+eigenvalues and its trace.
+The theorem also does not assert that the strict excess occurs
+along an infinite sequence of atoms.
+
+\begin{proof}
+We first derive the cost of a real smooth compact spatial
+probe $w$ supported away from the nucleus. In scaled energy
+variables define
+\[
+ S_h(w)=h^3\int_{\substack{a'<0\le b'\\
+               \max(-a',b')>hL^{-d}}}
+       \frac{\|\dd P_{b'}w\dd P_{a'}\|_{\rm HS}^2}{b'-a'} .
+\]
+The notation is the positive joint spectral measure of
+Section 4. We claim
+\begin{equation}\label{crosslimit}
+                 S_h(w)\longrightarrow \tfrac12
+                       \|\mathcal P w\|_\Sigma^2 .
+\end{equation}
+For a crossing with $b'-a'>Ch$ the contribution is $O(C^{-2})$,
+by the moment
+\[
+ \int_{a'<0\le b'}(b'-a')\|\dd P_{b'}w\dd P_{a'}\|_{\rm HS}^2
+       =\tfrac12 h^2\Tr P|\nabla w|^2=O(h^{-1}).
+\]
+Thus use a rectangle $|a'|,|b'|\le Ch$. In the variables
+$s=a'/h$, $t=b'/h$ the weight of the normalized measure
+is $1/(t-s)$. On the retained rectangles this weight can be
+extended smoothly with all fixed derivatives polynomial in $L$,
+since $t-s\ge L^{-d}$. More explicitly, with $\delta=L^{-d}$
+use $[-C,-\delta)\times[0,C]$ and
+$[-\delta,0)\times(\delta,C]$. The two-energy theorem in \cite{thin}
+gives the integral of $1/\omega$ over the same restrictions,
+where $t=s+\omega$ and the measure is
+$\dd s$ times the spectral measure of $w$ for $-\ii D$.
+For each $\omega>0$ the available length in $s$, divided by
+$\omega$, equals $l(\omega/C)-l(\omega/\delta)$ with
+$l(u)=\max(0,\min(1,2/u-1))$. It lies in $[0,1]$ and tends
+to one as first $h\to0$, then $C\to\infty$. Zero frequency has no available length.
+Bounded convergence and symmetry of the spectral measure of
+a real probe give \eqref{crosslimit}.
+
+For clarity, the range just used is obtained by the compact
+tests in \eqref{primal}. The complement of the radial rays
+has full shell measure. A shell point with $j$ bounded away
+from zero stays in a compact annulus. Cutting off the small
+angular momenta by a function of $j$ commutes with the flow.
+On that compact invariant region the smooth generator has the
+smooth functions as a core. Indeed mollify along flow time,
+then approximate the input in $L^2$ by smooth functions using
+a slightly larger region. For a fixed time mollifier, the
+derivative of the resulting error is controlled by the $L^1$
+norm of its derivative times the original $L^2$ error.
+Extend the smooth functions off the regular shell with compact
+support. This proves the range assertion.
+
+Next, in $h\Tr wD_0$ the central rectangle costs $o(1)$ by
+\eqref{nogap}. Outside that rectangle the same-sign blocks
+contribute $o(1)$. Indeed $F-P$ lies entirely at zero, and the
+positive absolute blocks of $B-P$ have total trace
+$O(h^{-2}L^{-\infty})$ by \cite{thin}. Their trace off $R_h$
+is at most $G_B L^d/h=O(L^d)$. Factor each into two square
+roots and put the latter bound on one leg. For the crossing
+blocks Cauchy--Schwarz with weight $b'-a'$ gives
+\[
+ h\Tr wD_0\le 2\sqrt{S_h(w)}\sqrt{G_B/h}+o(1),
+\]
+since the corresponding positive moment of $B$ is at most
+$G_B$. Completing the square proves
+\begin{equation}\label{smallgain}
+ \limsup_{h\to0}\left(h\Tr wD_0-G_B/h\right)
+                       \le\tfrac12\|\mathcal P w\|_\Sigma^2 .
+\end{equation}
+By Coulomb continuity and Hardy this extends to all real
+$w\in\dot H^1$. The charge budget is required here.
+
+To use \eqref{smallgain} for exchange choose $f_\epsilon$
+in \eqref{splitv} equal to one near zero, bounded by one and
+supported in $0\le q_\infty<\epsilon$. Since $z_{f_\epsilon}$
+tends to zero in $L^2(\dd\Sigma)$ by dominated convergence,
+\eqref{approximatez} and \eqref{varycanon} show that
+\[
+ \limsup_{h\to0}\left|h\Tr(hv_P)D_0-
+         \int\phi_{f_\epsilon}\sigma_h\right|
+     \le C\|z_{f_\epsilon}\|_\Sigma .
+\]
+Indeed apply the latter variation to $B$ at both signs and
+optimize in fixed $t$ after taking the two limits for its
+truncated generator. Both estimates used only the budget and
+the rank bound for a determinant. For a general contraction
+the trace replacement in the double commutator follows instead
+from $h^3\|D_0\|_1=o(1)$, by splitting at $P$ and using the
+excitation count on the diagonal and the rank of $P$ for the
+cross terms. Apply \eqref{smallgain} to
+$w=\phi_{f_\epsilon}-\phi$ and use electrostatic duality on
+$\phi$. Sending $\epsilon\downarrow0$ gives for each $\phi$
+\[
+       \limsup d_h(B)\le\tfrac12\|\mathcal P(v-\phi)\|_\Sigma^2
+                        +\frac1{8\pi}\|\nabla\phi\|_2^2.
+\]
+The minimum on the right equals $\mathcal L$.
+Indeed at the unique minimizing potential, the Euler equation
+is $-\Delta\phi=4\pi\rho_g$ with
+$g=\mathcal P(v-\phi)$, and substitution gives the primal
+value. Continuity permits passage to the closed range.
+
+Finally the unitary trials $F(1)$ for each fixed smooth compact
+$b$ satisfy \eqref{nogap}. Since $F$ commutes with $R_h$,
+the first-order term in its compressed trace norm is bounded by
+$2h\|R_h B_h R_h\|_1$. This norm of the generator is
+$o(h^{-2})$ by its two spatial cutoffs and the local thin count.
+For arbitrary fixed $d>0$ the local count is
+$O(h^{-2}L^{-d})$ by a nonnegative smooth majorant of width
+$2L^{-d}$ in the normalized spectral variable. Use the
+single-energy trace and the comparison from the smooth field
+back to $A$ in \cite[Section 3]{thin}. All higher terms
+are bounded together by $O(h^2)$ times the same local count,
+using a spatial cutoff at each end of each product and the
+contraction bound on $F$. Thus the trial gains approach every
+value needed for the supremum in \eqref{primal}. To see the stronger necessity in \eqref{localwitness}, keep
+the central term $h\Tr w R_hD_0R_h$ on the right of
+\eqref{smallgain} instead of assuming \eqref{nogap}.
+Choose the minimizing potential above, radial by rotational
+invariance and uniqueness. Take $\epsilon$ sufficiently small
+and approximate $\phi_{f_\epsilon}-\phi$ by a fixed smooth
+radial $w$ of compact annular support in $\dot H^1$.
+The total error in the gain can be made smaller than $c/2$,
+by the budget, Hardy and the estimate on $z_{f_\epsilon}$.
+Here the approximation is on the \emph{full} density pairing
+before the spectral split. Its accuracy is independent of $d$.
+For each fixed $d$ all other limiting bounds are unchanged.
+This yields \eqref{localwitness}, whence \eqref{manynear}.
+\end{proof}
+

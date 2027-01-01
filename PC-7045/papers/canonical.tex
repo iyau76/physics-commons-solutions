@@ -1,0 +1,509 @@
+\section{Two variational bounds on the linear gain}\label{canonical}
+
+The coefficient in Corollary~\ref{hf} is large enough to matter
+in a comparison of linear terms. What part of the gain can be
+realized just by deforming the occupied orbitals? A change of
+occupation is a different variation. It can be inexpensive when
+several angular momenta compete for the last electrons. We give
+bounds that leave room for this second mechanism. No limit for
+the gain is assumed.
+
+Write $p(r)=\sqrt{2U(r)}$ for the momentum in the \emph{limiting}
+neutral Thomas--Fermi potential $-U$. In the rest of the paper
+this continuous function replaces the dyadic shorthand $p$ when
+used with argument $r$. Put
+\[
+ a(x,y)=\tfrac12|y|^2-U(|x|),\quad
+ \dd\mu=\frac{2}{(2\pi)^3}\dd x\dd y,\quad
+ \dd\Sigma=\delta(a)\dd\mu,\quad
+ v(x)=p(|x|)/\pi .
+\]
+Thus at fixed $x$ the mass of the surface measure in $y$ is
+$p(r)/\pi^2$. Let $D b=\{a,b\}$ denote classical differentiation
+along an orbit. For a function $g$ on this surface write $\rho_g$
+for its spatial marginal, so
+$\int \varphi\rho_g=\int\varphi(x)g\,\dd\Sigma$. This map is
+continuous from $L^2(\dd\Sigma)$ into the Coulomb norm. Indeed
+$p(r)\le C/r^2$ and the three-dimensional Hardy inequality applies
+to $\varphi$. Also $v\in L^2(\dd\Sigma)$ by normalization of the
+Thomas--Fermi charge.
+
+For $s=\log r$ write $q_\infty=r^2p(r)^2$, with a prime
+denoting differentiation in $s$. Given a smooth real function
+$f$ on $[0,\infty)$ with $f(0)=1$, define
+\begin{equation}\label{splitv}
+ z_f=\frac{q_\infty'\sqrt{q_\infty}}{2\pi r^2}f(q_\infty),
+ \qquad \phi_f=v-z_f .
+\end{equation}
+Only a bounded interval of values of $f$ is used. In particular,
+$z_f$ has zero time average on each nonradial periodic radial
+motion, by the primitive in \eqref{primitive} with integrand
+$\sqrt{t^2+j^2}f(t^2+j^2)/\pi$. The remainder $\phi_f$
+has finite Dirichlet integral. It is $O(\sqrt r)$ near the
+nucleus and $O(r^{-2})$ at infinity, with the same bounds on
+its logarithmic derivative.
+
+\begin{theorem}[Orbital and electrostatic tests]\label{sandwich}
+Use the inputs of Corollary~\ref{hf}, including \eqref{one}
+for trial contractions with $G=O(h)$. We use also the
+$o(h^{-2})$ local count on a fixed annulus for
+$|A|\le h L^{-d}$ with some fixed $d>0$ from \cite{thin}. Set $d_h=(E_{\rm ref}-H)/h$,
+the gain in physical hartree per electron. Then
+\begin{align}
+ {\cal L}&\le\liminf d_h\le\limsup d_h\le{\cal U},\label{double}\\
+ {\cal L}&=\sup_b\left\{\int v\,D b\dd\Sigma
+             -\tfrac12\int |D b|^2\dd\Sigma-J(\rho_{D b})\right\},
+                                                        \label{primal}\\
+ {\cal U}&=\inf_f\left\{\tfrac12\int z_f^2\dd\Sigma+
+             \frac1{8\pi}\int |\nabla\phi_f|^2\dd x\right\}.\label{dual}
+\end{align}
+Here $b$ ranges over real smooth phase-space tests supported
+compactly away from $x=0$, and $f$ is as above.
+\end{theorem}
+
+A normalized trace argument underlies both tests. We give details
+because a weak limit for the perturbed density alone would give
+the wrong direction of inequality in \eqref{primal}.
+
+\subsection{A compact phase-space displacement}
+Let $B_h$ be a self-adjoint Weyl quantization of $b$, with a
+spatial cutoff on each side equal to one near its support.
+Use the same scalar operator on both spins. For
+$B=F$ or $B=\Pi$ as in Corollary~\ref{hf}, put
+$B(t)=e^{\ii th B_h}B e^{-\ii th B_h}$ and
+$K_h=\ii[A,B_h]/h$. For every fixed real $t$,
+\begin{equation}\label{varycanon}
+ \frac{\Tr A(B(t)-B)}h
+   = t h\Tr K_h(B-F)+\frac{t^2}2\int (D b)^2\dd\Sigma+o(1).
+\end{equation}
+To see this, the first commutator has zero trace against $F$.
+The double commutator $[B_h,[A,B_h]]$ is $O(h^2)$ and divided
+by $h^2$ it has limiting symbol $\{\{a,b\},b\}$. One may
+approximate the potential on a fixed enlarged annulus in
+$C^2$ by $-U$. Indeed $W\to U$ there in $C^1$ by \cite{hr},
+and the radial Poisson equation and the sharp diagonal estimate
+of Section~\ref{inputs}, also for partial filling, give the
+second derivative. The kernel proof of \eqref{knorm} bounds
+the difference of double commutators by $Ch^2$ times the
+$C^2$ error. Thus only smooth fixed symbols are needed in
+taking the limit. The third commutator is $O(h^2)$ already
+by boundedness of $B_h$, giving an $O(h)$ remainder after the
+normalization in \eqref{varycanon}. Replacing $B$ by $F$ in
+the quadratic term costs $o(1)$, since
+$\|B-F\|_{\rm HS}^2=O(h^{-2})$ and the ranks are $O(h^{-3})$.
+The local phase-space trace gives
+\[
+ \int_{a<0}\{\{a,b\},b\}\dd\mu=\int(D b)^2\dd\Sigma .
+\]
+Here and below the trace rule follows by smoothing the step
+in a fixed energy interval, using the local resolvent limit of
+\cite{hr} and then shrinking that interval. The shell has zero
+six-dimensional volume. Equivalently one can use the smooth
+local comparison and the spectral overlap estimate of
+Section~\ref{inputs}.
+
+For the trial state $F(t)$ we have the stronger convergence
+\begin{equation}\label{strongC}
+        h(n_{F(t)}-n_F)\longrightarrow t\rho_{D b}
+                  \quad\text{in the Coulomb norm}.
+\end{equation}
+For one spin the rescaled kernels
+\[
+ k_h(x,z)=h^3 F(x+hz/2,x-hz/2)
+ \ \longrightarrow\
+ (2\pi)^{-3}\int_{a(x,y)<0}e^{\ii y\cdot z}\dd y
+\]
+converge strongly in $L^2(\dd x\dd z)$. The phase-space trace
+gives weak convergence on a dense family of tests. The squared
+norm is at most $h^3\Tr F$ on that spin, and the limit has
+exactly this mass, $1/2$. The same limit holds for $F(t)$
+uniformly on bounded intervals, since conjugation changes its
+Hilbert--Schmidt norm difference from $F$ by at most
+$C h\|F\|_{\rm HS}$.
+
+Test the derivative of the left side of \eqref{strongC} against
+$\varphi$. Its value is $\ii h^2\Tr[\varphi,B_h]F(t)$.
+In the kernel use
+\[
+ \varphi(x+hz/2)-\varphi(x-hz/2)
+     =h\int_{-1/2}^{1/2}z\cdot\nabla\varphi(x+\theta hz)\dd\theta .
+\]
+The resulting pairing with $\nabla\varphi$ has an $L^2$ vector
+coefficient converging strongly. Indeed the Fourier transform
+of $b$ in momentum decreases faster than any power of $|z|$,
+uniformly in $x$. For bounded $z$ use strong convergence of the
+kernels, translation continuity of the limit in $x$ and bounded
+convergence in $\theta$. For the tail use Cauchy--Schwarz in
+$z$ with the uniform Fourier bound, including the factor $|z|$.
+The fixed spatial cutoffs tend to one on the relevant support.
+On a fixed smooth probe the limit is
+$\int_{a<0}\{\varphi,b\}\dd\mu=\int \varphi D b\dd\Sigma$.
+This proves \eqref{strongC} by integration in $t$.
+
+Finally $h^3\|[B_h,F]\|_1=o(1)$. For the corresponding
+Hilbert--Schmidt estimate use the strong kernel convergence:
+approximate the limiting Fermi indicator in $L^2(\dd\mu)$ by
+a smooth compact symbol and commute its quantization with
+$B_h$. The normalized error is bounded by the approximation
+error and the smooth commutator tends to zero. The trace
+estimate follows by the rank bound. Hence replacing $hv_P$ by
+$p_0/\pi$ in the pairing with $h(n_{F(t)}-n_F)$ costs
+$o(1)$ by the $O(h)$ error on this compact support. The
+replacement converges locally in $C^1$ to $v$, so
+\eqref{strongC} applies. Equations \eqref{one} and
+\eqref{varycanon}, followed by occupation rounding at $t=1$,
+give the lower bound in \eqref{double}.
+
+\subsection{The singular test in the reverse comparison}
+Put $D_0=\Pi-F$, $\sigma_h=h(n_\Pi-n_F)$, so
+$J(\sigma_h)=U_\Pi/h=O(1)$. The linear term needed in the gain
+is $h\Tr(hv_P)D_0$. In using \eqref{splitv}, form
+$z_{f,h}$ and $\phi_{f,h}$ on the allowed annuli by replacing
+$q_\infty,p(r)$ with $q,p_0$ from \eqref{primitive}. All the
+estimates in Sections 3 and 4 still hold if the integrand of the
+primitive is multiplied by $f(t^2+j^2)/\pi$. In the rescaled
+variables its derivatives on the cutoff are uniformly bounded
+since $\delta=Rp$ is bounded. Here $p$ without an argument
+again denotes the dyadic momentum.
+
+For a fixed large $M_1$, let $B^{(M_1)}$ be the sum of these
+modified $B_R$ with $|\log R|\le M_1$, using the same partition
+at every smaller $h$, and put $K^{(M_1)}=\ii[A,B^{(M_1)}]/h$.
+We show that
+\begin{equation}\label{approximatez}
+ \lim_{M_1\to\infty}\limsup_{h\to0}
+ \left|h\Tr (hv_P)D_0-\int\phi_f\sigma_h
+                    - h\Tr K^{(M_1)}D_0\right|=0 .
+\end{equation}
+The small remainder in this assertion matters. The uniform
+bound \eqref{save} alone would permit a whole linear term.
+
+\paragraph{The two ends.}
+First $\Tr T=o(h^{-2})$ for the positive operator $T$ of
+\eqref{rough}. For the holes and $F-P$ use the central count
+$M\epsR$ of Section~\ref{inputs} outside a fixed compact annulus.
+After multiplication by $h^2$ its dyadic sum there is bounded by
+the sum of $\delta^2$, which has a small tail. The remaining
+local costs are bounded by $G/(p^2\epsR)$, up to constants.
+After multiplication by $h^2$ their sum is $O(h^{1/2})$
+since $h^2G/(p^2\epsR)=O(h^2 R/p)$ and $R\le h^{-1/2}$. On compact annuli split instead
+at $|A|=h L^{-d}$ and use \cite{thin}. The two caps cost
+$O(1)+O(h^{-3/2})$ before normalization, and the particle count
+equals the hole count including $F-P$. Thus both the multiplier
+and the endpoint error of \eqref{quant} at the outer end cost
+$o(1)$ in \eqref{approximatez}. Indeed the local mass of
+$B+F$ for $B=\Pi$ there is $o(h^{-2})$ and both coefficients
+after multiplication by $h$ are $O(h^2)$.
+
+At $r=O(h^2)$ the localized trace norm of $D_0$ tends to zero
+for each fixed enlargement. To check this, in Scott coordinates
+the operator $h^2 A$ differs from $-\Delta/2-1/r$ by a bounded
+$O(h^2)$ potential. For a compact spatial cutoff the local trace
+of $\one_{|h^2A|\le d}$ tends to zero in the successive limits
+$h\to0$, $d\downarrow0$. Indeed a smooth majorant in $[-2d,2d]$
+has convergent localized trace by the resolvent identity with
+localized Hilbert--Schmidt factors. Such factors at a fixed
+negative point below the spectrum are uniformly bounded by
+elliptic regularity with the Coulomb term controlled by Hardy.
+More explicitly, put $A_c=-\Delta/2-1/r$, $A_s=h^2A$ in
+Scott coordinates, and take $c$ so large that $A_s+c\ge 1$.
+The Hartree potential bound of \cite{hr} gives
+$\|A_s-A_c\|=O(h^2)$. For a compact cutoff $\zeta$,
+$X_s=(A_s+c)^{-1}\zeta$ tends in Hilbert--Schmidt norm to
+$X_c=(A_c+c)^{-1}\zeta$, since
+$X_s-X_c=-(A_s+c)^{-1}(A_s-A_c)X_c$.
+For each smooth majorant $l_d$ of the small window, supported
+in $[-2d,2d]$, apply this to
+$X_s^*[(A_s+c)^2l_d(A_s)]X_s$.
+The limiting Coulomb operator has no zero eigenvector, also
+immediate by dilation and the virial identity. With one leg
+outside the small window use
+$\Tr |h^2 A| T=O(h^3)$ and $D_0^2\le2T$ against the bounded
+localized Hilbert--Schmidt norm of a fixed bounded-energy leg.
+For two high legs above a fixed upper threshold use positivity,
+since $F=0$ there. This proves the trace norm assertion. The
+coefficients including $h$ are bounded on the inner cap, so its
+contribution also vanishes.
+
+\paragraph{Errors on the annuli.}
+Use \eqref{rough} and the estimate following \eqref{HSgain},
+dividing their previous energy bounds by $h$. Away from any
+fixed compact interval in $s$ the terms that need to be summed,
+apart from terms tending to zero, are bounded by constants times
+\[
+           (Rp^2+R^2p^4)m_R + p\delta^{5/2}.
+\]
+The part from $\epsR^\beta$ as $R$ approaches $C_0h^2$ is at
+most $C C_0^{-\beta/2}$. We may take $C_0$ arbitrarily large
+after the inner cap limit. The omitted commutators cost only
+the summable tail of $C p\delta^{5/2}$ by Section 4. Moreover
+$\chi\phi_{f,h}\to\phi_f$ in $\dot H^1$ by the two endpoint
+bounds in Section~\ref{inputs} and $C^2$ convergence of the
+field on compact annuli. This handles the regular pairing in
+\eqref{approximatez}.
+
+On each fixed annulus the multiplier error $O(h)$ in
+$hv_P-p_0/\pi$ now costs $o(1)$ by \eqref{rough}, with
+central width $h L^{-d}$ and the corresponding thin count. For
+$h\Tr H_R D_0$ the central pair is likewise $o(1)$ by
+\eqref{HSgain}. Up to any small fixed spectral distance $u_*$
+the dyadic sum of the other bounds in Section 4 is
+$O(u_*+h L^{d/2})$ on this annulus. We explain the additional
+argument for the rest, where that dyadic estimate would only
+be bounded.
+
+If one energy has modulus above $u_*$, the Hilbert--Schmidt
+norm of that side of $D_0$ is $O_{u_*}(\sqrt h)$. For the
+same-sign blocks, where $D_0$ has a sign relative to $P$
+after separating $F-P$, let $T_1$ denote the absolute
+block and $J_>$ the high-energy cutoff. Split the positive
+operator into square roots. We have
+$\|J_>T_1^{1/2}\|_{\rm HS}\le\sqrt{G/u_*}$ and
+$\|T_1^{1/2}\|_{\rm HS}\le\sqrt{\Tr T}$, so their product times
+$h$ is $o(1)$. For opposite signs we have
+\begin{equation}\label{weakHS}
+                \|(1-P)H_RP\|_{\rm HS}=o(h^{-3/2}).
+\end{equation}
+In fact $H_R$ on a fixed annulus is, up to $o(1)$ in operator
+norm, a scalar multiplier plus a superposition of smooth scalar
+phase-space symbols with a compact momentum cutoff. For details,
+in \eqref{quant} retain its principal symbol and freeze the
+coefficients at the limiting potential. The radial multiplier
+symbols are continuous in $j^2$ including zero, uniformly with
+any fixed number of radial momentum derivatives on the cutoff.
+Approximate them there by smooth functions of $j^2$ in those
+norms. The one-dimensional kernel estimate in Section 3 makes
+the operator norm error uniformly small. For smooth separated
+functions of $\xi$ and $j^2$, the radial Fourier multiplier
+and the smooth functional calculus of
+$h^2(-\Delta_{\mathbb S^2}+1/4)$ give the corresponding
+ordinary phase-space symbols in a spatial chart. This last
+leading symbol rule also follows by applying the local
+resolvent expansion on the compact sphere. Finite sums of
+separated functions suffice by smooth approximation. The
+strong kernel argument used after \eqref{strongC} now gives
+\eqref{weakHS}, with $P$ in place of $F$ since $\Tr(F-P)$
+is negligible at this scale. The $o(1)$ operator error is
+harmless by the rank of $P$. Combining the last two
+Hilbert--Schmidt estimates gives $o(1)$ also for the
+opposite signs. Letting $u_*$ decrease proves
+\eqref{approximatez}.
+
+\paragraph{Completing the reverse test.}
+Equation \eqref{varycanon} applies to $B^{(M_1)}$ for fixed
+$M_1$. Indeed the same angular approximation works for the
+double commutator, since its divided norm uses only radial
+derivatives and the angular multiplier commutes with the
+radial Hamiltonian. Equivalently take its trace directly
+on the logarithmic line. Taylor expansion with the uniformly
+continuous limiting second derivatives gives the iterated
+radial Poisson bracket in operator norm up to $o(1)$.
+The trace rule for the limiting symbol follows by the angular
+approximation just used for \eqref{weakHS}. With $B=\Pi$ and
+$t=-1$, nonnegativity of the new excitation gives
+\[
+       h\Tr K^{(M_1)}D_0-G_\Pi/h
+       \le\tfrac12\int |D b^{(M_1)}|^2\dd\Sigma+o(1).
+\]
+Here $b^{(M_1)}$ is the sum of the truncated primitive symbols.
+Its derivative on the shell tends to $z_f$ in $L^2(\dd\Sigma)$.
+The partition derivatives cost at most $C p^2\delta$ on the
+two transition annuli, of squared integral $O(p^5 R^3\delta^2)$,
+vanishing at either end. Finally
+\[
+       \int\phi_f\sigma_h-J(\sigma_h)
+                  \le\frac{1}{8\pi}\int|\nabla\phi_f|^2\dd x .
+\]
+Using \eqref{one} and \eqref{approximatez} proves
+\eqref{dual}. This argument applies to minimizing spinors with
+no restriction on their angular occupations.
+
+\subsection{Why the two tests leave a gap}
+
+There is an intermediate problem which allows arbitrary changes
+of the Fermi surface and assigns the same quadratic kinetic cost
+to all of them. Define $\mathcal I$ by replacing $D b$ in
+\eqref{primal} with arbitrary $g\in L^2(\dd\Sigma)$. This is the
+static linearized Thomas--Fermi problem. It has the dual form
+\begin{equation}\label{static}
+ {\cal I}=\min_{\phi\in\dot H^1}
+ \left[\frac12\int(v-\phi)^2\dd\Sigma+
+       \frac1{8\pi}\int|\nabla\phi|^2\dd x\right].
+\end{equation}
+The minimizer $\phi_0$ exists by coercivity and is unique, hence
+radial. Its equation and the maximizing displacement are
+\[
+ -\Delta\phi_0=4\pi\frac{p(r)}{\pi^2}(v-\phi_0),
+            \qquad g_0=v-\phi_0.
+\]
+Substitution verifies duality. The two restrictions in
+Theorem~\ref{sandwich} are genuinely different, even before any
+numerical integration.
+
+\begin{proposition}\label{gapcanon}
+For the neutral Thomas--Fermi potential,
+$\mathcal L<\mathcal I<\mathcal U$.
+\end{proposition}
+\begin{proof}
+For each smooth $b$, $D b$ is orthogonal on the shell to every
+smooth function of the angular momentum $j=|x\times y|$ supported
+strictly between zero and its maximum. This follows by integration
+by parts, since $D j=0$ on the support. The same holds for $z_f$.
+If $\mathcal L=\mathcal I$, strict quadratic concavity forces a
+maximizing sequence $D b$ to converge in $L^2$ to $g_0$.
+If $\mathcal U=\mathcal I$, strict quadratic convexity in
+\eqref{static} similarly gives $z_f\to g_0$ along a minimizing
+sequence. Either equality therefore requires the same
+orthogonality for $g_0$.
+
+For a radial $g$, integration over the two signs of the radial
+velocity converts that orthogonality into
+\[
+   \int_{q_\infty>j^2}\frac{r^2g(r)}{\sqrt{q_\infty-j^2}}\dd s=0
+             \quad\text{for almost every such }j .
+\]
+The function $q_\infty$ has two monotone branches with one
+nondegenerate maximum by the neutral field equation
+\cite{thin}. Change variables to $t=q_\infty$ on each.
+The Abel transform of
+$\sum_{q_\infty=t} r^2 g(r)/|q_\infty'(s)|$ vanishes. Integrating
+once more against $(j^2-u)^{-1/2}\dd(j^2)$ from $u>0$ to the
+maximum gives $\pi$ times its integral over $t>u$ by the beta
+integral. This change of order holds also for the absolute
+integral at every $u>0$ below the maximum. Thus for $g=g_0$
+\begin{equation}\label{constraintpair}
+         \sum_{q_\infty=t}\frac{r^2g_0(r)}{|q_\infty'(s)|}=0 .
+\end{equation}
+We can use point values on both open branches by the radial
+equation for $\phi_0$.
+
+Near zero $\phi_0=o(r^{-1/2})$ by radial finite Dirichlet
+energy, as follows by integrating the derivative to a small
+fixed radius. There $q_\infty\sim 2r$, $q_\infty'\sim q_\infty$
+and $g_0\sim\sqrt{2/r}/\pi$. At the other end
+$p(r)\sim c r^{-2}$ with $c>0$, $q_\infty\sim c^2 r^{-2}$
+and $q_\infty'\sim-2q_\infty$. Therefore the inner contribution in
+\eqref{constraintpair} is $O(\sqrt t)$ and the outer value of
+$g_0$ must be $O(r^{-5})$. It follows that
+$\phi_0\sim c/(\pi r^2)$ there, while its equation gives
+$-\Delta\phi_0=O(r^{-7})$. Twice integrating the radial equation
+yields $\phi_0=c_1/r+O(r^{-5})$, a contradiction.
+\end{proof}
+
+Both gaps have a quantitative test. For an invariant
+$\psi(j)$ with nonzero pairing against $g_0$, subtract the
+optimum in \eqref{static} or its primal form by completing
+squares. In each case orthogonality and Cauchy--Schwarz give
+\[
+ \min(\mathcal I-\mathcal L,\mathcal U-\mathcal I)
+       \ge \frac{|\langle g_0,\psi\rangle_\Sigma|^2}
+                    {2\|\psi\|_\Sigma^2}>0.
+\]
+In particular \eqref{double} does not identify the limit of
+$d_h$ with $\mathcal I$, nor does the strict gap prove that
+$d_h$ oscillates. To discriminate between these possibilities
+one needs the cost of moving occupation \emph{between} quantized
+families of trajectories.
+
+\subsection{Numerical evaluation on the energy surface}
+Set $u=x\cdot y/(r p(r))$ on the shell, and let brackets denote
+uniform averaging in $-1<u<1$. Use
+\[
+ \eta=-(\log p(r))',\qquad
+ \chi=\frac{4r^2p(r)}{3\pi},\qquad
+ \dd m=\frac{4}{3\pi}r^3p(r)^3\dd s .
+\]
+Here $\dd m$ is a probability measure. For a generator
+$b=r\,B(s,u)/\pi$ with $B$ odd in $u$ put
+\[
+ D b=\frac{p(r)}\pi G,\qquad
+ G=u(B+\partial_s B)+(1-\eta)(1-u^2)\partial_u B,\qquad
+ M=3\langle u B\rangle .
+\]
+The formula follows from $\dot s=p(r)u/r$ and
+$\dot u=p(r)(1-\eta)(1-u^2)/r$. The integrated charge
+of $\rho_{Db}$ inside $r$ is $4r^3p(r)^2M/(3\pi^2)$,
+by angular integration by parts. Newton's theorem and integration
+in $s$ hence give for the objective in \eqref{primal}
+\begin{equation}\label{gal}
+  \frac{1}{2\pi^2}\int
+       \big(2\eta M-3\langle G^2\rangle-\chi M^2\big)\dd m .
+\end{equation}
+Smooth bounded $B$ with bounded first derivatives can be cut off
+first at both radial ends and then in a neighborhood of the
+energy surface, so these tests are limits of admissible ones.
+For $B=u F(s)$ the sum of the two quadratic costs inside the
+integral reduces, after integration by parts, to
+$\eta F^2+3(F'+\eta F)^2/5$. This also follows by a direct
+radial deformation $x\mapsto x-h^2 x F/(\pi p(r))$.
+One way to check the identity is to use
+$\eta'=2\eta^2-\eta-\chi$ and
+$(\log(\dd m/\dd s))'=3(1-\eta)$.
+
+For \eqref{static} put $\phi=(p(r)/\pi)Y(s)$. Its objective is
+\begin{equation}\label{gal2}
+ \frac{1}{2\pi^2}\left[
+    3\int(1-Y)^2\dd m+
+    \int r p(r)^2(Y'-\eta Y)^2\dd s\right].
+\end{equation}
+In \eqref{dual} the allowed profiles are
+$Y=1-(1-\eta)r p(r)^2 f(q_\infty)$. Thus all three quadratic
+calculations use the same neutral field.
+
+
+For the opposite bounds in the numerical comparison we also
+used two square completions. Any invariant $\psi(j)\in L^2$
+and any $\phi$ as in \eqref{static} give
+\[
+ {\cal L}\le \tfrac12\|v-\phi-\psi\|_\Sigma^2
+             +\tfrac1{8\pi}\|\nabla\phi\|_2^2 .
+\]
+Indeed $\int \psi D b\dd\Sigma=0$. In the other direction,
+for arbitrary $g\in L^2(\dd\Sigma)$ and $\omega(q_\infty)\in L^2$,
+\[
+ {\cal U}\ge\int v g\dd\Sigma-\tfrac12\|g-\omega\|_\Sigma^2-J(\rho_g).
+\]
+This time $\int z_f\omega\dd\Sigma=0$ since the radial
+integrand is a function of $q_\infty$ times $q_\infty'\dd s$,
+with the two branches traversed in opposite directions. Split
+$v=\phi_f+z_f$ and use the Coulomb inequality for $\phi_f$.
+The larger radial test class here is useful. Restricting this
+last subtraction to functions of $j$ loses about $2.6$ mHa in
+the numerical lower test for $\mathcal U$.
+
+\begin{table}[ht]
+\centering
+\caption{Complementary trial values in mHa per electron. The
+inequalities apply to exact integrals. The displayed decimals
+are floating-point quadratures, not interval enclosures.}
+\label{tab:canon}
+\begin{tabular}{lrr}
+\toprule
+Surface problem & From below & From above\\
+\midrule
+Orbital displacements $\mathcal L$ & 37.122995 & 37.122995\\
+Static response $\mathcal I$       & 39.865879 & 39.865879\\
+Virial bound $\mathcal U$          & 43.993960 & 43.994084\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first lower test we expand $B$ in 32 odd Legendre
+polynomials in $u$, with coefficients of degree at most 23 in
+$\tanh(s/3)$. The single angular mode $B=uF$ already gives
+$35.645$ mHa, compared with $15.859$ mHa from global dilation.
+For the complementary test take
+$\psi(j)=j^2$ times a polynomial of degree at most 35 in $j$.
+In the static problem use $Y$ polynomial in
+$x=(1+\tanh(s/4))/2$, vanishing at $x=0$, of degree 24.
+For its primal test and that for $\mathcal U$ take
+$g=(p(r)/\pi)[M'+(3-2\eta)M]/3$ where $M$ has degree at
+most 48 in $\tanh(s/2.6)$. Its cumulative charge is the one
+used in \eqref{gal}. Take $\omega$ proportional to $q_\infty$
+times a polynomial of degree at most 35 in
+$q_\infty/(q_\infty+0.24)$. The upper test for $\mathcal U$
+uses $f$ of degree 64 in $q_\infty/(q_\infty+0.06)$ with
+$f(0)=1$. All normalizations are fixed by the field. The three
+scripts \texttt{phase\_trial.py}, \texttt{phase\_dual.py} and
+\texttt{phase\_bracket.py} give the basis and integration checks.
+

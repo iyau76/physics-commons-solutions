@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\epsR}{\epsilon}
+\title{A radial virial identity for the exchange potential\\
+and orbital relaxation of neutral atoms}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Dirac exchange potential of a neutral atom has a logarithmically
+divergent Dirichlet integral in the Thomas--Fermi limit. Duality
+against electrostatic energy alone would therefore allow orbital
+relaxation to contribute to the exchange logarithm. We identify
+its singular part on the Fermi surface as a derivative along
+classical orbits. The primitive is a Fourier multiplier in the
+logarithm of radius. A double commutator and positivity control
+its trace even for one-body matrices which do not commute with
+the Hartree Hamiltonian. With the local one-body estimates
+specified below, this bounds the gain from relaxing the Hartree
+orbitals in unrestricted Hartree--Fock theory by $O(Z)$.
+A separate consequence is a comparison of the many-body energy
+with the Hartree reference energy including its Fock square
+at logarithmic accuracy, without reference to a Kohn--Sham potential.
+In paired spherical calculations up to $Z=1{,}404{,}928$,
+freezing the subshell populations gives a gain close to the
+optimal classical orbital trial. Allowing their redistribution
+produces a fluctuating additional gain.
+\end{abstract}
+
+\section{The comparison}
+
+Use $h=Z^{-1/3}$, $L=1+\log(1/h)$, coordinates $x=x_{\rm phys}/h$
+and one-electron energy units $h^{-4}$ hartree. The spin multiplicity
+is two. The radial neutral Hartree minimizer $F$ and its Hamiltonian
+$A$ are as in \cite{hr}. In particular
+\[
+ A=-h^2\Delta/2-W(r),\quad W=1/r-h^3n_F*|\cdot|^{-1}-\lambda,\qquad
+ P=\one_{A<0}\le F\le\one_{A\le0}.
+\]
+Here $r=|x|$, $\lambda\ge0$, $n_F$ is spin summed, and $F$ acts
+on both spins. $F$ can have partial occupations. For any
+one-body contraction $0\le B\le1$, $\Tr B=\Tr F=Z$, set
+\[
+ G=\Tr A(B-F),\quad U=h^3 J(n_B-n_F),\quad
+ J(n)=\tfrac12\iint n(x)n(y)|x-y|^{-1}\dd x\,\dd y.
+\]
+Both $G$ and $U$ are nonnegative. Let $v_P=(3n_P/\pi)^{1/3}$
+be the magnitude of the derivative of the Dirac exchange energy.
+The linear estimate in \cite{ord} bounds $h^3|\int v_P(n_B-n_F)|$
+by a quantity of order $hL$ when $G+U=O(hL)$.
+Our purpose is to remove the logarithmic loss.
+
+\begin{theorem}\label{vir}
+Assume the one-body inputs in Section~\ref{inputs}.
+For any fixed $d\ge0$, if $G\le hL^d$ then
+\begin{equation}\label{save}
+ h^3\left|\int v_P(n_B-n_F)\right|
+ \le C(h+\sqrt{hG}+\sqrt{hU}).
+\end{equation}
+No symmetry of $B$ or pointwise bound on its density is needed.
+\end{theorem}
+
+To see why an improvement is possible, put $s=\log r$ and
+$q(s)=2r^2 W(r)$. The positive classical momentum is
+$p_0=\sqrt q/r$. At small radii $q\sim2r$, $q'\sim 2r$,
+where primes denote $s$ derivatives. The singular part of $p_0$
+is therefore
+\begin{equation}\label{sing}
+        v_{\rm c}=\frac{q'\sqrt q}{2r^2}.
+\end{equation}
+Only allowed radii with $q>0$ will be used. In logarithmic radial
+coordinates the classical radial Hamiltonian at angular momentum
+$j$ reads
+\[
+ a(s,\xi)=\frac{\xi^2+j^2-q(s)}{2r^2},\qquad
+ b_j(\xi)=\int_0^\xi\sqrt{t^2+j^2}\dd t .
+\]
+Here $\xi$ is radial momentum times radius. On $a=0$,
+\begin{equation}\label{primitive}
+ \{a,b_j\}=\partial_\xi a\,\partial_s b_j
+                -\partial_s a\,\partial_\xi b_j
+            =v_{\rm c}.
+\end{equation}
+In particular the contribution of \eqref{sing} integrates to
+zero over a radial period, independently of the angular momentum.
+The two parts of an orbit at equal $q$ have opposite signs of
+$q'$. The primitive retains this cancellation without needing
+to follow trajectories for a long time. Its regularity at
+zero angular momentum will only be used away from $\xi^2+j^2=0$.
+
+\section{Local inputs and the regular part}\label{inputs}
+On overlapping dyadic annuli $r\asymp R$ write
+\[
+ p=R^{-1/2}\ (R\le1),\qquad p=R^{-2}\ (R>1),\qquad
+ \delta=Rp,\quad \epsR=h/\delta,\quad M=\epsR^{-3}.
+\]
+Constants may depend on fixed annular enlargements. Use the
+range $C_0h^2\le R\le h^{-1/2}$ with $C_0$ a sufficiently large
+constant. We record the inputs from \cite{hr,ord} to make clear
+the spectral resolution needed here.
+\begin{enumerate}
+\item $q\asymp\delta^2$, $|q'|+|q''|\le C\delta^2$ and
+$|\pi h v_P-p_0|\le Ch/R$ on these annuli. At small $r$,
+$q=2r+O(r^2)$ with the same error after up to two derivatives.
+Use Newton's theorem, the radial Poisson equation and the exterior
+charge lemma. For the sharp $O(\epsR)$ relative error in the
+diagonal use the spectral comparison of \cite{br} after the
+smoothing step of \cite{hr}. We recall the argument. In annular
+units the smooth comparison differs in potential by
+$O(\epsR^{1+\kappa})$ globally and is smooth on the enlarged
+patch. Write the difference of the projections as the difference
+of the two products across opposite signs, one sign from each
+operator. The two central intervals of width $\epsR$ cost
+$O(M\epsR)$ on the diagonal by Cauchy--Schwarz. On other pairs
+at larger distance $u\in[\epsR,1]$ from zero, the overlap norm
+is at most $C\epsR^{1+\kappa}/u$ by spectral separation.
+Indeed the overlap solves the Sylvester equation with the
+potential difference on its right side, inverted by integrating
+the two decaying semigroups. The two evaluation vectors cost
+at most $CMu$ together. At positive energies of size $u>1$
+use $C M u^{3/4}$ instead with the whole negative leg, and
+for deep negative energies with bounded positive leg use $CM$.
+These estimates sum to $O(M\epsR)$, with the same argument
+for partial filling at zero. The local Weyl error of the
+smooth comparison also has this order.
+\item The localized trace of $\one_{A\le C p^2}$ is $O(M)$.
+For a sufficiently small fixed $c_0>0$, the window
+$|A|\le p^2 u$, $0<u\le c_0$, costs $C M\max(u,\epsR)$.
+We also use the integrated moving window in \cite{hr} at
+$u_0=\epsR f_R$, where $f_R=\max(R,\epsR)^\sigma$ if $R<1$
+and $f_R=1$ otherwise, for some fixed small $\sigma>0$.
+Its trace on an enlarged annulus is at most $C M\epsR m_R$,
+where $m_R=R^\beta+\epsR^\beta$ inside one and $m_R=1$
+outside for a fixed $\beta>0$.
+\item The occupied diagonal is bounded by $Ch^{-6}$ on the
+inner cap $r\lesssim C_0 h^2$, and by $C$ on the outer cap
+$r\gtrsim h^{-1/2}$ by local elliptic estimates. The total
+outer mass of $F$ is $O(h^{-3/2})$. The total number
+of holes, including $F-P$, is $O(h^{-2})$. Indeed on the
+displayed annuli the low part costs $CM\epsR$ and the high part
+$CG/(p^2\epsR)$ by the energy moment. Sum these bounds for
+$P(1-B)P+F-P$, using domination by $F$ on the end caps.
+The positive-side count is the same by trace.
+\end{enumerate}
+
+Take a real partition $\chi_R(s)$ of bounded overlap, with
+$\sum_R\chi_R^2=\chi=1$ except at the end caps, and $\chi$
+vanishing on slightly smaller caps. All $s$ derivatives are bounded
+uniformly. The end caps in $h^3\int v_P(n_B-n_F)$ cost $O(h)$.
+On the outer one the preceding count applies using
+$B\le2(PBP+(1-P)B(1-P))$. On the inner one split at
+$A=C h^{-2}$. The low spectral projector has bounded local mass
+by Coulomb scaling and the high part has mass at most $Ch^2G$.
+The scalar function
+\[
+             \chi(p_0-v_{\rm c})=\chi p_0(1-q'/(2r))
+\]
+has uniformly bounded Dirichlet integral. It and its first $s$
+derivative are $O(\sqrt r)$ inside one, and $O(r^{-2})$
+outside. Thus electrostatic duality bounds its pairing with
+$h^2(n_B-n_F)$ by $C\sqrt{hU}$.
+
+We will use a local trace estimate twice. Set $D=B-F$, $Q=1-P$
+and $T=P(1-B)P+QBQ+F-P$. We have
+$D^2\le2T$, $0\le T\le 2$ and $\Tr |A|T=G$.
+For any bounded operator $E_R$ cut off in both spatial arguments
+to the enlarged annulus, with norm at most $e_R$, one has
+\begin{equation}\label{rough}
+ |\Tr E_R D|\le
+ C e_R\left[M\epsR m_R+
+       \frac{\sqrt{M G}}{p} L f_R^{-1/2}+G/p^2\right].
+\end{equation}
+For a proof pair the central interval $|A|\le p^2u_0$ with
+itself using its localized trace. Sort the other blocks by the
+larger energy distance $p^2u$ in dyadic units up to $c_0p^2$.
+On that side the Hilbert--Schmidt norm of the projected $D$
+is at most $C\sqrt{G/(p^2u)}$. On the smaller side the localized
+spectral projection has squared Hilbert--Schmidt norm at most
+$C M\max(u,\epsR)$. There are at most $CL$ groups. For the
+remaining blocks with a negative leg or a bounded positive
+leg, use the full $O(M)$ local mass of this leg if the other
+one is high. If only the negative leg is high use $O(M)$ for
+the bounded positive leg. Two high positive legs cost $CG/p^2$
+by positivity. This proof works for localized kernels as well
+as multipliers.
+
+With $e_R=C h/R$ the error in replacing $\pi h v_P$ by $p_0$,
+after multiplication by $h^2$, sums to $O(h)$ by \eqref{rough}.
+Indeed the first term costs $C h R p^2 m_R$, summable because
+$Rp^2=1$ at small $R$ and $R^{-3}$ at large $R$. The second costs
+$C h^{3/2}\sqrt{G}\,L\sqrt{\delta/f_R}$ per annulus,
+and the last sums to $C h^{3/2}G$. It remains to estimate
+$h^2\Tr\chi v_{\rm c}D$.
+
+\section{Quantization on the logarithmic line}
+
+After angular decomposition use $r^{3/2}\psi(r)$ in $L^2(\dd s)$.
+With $D_s=-\ii h\partial_s$ and $j=h(l+1/2)$, the exact operator is
+\begin{equation}\label{radial}
+         A=\tfrac12 r^{-1}(D_s^2+j^2-q)r^{-1}.
+\end{equation}
+The $1/2$ in $j$ includes the change in the radial measure.
+Choose a smooth compact cutoff of $(\xi^2+j^2)/\delta^2$ in
+$(0,\infty)$ equal to one on a neighborhood of all
+$q/\delta^2$ on enlarged annuli. Denote the product of $b_j$
+with this cutoff by $b_{R,j}$ and set
+\[
+ B_R=\chi_R b_{R,j}(D_s)\chi_R,\qquad
+ K_R=\tfrac{\ii}{h}[A,B_R].
+\]
+The letter $B_R$ is used only for this test operator. It does
+not denote a compression of the contraction $B$. In units
+$\xi=\delta z$ the multiplier divided by $\delta^2$ and all
+its $z$ derivatives are bounded uniformly in $j$. In particular
+no derivative in angular momentum is needed at $j=0$.
+
+\begin{lemma}\label{quantize}
+The tests have norms
+\begin{equation}\label{knorm}
+ \|B_R\|\le C\delta^2,\quad
+ \|K_R\|\le C p^2\delta,\quad
+ \|[B_R,[A,B_R]]\|\le C p^2\delta^4\epsR^2.
+\end{equation}
+There is an identity
+\begin{equation}\label{quant}
+ \sum_R K_R=\chi v_{\rm c}+\sum_R H_R+E_{\rm end},
+\end{equation}
+where $E_{\rm end}$ is supported on the two endpoint patches
+with respective operator norms $C p^2\delta$. Both arguments of
+$H_R$ are localized to the enlarged patch, with
+\begin{equation}\label{hnorm}
+ \|H_R\|\le C p^2\delta,\qquad
+ \|H_R\one_{|A|\le p^2u}\|\le C p^2\delta(u+\epsR)
+      \quad (0<u\le c_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In units $s-\log R$, momentum $\xi/\delta$, energy $p^2$,
+the parameter is $\epsR$. The coefficients of \eqref{radial}
+in these units and their first two derivatives are bounded
+for $j/\delta$ bounded. The multiplier kernel in $B_R/\delta^2$
+is bounded by $C_m\epsR^{-1}(1+|s-t|/\epsR)^{-m}$,
+also after scaled derivatives. Commuting with a coefficient
+therefore gives one $\epsR$ and a second commutation gives two.
+For example the second difference of a multiplication coefficient
+in a double commutator has its linear Taylor terms cancel for
+constant cutoffs by symmetry of convolution in the two increments.
+Replacing any shifted cutoff by its value at the starting point
+costs another increment. The same argument after moving the
+derivatives in the kinetic term onto the kernels and cutoffs
+gives \eqref{knorm}. Equivalently the first commutator, divided
+by $p^2\delta$, is its Poisson symbol in left quantization
+with norm error $O(\epsR)$, and this symbol has one bounded
+spatial derivative and arbitrary bounded momentum derivatives.
+A further commutator with $B_R/\delta^2$ costs $O(\epsR)$
+including the first error. These assertions follow by Taylor
+expanding a coefficient once with quadratic remainder in the
+kernel bound and integrating absolute values. The operators
+vanish for $j/\delta$ above the multiplier cutoff.
+
+For the first commutator the principal symbol in original units is
+\[
+             \{a,\chi_R^2 b_{R,j}\}.
+\]
+Near $a=0$ the multiplier cutoffs on all meeting patches equal
+one. The contributions from differentiating $\chi_R^2$ sum to
+$\xi r^{-2}\chi'(s)b_j(\xi)$. Remove this term with a smooth
+momentum cutoff around the shell at the two ends. Its quantization
+has the asserted endpoint bounds. Away from endpoints the
+sum of the symbols agrees with $\chi v_{\rm c}$ on the shell
+by \eqref{primitive}. Subtract this multiplier and repartition
+the remaining symbol in $s$. After division by $p^2\delta$
+it is a bounded symbol $d_R$ vanishing at $a=0$.
+
+Here is a precise justification of the band gain. In the rescaled
+variables $d_R=c_R(a/p^2)$, with $c_R$ a multiplier symbol of order
+$-2$ in momentum, uniformly for all angular channels. In a fixed
+neighborhood of the shell this is smooth division in
+$(\xi^2+j^2)/\delta^2$ for the difference
+$\sqrt{\xi^2+j^2}-\sqrt q$; the remaining term is proportional
+to $a$ itself. The differentiated-partition contribution has
+been removed on this neighborhood. Away from it divide directly,
+including for large $j/\delta$. The quotients and their first
+spatial derivatives have uniformly bounded momentum derivatives
+with the corresponding symbol decay. To keep spatial supports,
+insert a smooth right cutoff $\zeta_R$ equal to one on a
+neighborhood of the left support. At this stage all the original
+kernels outside such cutoffs cost $O(\epsR^m)$ for any fixed $m$
+in normalized operator norm and can be retained in the enlarged
+patch.
+
+
+In operator norm, left quantization of $d_R$ with this right
+cutoff equals
+$\operatorname{Op}_{\epsR}(c_R)(A/p^2)\zeta_R+O(\epsR)$.
+One direct check uses dyadic frequencies
+$\lambda\asymp1+|\xi|/\delta+j/\delta$. On each piece the quotient
+kernel has norm in the Schur test at most $C\lambda^{-2}$,
+its first moment costs a further $\epsR/\lambda$ and the
+differential operator costs at most $C\lambda^2$ after integration
+by parts. The product error is bounded by
+$C\epsR/\lambda$, summable. Equivalently one may use a low
+piece $|\xi|/\delta\lesssim1+j/\delta$ followed by a dyadic
+partition in $|\xi|/\delta$. Commuting the cutoff through $A$
+costs $O(\epsR)$ on the low-energy band by the local energy
+estimate for a bounded band. This proves \eqref{hnorm}.
+All the $O(\epsR)$ terms may be assigned to the patches where
+they were produced, since the first and repartitioned formulas
+have bounded spatial overlap.
+\end{proof}
+
+\section{Summation against changes of occupation}
+\begin{proof}[Proof of Theorem~\ref{vir}]
+Estimate the last two terms of \eqref{quant} first. At the
+inner end use its bounded local mass. At the outer end the
+mass of $B+F$ on the enlarged patch is $O(h^{-2})$, as above.
+Thus the cost of $h^2\Tr E_{\rm end}D$ is $O(h)$.
+
+For $\Tr H_R D$, the central--central contribution to
+\eqref{rough} gains $\epsR$ by \eqref{hnorm}: use the localized
+Hilbert--Schmidt norm on one side of the band and, on the
+other side, a Hilbert--Schmidt version of the band gain. To be
+explicit, with $J_u=\one_{|A|\le p^2u}$ one has
+\begin{equation}\label{HSgain}
+ \|H_R J_u\|_{\HS}\le C p^2\delta(u+\epsR)
+        \|\widetilde\chi_R J_u\|_{\HS}.
+\end{equation}
+Here $\widetilde\chi_R$ equals one on an enlargement. In the
+factorization just proved, $\|\zeta_R A J_u\|_{\HS}
+\le p^2u\|\zeta_R J_u\|_{\HS}$. The squared localized gradient
+trace is bounded by the enlarged local mass in rescaled units,
+using the equation on the band and integration by parts.
+The bounded error terms have right cutoffs as well. These facts
+prove \eqref{HSgain}, including when $u=u_0$.
+The same argument works for $H_R^*$, since the adjoint has the
+same principal symbol with $O(\epsR)$ error. Alternatively take
+the Hermitian parts in \eqref{quant}.
+
+Repeat the proof of \eqref{rough}. For a group with larger
+distance $p^2 u$, $u_0\le u\le c_0$, use \eqref{HSgain} on
+the smaller leg. The extra cost relative to the common factor
+$p^2\delta\sqrt{MG}/p$ is then at most
+\[
+       C(u+\epsR)\sqrt{\max(u,\epsR)/u}.
+\]
+The dyadic sum is bounded, since below $\epsR$ it is at most
+$C\epsR/\sqrt{f_R}$. We conclude
+\[
+ h^2|\Tr H_R D|
+ \le C h^2p^2\delta\left(M\epsR^2 m_R+\sqrt{M G}/p+G/p^2\right).
+\]
+The three costs on the right are $C h R^2p^4 m_R$,
+$C\sqrt{hG}\,p\delta^{5/2}$ and $C h^2\delta G$.
+They sum to $O(h+\sqrt{hG})$. In particular the coefficient
+$p\delta^{5/2}$ is $R^{3/4}$ at the nucleus and $R^{-9/2}$
+in the tail.
+
+It remains to estimate the commutators. As $F-P$ lies at zero,
+it gives zero trace against $K_R$. Split $B-P$ with respect to
+$P,Q$. The opposite-sign terms admit an exact energy weight:
+\begin{align*}
+ \int_{a<0\le b}(b-a)\|\dd P_b B_R\dd P_a\|_{\HS}^2
+ &=\tfrac12\Tr P[B_R,[A,B_R]]\\
+ &\le C M p^2\delta^4\epsR^2 ,
+\end{align*}
+where $\dd P_a$ is the spectral resolution of $A$ and the
+integral uses the joint Hilbert--Schmidt spectral measure.
+This follows by cancellation of the occupied pairs, with
+\eqref{knorm} and the local trace bound. The same integral
+with $B$ in place of $B_R$ is at most $G$, since
+$QBPBQ\le QBQ$ and $PBQBP\le P(1-B)P$.
+Cauchy--Schwarz and the factor $h^2/h$ give at most
+$C\sqrt{hG}\,p\delta^{5/2}$.
+
+On each diagonal block the change has one sign. Write $T_1$
+for its absolute value. Split at $|A|=p^2\epsR$ by $J=J_{\epsR}$
+and $J'=1-J$. Two high legs cost
+$C h^2p^2\delta\,G/(p^2\epsR)=C h\delta^2G$.
+A mixed pair costs
+\[
+ C h^2 p^2\delta \sqrt{M\epsR}\sqrt{G/(p^2\epsR)}
+   =C\sqrt{hG}\,p\delta^{5/2}
+\]
+by applying the Hilbert--Schmidt inequality to $T_1^{1/2}$
+on both sides and localizing the low leg. For two low legs
+keep the commutator. Use
+$\|AJT_1^{1/2}\|_{\HS}\le p\sqrt{\epsR G}$ and
+$\|B_R JT_1^{1/2}\|_{\HS}\le C\delta^2\sqrt{M\epsR}$.
+After multiplication by $h^2/h$ this gives the same last bound.
+All sums converge with the required estimates. Restoring
+$p_0/\pi$ and the regular part proves \eqref{save}.
+\end{proof}
+
+
+\section{Consequences and their inputs}
+
+For a matrix $B$ use the positive Fock square $X(B)$ with
+factor $1/2$, its derivative $K_B(x,y)=B(x,y)/|x-y|$, and put
+\[
+ {\cal E}(B)=\Tr(-h^2\Delta/2-1/r)B+h^3J(n_B),\qquad
+ E_{\rm ref}={\cal E}(F)-h^3X(F).
+\]
+These are scaled energies. If $F$ is fractional, $E_{\rm ref}$
+is a matrix expression, not an assertion of determinantal
+representability. Write $H=h^4 E_{\rm HF}$ and
+$E=h^4 E_{\rm gs}$ for the unrestricted Hartree--Fock and true
+neutral ground energies.
+
+\begin{corollary}\label{hf}
+In addition to the inputs of Theorem~\ref{vir}, use the budget
+of \cite{ord} for an averaged minimizing determinant and the
+\emph{one-body} estimates of Proposition 2 of \cite{tr}.
+Then
+\[
+ ch\le E_{\rm ref}-H\le Ch,\qquad
+ G_\Pi+h^3J(n_\Pi-n_F)\le Ch
+\]
+for every minimizing determinant $\Pi$, before symmetry averaging.
+In physical units the energy gain is $O(Z)$.
+\end{corollary}
+
+\begin{proof}
+Occupation rounding with nonpositive pair covariances gives
+$H\le E_{\rm ref}$. Indeed the direct minus exchange integral
+of any two orbitals is nonnegative. The hypotheses needed in
+\cite{ord} for the spherical average, including the orbital
+density subsolution, are checked in the determinant section of
+\cite{lc}. Its $G$ equals $G_\Pi$ by rotation invariance. Thus
+$G_\Pi=O(hL)$ without a density estimate for a nonspherical
+individual determinant. Proposition 2 of \cite{tr} says that for
+$B=\Pi,F$,
+\begin{equation}\label{one}
+ h^3\left[X(B-P)+|\Tr(K_P-v_P)(B-P)|\right]=o(h).
+\end{equation}
+Expanding $X$ about $P$, then applying \eqref{save} to $\Pi$,
+gives
+\[
+ G_\Pi+U_\Pi\le h^3(X(\Pi)-X(F))
+ \le C\big(h+\sqrt{hG_\Pi}+\sqrt{hU_\Pi}\big).
+\]
+For the lower bound on the gain use a dilation. With
+$T_F=\Tr(-h^2\Delta/2)F$ let $F_\alpha$ be the matrix obtained
+by replacing each orbital $u$ by $\alpha^{3/2}u(\alpha x)$.
+Only the kinetic term is quadratic in $\alpha$, the other
+terms are linear. Stationarity of the Hartree energy gives
+\[
+ H\le {\cal E}(F_\alpha)-h^3X(F_\alpha)
+    =E_{\rm ref}+T_F(\alpha-1)^2-h^3 X(F)(\alpha-1).
+\]
+Minimization in $\alpha$ gives a saving of at least
+$h^6 X(F)^2/(4T_F)$. Here $T_F=O(h^{-3})$ by the kinetic
+inequality, while $X(F)\ge c h^{-4}$ already on a fixed
+allowed annulus by the local Fermi kernel limit. In particular
+the order of the upper bound cannot be decreased.
+With only the weaker $o(hL)$ remainder
+in \eqref{one}, the same argument gives $o(hL)$ in both conclusions.
+\end{proof}
+
+\begin{corollary}\label{mb}
+Use the ground-state budget of \cite{ord}, the one-body comparison
+\eqref{one} with remainder $o(hL)$ and the source reduction,
+uniform-gas calculation and trial state of \cite{lc}. No local
+kinetic multiplier or fixed-density release estimate is needed.
+For $g=2(1-\log2)/\pi^2$ the ground matrix $\gamma$ obeys
+\begin{align*}
+ E&=E_{\rm ref}-g h\log(1/h)+o(hL),\\
+ G_\gamma&=g h\log(1/h)+o(hL),&
+ h^3J(n_\gamma-n_F)&=o(hL).
+\end{align*}
+If one also uses the fixed-density release estimate of \cite{lc},
+then every kinetic minimum at the spherical ground density has
+$G_0=o(hL)$.
+\end{corollary}
+
+\begin{proof}
+As in \cite{lc}, $o_*(hL)$ denotes an error whose limsup after
+division by $hL$ can be made arbitrarily small with the auxiliary
+cutoffs. Use the high-energy four-excitation source $S$,
+$\Theta=\tauF_4^{-1}S$ and $\Vs=\langle S,\Theta\rangle$
+of that paper. The fixed-density part of the comparison is not
+used at first. The reduction to the source and the estimate
+of its free leg by the full excitation norm give
+\[
+ h^3(I+X(P)+\Tr K_P(\gamma-P))
+ \ \ge\ 2\Re\langle\ann(S)\rangle-o_*(hL)
+ \ \ge\ -2\sqrt{\Vs G_\gamma}-o_*(hL).
+\]
+Here $I$ is the true pair expectation less the direct energy
+in scaled coordinates. The last inequality is Cauchy--Schwarz
+in the three remaining excitation indices and the energy-weighted
+free index, exactly as in the section on the band vacuum of
+\cite{lc}. One may even replace $G_\gamma$ there by its portion
+on the support of the free legs. By \eqref{save},
+$G_\gamma+U_\gamma=O(hL)$ and the one-body expansion,
+\[
+ E\ \ge\ E_{\rm ref}-\Vs+
+       (\sqrt{G_\gamma}-\sqrt{\Vs})^2+U_\gamma-o_*(hL).
+\]
+The trial state of \cite{lc} may start directly with $F$.
+Round only the zero level to a determinant of the prescribed
+number with mean energy at most $E_{\rm ref}$, then put the
+correction $-\Theta$ on the high-energy vacuum, as in that proof.
+No clearing of modes or trace repair is needed. Its upper bound
+is $E_{\rm ref}-\Vs+o_*(hL)$. Since
+$\Vs=g h\log(1/h)+o_*(hL)$, the two nonnegative terms vanish at
+logarithmic precision. With the fixed-density estimate the same
+square completion instead gives
+\[
+ E\ge E_{\rm ref}-\Vs+
+      (\sqrt{G_\gamma-G_0}-\sqrt{\Vs})^2+U_\gamma+G_0-o_*(hL).
+\]
+Only the trace and density of a kinetic minimizer enter $G_0$
+in addition to its common kinetic minimum.
+\end{proof}
+
+\begin{corollary}\label{end}
+If the linear many-body comparison in \cite{linear} also holds,
+then for any kinetic minimizer $B_0$ at the spherically and spin
+averaged interacting ground density $n$,
+\[
+ G_0+U_0=O(h).
+\]
+Moreover, with $J_x(m)=\tfrac34(3/\pi)^{1/3}\int m^{4/3}$,
+\begin{align*}
+ h^3(J_x(n)-J_x(n_F))
+ &=h^3(X(B_0)-X(F))+o(h)\\
+ &=E_{\rm ref}-H+G_0+U_0+o(h).
+\end{align*}
+The same identity holds with $B_0$ replaced by an unrestricted
+Hartree--Fock minimizer and $n$ by its individual density, using
+only the hypotheses of Corollary~\ref{hf}. In both cases the
+increase in $J_x$ in physical units is bounded above and below
+by positive multiples of $Z$. If, in addition, the restricted
+pair estimate in \cite{tr} holds, then the physical $-E_x[n_Z]$
+exceeds $h^{-1}X(F)$ by an amount of this same order.
+\end{corollary}
+
+\begin{proof}
+For the kinetic minimizer, the determinant comparison in
+\cite{linear} gives
+\[
+ {\cal E}(B_0)-h^3\{X(P)+\Tr K_P(B_0-P)\}=H+o(h).
+\]
+By \eqref{one} and the linear and quadratic estimates of Proposition 2
+in \cite{tr}, for either matrix $B$ of the statement this implies
+\begin{align*}
+ H&=E_{\rm ref}+G_B+U_B-h^3(X(B)-X(F))+o(h),\\
+ h^3(X(B)-X(F))&=h^3\int v_P(n_B-n_F)+o(h)
+                =h^3(J_x(n_B)-J_x(n_F))+o(h).
+\end{align*}
+For the determinant the first equality is exact. Use
+$H\le E_{\rm ref}$ and absorb the square roots in \eqref{save}.
+Corollary~\ref{hf} supplies the strictly positive lower bound.
+For the last assertion, \cite{tr} replaces the Fock square
+$h^{-1}X(B_0)$ by $-E_x[n_Z]$ with $o(Z)$ error.
+\end{proof}
+
+There is a useful separation of questions here. The first two
+comparisons locate the energy cost of adjusting a deterministic
+reference sea. They do not evaluate the pair expectation in an
+ensemble minimizing kinetic energy at fixed density. The phase
+example of \cite{ph} explains why that extra question matters at
+linear accuracy.
+
+\input{canonical}
+\input{active_gain}
+\input{paired}
+\begin{thebibliography}{9}
+\bibitem{thin} Z. Wen, \emph{The thin spectral layer of a neutral
+atom and its particle--hole content}, companion draft \texttt{shell.pdf}.
+\bibitem{hr} Z. Wen, \emph{The exchange logarithm at the self-consistent
+density of a neutral Hartree atom}, companion draft \texttt{hartree.pdf}.
+\bibitem{ord} Z. Wen, \emph{A logarithmic upper bound for the magnitude
+of atomic correlation energy}, companion draft \texttt{order.pdf}.
+\bibitem{br} Z. Wen, \emph{Transfer of the Fock logarithm
+to an interacting atom and its kinetic minimizers},
+companion draft \texttt{bridge.pdf}.
+\bibitem{tr} Z. Wen, \emph{Exchange to order $Z$ at the interacting
+neutral atomic density}, companion draft \texttt{transfer.pdf}.
+\bibitem{lc} Z. Wen, \emph{The correlation logarithm of a neutral
+atom at its interacting density}, companion draft \texttt{logcorr.pdf}.
+\bibitem{linear} Z. Wen, \emph{The term of order $Z$ in the
+correlation energy of neutral atoms}, companion draft
+\texttt{constant.pdf}.
+\bibitem{ph} Z. Wen, \emph{Two neutral atomic ensembles with identical
+one-body data and an order-$Z$ difference in Coulomb repulsion},
+companion draft \texttt{phase.pdf}.
+\end{thebibliography}
+\end{document}
+

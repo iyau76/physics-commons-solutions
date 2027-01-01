@@ -1,0 +1,645 @@
+\section{Separating the two contributions in a lower bound}
+\label{s:lower}
+We prove the comparison for a state with the one-body
+bounds \eqref{budget}--\eqref{transfer} and the additional
+upper estimate $\cC(\Psi)\le CL$. These hypotheses hold for
+both states of Section 1, independently of any asymptotic
+formula for the exchange derivative.
+We use the normal ordering of \cite{ord}. We include the estimates
+again at the points where a logarithm of slack was used in
+\cite{logc}. On $\aq$ split the spectrum of $A$ into
+$\Fg,\Sg,\Eg$ below, inside and above $[-h,h]$, and put
+\[
+ y_g=\Fg g\Sg+\Fg g\Eg+\Sg g\Eg,\quad
+ Y=\dG(y_g),\qquad C_g=\dG(g-y_g-y_g^*)-\Tr\gamma g .
+\]
+Let $y_h$ consist of the rectangles in $y_g$ with maximum
+absolute energy $>\tau$ and let $y_\ell=y_g-y_h$.
+Write $Y_h,Y_\ell$ for their second quantizations, and set
+\[
+ z_g=g-y_h-y_h^*,\qquad Z_g=h(\dG(z_g)-\Tr\gamma g).
+\]
+In particular all particle--hole entries of $z_g$ are on the
+low square, where $z_g$ agrees with $g$. The same-sign entries
+are not all discarded. Let $\Pi_s^0$ denote excitation vacuum
+on $e>s$, tensored with identity off this factor. Use
+$\Psi_{0,s}$ for its environment vector. We claim
+\begin{equation}\label{comblow}
+ \cC(\Psi)\ \ge\
+  2\Re\langle S\otimes\Psi_{0,\sigma},\Psi\rangle
+  +\frac12\int_{\aq}\Big(\|Z_g\Psi\|^2-h^2H_\ell(g)\Big)\dd\mu
+  -o(1).
+\end{equation}
+We order the factor $e>\sigma$ first in this pairing.
+There is no expansion of the soft determinant to second order
+in \eqref{comblow}.
+
+\subsection{Current estimates and the ends}
+Use $R_g$ as in \cite{ord}, so that
+\[
+ R_g=\|(\dG(g)-\Tr\gamma g)\Psi\|^2-\Tr\gamma g^2+
+                \Tr PgPg+2\Tr D_\gamma gPg,\quad
+ \cC(\Psi)=\tfrac12 h^2\int R_g\dd\mu .
+\]
+For estimates outside $\aq$ change the central half-width
+from $h$ to a value $d_R$ specified below. For any such choice
+the identity from \cite{ord} is
+\begin{align}
+ R_g={}&2\|Y\Psi\|^2+\|C_g\Psi\|^2
+       +2\Re\langle YY\rangle+4\Re\langle C_gY\rangle
+       +\Tr\gamma B-\Tr PgPg,\label{normeq}\\
+ B={}&[y_g,y_g^*]+[y_g-y_g^*,g-y_g-y_g^*]-g^2+2gPg .\nonumber
+\end{align}
+On ordinary annuli $R\asymp|y|>8a$ use the notation
+$p,\epsilon,M$ of the preceding sections and $l=h/p$.
+Split each current by its largest distance $u$ to zero in
+\emph{original} energy units, as in \cite{ord}. At a tie
+use the positive band first, and cap the last index at the
+local energy $p^2$ when convenient. Let $Y_j$ be the current
+with this index and $\bar u=\max(u,p^2\epsilon)$.
+Write $G_j$ for the energy on the chosen leg.
+For each dyadic group there are boundedly many such rectangles.
+The estimates of \cite{ord} are
+\begin{align}
+ B_j=\int\|Y_j\Psi\|^2\dd\nu_a
+   &\le C a^3 h^{-3}p\,(\bar u/u)G_j
+                    \min(1,hp/(au))^2,\label{abound}\\
+ H_{\le j}=\int\|y_{\le j}\|_{\HS}^2\dd\nu_a
+   &\le CM\min(\bar u/p^2,l/a) .\label{hbound}
+\end{align}
+Here $y_{\le j}$ is the prefix of the one-body rectangles.
+We use $d_R\le p^2\epsilon$ in these formulas. For larger
+$d_R$ use $\bar u/p^2$ alone in the second bound. There is
+one qualification to the first bound as well. For the lowest
+outer rectangles $u\lesssim d_R$ adjacent to the central
+band on the same sign, omit the last minimum in
+\eqref{abound}. For $d_R\le p^2\epsilon$ this costs only
+a constant since $a\lesssim R$. When $d_R=h$ on $\aq$,
+the cost is bounded by a fixed power of $L$ on regular
+annuli since $a/p\lesssim L^{3b}$. On inner annuli it is
+bounded. The large rectangles $u>\tau$ with this split are
+separated from the central band by a gap comparable to $u$. In \eqref{abound} the spectator diagonal gives the
+first option, while the spectral gap and $[A,g]$ give the
+second above $u>C hp/a$. The high leg in the last band
+has cost at least the capped value. All bounds allow further
+rectangular cuts. For the conjugate current one has
+\[
+ \int\|Y_{\le j}^*\Phi\|^2\dd\nu_a\le
+   \int\|Y_{\le j}\Phi\|^2\dd\nu_a+\|\Phi\|^2 H_{\le j}
+\]
+for any vector $\Phi$, by the one-body commutator and Pauli's
+bound. Thus in $YY$ put the higher index on the right.
+Besides a product of annihilation estimates the cost per
+$\dd a/a$ is bounded by
+\begin{equation}\label{paired}
+ C(Rp)^{3/2}\sqrt{G_j/h}\,
+ \sqrt{(\bar u/u)\min(1,\bar u a/(hp))}
+                       \min(1,hp/(au)).
+\end{equation}
+The one-body commutators occurring in the reordering contain
+a central spectral projection between the two probes and will
+be estimated together with the other mixed traces.
+
+\paragraph{Scott end.}
+Use a fixed large $B_0$ and consider probes in a ball of
+radius $C h^2 L^{B_0}$ with lengths at most that size.
+For $a<h^2 L^{-D_0}$ use positivity of the pair count, giving
+$R_g\ge-(\Tr\gamma g)^2-\Tr PgPg$. The two diagonal
+bounds $C h^{-6}$ give integral cost
+$O(L^{3B_0-2D_0})$, so take $2D_0>3B_0$.
+For the other lengths in this ball use $y_g=PgQ$ with no
+center. Then
+\[
+ \|Y\Psi\|^2\le\Tr Pg\,\Tr D_{\gamma,p} g=O(\lgp).
+\]
+This is pointwise Cauchy--Schwarz on the two annihilation
+fields, using \eqref{transfer} with the inverse radius.
+The conjugate norm is at most polynomial. The last trace
+difference in \eqref{normeq} contains only the two diagonal
+losses bounded by $\Tr(D_{\gamma,p}+D_{\gamma,h})g=O(\lgp)$.
+Absorb the mixed current in half the square. Since the
+remaining weighted probe measure $h^2\dd\mu$ is polynomial
+on this group, the loss is $o(1)$.
+
+\paragraph{Distant ordinary centers.}
+For $R>R_b=h^{-21/50}$ the pair-count and variance bounds of
+\cite{ord} reduce the cost to the exterior Dirac and Fock
+integrals with multiplier $h^2$. Between $R_b$ and $h^{-1/2}$
+the low-band mass costs $C h^{-2}R_b^{-5}$ in these integrals,
+and the positive bands above $p^2$ cost the sum of
+$C h L R^2$. Stop that sum at $h^{-1/2}L^{-D_1}$ with $D_1>2$.
+For the remaining exterior use a single cutoff there.
+The potential is $O(h^2 L^{4D_1})$. The occupied negative
+mass and the excited particle count there are
+$O(h^{-2}\lgp)$ by the exterior charge bound and
+\eqref{transfer}. On the positive band up to $h^2 L^{4D_1}$
+the localized squared scaled gradient costs that energy
+times the total excited count; on the full negative band
+use the localized energy identity and exterior occupied mass.
+Higher positive bands cost the geometric sum of
+$ChG/\sqrt v$ at $v\ge h^2 L^{4D_1}$ by the Hardy estimates
+of \cite{br,trans}. These bounds tend to zero. For probes
+$|y|\le8a$ at $a\gtrsim L^b$, the variance lower bound of
+\cite{ord} costs $O(L^{-b})$ using
+$\int(H_g+N_g)\dd\nu_a\le C h^{-2}$, with
+$H_g=\|PgQ\|_{\HS}^2$ and $N_g=\Tr(D_{\gamma,p}+D_{\gamma,h})g^2$.
+
+
+\paragraph{Outside the regular center range.}
+For ordinary probes between the ends, outside
+$L^{-b}\le R\le L^b$, take
+\[
+ d_R=p^2\epsilon f_R,\quad
+ f_R=\max(\epsilon,R)^\alpha\quad(R\le1),\qquad
+ f_R=1\quad(R>1).
+\]
+Here $\alpha>0$ is sufficiently small for the central estimates
+of \cite{ord}. Use its long-probe bound with
+\[
+ a_* = L^{-3}\sqrt{f_R/p}\min(R,1/R)^{1/8},
+ \qquad b_*=\min(l,\sqrt h/L^2).
+\]
+For $a\ge a_*$ the cost per annulus is
+$C[R^3p^2/a_*^2+\min(R,1)/a_*]$.
+This sums to $o(1)$ on the two tails by the powers of $R$
+when $b$ is large. For $a<a_*$ the weighted squared
+annihilation bound and the paired estimate \eqref{paired}
+give costs bounded respectively by
+\[
+ C(G/h)\sum_R (pL/f_R)(a_*^2+b_*^2),\qquad
+ C\sqrt{LG/h}\sum_R (Rp)^{3/2}/\sqrt{f_R} .
+\]
+Both are $o(1)$, since $b_*\le a_*$ for small $h$.
+The weight here is $2\max(1,(b_*/a)^{3/2})$, used to absorb
+$C_gY$ as in \cite{ord}.
+
+We justify the modified ultraviolet bound. At $a<b_*$
+the mean satisfies
+\[
+ \Tr\gamma g\le C[(a/l)^3+(a/h)^2G]\le C(a/b_*)^2 .
+\]
+The first term uses the spectral diagonal up to energy $p^2$.
+For the second, if $\chi$ is an annular cutoff, then
+$\|h\nabla\chi\one_{A>p^2} A^{-1/2}\|\le C$ with the
+derivative acting on the product. Indeed on that spectral
+space multiplication by $\chi$ maps the graph norm of
+$A/p^2$ into the Sobolev norm with two derivatives at scale
+$l$ by the local elliptic estimate. Interpolation with the
+$L^2$ bound gives the assertion. Sobolev on a ball gives
+the claimed second term. Thus the positive particle square
+in \eqref{normeq} still absorbs the unbounded-band diagonal
+as in \cite{ord}, with the remaining cost integrable at zero.
+All pure energetic diagonal costs are bounded by
+\[
+ C\frac{h^2G}{b_* d_R}.
+\]
+Inside one the factor multiplying $G/h$ is at most
+$Ch R/f_R$. Outside it is $C h^2 R^3/b_*$, at most
+$C(hR+h^{3/2}L^2R^3)$. This sums to $o(1)$ including
+the budget factor, even up to $R_b$.
+
+For the central self term in \eqref{normeq} the cost is
+$C\sum_R Rp^2 L_R m_R$, where $L_R=1+|\log\epsilon|$,
+$m_R=R^\beta+\epsilon^\beta$ inside one for some $\beta>0$
+and $m_R=1$ outside. By taking $B_0,b$ large at the outset
+we have $o(1)$, since $\epsilon\le L^{-B_0/2}$ on the inner
+range retained. The mixed traces and commutators cost
+$C Rp L_R\sqrt{G/f_R}$ per group as in \cite{ord},
+still $o(1)$ in total after any fixed power of $L$ in the
+multiplicity. The estimates are valid for partial groups
+of centers or lengths.
+
+For the remaining central probes $|y|\le8a$ outside $\aq$
+one need only consider $a<a_0$. Put $R=a$ and use the
+same $d_R$. The ball estimates of \cite{logc} give, per
+logarithmic interval, the central self cost $C m_R$,
+high count cost $C h G R^{-1/2}/f_R$, mixed trace cost
+$C L^2\sqrt{R G/f_R}$ and squared annihilation cost
+$C R^{3/2} L(G/h)/f_R$. For example the ball trace on a
+band up to $u$ is $CM\max(\epsilon,u/p^2)$ for
+$u\le p^2$, and one uses the total norm of the energetic
+field on that ball. For the conjugate use the square root
+of the squared annihilation estimate paired with the square
+root of the integrated crossing cost $C$. The sums are $o(1)$
+between the Scott end and $a_0$. To apply the central trace
+estimate inside the ball, observe that for $s<R$,
+$d_R/d_s\le C(s/R)^{3/2-\alpha}$ in the original energy
+units. The contribution on the annulus of radius $s$ is
+therefore bounded by the narrow-band estimate at $s$,
+allowing a fixed enlargement. The sum
+$\sum_{s\le R}(s/R)(s^\beta+\epsilon_s^\beta)$ is
+$O(R^\beta+\epsilon_R^\beta)$ for $\beta<2$.
+The innermost Scott mass adds $O(h^2/R)$, absorbed by that
+bound. Here $\epsilon_s=h/\sqrt s$.
+
+\paragraph{The shortest regular probes.}
+For the remaining ordinary groups outside $\aq$ one has
+$L^{-b}\le R\le L^b$ and $a<a_0$. Take $d_R=h L^{-d_0}$
+for fixed large $d_0$, independently of $\rho$. The thin
+window bound of \cite{sh} yields the central estimate above
+with $m_R$ as small an inverse polynomial as needed, by
+choosing $d_0$ depending on $b$. For this use the localized
+row bound of \cite{ord} on a fixed enlargement: the mass
+bound on $\Sg$ controls also $A\Sg/(p^2\epsilon)$.
+The factor $(p^2\epsilon)/d_R$ in the other bounds is
+polynomial depending only on $b,d_0$. The weighted squared
+current costs at most $L^C(a_0^2+h^2)$, the high diagonals
+and mixed terms cost a positive power of $h$ times a polynomial.
+Thus on this group it suffices to retain
+$h^2 \Re\int\langle YY\rangle\dd\mu$. All these lower bounds
+may keep a fixed small fraction of the $C_g$ square when
+$a\ge b_*$.
+
+
+\subsection{Keeping the full low fluctuation on the regular probe set}
+On $\aq$ the fixed split $[-h,h]$ applies. In this subsection
+a loose polynomial bound $L^{C_b}$ may have different exponents
+at different occurrences. They are independent of $\rho,c$:
+the lengths enter these particular estimates only through
+their upper endpoint and the logarithm of their ratio.
+We will use
+\begin{align}
+ h^2\int_{\aq}\|Y\Psi\|^2\dd\mu&\le L^{C_b},&
+ h^2\int_{\aq}\|Y_h\Psi\|^2\dd\mu&\le L^{C_b}\splt^{-\delta},
+                                                        \label{largeY}\\
+ h^2\int_{\aq}\|C_g\Psi\|^2\dd\mu&\le L^{C_b}             \label{coarseC}
+\end{align}
+for some absolute $\delta>0$.
+
+Here are details for \eqref{largeY} covering also probes
+through zero. At distance $h\le u\le1$ the integrated
+spectator diagonal on a ball of radius $a\le L^b$ is bounded by
+\[
+ L^{C_b} h^{-3}(u a^{5/2}+h a).
+\]
+Indeed inside one the pointwise estimate is
+$C h^{-3}(u r^{-1/2}+h r^{-2})$ on the annuli and their
+Scott extension, and on the remaining region the same estimate
+holds with a polynomial loss. The last group above one
+may use the whole negative sea or the center as spectator
+with $u$ replaced by one, using $a^{3/2}$ in place of
+$a^{5/2}$ for the full sea. The unbounded positive leg is
+given priority. Cauchy--Schwarz in the support and then
+integration in the centers as for \eqref{abound} gives, per
+$\dd a/a$, the squared current bound with $h^2$ included
+\[
+ L^{C_b}(G_j/h)\big(a^{3/2}+h/u\big).
+\]
+For the last group use $a^{1/2}+h$.
+When $u\ge\tau$ use this estimate for $a<(h/u)^{1/4}$.
+Above that length use the commutator on the spectator
+in the gap integral. Its integrated differentiated diagonal
+with the gradient scaled by $h$ on the whole $L^b$ ball is
+at most $L^{C_b}h^{-3}u$ by the ball estimates in
+Section~\ref{s:hard}. The resulting bound is
+$L^{C_b}(G_j/h)a^{-1}[(h/(au))^2+(h^2/(a^2u))^2]$.
+This proves \eqref{largeY} after integration and summation.
+The estimates apply also to subnormalized vectors with no
+larger excitation energies. In particular the part with
+$u\ge\sqrt h$ gains a positive power of $h$.
+
+We verify \eqref{coarseC} before removing the large currents.
+The mixed and energetic trace costs in \eqref{normeq} on
+$\aq$ are $O(\lgp)$ by \eqref{transfer}. More explicitly
+each trace difference with the reference on these blocks
+is either bounded by the total excitation count, or contains
+a middle band of local trace $h^{-2}$ times a polynomial and
+a factor $D_\gamma$ of Hilbert--Schmidt norm
+$h^{-1}O(\lgp)$. The pure central reference term costs
+$L^{C_b}$: on balls use the integrated diagonal above with
+$u=h$ and integrate $h^2\Tr\Sg g^2$ over the centers at
+each length only when $a\gtrsim1$. For shorter ordinary
+probes use the central self bound of \cite{ord}, summing
+$C Rp^2 L_R$ with a polynomial loss if
+$h>p^2\epsilon$ (partition into $O(L^{C_b})$ windows of
+width $p^2\epsilon$). On shorter central probes
+$h^2\Tr\Sg g^2\le L^{C_b} a$ suffices. The pure high count
+in \eqref{normeq} on this group actually costs at most
+$C h^2(G/h)/a_0$.
+
+For $YY$ put the larger rectangle on the right. On ordinary
+annuli inside one at $u\le\sqrt h$ use
+\eqref{abound}--\eqref{paired}. For $u<p^2\epsilon$
+the bound integrated in $\dd a/a$ is at most
+$C\sqrt{G_j/h}\sqrt{h/u}$ since $Rp^2=1$.
+For $u\ge p^2\epsilon$ the integrated bound is at most
+$C(Rp)^{3/2}\sqrt{G_j/h}$. On outer annuli up to $L^b$
+allow a polynomial loss in $b$. On central probes the
+crossing cost $h^2 H_{\le j}/a$ is at most $L^{C_b}$
+by the central crossing estimate of \cite{ord} and
+$h^2\Tr\Sg g^2\le L^{C_b}a$. For $u\ge\sqrt h$ the
+positive power gain in \eqref{largeY} absorbs the polynomial
+bound $h^2\int_{\aq} H_g\dd\mu\le L^C$ from the ordinary
+and central crossing estimates. This bounds the total absolute
+paired cost by $L^{C_b}$. The same argument on $a<a_0$ in
+the regular spatial range, using the split $d_R=hL^{-d_0}$,
+costs at most a fixed polynomial independent of $\rho,c$
+(and we include $d_0=d_0(b)$ in $C_b$).
+Use now the assumed upper bound $\cC(\Psi)\le CL$.
+Thus \eqref{normeq}, absorbing half the square on $\aq$,
+together with all outside lower bounds proves \eqref{coarseC}.
+
+Apply the same normal-order identity to $Z_g/h=C_g+Y_\ell+Y_\ell^*$.
+Subtracting it from \eqref{normeq} integrated on $\aq$ gives
+\begin{align}
+ \frac{h^2}2\int_{\aq}R_g\dd\mu
+  ={}&\tfrac12\int_{\aq}(\|Z_g\Psi\|^2-h^2H_\ell(g))\dd\mu
+    +h^2\Re\int_{\aq}\langle YY-Y_\ell Y_\ell\rangle\dd\mu
+    +o(1).\label{splitlow}
+\end{align}
+Indeed all products of annihilation norms involving a high
+current, including its product with $C_g$, are negligible by
+\eqref{largeY}--\eqref{coarseC}. For the remaining one-body
+traces one may replace $\gamma$ by $P$. For the full $B$
+use its three-block matrix in \cite{ord} as above. For the
+subtracted commutators use the local Hilbert--Schmidt bound
+$h^{-1} L^C$ for $y_\ell$ and \eqref{transfer}. More explicitly,
+fix all cutoff exponents, and take $K$ bounding the powers
+of $L$ in both the probe measure and the Hilbert--Schmidt
+bound after removing $h^{-1}$. Since $\gamma^2\le\gamma$,
+$\|\gamma-P\|_{\rm HS}^2$ is at most the trace of the two
+excitation blocks. Hence its square root bound gives
+$\|\gamma-P\|_{\rm HS}\le C_M h^{-1}L^{-M}$ for any fixed $M$.
+Including the prefactor $h^2$, the integrated trace error is
+$O(L^{2K-M})$, and we choose $M>2K+1$. With $P$ the
+one-body value can be read off on the vacuum. There $R_g$
+vanishes and the low square is $h^2 H_\ell(g)$ with its
+vacuum centering. This computation is independent of the
+chosen scalar in $C_g$, since it cancels from the
+commutators. This proves \eqref{splitlow}.
+
+
+\subsection{The paired current with a large leg}
+Combine the paired term in \eqref{splitlow} with the short
+regular probes left above. The following details identify the
+coefficient of the entire high tensor, including the boundary
+where one leg is high but the other three are low.
+For $a\ge a_0$ the part with $|y|\le8a$ costs
+$o(1)$ by \eqref{largeY} and the central conjugate-current
+bound, using the high annihilator on the right. For ordinary
+centers with $R<L^{-b}$, only $u\ge\tau$ and $u\le\sqrt h$
+need be considered. In the two bounds used for $YY$ above,
+the factors $\sqrt{h/u}$ or $(Rp)^{3/2}$ make the sum $o(1)$.
+The losses are polynomial in $L$ with an absolute exponent
+from counting bands and the energy budget; the estimates on
+$R<1$ here have no $C_b$ loss. The one-body commutators
+on the polynomial set are covered by \eqref{transfer}.
+We are left on the regular annuli, on both sides of $a_0$.
+
+We describe the discard estimates in global energy units.
+Allow fixed polynomial losses in $b,d_0$. The first estimate
+\eqref{abound} and the trace prefix imply for $u\le1$,
+$t=h/a$, the bound
+\[
+ L^{C_b}\sqrt{G_j/h}\min(1,\sqrt{u/t})\min(1,t/u)
+\]
+per logarithmic interval. Indeed near the bottom one uses
+$\bar u/u\le L^{C_b}$. To check the $l/a$ option in the
+prefix bound when the central band has been widened, use
+the full opposite-sign crossing estimate for the part
+crossing zero. Each rectangle touching the center has
+integrated squared Hilbert--Schmidt norm at most
+$C M\max(\epsilon,h/p^2)$ by its central diagonal.
+Relative to $M l/a$ this loses at most $C(1+a/p)$, bounded
+by a power of $L$ depending only on $b$. It applies to
+both choices $d_R=h,hL^{-d_0}$. Thus this use of the
+prefix estimate allows a polynomial loss on the regular
+annuli. The elementary high-energy variant
+for positive legs $u>1$ uses the whole negative or central
+diagonal, giving at most
+$L^{C_b}\sqrt{G_j/(hu)}\min(1,1/\sqrt t)$.
+One can first discard the deep negative subspace
+$A<-L^{q_0}$ for $q_0$ large relative to $b$.
+Its local mass is $O(h^\infty)$ by the forbidden-band
+estimate of \cite{ord}, since the potential is uniformly
+much smaller in magnitude on an enlarged regular annulus.
+For a band of depth $v\ge L^{q_0}$, use nested cutoffs with
+transition lengths comparable to $R$, not $l$. Each use of
+the localized energy identity gains $C h^2/(R^2 v)$ in the
+trace, hence arbitrary fixed powers of $h$ and summability
+over $v$ after taking sufficiently many layers.
+In a current containing it, use this leg as the pointwise
+field and the other field in $L^2$. Both the annihilation
+and conjugate bounds gain arbitrary powers, with the factor
+$a^3$ in the squared annihilation estimate. For the conjugate
+one can also use the commutator bound, with the crossing
+trace at most the local deep mass. For terms where such a
+conjugate would be integrated at arbitrarily small $a$ it
+is paired with the $a^{3/2}$ gain of an annihilator.
+Consequently energies above $\up$ may be removed by choosing
+$q$ much larger than $q_0,b$ and putting all positive
+energies above $\up$ in a single last rectangle using
+$G/\up$. For remaining $u$ between one and $\up$
+one can use the first displayed bound with a polynomial
+loss depending now on $q,b$. For the differentiated probe
+the commutator contributes $C(pt+t^2)/u$ in addition to
+the option of no differentiation. When $t\le1$ this is at
+most $L^{C_b}t/u$. When $t>1$ and $1<u\le L^q$ one can
+simply use $1\le L^q \min(1,t/u)$.
+
+On $a<a_0$ these estimates exclude pairs with maximum
+$u\le\tau$ by the gain $\sqrt{\tau/t}\le L^{-c/2}$.
+For the rest, restrict $u/t$ and $t/u$ to at most $L^{c_2}$
+by the same two gains. The preceding $c$ can be taken much
+larger than $c_2$ and $q$. In the smaller rectangle we can
+now discard energies with both legs below $u/L^{c_3}$.
+The trace bound for this prefix gains a factor
+$L^{C_{b,q}}(L^{-c_3}+h/u)$ in the squared estimate
+relative to $C h^{-3}u$. With both larger indices retained,
+discard either spectator below $u/L^{c_4}$. The same small
+band factor applies to the spectator trace on the left or
+its diagonal on the right. Here are the estimates on the state,
+before using any four-vector approximation. For each paired
+rectangle take the largest energy $u$ on the right. Bound the
+other spectral leg there by $s\le 2u$, and either one of the two
+left legs by $z\le 2u$. These are upper endpoints of spectral
+restrictions. With $t=h/a$, the crossing part of the scalar
+pairing per $\dd a/a$ is bounded by
+\begin{equation}\label{specdiscard}
+ L^{C_{b,q}}\|\Phi\|\sqrt{G_j/h}
+ \sqrt{u/t}\sqrt{(s+h)/u}\sqrt{(z+h)/u},
+\end{equation}
+where $\Phi$ is the bra, with norm at most one. Indeed on
+the regular spatial range the two squared estimates before
+multiplication by $h^2/a$ are at most
+$L^{C_{b,q}}a^3h^{-3}(s+h)G_j/u$ for the right annihilator
+and $L^{C_{b,q}}h^{-3}(z+h)\|\Phi\|^2$ for the left crossing
+trace. The first uses the pointwise diagonal on the spectator.
+The second uses the trace on either leg, discarding the projection
+on the opposite side inside the Hilbert--Schmidt square. Thus
+no inverse lower endpoint of the smaller rectangle enters.
+A central leg can be included at its entire width. Positive
+bands up to $\up$ introduce only a polynomial loss depending
+on $q$. Together with the previous ratio gains the bounds,
+summed over rectangles with $u>\tau$, cost at most
+\[
+ L^{C_{b,q}}\left(
+ L^{-c_2/2}
+ +L^{c_2/2}\big(L^{-c_3/2}+L^{-c_4/2}+L^{-\rho/2}\big)\right).
+\]
+Here the exponent absorbs fixed powers from the energy budget
+and the number of dyadic indices. Indeed the tails of
+$\min(1,\sqrt{u/t})\min(1,t/u)$ are geometric. On the retained
+ratios use \eqref{specdiscard} with $h/u\le L^{-\rho}$.
+For the separate short-probe omission $u\le\tau$ add
+$L^{C_{b,q}-c/2}$. Choose $c_2$ after $b,d_0,q$, $c_3$ after
+$c_2$, $c_4$ larger still, and $\rho$ after all the ratio
+exponents. These estimates and the estimates for products of
+two annihilators give $o(1)$.
+The squared-annihilation products for these estimates on
+$a<a_0$ were already negligible. On $\aq$ the large
+annihilator always supplies the second gain of \eqref{largeY}.
+All cuts can be made by unions of dyadic rectangles, split
+also at $\tau,\up$. Thus only pure particle--hole
+annihilators with all legs above $\sigma$ remain. They
+commute, and the same rectangles occur in both regions,
+independently of the two choices of central width.
+
+In the surviving pairing replace the bra by
+$\Pi^0_\sigma\Psi$. The complement has norm at most
+$\sqrt{G/\sigma}$ and excitation cost at most $G$. The
+conjugate-current estimate on it therefore gives a factor
+$\sqrt{G/\sigma}$ on the crossing part, and the remaining
+products of annihilation estimates are negligible as above.
+In detail, on $\aq$ place the annihilator with index above
+$\tau$ on the right. Its squared integral with the $h^2$
+weight gains $\splt^{-\delta}$ by \eqref{largeY} even if
+the left vector has lost no excitation energy. Below $a_0$
+the integrated squared annihilation bounds on both vectors
+are at most $L^{C_b}(a_0^2+h^2)$ in the regular range.
+Specifically, in \eqref{specdiscard} on the retained ratios
+the bra replacement costs at most
+$L^{C_{b,q}+c_2/2}\sqrt{G/\sigma}
+ \le C L^{C_{b,q}+(c_2+1)/2-\rho/4}$ in total.
+For these estimates including the vacuum replacement
+one can enlarge fixed ratio exponents before choosing $\rho$.
+The resulting scalar is
+$2\Re\langle S_{\rm cut}\otimes\Psi_{0,\sigma},\Psi\rangle$
+with $S_{\rm cut}$ the retained part of \eqref{source};
+the maximum-energy condition is exactly $>\tau$.
+By Lemma~\ref{hardest}, including its absolute discard bounds,
+$\|S_{\rm cut}-S\|_*=O(L^{-m})$ with the cutoffs chosen
+sufficiently wide. Pairing costs at most $\sqrt{G/h}$ in
+the dual norm, since only the four-excitation component on
+$e>\sigma$ enters. This proves \eqref{comblow}.
+
+
+\subsection{Restricting the state without losing vacuum energy}\label{s:cut}
+Use the lower-bound modes of Lemma~\ref{wavepack}. Let
+$N_a$ count all excitations with $e\ge hL^{-d}$, including
+the high ones. Take $M_0=h^{-1/4}$ and
+\[
+ J=\Pi^0_\tau\cos\vartheta(N_a/M_0),\qquad
+ J'=(1-J^2)^{1/2},\qquad\psi=J\Psi,\quad\zeta=J'\Psi ,
+\]
+where $\vartheta$ is smooth, zero through one and $\pi/2$
+above two. The excitation cost of either piece is at most
+$G$ and
+\begin{equation}\label{smallbad}
+ \|\zeta\|^2\le G/\tau+ C L^{d+1}/M_0 .
+\end{equation}
+We claim that the last integral in \eqref{comblow} can
+be replaced from below, up to $o(1)$, by
+\begin{equation}\label{keepZ}
+ \frac12\int_{\aq}\big(\|Z_g\psi\|^2
+            -\|\psi\|^2 h^2H_\ell(g)\big)\dd\mu .
+\end{equation}
+
+First the splitting error in the positive square is
+$O(h^{1/8}L^C)$ in norm. Indeed
+$\|Z_g\Psi\|_{L^2(\dd\mu)}$ is polynomial by
+\eqref{largeY}--\eqref{coarseC} and the conjugate-current
+estimate. All entries changing $N_a$ across its cutoff by one
+or two involve an active leg and have one leg in the low
+spectral interval $|A|\le\tau$. Their one-body
+Hilbert--Schmidt norm is $\le h^{-1}L^C$ by the integrated
+local diagonal. A term containing only inactive legs or
+preserving the count commutes with the number cutoff.
+On $N_a\le 2M_0+2$, a count-changing second quantization is
+bounded by $C\sqrt{M_0+1}$ times the one-body
+Hilbert--Schmidt norm. For a decreasing term put an active
+annihilator on the right and apply Cauchy--Schwarz to its
+index, using CAR on the other field; use the adjoint for the
+increasing term. Multiply by $h/M_0$ for the commutator.
+A term changing high vacuum in $z_g$ moves an excitation
+of the same sign between an active low and a high orbital.
+On high vacuum its norm is at most $C\sqrt{N_a+1}$ on
+each number sector by orthogonality of the created high
+orbitals, and the reverse block has the same bound. This
+contributes $O(h\sqrt{M_0+1})$, since the cutoff difference
+vanishes above $2M_0+2$. Both $J,J'$ obey these bounds.
+The measure of $\aq$ is polynomial, so these errors suffice.
+
+One cannot simply drop the whole $\zeta$ square in view of
+the size of the vacuum subtraction. For $a\ge L^{-k_0}$
+one may do so: $h^2\int H_\ell\dd\mu$ here is bounded by
+a polynomial depending only on $k_0,b$ by the crossing
+estimate of \cite{ord}, while \eqref{smallbad} can beat it.
+On central probes at any shorter length it is $O(\log L)$
+after integration by the same central crossing bound.
+Choose $k_0$ large before $\rho$. For shorter ordinary probes
+split \emph{only the low square} of $z_g$ into the three
+blocks of \cite{ord}. Use width $h L^{-d_0}$ on the regular
+annuli and
+\[
+ d_R'=\min(p^2\epsilon f_R,\tau/2)
+\]
+on $R<L^{-b}$. Put the remaining entries of $z_g$ in the
+self-adjoint block together with the scalar centering, and
+write $Y'$ for the triangular annihilator of this low split.
+In the expansion of the square as in \eqref{normeq} the
+commutator traces may again be evaluated at $\|\zeta\|^2P$.
+Indeed $J'$ commutes with the total excitation count, so
+\eqref{transfer} gives the same unweighted excitation bound
+for $\zeta$, and every commutator includes one low rectangle
+of polynomial times $h^{-1}$ in Hilbert--Schmidt norm.
+At the reference vacuum the only missing crossing cost
+is the central--central one. It is $o(1)$ by the same
+central self estimates as outside $\aq$. Here a smaller
+central projection can always use the larger row bound,
+or the contraction of the two-sided Hilbert--Schmidt norm
+$\|\Sg g\Sg\|_{\HS}$.
+
+Absorb the mixed current in the self-adjoint square. On the
+regular annuli the integrated squared annihilator is at most
+$L^{C_b}L^{-2k_0}$. On the inner annuli, integrating up to
+$R$ gives at most
+\[
+ C L(G/h)\sum_{R<L^{-b}}
+       (R^{3/2}/f_R + h/\tau)
+\]
+over the $O(\log L)$ relevant annuli. The extra summand follows
+from $pR^2(p^2\epsilon)/\tau=h/\tau$ there.
+These terms are $o(1)$. The paired current estimate on the
+regular annuli gains $\|\zeta\|$ on the crossing term.
+For clarity, at price $u$ in the prefix estimate above, integrals
+over the transfer variable $t=h/a$ cost at most
+\[
+ \int_0^\infty \min(1,\sqrt{u/t})\min(1,t/u)\,\frac{\dd t}t=3.
+\]
+For $u\le 1$, summing the band budgets and using the regular
+width $hL^{-d_0}$ thus costs at most
+$L^{C_{b,d_0}}\|\zeta\|$. Here all low prices are below $1$
+for small $h$ and every fixed $\rho$. The exponent can be
+chosen independently of $\rho$. As on the long probes, the
+smallness in \eqref{smallbad} can absorb it. In the one-body
+estimates, for example, the unnormalized density matrix
+$\Gamma_\zeta$ satisfies
+$\Gamma_\zeta^2\le \|\zeta\|^2\Gamma_\zeta$, so
+\[
+ h^2\|\Gamma_\zeta-\|\zeta\|^2P\|_{\HS}^2
+ \le h^2\|\zeta\|^2\langle\zeta,N_{\rm exc}\zeta\rangle ,
+\]
+where $N_{\rm exc}$ counts particles and holes. This uses the
+original excitation bound without division by a possibly tiny
+probability.
+On the inner annuli the usual integrated factor
+$(Rp)^{3/2}/\sqrt{f_R}$ is summable with a small tail;
+a cutoff at $\tau/2$ instead adds at most
+$C\sqrt{h/\tau}$ per band in \eqref{paired}.
+All one-body commutators have the same trace error as before,
+and the commutator of two upper triangular low currents has
+zero reference expectation. This proves that the residual
+square with its vacuum subtraction is bounded below by $-o(1)$.
+The claim \eqref{keepZ} follows.
+

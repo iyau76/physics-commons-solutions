@@ -1,0 +1,350 @@
+\section{Preparing a determinant for a variational upper bound}
+We will use a determinant of trace $Z$ that agrees with $P$
+above $\sigma$ on both signs, without requiring that the
+constrained minimizer be a projection. In this section $E(B)$
+denotes $\cE(B)-h^3 X(B)$, in the one-body normalization
+of \cite{logc}.
+
+\begin{lemma}\label{detbase}
+There is a real projection $\Pi$ with the specified trace and
+high part, satisfying
+\begin{equation}
+ E(\Pi)\le\cR(\gamma_0)+o(h),\qquad
+ G_\Pi\le h L^{10},\qquad h^3 J(n_\Pi-n_F)\le Ch L^{10}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Follow the preparation in \cite{logc} with clearing threshold
+$\sigma$. Write $J_<,J_>$ for $e\le\sigma$, $e>\sigma$.
+The trace error of $J_<\gamma_0 J_<+J_>P$ is at most
+$\nu=G_0/\sigma=O(L^{1-\rho/2})$. Restore the trace on the
+low space using the positive contraction $E_1\chi_1^2 E_1$
+where $E_1$ is the band from $b_1/2$ to $b_1$ on the
+appropriate sign, $b_1=h L^2$ and $\chi_1$ is a smooth nonzero
+radial interior cutoff with $0\le\chi_1\le1$. We check the
+capacity on both sides. For $0\le f\le1$ smooth, nonzero and
+supported inside $(1/2,1)$, the two local traces satisfy
+\[
+ \Tr\,\chi_1\one_{[b_1/2,b_1]}(\pm A)\chi_1
+ \ \ge\ \| f(\pm A/b_1)\chi_1\|_{\rm HS}^2
+ \ \ge\ c h^{-2}L^2 .
+\]
+Indeed, in the microlocal trace estimate of \cite{sh} use
+$f(\pm s/L^2)^2$ on the regular shell over the fixed support of
+$\chi_1$. Its integral is $L^2\int f^2$ for either sign, and the
+shell measure weighted by $\chi_1^2$ is positive. The local
+resolvent comparison there transfers the Hilbert--Schmidt square
+from the smooth comparison field to $A$ with a power saving in
+$h$. No global counting function at positive energy is needed.
+For removal sandwich $E_1\chi_1^2 E_1$ by the current matrix,
+for addition by its complement. The amount available
+is at least $c h^{-3}b_1-CG_0/b_1$.
+Indeed $1-D^2\le2(1-D)$ for either
+sandwich factor $D$ on the low space, and the trace of the
+deficit on $E_1$ is at most $2G_0/b_1$. The change costs at most
+$C\nu (b_1+h^3G_0/b_1)=o(h)$ in $G$. Denote the resulting
+contraction by $B$. Use the radial and real average in
+this step.
+
+Here we need the stronger preparation estimate
+\begin{equation}\label{densityclear}
+       J(n_B-n)^{1/2}\le C h^{-1} L^{-4}.
+\end{equation}
+For precision we give the changes in the radial test of
+\cite{logc}. Use real $v$ with $\|\nabla v\|_2\le1$ and
+$|v(r)|\le C r^{-1/2}$. The trace correction and the diagonal
+changes on the high block cost $C(\nu/h+\sqrt{\nu hL})$
+by the Hardy energy estimate there. The same-sign high--low
+blocks cost at most $C h^{-1}\sqrt{\nu L}$ by the weighted
+low count. For opposite signs split at $r=L^{-j}$ with a smooth
+cutoff, with $j$ large fixed before $\rho$. On the outside
+use the energy-weighted identity
+\[
+ \int_{a<0\le b}(b-a)\|\dd P_a v\,\dd P_b\|_{\HS}^2
+              =\tfrac{h^2}2\int n_P|\nabla v|^2
+\]
+for the cut-off test, with $\dd P_a$ denoting the spectral
+measure of $A$. This is the double commutator sum in the
+negative sea. Since at least one distance is above $\sigma$,
+Cauchy--Schwarz using $G_0$ gives
+$C\sqrt{G_0 h^{-1}L^{3j/2}}/\sigma$.
+On each inner annulus use the local band split at
+$p^2\epsilon$ of \cite{logc}. If both legs are within that
+distance use the high count $\nu$ on one leg. Otherwise put
+the excitation cost on the larger distance. The bound is
+\[
+ C R^{-1/2}\big(\sqrt{\nu M\epsilon}+
+                   \sqrt{M L G_0}/p\big)
+       \le C h^{-1}(\sqrt\nu+R^{3/4}L).
+\]
+The innermost ball costs $C h^{-1}\sqrt\nu$ by the weighted
+local diagonal there. These bounds sum to \eqref{densityclear}
+for $j$ and then $\rho$ large.
+
+To pass to the linear exchange pairing, for any contraction
+$B_1$ in \eqref{transfer} we may replace $v_P$ against
+$n_{B_1}-n_P$ by the cut-off classical speed divided by
+$\pi h$, at cost $o(1)$ after multiplication by $h^2$.
+Here the speed uses the actual shifted potential of $A$,
+as in \cite{ord}. Use a smooth cutoff between radii $C_0h^2$
+and $R_b$ and first treat both ends by the Scott and exterior
+bounds of \cite{trans} and Section~\ref{s:lower}. In detail,
+between $R_b=h^{-21/50}$ and the last regular exterior scale
+$c h^{-1/2}$ one has $n_{B_1}\le2n_P+2n_{QB_1Q}$. Split the
+positive spectrum at $hR^{-3}$. On one annulus the low band
+has trace $O(h^{-2}R^{-2})$, while the high particles have
+trace at most $G_{B_1}R^3/h$. Together with
+$v_P\le Ch^{-1}R^{-2}$ and the negative spectral mass
+$O(h^{-3}R^{-3})$, this bounds the absolute pairing times $h^2$ by
+\[
+ C(h^{-2}R^{-5}+h^{-1}R^{-4}+hL^d R).
+\]
+The dyadic sum tends to zero. Beyond $c h^{-1/2}$ one can use
+H\"older directly, with the last exterior estimate of \cite{trans}
+for both densities:
+\[
+ h^2\int_{\rm ext} |v_P|\,|n_{B_1}-n_P|
+ \le C\Big(h^2\int_{\rm ext}n_P^{4/3}\Big)^{1/4}
+       \Big(h^2\int_{\rm ext}(n_{B_1}+n_P)^{4/3}\Big)^{3/4}
+ =o(1).
+\]
+In the
+intervening annuli the pointwise error is at most $C/R$.
+The diagonal particle and hole terms therefore cost
+$O(\lgp)$ in total by \eqref{transfer}. In the mixed terms,
+if both legs have energies below $p^2\epsilon$ in absolute
+value, the absolute pairing per annulus, including the factor
+$h^2$, is at most
+\[
+ C(h^2/R)\sqrt{M\epsilon}\sqrt{R h^{-2}O(\lgp)}
+     \le C\sqrt{Rp^2}\,O(\lgp)
+\]
+by the local trace and the weighted count with spectral
+compression in \cite{sh}. Indeed the mixed matrix times its
+adjoint on either side is bounded by the corresponding
+excitation matrix. For the other terms the same triangular
+split gives $C(h^2/R)\sqrt{M L G_{B_1}}/p$, summable to
+$o(1)$. The gradient norm of the cut-off expression is
+$O(h^{-1}\sqrt L)$ by the annular derivative bounds. Thus
+\eqref{transfer} and \eqref{densityclear} yield
+$h^2|\Tr K_P(B-\gamma_0)|=o(1)$. The direct term differs by
+$o(h)$ in the expansion about $F$, by \eqref{budget} and
+\eqref{densityclear}. We obtain $E(B)\le\cR(\gamma_0)+o(h)$.
+
+Round occupations at fixed number on the low space by the
+negative pair covariance construction in \cite{logc}. Use
+real orbitals. For a countable list of occupations $f_i$,
+take a finite prefix with the remaining sum $s<1$. First round
+the prefix and one extra occupation $s$. When the extra
+occupation is selected, choose exactly one tail orbital with
+probabilities $f_i/s$, independently conditional on that
+selection. This preserves each mean and the nonpositive pair
+covariances, also between prefix and tail. For $s=0$ the list
+is already finite. The high projection is unchanged, the expected
+matrix is $B$ and the expected determinant energy is at most
+$E(B)$. Indeed the covariance for each pair is multiplied by
+the nonnegative Coulomb integral of the squared antisymmetrized
+orbital product. The probability of $G_\Pi>h L^{10}$ is $O(L^{-9})$.
+Every determinant has energy at least
+$\cE(F)-h^3 X(F)-ChL$ by the ground-energy bound of
+\cite{ord}. This differs from $\cR(\gamma_0)$ by $O(hL)$:
+use \eqref{budget}, the linear exchange estimate of \cite{ord}
+and $h^3 X(D_{\gamma_0})=o(h)$. Hence we can choose a member
+of the good set with $E(\Pi)\le\cR(\gamma_0)+o(h)$:
+conditioning on it adds at most $O(hL^{-8})$ to the bound.
+Finally expand this energy about $F$. The linear bound just
+proved with the gradient estimate gives
+\[
+ h^3|\Tr K_P(\Pi-F)|\le
+ C\sqrt{h L\, h^3J(n_\Pi-n_F)}+o(h).
+\]
+The corresponding bound holds for $\gamma_0$, and the
+quadratic exchange errors are $o(h)$ by \eqref{transfer}.
+Absorb half the Coulomb square to obtain the asserted
+direct energy estimate.
+\end{proof}
+
+
+\subsection{Interactions of a polynomial number of excitations}
+We now use particles and holes relative to $\Pi$. A trial
+vector $\Phi$ will be supported in sectors with at most $L^6$
+excitations, all in $|A|\le\up$, with equal particle and hole
+numbers and total excitation number a multiple of four.
+Let $d\Gamma_{\rm ex}$ refer to second quantization on this
+excitation space, set
+\[
+ A_\Pi=(1-\Pi)A(1-\Pi)\oplus\ov{-\Pi A\Pi},\quad
+ B_g=(1-\Pi)g\Pi,\qquad Y_g=\dG(B_g^*),
+\]
+and denote the physical Hamiltonian by $H_{\rm phys}$.
+For such vectors, uniformly at norm at most two, we have
+\begin{align}
+ Z^{-1}\langle\Phi,H_{\rm phys}\Phi\rangle
+ ={}& h^{-1} E(\Pi)\|\Phi\|^2+
+          \langle\Phi,\dG_{\rm ex}(A_\Pi/h)\Phi\rangle \nonumber\\
+   &+ h^2\int\big(\|Y_g\Phi\|^2+
+          \Re\langle\Phi,Y_g^2\Phi\rangle\big)\dd\mu+o(1).
+                                                        \label{trialnormal}
+\end{align}
+Here and below the excitation cutoff is in the full one-body
+space on each leg. It commutes with $\Pi$ at its upper endpoint.
+
+For the proof use the Scott window estimate of \cite{sh}
+with width $h^2\up$ in nuclear units. It gives, for
+$E_*=\one_{|A|\le\up}$ and some fixed $\delta_1>0$,
+\begin{equation}\label{hardybetter}
+ \|h^2\nabla E_*\|\le C h^{\delta_1},\qquad
+ \|E_*\one_{r<h^{2-\delta_1}}E_*\|\le C h^{\delta_1}.
+\end{equation}
+Indeed the kinetic form in nuclear units is at most
+$C(h^2\up)^{1/2}$ by that estimate and the equation; use its
+inverse-radius bound for the second inequality. For instance,
+$\up=L^q$ gives the bounds $O(h^{1/2}L^{q/4})$ for the kinetic
+norm and $O(h^{3/4}L^{q/2})$ for the ball compression at
+$\delta_1=1/4$.
+Thus any normalized pair with one such leg has Coulomb
+expectation multiplied by $h^2$ at most $C h^{\delta_1}$ by
+translated Hardy. The same estimate holds on a signed difference
+of one-body densities of such legs by polarization.
+Furthermore $h^2\|E_* K_\Pi E_*\|\le C h^{\delta_2}$ with
+some $\delta_2>0$. Globally $\|K_\Pi\|\le C h^{-2}$ by
+$\|\sqrt g\,\Pi\sqrt g\|\le\min(1,Ca^3 h^{-6})$ in the probe
+representation. Outside $r<h^{2-\delta_1}$ the occupied diagonal
+is bounded by $C h^{-6+3\delta_1/2}$ by the upper spectral
+bound at $\sigma$ and local rescaling. The same argument on
+the compression to this region gives a gain $h^{\delta_1/2}$.
+Use positivity and \eqref{hardybetter} for the rest.
+Finally the residual direct potential
+$h^2(n_\Pi-n_F)*|\cdot|^{-1}$ has compressed norm
+$O(L^5 h^{\delta_1/2})$ by Coulomb Cauchy--Schwarz and
+Lemma~\ref{detbase}. In fact the two Coulomb norms, of $n_\Pi-n_F$
+and of a unit test orbital density, are respectively at most
+$C h^{-1}L^5$ and $C h^{-1}h^{\delta_1/2}$, by the direct
+energy and \eqref{hardybetter}.
+
+Normal order the pair Hamiltonian at the determinant. Its
+constant and one-body parts are the determinant energy and
+the direct and exchange fields just discussed together with
+$A$; the constant shift cancels at fixed number. Changes by
+two excitations have zero expectation. Of the normal-ordered
+quartics preserving excitation number, the particle--particle,
+hole--hole and ordinary particle--hole pair potentials have
+the bound \eqref{hardybetter} per pair. This follows by writing
+the coordinate pair expectation on each sector before taking
+the at most $L^{12}$ choices of the two indices. The remaining
+transition pairing is $h^2 Y_g^*Y_g$. Indeed the product of the
+two off-diagonal blocks of the density contains both orders,
+equal after normal ordering. The pieces changing the number by
+four are $h^2(Y_g^2+Y_g^{*2})/2$. This proves
+\eqref{trialnormal}, first with cutoffs in $\mu$ and then by
+the Coulomb bounds below. More precisely take increasing probe
+sets of finite measure, exhausting all centers and lengths.
+Their kernels $\int g(x)g(y)\dd\mu$ increase to $1/|x-y|$.
+Pass to the limit as quadratic forms. For the square use
+monotone convergence and \eqref{polyy} (a finite energy
+bound suffices at fixed $h$). For the anomalous contraction,
+two occupied legs suffice at fixed $h$: for finite-rank
+$\Pi$ the tensor kernel on these legs is square integrable
+after multiplication by $|x-y|^{-1}$ by Hardy on the
+individual orbitals. Dominated convergence followed by the
+bounded sector contractions proves the limit without assigning
+an integrated norm to $Y_g^*|\Pi\rangle$. The uniform estimates
+on the actual trial vectors follow below. These two transition terms are the
+ones for which a bound on ordinary pair probabilities alone
+would be inadequate.
+
+\paragraph{A transition estimate.}
+For a one-body matrix $U$ on the negative leg define
+$n_{UU^*}(x)=\sum_i |(Uv_i)(x)|^2$. For a two-leg test
+matrix $D$ one has, by Sobolev duality,
+\begin{equation}\label{transnorm}
+ h^2\int|\Tr g D U^*|^2\dd\mu
+ \le C h^2\|n_{UU^*}\|_{3/2}\|D\|_{\HS}^2 .
+\end{equation}
+In fact the density on the left paired against any potential
+of unit Dirichlet norm is bounded by
+$\|v U\|_{\HS}\|D\|_{\HS}$ and $\|v\|_6\le C$.
+This argument works on either leg. Two uses are
+\begin{align}
+ h^2\|n_{(\Pi-P)^2}\|_{3/2}&=O(\lgp),\label{wrongdens}\\
+ h^2\|n_{\one_{-u\le A<0}}\|_{3/2}
+     &\le C L^2 u/h\qquad(h\le u\le 2\up).\label{densneg}
+\end{align}
+For the first, $(\Pi-P)^2=D_{\Pi,p}+D_{\Pi,h}$ is supported
+in $|A|\le\sigma$. Its diagonal is bounded by
+$h^{-2}L^C(1+r^{-2})$: use the bounds of
+Section~\ref{s:hard}, including the Scott and far exterior
+estimates. Multiply the square root of this bound into
+the weighted integral in \eqref{transfer}. For the second,
+inside one use $Ch^{-3}(u r^{-1/2}+h r^{-2})$ down to
+$r=h^2$ and the Scott estimate inside. From one to
+$u^{-1/4}$ if $u\le1$ use $Ch^{-3}(u r^{-2}+h r^{-5})$.
+Beyond that radius use both the mass bound $Ch^{-3}u^{3/4}$
+and the uniform exterior diagonal $Ch^{-3}u^{3/2}$.
+For $u>1$ use the full negative exterior bounds.
+On $r\le R\le1$, $R\ge Ch^2$, the right side of
+\eqref{densneg} improves to $CL^2(1+u R^{3/2}/h)$.
+
+
+The following consequences will also control the mixed part of
+our trial vector. If a vector $\xi$ has norm at most two and
+at most $L^6$ excitations with $e\le\up$ and
+$\langle\dG_{\rm ex}(|A|/h)\rangle_\xi=O(L^3)$
+(the compressed absolute energy on both copies), then
+\begin{equation}\label{polyy}
+ h^2\int\|Y_g\xi\|^2\dd\mu\le C L^{20}.
+\end{equation}
+If both legs are restricted to $e>\sigma$ and the vector
+has only four excitations in that space with absolute energy
+expectation $O(L)$, this restricted squared norm is at most
+$O(L^{-60})$, with $\rho$ sufficiently large:
+\begin{equation}\label{smallYhard}
+ h^2\int\|Y_{g,>>}\Theta\|^2\dd\mu=O(L^{-60}).
+\end{equation}
+
+To verify these bounds, first take a pair wave function as a
+Hilbert--Schmidt matrix. For \eqref{polyy}, split its hole leg
+into the ordinary negative part and its leakage:
+$\Pi=P\Pi+(\Pi-P)\Pi$. Apply \eqref{wrongdens} on the leakage
+and \eqref{densneg} on dyadic negative bands from $h$ to $\up$
+including $[0,h]$ in the first. Thus the squared form on
+one pair is at most $C L^3$ times its squared norm plus
+$C L^3$ times the energy expectation of its hole leg in units
+$h$. There are $O(L)$ bands for fixed $q$.
+Apply the pair estimate with all other coordinates fixed and
+integrate. In the sector with $n_p$ particles and $n_h$ holes
+the pair annihilator contracts one of each with coefficient
+$\sqrt{n_p n_h}$. The extra factors in the bound are at most
+$L^{12}$ on the norm term and $L^6$ on the energy term,
+which proves \eqref{polyy}.
+
+For \eqref{smallYhard} use dyadic rectangles where the larger
+distance is $u\ge\sigma$ and both signs are unmodified.
+For $R=L^{-k_1}$ the test on $r<2R$ has squared norm bounded
+by $CL^2(1+uR^{3/2}/h)$ by the local version of \eqref{densneg}.
+On the remainder test the pair density against a potential $v$
+of unit Dirichlet norm with a smooth cutoff at $R$.
+The cutoff gradient is harmless by Hardy. For the bands
+$E_-,E_+$ and the cut-off potential $\tilde v$ use the
+energy-weighted identity of the preparation proof. Since
+$b-a\ge c_1u$ in this rectangle, it gives
+\[
+ h^2\|E_-\tilde v E_+\|_{\HS}^2
+ \le \frac{h^4}{2c_1u}\int n_P|\nabla\tilde v|^2
+ \le C L^{3k_1/2}h/u.
+\]
+The last step uses $n_P\le Ch^{-3}R^{-3/2}$ on $r\ge R$.
+Apply this first to real smooth potentials, then to both
+parts of complex potentials and pass by continuity to the
+Dirichlet space. We have thus
+bounded the squared norm relative to $u/h$ by
+\[
+ C L^2(h/u+R^{3/2})+L^{C_{k_1,q}}(h/u)^2.
+\]
+Sum with Cauchy--Schwarz over the $O(L)$ maximal-distance
+rectangles and use the four-vector energy $\Vs=O(L)$.
+Choose $k_1$ first to absorb these losses in $R^{3/2}$,
+then $\rho$ using $h/u\le L^{-\rho/2}$. This proves
+\eqref{smallYhard}. Its use with \eqref{polyy} involves only
+the fixed exponent 20, independently of the later number of modes.
+

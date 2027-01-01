@@ -1,0 +1,657 @@
+\section{Four-leg estimates with a large energy}\label{s:hard}
+A useful feature of these estimates is that the occupied space
+below $\sigma$ may change completely in operator norm. Let $\Pi$
+be a projection of trace $Z$ coinciding with $P$ on $|A|>\sigma$,
+and with $G_\Pi\le h L^{10}$. We also allow $\Pi=P$, without the
+trace condition. Replace $P,Q$ in \eqref{source} by $\Pi,1-\Pi$
+and change the vacuum accordingly. We call the resulting tensor
+$S_{\rm all}^\Pi$. The integral converges in norm by the
+ordinary Hardy bound on the bare Coulomb kernel times two
+occupied orbitals, followed by projection and antisymmetrization.
+A large leg means $e>\tau$. For such tensors use the norm
+\[
+  \|T_4\|_*=\left\|\left(\sum_{i:e_i>\tau}e_i/h\right)^{-1/2}T_4\right\|.
+\]
+The high leg projections commute with $\Pi$. On the common
+four-leg space above $\sigma$ the squared weight is between
+$\Kfour^{-1}$ and $4\Kfour^{-1}$.
+
+\begin{lemma}\label{hardest}
+Restrict $S_{\rm all}^\Pi$ to at least one large leg and all legs
+at most $\up$. The part with any leg at most $\sigma$ has
+$\|\cdot\|_*$ norm $O(L^{-m})$. The complementary part is $S$,
+independently of $\Pi$. In the same norm one can approximate $S$
+to $O(L^{-m})$ by smooth probes with the following restrictions.
+The centers lie in $L^{-b}<|y|<L^b$, $t=h/a$ is between
+$\tau/L^c$ and $L^c$, and all four distances are comparable to
+$t$ up to factors $L^c$. Here and below $c$ may increase a fixed
+number of times before $\rho$ is chosen. Smooth spectral windows
+away from the sharp upper and lower boundaries can be taken with
+derivatives bounded polynomially in $L$ in dyadic units.
+The sharp common projections are left in place until the next
+proposition. The bounds hold as well on the absolute estimates used to sum
+the discarded dyadic groups.
+\end{lemma}
+
+\begin{proof}
+Group by the largest absolute energy, of size $v\ge\tau$.
+Choose the first leg in the highest occupied dyadic interval
+as the winning leg. This partition only uses rectangular restrictions.
+All other upper endpoints are at most $2v$. A pair containing
+the winning leg has a gap at least $c_1v$ between its two
+spectra. Indeed its other leg has opposite sign or is confined
+to $[-\sigma,\sigma]$. The projections at the ends of a
+low leg can be applied after making that spectral restriction.
+As \eqref{source} is quadratic in the pair tensor, there are
+only a fixed number of assignments after antisymmetrizing.
+
+Here is the basic estimate, including the powers of $h$.
+For one pair write $M_i$ for the map from $L^2(\dd\nu_a)$ to
+the Hilbert--Schmidt matrices with columns the corresponding
+compression of $g$. The other pair defines $M_j$ in the same way.
+In logarithmic measure $\dd a/a$ an upper bound for the
+four-vector norm with its weight is
+\begin{equation}\label{hardframe}
+ C(h^2/a)\sqrt{h/v}\,\|M_i\|\,\|M_j\|_{\HS}.
+\end{equation}
+Either assignment of $i,j$ works, by the Hilbert--Schmidt
+product bound before antisymmetrization. On
+$|y|\asymp R>8a$ a diagonal bound $D_i$ on one leg gives
+$\|M_i\|^2\le C a^3 D_i$ by Young's inequality applied to
+$\int g f(y)\dd\nu_a$. An integrated diagonal bound $T_j$
+on the enlarged annulus gives $\|M_j\|_{\HS}^2\le C T_j$.
+If the corresponding scaled derivative $h\nabla$ has diagonal
+bound multiplied by $k^2$, the pair with the large leg admits
+the extra factor in norm
+\begin{equation}\label{gainhard}
+ C\min(1,hk/(av)+h^2/(a^2v)).
+\end{equation}
+To see this, insert $[A,g]$ between the two spectral blocks
+and integrate the two separated semigroups, as in the current
+estimate of \cite{ord}. Use the derivative on the selected leg,
+taking the adjoint if necessary. The gap integral costs $C/v$.
+Differentiating the probe costs $C/a$ per derivative in both
+estimates for $M$. Taking the semigroups before the final low
+projection is valid even if this projection does not commute
+with $A$. For the occupied trace on the far exterior we specify
+the order of estimation below.
+
+\paragraph{Ordinary centers.}
+Let $p=R^{-1/2}$ on $R\le1$ and $p=R^{-2}$ on $R>1$.
+Write $\epsilon=h/(Rp)$, $M=\epsilon^{-3}$. First take
+$C_0 h^2\le R\le R_\sigma=\sigma^{-1/4}$.
+For $v\le p^2$ we may use the bounds
+\[
+ D=C(p/h)^3 z,\qquad T=C Mz,\qquad
+ z=\max(\epsilon,v/p^2),\quad k=p
+\]
+on either leg by the local band estimates of \cite{ord}.
+If one leg is at most $\sigma$, use
+$z_0=\max(\epsilon,\sigma/p^2)$ on its pair. The bound
+\eqref{hardframe} is at most
+\[
+ C\sqrt{a/(hv)}\,R^{3/2}p^3 z
+\]
+times \eqref{gainhard}, and times $\sqrt{z_0/z}$ when applicable.
+For $v\ge p^2\epsilon$ integrate on either side of $a=hp/v$.
+This gives $C(Rp)^{3/2}$. For $v<p^2\epsilon$ stop the
+integral at $R$, giving $C Rp^2\sqrt{h/v}$.
+For $v\ge p^2$ use $z=1$ on occupied legs and
+$a=h/\sqrt v$ for the split. The result is
+\[
+ C(Rp)^{3/2}(p^2/v)^{3/4}.
+\]
+The factor $\sqrt{z_0}$ is still available if one selects
+a leg at most $\sigma$ on its pair, including a particle leg.
+If the winning leg is a deeply negative one, use its own
+differentiated diagonal in \eqref{gainhard} when the spectator
+is positive with energy above the local scale. The full negative
+estimate with a derivative is justified in \cite{ord} by summing
+the forbidden bands. In each of these estimates one has used
+the operator estimate on one pair and the integrated estimate
+on the other.
+
+
+Beyond $R_\sigma$ group the ordinary centers together.
+An upper spectral endpoint $\sigma$ has diagonal
+$\le C h^{-3}\sigma^{3/2}$ on this exterior with $k=\sqrt\sigma$.
+Indeed there the potential has magnitude at most $C\sigma$ by
+the radial charge bound in \cite{hr}. Rescale balls of radius
+$h/\sqrt\sigma$ and apply the local spectral estimate (or the
+resolvent interior estimate for bounded energy, followed by the
+deep negative estimate). The occupied exterior mass is at most
+$Ch^{-3}\sigma^{3/4}$ by the same charge bound for $P$ and by
+\eqref{transfer} for the changed positive occupations.
+Use the operator estimate on the pair with the winning leg,
+so no semigroup acts on the noncommuting projection used for
+the second trace. The split at $h/\sqrt v$ now costs at most
+$C\sigma^{9/8}/v^{3/4}\le C\sigma^{3/8}$. The estimate uses
+the whole exterior trace at each $a$, and requires no count of
+positive continuum states at infinity.
+
+\paragraph{Probes reaching the nucleus.}
+For $|y|\le8a$ put $R=a$. The center measure is bounded.
+Use two integrated diagonals on the ball of radius $9R$ in
+\eqref{hardframe}. For $C_0 h^2\le R\le1$ and $v\le p^2$,
+each trace is bounded by $CM z$, with $k=C\sqrt L p$.
+On an inner annulus of radius $s$ the bounds before
+differentiation are
+$C h^{-3}(s^{5/2}v+hs)$, and a scaled derivative on both
+sides costs $C/s$. The Scott ball costs a bounded trace and
+$C/h^2$ after differentiation. For $v>p^2$ use the occupied
+bounds $CM$ with $k=C\sqrt L p$ instead, by the full diagonal
+on the inner annuli. These estimates give at most
+$C\sqrt L\sqrt{h/v}$ per dyadic center scale. For example when
+$v\ge p^2\epsilon$ use $h p/(Rv)$ times $C\sqrt L$ in
+\eqref{gainhard}. For $v<p^2\epsilon$ the undifferentiated
+bound already suffices.
+
+For $R\ge1$ write $v_1=\min(v,1)$. The occupied leg,
+restricted to the energy range in use, has trace on this ball
+at most
+\[
+ Ch^{-3}\min(v_1 R,v_1^{3/4}) ,
+\quad\text{and differentiated trace at most } Ch^{-3}L v_1.
+\]
+For the mass up to $v_1^{-1/4}$ sum the local estimates
+$Ch^{-3}(v_1 s+h/s^2)$ on $s>1$. Beyond this radius
+use the occupied exterior mass. The derivative estimate up to
+that radius follows by multiplying the annular bounds by
+$C/s^4$. Beyond it use the localized energy identity on the
+negative band and the potential bound $C v_1$. If $v>1$ use the
+full occupied kinetic bound there, obtained for $P$ by integrating
+the local estimates in the interior and localizing the negative
+energy equation outside one. To include a noncommuting piece of
+$\Pi$ below $\sigma$, split that piece at sign zero before taking
+the square of its Hilbert--Schmidt norm. On its negative
+component keep the localized kinetic form $K\ge0$ positive.
+For the corresponding negative band $E_-$,
+$\Tr\Pi E_- K E_-\Pi\le\Tr E_- K E_-$, so only the full spectral
+band requires a localized energy identity. Its positive part has
+total squared norm $O(h^{-2})$ by \eqref{transfer}. In the
+exterior energy identity use $\|A\|\le\sigma$ on that positive
+part. These arguments still hold after a contracting spectral
+multiplier, with its norm squared on the right. Thus the
+differentiated estimate can be used also in the gap integral.
+With $R=a$ the bound for the central group becomes
+$C\sqrt L\sqrt{h/v}\, R^{-3/2}$, using the first option
+$v_1 R$ for the other mass and the term with a derivative in
+\eqref{gainhard}. The second-derivative probe term obeys the
+same bound. Finally for all probes confined to a fixed multiple
+of the Scott ball the two bare occupied rows give a squared
+norm before the $h^2$ factor bounded by
+\[
+ C\iint_{|x|,|x'|\le C_1 h^2}
+   \frac{n_\Pi(x)n_\Pi(x')}{|x-x'|^2}\dd x\dd x'\le C h^{-4}
+\]
+by $n_\Pi\le C h^{-6}$. Applied to a full restricted probe
+integral before the four spectral projections, this bounds
+the weighted norm by $C\sqrt{h/v}$. For absolute summation the kernel
+on a single dyadic length is bounded by $C a^{-1}\one_{|x-x'|\le C a}$.
+The same squared integral is then bounded by $C h^{-6}a$,
+giving the summable extra factor $\sqrt a/h$.
+
+\paragraph{Choosing cutoffs.}
+There are $O(L)$ dyadic energies and interior annuli.
+All costs containing $\sqrt{h/v}$ are negligible on increasing
+$\rho$. The ordinary annuli outside $[2L^{-b},L^b/2]$ have the
+summable factor $(Rp)^{3/2}$, so choose $b$ large first.
+On the remaining annuli a leg cut to $\sigma$ saves at least
+a factor $C L^{C_b}(\sqrt{\sigma/v}+\sqrt\sigma)$ in the bounds
+where $z\ge v/p^2$ or $z=1$. This suffices since $v\ge\tau$.
+More generally we may discard any leg below $v/L^{c_1}$:
+on these annuli use the same small diagonal with
+$\sigma$ replaced by $v/L^{c_1}$, choosing
+$c_1$ sufficiently large relative to $q,b,m$ and then $\rho$
+large enough to absorb $p^2\epsilon/v$. We may take all legs
+above $2\sigma$. In the ordinary estimates the dyadic tails
+of $a$ on either side of the split gain at least the square
+root of the ratio of the smaller to the larger length.
+The split lengths differ from $h/v$ by at most polynomial
+factors depending only on $b,q$. This proves the claimed
+transfer restrictions, with room for smooth margins. In the
+retained range every probe is ordinary.
+\end{proof}
+
+
+\subsection{Evaluation of the large-energy part}
+We detail the uniformity needed in extending the direct calculation
+of \cite{logc} to constant precision. Here estimates involving
+large fixed powers of $L$ are taken before the final choice of
+$\rho$.
+
+\begin{proposition}\label{large}
+Equation \eqref{hardgoal} holds. In the energy norm
+$\|\Kfour^{1/2}\cdot\|$ the vector $\Theta$ can be approximated
+to $O(L^{-m})$ using smooth probe and band cutoffs as in
+Lemma~\ref{hardest}. A version so localized can be taken to have
+the following additional properties:
+\begin{enumerate}
+\item the ratio of any two energies is at most $L^{c'}$ for
+a fixed $c'$ independent of $\rho$;
+\item each leg is supported to this accuracy in an enlarged
+spatial annulus, and, on the part $e\le 4\sqrt h$, can be
+restricted to angular momentum $J=h\sqrt{l(l+1)}\ge L^{-c'}$.
+\end{enumerate}
+For spatial localization we mean the norm of the weighted
+column tensor with a spatial cutoff applied after $\sqrt e$
+on the corresponding leg. One may ask for the spatial and
+angular errors separately to be smaller than any prescribed
+inverse logarithmic power, by increasing the last cutoffs and
+$\rho$.
+\end{proposition}
+
+\begin{proof}
+Use the preceding lemma first with precision higher than required.
+On each dyadic $t$ the vector before the common four-leg
+projections has norm in the indicated inverse energy weight
+bounded by a polynomial independent of $\rho$, by
+\eqref{hardframe}. The same estimates hold in the
+translation invariant computation per square root volume:
+use the operator bound on one column family and the trace
+per volume on the other. This follows also by first restricting
+one probe center in the squared norm to a box and using
+translation invariance to interchange the two centers.
+On the flat annulus use local diagonal bounds with $\epsilon$
+replaced by zero. In particular the losses from restricting
+ratios and lengths have the same bounds there.
+
+Choose smooth real leg filters equal to one on the retained
+ratios and zero outside twice as wide a range. After summing
+over $t$, impose the maximal-energy restriction by squeezing
+the squared norm between smooth spectral weights. For example
+the lower amplitude is $1-\prod_i b(e_i/\tau)$ with $b=1$
+through one and zero after $1+\delta$. For a majorant use
+the transition on $[1-\delta,1]$. Use upper-end filters in
+the same way. If $S_0$ is the combined source and
+$w_-\le w_\sharp\le w_+$ are the three nonnegative amplitudes, then
+\[
+ \|\tauF_4^{-1/2}(w_\sharp-w_-)S_0\|^2
+ \le \langle S_0,\tauF_4^{-1}(w_+^2-w_-^2)S_0\rangle .
+\]
+For vector accuracy $L^{-m}$ require accuracy $L^{-2m}$ in
+this difference of squared norms. The two cutoffs are invariant
+under exchange of the two final momenta, so the direct bound
+on the transition layer also controls the exchange part there.
+Here $\delta=L^{-d}$ with a sufficiently large
+fixed $d$. The lower cutoff $\sigma$ has room to spare by
+the preceding proof. If necessary choose the spectral band
+and probe margins to cover all these transitions. These
+operations occur on the \emph{sum} of amplitudes and hence
+respect the order of the spectral weights even in the presence
+of cancellations. All support ratios and derivative bounds
+at this point are polynomial with powers independent of $\rho$.
+
+For any of these smooth expressions use the Laplace integral
+for the inverse energy. In the two copies of a pair column
+at the two vertices, with transfers $t,t'$, place the factors
+$\exp(-s e/2)$ on each leg. The time measure is $h\dd s$.
+Nonzero terms require $t'/t$ and its reciprocal polynomially
+bounded. One may truncate $st$ at a sufficiently high power
+of $L$ by exponential decay. Pairing two unweighted columns
+$C,C'$ gives the two-pair scalar product
+\[
+ 2[(\Tr C^* C')^2-\Tr(C^* C'C^* C')].
+\]
+More generally the smooth weights above are finite sums of
+products with the same one-leg multiplier on all four legs.
+They can be applied on either side of this identity.
+With factors polynomial in $L$ suppressed the column bounds are
+\[
+ \|M_i\|\lesssim t^{-1},\qquad
+ \|M_i\|_{\HS}^2\lesssim h^{-3}t,\qquad
+ \left\|\int C C^*\dd\nu_a\right\|\lesssim1 .
+\]
+For $t\gtrsim1$ the last two local spectral bounds may
+introduce powers of the upper cutoff. Thus the direct and
+crossed terms per logarithmic interval are bounded, respectively,
+by a polynomial and by a polynomial times $t^2$, exactly as
+in the determinant calculation in \cite{logc}.
+
+\paragraph{Localization before the local limit.}
+The columns can be truncated a distance $Da$ from the center
+with error at most $L^C/D$ in the normalized product estimates,
+$D$ a large power of $L$. Commute a smooth spatial cutoff
+through a band function on one leg. A resolvent identity with
+$[A,\chi]$ gives an operator error
+$C L^C(h/(Da)+h^2/(Da)^2)/t\le L^{C'}/D$. The other
+leg supplies the Hilbert--Schmidt bound above. The operator
+bound for columns is preserved by the truncation: expand its
+smooth dependence on $(x-y)/(Da)$ by Fourier inversion into
+unitary multiplications. This proves the error bound in
+\eqref{hardframe} and also for one weighted leg of $\Theta$,
+using the Laplace integral. Truncated columns meet only for
+center separations bounded by a polynomial times $a$.
+Take $D$ first and then $\rho$ so large that $Da$ lies well
+inside a slightly enlarged regular annulus. The same argument
+with a cutoff on that annulus proves the asserted spatial
+localization.
+
+For clarity, let $M,M'$ be the two column operators with
+the center measures included, and $M_D,M'_D$ their spatial
+truncations. Let $F$ multiply a two-center kernel by the
+indicator of disjoint truncation balls. Then $F(M_D^*M'_D)=0$
+and $F$ is a contraction on Hilbert--Schmidt kernels. Hence
+\[
+ \|F(M^*M')\|_{\HS}
+ \le\|M-M_D\|_{\HS}\|M'\|
+     +\|M_D\|\|M'-M'_D\|_{\HS}.
+\]
+These are the truncation errors just estimated. In a direct
+contraction we can therefore discard distant center pairs
+and retain the original columns on nearby pairs. This order
+allows adjacent spectral functions on a contracted line to
+be multiplied without an intervening position cutoff.
+
+For a crossed contraction the corresponding estimate uses
+the unsummed matrix legs. With $C_y$ and $C'_{y'}$ columns
+of the two families,
+\[
+ \int\!\!\int\|C_y^* C'_{y'}\|_{\HS}^2\,d\nu_a d\nu_{a'}
+ \le \|M\|_{\HS}^2
+           \left\|\int C'_{y'}(C'_{y'})^*\,d\nu_{a'}\right\|.
+\]
+The last operator bound persists for the truncated family:
+Fourier-expand the smooth spatial cutoff on each side,
+use the triangle inequality on the map into the direct
+integral over centers and the integrability of the Fourier
+amplitudes. For the difference of two crossed products
+telescope one column at a time. Pair that column with its
+neighbor from the other center and bound the integral of
+the cycle by Cauchy--Schwarz in both centers and the
+Hilbert--Schmidt trace inequality. The displayed estimate
+puts the error in the integrated Hilbert--Schmidt factor.
+It gives $C L^C h^{-3}t/D$ for a telescoped term before
+the normalization $O(L^C h^3t)$ from the two probe
+weights and the Laplace integral. This works also with the
+two families interchanged. The product with all columns
+truncated is zero on distant centers, giving the desired
+bound there for the original cycle.
+
+For the near-zero angular exclusion one can work directly
+with $A$, including at widths larger than a power of $L$ times $h$.
+On the annuli used here the integrated band trace with
+$J\le L^{-k}$ and $e\lesssim t L^{c'}\ll1$
+is bounded by $L^{-d_1}h^{-3}t$ for any prescribed $d_1$,
+on choosing $k$ and then $\rho$. Here is a radial proof.
+On a fixed enlargement put $v_\ell=-2V_A-h^2\ell(\ell+1)/r^2$,
+where $V_A$ is the multiplication part of $A$. For sufficiently
+large $k$ the screened attraction gives
+$v_\ell\ge L^{-C_b}$ and $|v_\ell|+|v_\ell'|\le L^{C_b}$,
+with exponents independent of $k$. Every unit vector $u$ in the
+reduced radial band, with measure $\dd r$, satisfies
+$h^2u''+v_\ell u=b_1$ with $\|b_1\|\le C t L^{c'}$.
+A local energy estimate bounds the integral of
+$D=|hu'|^2+v_\ell|u|^2$ by a polynomial depending only on the
+annuli. Since $D'=2\Re(b_1\ov {u'})+v_\ell'|u|^2$,
+the supremum of $|u|^2$ on a smaller annulus is at most
+$L^{C_b}(1+t L^{c'}/h)$. Taking the supremum over the unit vectors
+bounds the radial spectral diagonal. Summing the multiplicities
+costs $O(h^{-2} L^{-2k})$ and integration costs at most $L^{C_b}$.
+Now use $t\ge h L^{\rho-c}$. This proves the asserted gain.  Apply this on the indicated leg for the trace bound
+in \eqref{hardframe}, leaving the operator bound on the other
+pair. A sharp angular projection at the very end changes the
+weighted tensor by at most this small error and preserves its
+energy support.
+
+
+\paragraph{Two ranges of transfer.}
+On the enlarged annulus replace $A$ by its smooth local comparison
+from \cite{sh}. With any required finite number of derivatives
+the comparison potential has polynomial bounds, differs from
+the multiplication part of $A$ by $O(h^{1+\kappa})$, and
+from $V_{\TF}$ by $O(h^\kappa)$ for some $\kappa>0$.
+Write $A_0$ for a smooth continuation of this comparison and
+let $\chi$ equal one on the probe supports, with its transition
+in the enlarged annulus. In comparing $F(A)g$ with
+$\chi F(A_0)g$ use $F(A)\chi-\chi F(A_0)$. For a multiplier
+supported on the indicated energy interval of width at most
+$tL^C$, with polynomial derivative bounds in units $t$, the
+operator estimate is
+\[
+ \|F(A)\chi-\chi F(A_0)\|\le
+ \epsilon_t:=L^C(h+h^2+h^{1+\kappa})/t .
+\]
+Indeed insert $A\chi-\chi A_0$ between the two resolvents.
+This contains $-h\nabla\chi\cdot h\nabla$, $-h^2\Delta\chi/2$
+and the local potential difference. For $z=t\zeta$ the smooth
+comparison resolvent, also with one scaled derivative, costs
+at most $L^C/(t|\Im\zeta|)$ on the almost analytic support:
+use the form bound for $h\nabla$ and polynomial upper bounds on
+$t$ and the continued potential. The differential $\dd z$ in
+the functional calculus restores one $t$ after scaling
+(the area element contributes $t^2$ and the derivative
+$t^{-1}$). A fixed almost analytic order above two suffices.
+All estimates also apply after inserting the Laplace weights
+with $st$ polynomially bounded.
+
+Denote the comparison columns with these end cutoffs by $M_0$.
+In replacing either leg the unchanged one supplies the local
+trace. Thus
+\[
+ \|M-M_0\|_{\HS}\le L^C\epsilon_t(h^{-3}t)^{1/2}.
+\]
+Both families have the operator and aggregate row bounds
+displayed before the localization argument. For the latter use
+$\int |g_{a,y}(x)|^2\dd\nu_a(y)\le C$ between bounded
+multipliers, also after exchanging the two legs. Telescope
+the four columns in the cycle, using the error column in
+the integrated Hilbert--Schmidt factor of the two-center
+inequality and the adjoining column in the row bound. In the
+direct term use the same error next to an unchanged column
+operator of norm at most $L^C/t$. With the common normalization
+$O(L^C h^3t)$, these errors are at most $L^C t^2\epsilon_t$
+and $L^C\epsilon_t$, respectively. The terminal cutoffs on
+$M_0$ can be removed by the spatial localization estimate,
+with the gap to their transition a fixed inverse logarithmic
+power. This is sufficient at $t\ge hL^{\rho-c}$.
+
+Split at $t=L^{-j}$, with $j$ chosen after the integration
+margins above. For $t\ge L^{-j}$ all position radii of the
+retained columns are at most $h$ times a polynomial. By smooth
+semiclassical functional calculus the kernel there is
+\[
+ (2\pi h)^{-3}\int e^{\ii(x-x')\cdot k/h}
+       F\big((|k|^2/2-p_{\TF}(y)^2/2)/t\big)\dd k
+         +O(h^{-3+\kappa'}L^C)
+\]
+for some $\kappa'>0$, with $F$ the product of the leg
+multipliers. Indeed the principal symbol with the potential
+at $x$ can be frozen at $y$ on this region, and the fixed
+finite derivative bounds of the smooth resolvent expansion
+cost only a polynomial. For the crossed contraction one
+uses the four kernels around the cycle with the appropriate
+multipliers. After rescaling coordinates by $h$ every integration
+domain has polynomial size and the factors of $h$ cancel in
+the normalized integrals. This gives the local free calculation
+including exchange, with a positive power saving. It is
+important here to keep the full kinetic energy, including
+curvature at finite transfer.
+
+For $t<L^{-j}$ the crossed term is negligible to the prescribed
+precision by the $t^2$ bound. For the direct term let
+$r_1=|x-x'|=a b_1$. On a polynomial range in $b_1$ bounded
+away from zero by an inverse polynomial, the one-spin smoothed
+kernel of $F(A/t)$ is
+\begin{equation}\label{hphase}
+ \frac{t}{2\pi^2 h^2 r_1}
+ \left[\int F(d)\sin\left(\frac{\phi_0(x,x')}{h}
+               +\frac{b_1 d}{p_{\TF}(y)}\right)\dd d
+       +O\big(L^C(t+h/t+h^\kappa)\big)\right].
+\end{equation}
+We recall the estimates justifying the use of the small-distance
+formula of \cite{logc} in this wider range. Cut the Fourier
+transform of the band function smoothly at a sufficiently
+large polynomial frequency in the variable $E/t$, so the
+propagation time is at most $h/t$ times that polynomial.
+Retain the original restrictions on $t'/t$ and on $st$
+for the entire calculation. They come from the exact band
+supports and the Laplace decay before any Fourier truncation.
+In particular no support inference is drawn from a multiplier
+after Fourier truncation. At a fixed pair of scales and fixed
+$s$ one can cut the Fourier transform of each \emph{product}
+on a contracted line.
+The discarded multiplier is smaller than any specified inverse
+power of $L$ with rapid decay in $E/t$, by integration by parts.
+It can be discarded \emph{in the column estimates} before
+pointwise kernel evaluation. For example its operator norm
+gives that gain in the trace estimate using the unchanged leg;
+one can also sum its squared diagonal in dyadic energy bands
+by the same local Weyl bounds up to unit energy and polynomial
+growth thereafter. The operator estimate on the other pair
+is unaffected. In more detail, after insertion of the ordinary
+energy cutoff below the error multiplier $R(E)$ satisfies
+$|R(E)|\le L^{-D_0}(1+|E|/t)^{-10}$ with $D_0$ arbitrarily
+large. The cutoff frequency exponent is chosen beyond the
+fixed band derivative losses. Split a multiplier between its
+two adjacent columns by its signed and unsigned square roots.
+On an error line this gives a gain at least $L^{-D_0/2}$ on
+one side. The squared local diagonal of either half is at
+most $L^C h^{-3}t$ by dyadic summation, with the same gain
+on the error line. Thus an unchanged pair of centers in the
+direct trace has squared overlap integral bounded by
+$L^C(h^{-3}t)t^{-2}$ from the Hilbert--Schmidt and operator
+bounds on the two column maps. A telescoped difference gains
+the required inverse polynomial by the same estimate. The
+restriction to nearby centers is harmless by Cauchy--Schwarz.
+Multiplication by $L^C h^3t$ leaves only polynomial losses
+independent of $j,\rho$.
+
+For the remaining kernel use the short-time parametrix of
+\cite{sc,logc}. The two nonzero stationary times at energy $E$
+are opposite, with absolute value
+$r_1/p_{\rm mid}(E)+O(L^C r_1^3)$, where
+$p_{\rm mid}(E)$ is the classical speed at the midpoint.
+Upon scaling time by $r_1$, the phase parameter is $r_1/h$.
+The relative determinant error is $O(L^C r_1^2)$ and the first
+stationary phase remainder inside the brackets is
+$O(L^C h/r_1)$. These bounds follow from the same short-time
+action and its second derivative as in \cite{logc}: the speed
+and its inverse, the coefficients of the local transport
+equations and the derivatives of the rescaled band amplitude
+are polynomially bounded. Use the Fourier integral in rescaled
+time with amplitude $\widehat F(t s/h)$, evaluating it at
+the stationary times for energy zero. This gives
+\eqref{hphase} without differentiating a sharp spectral
+measure. For this calculation insert a smooth ordinary cutoff to the
+regular energy region and its local compact momentum cutoff
+before truncating the Fourier integral. At times smaller than
+$r_1$ times a sufficiently small inverse polynomial the
+initial momentum gradient of the mixed phase is at least
+$r_1/2$. Use this representation there. At the long end
+rescale time dyadically and integrate by parts in time and
+momentum jointly, as in \cite{sc}. Outside the two stationary
+regions these estimates only cost polynomial factors independent
+of $j,\rho$. The short-time remainders can be taken to a
+fixed arbitrarily high order in $h$ on the enlarged patch.
+The local time and derivative requirements are met by taking
+$\rho$ large last. The Fourier cutoff can be made one
+at both stationary arguments, which are bounded by powers
+chosen before $j,\rho$. In particular the replacement of
+the exact stationary argument by $b_1/p_{\TF}(y)$ has error
+$O(L^C(h/t+h^\kappa))$. The unexpanded action at energy
+zero is the same on the two lines of an overlap.
+
+The normalization can be checked before taking a pointwise
+limit. For $t$ and $t'$ comparable up to the fixed powers,
+the measure of the two nearby centers is at most
+$L^C a^{-3}$ in $d\nu_a d\nu_{a'}$. Each overlap integrates
+two kernels over volume at most $L^C a^6$ in the pair of
+positions. A kernel has size $L^C t/(h^2a)$ times the
+integrable singular factor discussed next. The product
+of all the dimensional factors is
+\[
+ (h^3t) a^{-3}
+       \left[a^6 \left(\frac{t}{h^2a}\right)^2\right]^2=1
+       \qquad (a=h/t).
+\]
+Thus a bracket error in \eqref{hphase} is multiplied only
+by powers of $L$ from the fixed margins. In forming the
+parametrix, a smooth compact energy cutoff is available
+since $t<L^{-j}$ and all retained energies are at most a
+fixed polynomial times $t$. Choose the ordinary cutoff
+equal to one on these supports and contained in a region
+of strictly positive classical speed. Its scale can be
+fixed using the annulus first. The preliminary local Fourier
+cutoff in physical time is realized by the truncated
+transform in $E/t$ above.
+
+At small $b_1$ only an upper bound is needed. Uniformly in
+the entire range the truncated kernel satisfies
+\[
+ |K_F(x,x')|\le C L^C\,\frac{t}{h^2\max(r_1,h)}.
+\]
+Indeed, for $r_1/h$ above a sufficiently large polynomial,
+the scaled time intervals and stationary phase estimates
+just used have the same bounds down to that threshold:
+the derivatives of $\widehat F(t s/h)$ in $s/r_1$ cost
+powers of $b_1$, bounded above. The leading stationary
+contribution and the remainder then give this estimate.
+For $r_1/h$ below the threshold use Cauchy--Schwarz and
+the diagonal bound $CL^C h^{-3}t$, absorbing the polynomial
+ratio in $L^C$. This accommodates $r_1=0$ as well.
+In scaled coordinates the normalized product of two such
+kernels is bounded by $L^C/\max(b_1,t)^2$.
+Cut at $b_1=L^{-d_1}$. Integrating the three-dimensional
+volume element shows that the loss from this end of either
+overlap is at most $CL^{C-d_1}$, independently of $j,\rho$. In the remaining product of sines
+the difference of phases cancels $\phi_0$ exactly. The sum
+has derivative in the separation variable $b_1$ at least
+$L^{-C}/t$ in magnitude and contributes $O(L^C t)$ by
+integration by parts. The same argument applies to the
+corresponding flat product. With smooth center weights frozen
+at the first center, this proves equality to the desired
+precision on this range too. The cost of freezing these
+weights is $O(L^C h/t)$ by the mean value theorem. Including
+the two center scales and the integrable Laplace variable, one
+obtains per scale pair a bound
+\[
+ C L^{C-d_1}+C L^{C(d_1)}(t+h/t+h^\kappa)
+\]
+in addition to the arbitrarily small Fourier truncation error.
+There are at most $O(L^2)$ dyadic pairs. For a target $L^{-m}$
+choose $d_1>C+2+m$, then $j>C(d_1)+2+m$, and finally
+$\rho>c+C(d_1)+2+m$, increasing it if necessary for the
+time cutoffs. This uses $h/t\le L^{c-\rho}$ and makes the
+bound uniform to the bottom of this range.
+
+\paragraph{Restoring the flat integrals.}
+Fourier transformation in the flat problem gives precisely
+the direct and crossed integrals in \cite{match}, with the
+two hole spins summed. The two azimuthally integrated hole
+Jacobians are $2\pi z x,2\pi z y$ in its notation, and the
+inverse energy uses the sum $p_{\TF}^2 z(x+y)$.
+The sharp maximal-energy threshold replaces the smooth squeeze
+with a negligible error. For small relative width $\delta$,
+the direct mass at fixed $(x,u,y,v)$ of a threshold layer
+is bounded by $C\delta$ times $xy/(x+y)$, on bounded
+transfer $z$. For $z>4$ the maximal distance to the sphere
+in energy units is comparable to $z^2$; one can either use
+the integrable tail or restrict to the retained polynomial
+range first. More explicitly the retained range of $z$ and
+$x,y$ is polynomially bounded independently of $\delta$,
+since both endpoints of each transition have bounded momenta
+there. For an upper-end layer the individual leg energies
+are the products of $z$ with fixed factors in the same
+variables. Thus each nonzero factor gives a strip of width
+$O(\delta)$ in $\log z$ at a relative threshold of width
+$\delta$. A zero factor cannot reach a positive threshold. For the flat direct term this bound survives
+length truncation. Indeed the Fourier multiplier is a positive
+weighted integral of $|\widehat g_0(aq')|^2$ over the retained
+lengths, hence lies between zero and the full $4\pi/|q'|^2$
+at every transfer $q'$. The crossed integral on any of these permutation
+invariant layers is bounded by the direct one by
+Cauchy--Schwarz and interchange of outgoing momenta. The
+upper energy tail is negligible on choosing $q$ large:
+on the retained annuli it requires $z\gtrsim L^{q/2}/p_{\TF}$,
+and $I(z)=O(z^{-3})$ in \cite{match}. The discarded flat
+spatial tails are bounded by the integral there of
+$C n_{\TF}(1+L+|\log p_{\TF}|)$ by the same direct formula.
+Remove the ratio and length cutoffs by the flat form of
+Lemma~\ref{hardest}. This proves \eqref{hardgoal}. The squared
+difference of sharp and smooth vectors is bounded by the
+difference of the squared majorant and minorant, since the
+weights are ordered in $[0,1]$. Taking higher initial precision
+also gives the approximation assertion.
+\end{proof}
+

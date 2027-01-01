@@ -1,0 +1,97 @@
+\section{A gap estimate without a spectral window}
+
+The preceding argument determines the positions of the two branches
+relative to $J-X$. To separate them from one another we can dispense
+with all sharp spectral information. This gives an independent check
+on the order of magnitude.
+
+\begin{proposition}\label{th:rough}
+Assume only that $F$ is a radial, spin invariant neutral Hartree
+minimizer with the filling property in Section 1. There are two
+ensembles with the same matrix satisfying \eqref{bounds} and
+\[
+ 0<c\le\Cpair(\Gamma_+)-\Cpair(\Gamma_-)\le C .
+\]
+\end{proposition}
+
+\begin{proof}
+To estimate the norm of an excitation from below one must know
+how many one-particle levels lie close to the chemical potential.
+We avoid that question by using unnormalized excitations.
+First we establish the crude estimates needed in their place.
+
+Write $T_F=\Tr(-h^2\Delta)F$. Splitting the potential of $n_F$
+at radius $R$ bounds it by
+$C R^{1/5}(T_F/h^2)^{3/5}+Z/R$, by the kinetic inequality.
+Optimization gives $C h^{-1}Z^{1/6}T_F^{1/2}$. As $\Tr AF\le0$,
+this implies $T_F\le C Z$, $\lambda_F\le C$ and
+$\|h^3 n_F*|\cdot|^{-1}\|_\infty\le C$.
+In particular there is a fixed compact annulus with nonempty
+interior on which $V_h<-c_0<0$ for all $h$. Take a real, smooth,
+compactly supported radial $f$ away from zero with $|f'|\ge1$
+on this annulus.
+
+On any fixed compact annulus, $\|\chi\Pi\|_{L^2\to H^2_h}\le C_\chi$
+for a smooth cutoff $\chi$, with $H^2_h$ using derivatives $h\nabla$.
+Indeed on the band $-C_0\le A\le0$ use the localized equation,
+the gradient estimate of Section 2 and boundedness of the potential
+on a slightly larger annulus. For the remaining columns take $C_0$
+larger than twice the bound on that annulus, plus two. The forbidden
+region estimate of Section 2 gains $Ch/\sqrt{|E|}$ in local norm
+at every cutoff, and the equation costs at most $C(1+|E|)$ for
+two scaled derivatives. Six cutoffs suffice even after summing
+squares over $Z$ columns. Scaled Sobolev embedding now gives
+$n_\Pi\le C h^{-3}$, also for partial fillings. Radial Poisson and
+Newton's formula give the two bounded derivatives of $V_h$
+there. Thus $S_1\le C/h$, $S_3\le Ch$, $N^2\le C$ and
+$\|QC\Pi\|\le Ch$ by the commutators in Section 2. None of
+these four upper bounds uses a thin window.
+
+In each spin take $\widetilde B=QC\Pi$ and
+$\widetilde U=\lift(\widetilde B)\Omega$. For a fixed small $b>0$
+form the normalized states
+\[
+ \frac{\Omega_\uparrow\otimes\Omega_\downarrow
+       \ \pm b\,\widetilde U_\uparrow\otimes\widetilde U_\downarrow}
+      {(1+b^2N_\uparrow^2N_\downarrow^2)^{1/2}}.
+\]
+The $\sigma$ block of their common change of matrix is
+\[
+ \frac{b^2N_{\bar\sigma}^2}{1+b^2N_\uparrow^2N_\downarrow^2}
+  (\widetilde B_\sigma\widetilde B_\sigma^*
+     -\widetilde B_\sigma^*\widetilde B_\sigma).
+\]
+Here $\bar\sigma$ denotes the other spin. Its absolute trace is
+at most $C b^2$, its norm is $O(h^2)$, and its excess is the
+same prefactor times $S_{3,\sigma}$. Average the fillings to $F$
+by decomposing their zero-level occupations as convex combinations
+of zero-one vectors with the prescribed integer sum. This is possible
+since every nonintegral vector in the box at this sum has at least
+two fractional coordinates and hence is not extreme. Within each
+filling average over spatial rotations independently in each spin
+sector, then over global spin rotations and conjugation. The reference
+still averages to $F$. With $b$ small enough this proves \eqref{bounds}.
+
+For fixed filling denote the spherical averages by $\bar n_\sigma$.
+The two independent rotations replace both transition densities in
+the cross term by their spherical averages. In \eqref{sum}, applied
+without normalization, the radial vector field
+$\bar n_\sigma\nabla f$ is a gradient. The contribution to the
+difference after rotations is therefore exactly
+\[
+ \frac{4\pi b}{1+b^2N_\uparrow^2N_\downarrow^2}
+      \int(h^3\bar n_\uparrow)(h^3\bar n_\downarrow)
+                         |\nabla f|^2\dd x .
+\]
+It is uniformly bounded above. For a lower bound both densities
+dominate the same radial one-spin strict negative projector density.
+Pack the annulus where $|f'|\ge1$ and $V_h<-c_0$ with at least
+$c h^{-3}$ disjoint balls of radius $R_0h$, for a sufficiently
+large fixed $R_0$. A normalized smooth rescaled bump $u$ in each
+has $\langle u,Au\rangle\le-c_0/2$ and $\|Au\|\le C$. Since
+$A\ge0$ on the complement of $P$, $\|Pu\|\ge c_0/(2C)$.
+Bessel's inequality gives at least $c h^{-3}$ mass of $P$ on
+the annulus per spin. Cauchy--Schwarz gives the claimed lower
+bound, uniformly before taking the mean over fillings.
+\end{proof}
+

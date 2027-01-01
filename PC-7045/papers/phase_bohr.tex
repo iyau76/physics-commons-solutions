@@ -1,0 +1,319 @@
+\section{A closed-shell calculation independent of the screened estimates}
+\label{sec:bohr}
+
+Here the size of the effect can be found without a spectral
+window approximation. We use the filled Bohr atom only as a
+basis of states and evaluate the physical Coulomb repulsion
+on the resulting two wave functions. The nuclear charge and
+number of electrons are both $Z=K(K+1)(2K+1)/3$.
+For this section only, put
+\[
+ h=(K+1/2)^{-1},\qquad x=Zh^2 x_{\rm phys},\qquad
+ H=-h^2\Delta/2-1/r,\quad P=\one_{H<-1/2}
+\]
+on one spin. Thus the physical one-body operator is $Z^2h^2H$
+and the repulsion is $Zh^2 W$. Use $f=r^2$ and the two pure
+states in Section 3 at $\theta=\pi/8$, with $\Pi=P$ on both
+spins. A common spin average, if desired, preserves all the
+energy statements.
+
+\begin{theorem}\label{bohrthm}
+Put $C=[H,r^2]$, $N^2=\|(1-P)CP\|_{\hs}^2$, and let $n$
+denote the density of $P$ in one spin. The one-body matrices
+of the two states coincide for every $K$. Their physical
+one-body energy excess is $O(Z)$. The repulsion difference
+per electron is exactly
+\begin{equation}\label{exact}
+ g_K=\frac{\langle V_{ee}\rangle_+-\langle V_{ee}\rangle_-}{Z}
+     =\frac{4\sqrt2\pi h^6}{N^2}\int r^2 n(x)^2\dd x.
+\end{equation}
+It has the strictly positive limit
+\begin{equation}\label{kap}
+ g_\infty=\frac{32\sqrt2}{45\pi^2 S},\qquad
+ S=4\sum_{j=1}^\infty\frac{J_j'(j)^2}j,
+ \qquad 0.1572623795522533<g_\infty<0.1572623795522534.
+\end{equation}
+The interval uses the ball calculation below. In the series,
+$J_j$ denotes the ordinary Bessel function of the first kind.
+\end{theorem}
+
+\begin{proof}
+All occupied columns are polynomial times exponential in radius.
+The commutators in \eqref{sum} can thus be formed directly
+with $r^2$. The transition density is
+$-h^2\operatorname{div}(n x)/N$. Since $n x$ is a radial
+gradient, its full squared norm appears in \eqref{exact}.
+The only matrix element sensitive to the sign is
+$\Pair(t,t)$, whose prefactor is $4\sin\theta\cos\theta=\sqrt2$.
+In particular neither a variance estimate nor any assertion
+about the exact exchange derivative is needed for this difference.
+
+\paragraph{Two moments and the continuum tail.}
+Let $E_n=-1/(2h^2n^2)$ denote the hydrogenic eigenvalues,
+using $n$ as an index only in the orbital formulas. The radial
+expectation of $r^2$ in shell $n$ and angular momentum $l$ is
+$h^4 n^2(5n^2+1-3l(l+1))/2$ by the Laguerre three-term recurrence.
+The mean of $l(l+1)$ over that shell is $(n^2-1)/2$.
+With $T=-h^2\Delta/2$, $V=-1/r$, we have
+\[
+ C=-2h^2(r\partial_r+3/2),\qquad
+ [H,C]=-2h^2(2T+V),\qquad
+ [C^*,[H,C]]=4h^4(4T+V).
+\]
+The last identities may be obtained by differentiating the
+unitary dilation on the quadratic form domain. Hence the two
+sum rules, including the continuous spectrum, are
+\begin{equation}\label{moments}
+ S_1=\frac{h^6}2\sum_{n=1}^K n^4(7n^2+5)\sim\frac1{2h},
+ \qquad S_3=4h^4\Tr PT=2h^2K .
+\end{equation}
+We used the virial identity on each bound state. The least
+energy gap $\delta=E_{K+1}-E_K$ is asymptotic to $h$.
+Thus $\delta S_1\le N^2\le\sqrt{S_1S_3}$, with limiting
+endpoints $1/2$ and $1$. The one-body cost is
+$2\lambda Z^2 h^2 S_3/N^2=O(Z)$.
+
+For fixed $j\ge1$ let the transition go from $n\le K$ to
+$m=n+j>K$. To see why it suffices to treat fixed $j$, truncate
+the sum at $j\le M$. Every omitted transition, including the
+continuum, has gap at least $E_{K+M+1}-E_K$. More precisely, adjacent
+gaps decrease with shell index, so for $m-n>M$ and $n\le K$
+one has
+$E_m-E_n\ge E_{n+M+1}-E_n\ge E_{K+M+1}-E_K$.
+The continuum obeys the same inequality.
+The limsup of the omitted part of $S_2$ is at most $2/(M+1)$
+by \eqref{moments}.
+
+\paragraph{The limit of a single transition.}
+Only the same $l$ and magnetic index are coupled.
+By the second commutator,
+\[
+ \langle m l|C|n l\rangle
+    =-\frac{2h^2}{E_m-E_n}\langle m l|r^{-1}|n l\rangle .
+\]
+Put $p=n-l-1$, $q=m-l-1$, $\delta_j=j/(n+m)$.
+Direct radial integration yields
+\begin{align}
+ \langle m l|r^{-1}|n l\rangle
+ &=\frac{(1-\delta_j^2)^{l+1}}{nmh^2}
+      \sqrt{\frac{(m+l)!\,p!}{q!\,(n+l)!}}\,
+      [z^p]\frac{(z+\delta_j)^q}{(1+\delta_j z)^{m+l+1}} .
+ \label{coulcoeff}
+\end{align}
+Indeed the radial orbital is
+\[
+ R_{nl}=\frac{a_n}{nh}\sqrt{\frac{p!}{(n+l)!}}\,
+        e^{-a_n r/2}(a_n r)^l L_p^{2l+1}(a_n r),\qquad
+ a_n=\frac{2}{nh^2}.
+\]
+After removing its normalization the two Laguerre generating
+functions and the integral in $r^{2l+1}\dd r$ give
+\[
+ \frac{(2l+1)!}{[(a_n+a_m)/2]^{2l+2}}
+     (1-zw+\delta_j(z-w))^{-2l-2}.
+\]
+Extract $w^q$ first. This gives \eqref{coulcoeff} with all
+normalizations restored.
+
+As $K\to\infty$ with $j$ fixed and $l/n\to u<1$,
+the coefficient extraction on $|z|=1$ tends to the constant
+coefficient of
+\[
+ z^j\exp\left\{\frac{j(1-u)}{2z}
+                         -\frac{j(1+u)}2 z\right\}.
+\]
+This equals $[(1-u)/(1+u)]^{j/2}J_j(j\sqrt{1-u^2})$.
+The factorial ratio cancels the prefactor. Convergence is
+uniform up to any $u\le 1-\epsilon$.
+For the remaining indices Cauchy--Schwarz bounds the Coulomb
+matrix element by $1/(nmh^2)$, using its diagonal values.
+Therefore the sum over $l$ is a Riemann sum with weight $2u$.
+There are $j$ choices of $n$ crossing the occupied boundary,
+and $(E_{n+j}-E_n)/h\to j$ for each of them. The answer for
+the fixed jump is
+\[
+ \frac4j\int_0^1 2u\,J_j(j\sqrt{1-u^2})^2\dd u
+     =\frac4j J_j'(j)^2.
+\]
+The last equality follows by integrating the Bessel equation
+or the derivative of
+$(x^2-j^2)J_j(x)^2+x^2 J_j'(x)^2$.
+The gap bound permits $M\to\infty$, proving $N^2\to S$.
+The same calculation applied to $S_3/h$ with a finite set
+of jumps and positivity gives
+\begin{equation}\label{simpletail}
+ 4\sum_{j=1}^M J_j'(j)^2\le 2,\qquad
+ 0\le S-4\sum_{j=1}^M\frac{J_j'(j)^2}j
+ \le\frac{2-4\sum_{j=1}^M J_j'(j)^2}{M+1}.
+\end{equation}
+
+
+\paragraph{The numerator without an exchange expansion.}
+We give a short proof of the density limit appropriate to this
+integral. The Brownian-bridge formula \cite[Section 6]{bhl}
+applies to the Coulomb potential in the Kato class. At time $t$
+the bridge for the kinetic operator has variance
+$h^2 s(t-s)/t$ in each coordinate at intermediate time $s$.
+The expectation of $1/|X_s|$ is bounded by a constant times
+the inverse standard deviation uniformly in both endpoints,
+by radial rearrangement. Hence the expected integral of
+$2/|X_s|$ is at most $C\sqrt t/h$. For $t\le c h^2$ this gives
+an exponential moment at most two by integrating over ordered
+times and conditioning on the first intermediate point. Splitting
+a longer bridge into such segments conditionally on their endpoints
+gives the bound $C\exp(Ct/h^2)$.
+
+At the diagonal with $|x|=r>0$ the probability of leaving
+$B(x,r/2)$ is at most $C\exp(-c r^2/(th^2))$ by the Gaussian
+bridge maximum bound. Cauchy--Schwarz with the preceding estimate
+makes the contribution of this event to the exponential weight
+bounded for $t\le a r$ with $a$ a fixed small positive constant.
+It tends to zero at each fixed $r,t$ in this range.
+Otherwise the weight is at most $e^{2t/r}$ and converges to
+$e^{t/r}$. We obtain
+\[
+ h^3 e^{-tH}(x,x)\longrightarrow
+       (2\pi t)^{-3/2}e^{t/r},\qquad
+ h^3 n(x)\le C(r+h^2)^{-3/2}e^{-c r}.
+\]
+For the second assertion bound the projection by
+$\exp(-t(H+1/2))$ at $t=a\max(r,h^2)$, using the initial
+exponential bound for $r<h^2$.
+
+For completeness, take the spectral measure of the $L^2$ vector
+$h^{3/2}e^{-t_0 H/2}(\,\cdot\,,x)$ for $0<t_0<a r$. By the semigroup
+property its Laplace transform at $u$ is
+$h^3 e^{-(t_0+u)H}(x,x)$ for $|u|<t_0$. These transforms converge on a neighborhood of zero,
+hence the measures converge weakly, by exponential tightness
+and uniqueness. The limit is the pushforward of
+$(2\pi)^{-3}e^{-t_0(|\xi|^2/2-1/r)}\dd\xi$ under
+$E=|\xi|^2/2-1/r$. There is no atom at $-1/2$, so integrating
+$e^{t_0E}\one_{E<-1/2}$ gives
+$h^3 n(x)\to(2/r-1)_+^{3/2}/(6\pi^2)$.
+The diagonal bound is an integrable majorant after squaring
+and inserting the weight $r^2$. It follows that
+\[
+ 4\pi h^6\int r^2 n^2\dd x
+       \longrightarrow \frac4{9\pi^2}\int_0^2 r(2-r)^3\dd r
+       =\frac{32}{45\pi^2}.
+\]
+This proves the analytic limit.
+\end{proof}
+
+\subsection{A numerical interval with an analytic tail estimate}
+The elementary estimate \eqref{simpletail} alone puts $g_\infty$
+between $0.15721$ and $0.15728$ at $M=800$.
+Here we give details of the sharper interval in \eqref{kap}
+so it can be reproduced without estimating the decay rate from
+numerical Bessel values.
+
+In the integral of $\exp(\ii j(z-\sin z))$ on $[-\pi,\pi]$
+use $z=\theta+\ii v$ with $\cosh v=\theta/\sin\theta$ and
+$v\ge0$. The real part of $z-\sin z$ vanishes. Set, on
+$0<\theta<\pi$,
+\[
+ U=\sqrt{\theta^2-\sin^2\theta},\qquad
+ F=v-U\cot\theta,\qquad
+ F'=U+\frac{(1-\theta\cot\theta)^2}U .
+\]
+Differentiate the Bessel integral with respect to its argument
+at $j$ before deforming, thus inserting $-\ii\sin z$.
+The real part of $-\ii\sin z\,\dd z$ is $\dd U$.
+For a contour truncated at height $v_0$ the vertical sides
+at $\pm\pi$ cancel by periodicity. The two horizontal end
+segments tend to zero because $\cos\theta<-1/2$ there for
+large $v_0$. Symmetry and integration by parts now yield
+\[
+ J_j'(j)=\frac1\pi\int_0^\pi e^{-jF}\dd U
+        =\frac j\pi\int_0^\infty e^{-js}U(s)\dd s ,
+\]
+where $s=F$ increases from zero to infinity.
+
+Put $t=\theta^2$, $c=4/(9\sqrt3)$ and $Y=(F/c)^{2/3}$.
+We justify a uniform Taylor bound at $Y=0$. In $|t|\le1$ use
+\[
+ a=\frac{1-(\sin\theta/\theta)^2}t,\qquad
+ b=\frac{\sin\theta/\theta-\cos\theta}{t(\sin\theta/\theta)},
+ \qquad
+ H(t)=\frac1c\int_0^1 u^2
+   \left(\sqrt a+b^2/\sqrt a\right)(tu^2)\dd u .
+\]
+Then $U=t\sqrt a$, $F=c\theta^3 H(t)$, $H(0)=1$.
+The power series of sine and cosine give
+$|a-1/3|<0.05$, $|b-1/3|<0.04$. Indeed the coefficients
+of $a$ have absolute values $2^{2k+3}/(2k+4)!$.
+For $b$ subtract one third of the denominator after dividing
+numerator and denominator by $t$ as appropriate. The remaining
+series has absolute sum bounded by
+$\sum_{k\ge1} [1/(3(2k+1)!)-(2k+2)/(2k+3)!]<0.025$,
+and $|\sin\theta/\theta|>0.82$.
+Thus $|\sqrt a-1/\sqrt3|<0.046$ and
+$|\sqrt a+b^2/\sqrt a-4/(3\sqrt3)|<0.12$.
+The last error is bounded by $0.12|t|$ by Schwarz's lemma.
+Integration gives $|H-1|<1/8$.
+
+By Rouch\'e's theorem $Y=tH(t)^{2/3}$ has a single simple
+inverse branch for $|Y|<0.9$ with $|t|<1$, since
+$(7/8)^{2/3}>0.9$. There $|U|<0.62$ and the Taylor
+coefficients $a_j$ in $U=\sum_{j\ge1} a_jY^j$ satisfy
+$|a_j|\le0.62(10/9)^j$. For $0\le Y\le0.45$ sum the
+geometric remainder. For $Y\ge0.45$ use $U\le\pi$ on
+the real curve and bound each term by
+$0.62\cdot 2^{-j}(Y/0.45)^{m+1}$ for $j\le m$. Thus
+\[
+ \left|U-\sum_{j=1}^m a_j Y^j\right|
+     \le 5(Y/0.45)^{m+1}\qquad(Y\ge0).
+\]
+For the small interval the inverse is the real branch since
+$F$ is increasing and $Y(1)>0.9$.
+
+Integrating these powers gives a polynomial in $j^{-2/3}$
+for $J_j'(j)$, with coefficient
+$a_k\Gamma(1+2k/3)/(\pi c^{2k/3})$ at degree $k$.
+Include degree $m+1$ with $a_{m+1}$ replaced by the interval
+$[-5,5](20/9)^{m+1}$. Square by interval arithmetic.
+In summing beyond $M$, a monomial of degree $k$ is then
+multiplied by $4\zeta(1+2k/3,M+1)$. This enclosure allows
+the remainder to vary from term to term. The script
+\texttt{code/phase\_certify.py} uses Arb with $(M,m)=(512,36)$
+and $(680,42)$ and checks both the stated interval and
+\eqref{simpletail} at $M=128$.
+
+\subsection{Finite checks without a continuum discretization}
+For a normalized orbital the dilation norm squared is
+$\|C|n l\rangle\|^2=h^4(2n^2-2l(l+1)+1)$.
+To see this, integrate $r^2|\nabla\psi|^2$ by parts using
+the eigenvalue equation and subtract the angular contribution
+and $9/4$ for the skew derivative.
+Thus $N^2$ can be computed by subtracting twice the contribution
+of occupied pairs $n<m\le K$ in \eqref{coulcoeff} from
+$h^4\sum_{n\le K}n^2(n^2+2)$.
+The density needed for \eqref{exact} has the radial form
+\[
+ 4\pi n(r)=\frac4{h^6}
+ \sum_{j=1}^K \frac{e^{-s_j}}{j^4}
+       \sum_{k=0}^{j-1}L_k(s_j)^2,\qquad s_j=2r/(jh^2).
+\]
+This is the diagonal hydrogenic addition formula
+\cite{hyd}; it can also be checked directly by summing the
+squared radial functions. Products are integrated against
+$r^4\dd r$ using factorials. In \texttt{code/phase\_bohr.py}
+both $N^2$ and $g_K/\sqrt2$ are computed as rational numbers.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$K$& $Z$ & $N^2$ & $g_K$ (hartree)\\
+\midrule
+1 & 2 & 0.59259259 & 0.17677670\\
+4 & 60 & 0.64134572 & 0.15881518\\
+8 & 408 & 0.64605296 & 0.15763130\\
+16 & 2992 & 0.64742824 & 0.15735253\\
+36 & 32412 & 0.64782695 & 0.15728018\\
+\midrule
+$\infty$ & & 0.64792968 & 0.15726238\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $K=1$ the ratio $g_K/\sqrt2$ equals $1/8$ exactly.
+
+

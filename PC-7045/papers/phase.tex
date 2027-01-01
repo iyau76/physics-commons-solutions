@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Op}{Op}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Opn}{\operatorname{Op}_h}
+\newcommand{\Coul}{\mathcal E}
+\newcommand{\w}{\omega}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ov}{\overline}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ctr}{\mathfrak S}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\gam}{\gamma}
+\newcommand{\Dloc}{\mathsf D}
+\newcommand{\Rloc}{\mathsf R}
+
+
+\newcommand{\Hg}{\mathsf H}
+\newcommand{\Fg}{\mathsf F}
+\newcommand{\Eg}{\mathsf E}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\Eglo}{\mathsf S_+}
+\newcommand{\Fglo}{\mathsf S_-}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\bigO}{\mathcal O}
+
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\HHs}{H^1_h}
+\newcommand{\Hneg}{H^{-1}_h}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\src}{\mathcal S}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Foc}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ann}{\mathfrak a}
+\newcommand{\exc}{\mathfrak h}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\myeq}[1]{\eqref{#1}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\aq}{\mathcal A}
+\newcommand{\vhat}{\widehat v}
+\newcommand{\tauF}{\mathcal K}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\tq}{\mathfrak q}
+\newcommand{\aaA}{\mathfrak a}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\LLd}{\mathcal L}
+\newcommand{\money}{\mathcal D}
+\newcommand{\uunit}{\mathfrak u}
+\newcommand{\Pair}{\mathcal W}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\Cpair}{\mathsf C}
+\newcommand{\lift}{\mathrm d\Gamma}
+\title{Two neutral atomic ensembles with identical one-body data\\
+and an order-$Z$ difference in Coulomb repulsion}
+\author{Zekai Wen\thanks{Department of Physics, Tsinghua University; ORCID: \href{https://orcid.org/0009-0005-7698-3685}{0009-0005-7698-3685}. AI-assisted derivation and verification with OpenAI Codex (\texttt{gpt-6.3-astra}).}}
+\date{Research draft for verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a neutral atom a change of the relative sign between a determinant
+and a double excitation is invisible to all one-body observables.
+We construct such excitations in which the Coulomb energy change
+is of the order of the linear term in the exchange asymptotics.
+The two ensembles use the same radial density. The mean number of
+promotions stays below one, and the operator norm of the one-body
+perturbation is $O(Z^{-2/3})$. The key identity is a local
+energy-weighted sum rule. It fixes the transition density of a
+coherent single excitation before any summation over unoccupied
+states. We give a two-sided order estimate, then identify the
+limiting coefficient with a moment of the classical flight spectrum.
+The construction explains why an excitation bound alone cannot
+justify a replacement of constrained-search exchange by a Fock square.
+\end{abstract}
+
+\section{The accuracy of a one-body comparison}
+
+Consider a three-dimensional Coulomb atom of nuclear charge $Z$
+with $Z$ electrons, spin multiplicity two and infinite nuclear mass.
+Use $h=Z^{-1/3}$ and $x=x_{\rm phys}/h$. In these coordinates set
+\[
+ \Pair(a,b)=\iint\frac{a(x)b(y)}{|x-y|}\dd x\dd y,\qquad
+ J(a)=\tfrac12\Pair(a,a),\qquad
+ X(\gamma)=\tfrac12\iint\frac{|\gamma(x,y)|_{\hs}^2}{|x-y|}\dd x\dd y .
+\]
+The norm includes the spin trace. For a state $\Gamma$ with reduced
+one-particle matrix $\gamma$ write $n_\gamma$ for its density,
+of mass $Z$, and set
+\[
+ W=\sum_{i<j}|x_i-x_j|^{-1},\qquad
+ \Cpair(\Gamma)=h^2\{\Tr W\Gamma-J(n_\gamma)+X(\gamma)\}.
+\]
+Thus $Z\Cpair$ is the difference in hartree from the
+determinantal formula evaluated at $\gamma$. It vanishes on every
+Slater determinant. We ask how large it can be for states close to
+a filled sea.
+
+Let $F$ minimize
+$\Tr(-h^2\Delta/2-1/|x|)F+h^3J(n_F)$ on positive contractions
+of trace $Z$. Use a real, rotation and spin invariant minimizer.
+The associated one-particle operator is
+\[
+ A=-h^2\Delta/2+V_h,\qquad
+ V_h=-1/|x|+h^3 n_F*|\cdot|^{-1}+\lambda_F ,
+ \qquad P=\one_{A<0}\le F\le\one_{A\le0}.
+\]
+Here $\lambda_F\ge0$ shifts the occupied frontier to zero. The excess
+one-body energy is $G_\gamma=\Tr A(\gamma-F)$, in units $h^{-4}$
+hartree. The two-body energy scale in $\Cpair$ therefore corresponds
+to $G_\gamma$ of order $h$.
+
+\begin{theorem}\label{th:pair}
+For all sufficiently large $Z$ there are two real, spherically
+and spin averaged $Z$-electron ensembles $\Gamma_\pm$ with the
+same one-particle matrix $\gamma$, satisfying
+\begin{equation}\label{bounds}
+ G_\gamma=O(h),\qquad \|\gamma-F\|=O(h^2),\qquad
+ \|\gamma-F\|_1\le 2-\sqrt2.
+\end{equation}
+Their Coulomb corrections satisfy
+\begin{equation}\label{split}
+ \Cpair(\Gamma_+)=w_h+o(1),\qquad
+ \Cpair(\Gamma_-)=(1-\sqrt2)w_h+o(1),\qquad 0<c\le w_h\le C .
+\end{equation}
+The construction uses any nonconstant real
+$f\in C_c^\infty(\mathbb R^3\setminus\{0\})$.
+Under the two-energy trace estimate of \cite{sh},
+\begin{equation}\label{limit}
+ w_h\longrightarrow
+ \frac{\pi\int |\mathcal P_{\parallel}(\rho\nabla f)|^2\dd x}
+      {\langle f,|D|^3 f\rangle_{L^2(\dd\Sigma_1)}/2}.
+\end{equation}
+Here $\rho=(-2V_{\rm TF})^{3/2}/(6\pi^2)$ is the one-spin
+Thomas--Fermi density of the unit neutral atom,
+$\mathcal P_{\parallel}$ is orthogonal projection onto gradients,
+and $D$ is the generator $-\ii X_p$ of the Hamilton flow of
+$p=|\xi|^2/2+V_{\rm TF}(x)$ with
+$\dd\Sigma_1=(2\pi)^{-3}\delta(p)\dd x\dd\xi$.
+For radial $f$ the projection in the numerator acts as the identity.
+\end{theorem}
+
+Minimizing kinetic energy at a fixed density is a variational
+restriction on admissible one-body matrices. Bounding $G_\gamma$
+and comparing two exchange squares uses much less information.
+Theorem~\ref{th:pair} tests the second operation. Its common
+density comes from the states themselves. No identification with the
+exact ground density or a kinetic minimizer is assumed.
+
+\section{An energy-weighted excitation}
+
+For now choose a real determinant filled separately in each spin,
+with projections $\Pi_\sigma$ filling every negative level and any
+additional real zero orbitals needed to reach $Z$ in all.
+Suppress the spin index until the two spins are combined. Write
+$Q=1-\Pi$ for the complement in this spin,
+$C=[A,f]=-h^2(\nabla f\cdot\nabla+\Delta f/2)$ and put
+\[
+ N^2=\|QC\Pi\|_{\hs}^2,\qquad B=QC\Pi/N .
+\]
+The unwanted occupied-to-occupied matrix elements of $C$ cancel
+in any real density test, since $\Pi C\Pi$ is antisymmetric.
+Let $\Omega$ be the determinant in this spin, and set
+$U=\lift(B)\Omega$, where $\lift(B)$ denotes the sum of
+$B$ on individual electrons. This is a normalized single
+excitation. Its transition density $t(x)$ between $\Omega$ and
+$U$ is $B(x,x)$. Indeed for every real smooth compact test $u$,
+\begin{equation}\label{sum}
+ \int u t=\Tr\Pi u B
+ =\frac{1}{2N}\Tr\Pi[u,[A,f]]
+ =\frac{h^2}{2N}\int n_\Pi\nabla u\cdot\nabla f.
+\end{equation}
+Thus the excitation moves charge in the interior, even when
+the individual orbitals are spatially extended.
+
+On each fixed compact annulus the occupied diagonal
+is $O(h^{-3})$, $h^3 n_\Pi\to\rho$ uniformly, the diagonal of
+$\one_{|A|\le h}$ is $O(h^{-2})$ and $V_h$ has two locally bounded
+derivatives uniformly in $h$. These local statements follow from
+the occupied and window estimates in \cite{hr}. For the second
+derivative use the radial Poisson equation. The local kinetic trace
+with $h\nabla$ is $O(h^{-3})$ by the eigenvalue equation with a
+larger cutoff.
+
+For occupied to unoccupied transitions denote by $S_j$ the sum of
+$|\langle a|f|i\rangle|^2(E_a-E_i)^j$, with spectral integration
+over the continuum understood. Each summand is nonnegative.
+The first and third sum rules are
+\begin{align}
+ S_1&=\frac{h^2}2\int n_\Pi|\nabla f|^2\asymp h^{-1},\\
+ S_3&=\tfrac12\Tr\Pi[C^*,[A,C]]=O(h).
+\end{align}
+Occupied pairs cancel by antisymmetry in the energy difference.
+The second identity can be read as a quadratic form on the
+occupied columns. The double commutator has coefficients
+supported on the fixed annulus and is of order $h^4$ times
+a second-order operator in $h\nabla$ with bounded coefficients.
+Indeed $[V_h,C]=h^2\nabla f\cdot\nabla V_h$ is a multiplier
+and the outer commutator differentiates it only once.
+For the kinetic part one obtains $h^6$ times an ordinary
+differential operator of order at most two. Integration by parts
+and the local kinetic trace give the stated estimate.
+The part of $S_0$ with gaps at least $h$ is bounded by $S_1/h$,
+and the rest by $\Tr f^2\one_{|A|\le h}$. As $S_2=N^2$,
+\[
+ 0<c\le S_1^2/S_0\le N^2\le(S_1 S_3)^{1/2}\le C.
+\]
+The excess energy of $U$ is $S_3/N^2=O(h)$.
+
+We will also need $\|B\|=O(h)$. For a smooth cutoff $\chi$
+on a fixed annulus, $\|\chi h\nabla\Pi\|\le C_\chi$.
+On the bounded spectral band this follows by testing $Au$
+against $\chi^2u$. For eigenvalues below a large negative
+constant the support is forbidden. For an occupied orbital
+$u$ of such energy $E$, use
+\[
+ \tfrac12\|h\nabla(\chi u)\|^2+
+ \langle\chi u,(V_h-E)\chi u\rangle
+      =\tfrac{h^2}2\|u\nabla\chi\|^2.
+\]
+Taking two or more successively enlarged cutoffs inside the
+forbidden annulus makes the sum of the squared norms harmless,
+since there are at most $Z=h^{-3}$ occupied columns. The
+commutator defining $B$ now gives the assertion.
+
+The single-excitation matrix differs from $\Pi$ by
+$D_\sigma=D_{\sigma,p}-D_{\sigma,h}$, where $D_{\sigma,p}=BB^*$
+and $D_{\sigma,h}=B^*B$. Both have mass one and operator norm
+$O(h^2)$. Write $M$ for either block. Its kinetic trace
+$T_M=\Tr(-\Delta)M$ satisfies
+\begin{equation}\label{kbound}
+ T_M^{1/2}=O(h^{-4/3}).
+\end{equation}
+Indeed $\Tr AM\le Ch$ for the particle by the excess estimate,
+and it is nonpositive for the hole. The kinetic inequality
+of Lieb and Thirring gives
+$\int n_M^{5/3}\le C\|M\|^{2/3}T_M$. Splitting the Coulomb
+potential into a ball and its exterior and optimizing the radius
+therefore yields
+\[
+ \|n_M*|\cdot|^{-1}\|_\infty
+ \le C\left(\int n_M^{5/3}\right)^{1/2}
+ \le Ch^{2/3} T_M^{1/2}.
+\]
+Use $A\ge-h^2\Delta/2-1/r$ to conclude \eqref{kbound}.
+Consequently all direct and exchange integrals of these blocks
+are $o(h^{-2})$. Also
+\[
+ \iint |B(x,y)|^2|x-y|^{-1}\dd x\dd y
+ \le 2\|B\|_{\hs}\|\nabla_xB\|_{\hs}=O(h^{-4/3})
+\]
+by Hardy's inequality. In contrast, \eqref{sum} and
+$-\Delta |x|^{-1}=4\pi\delta_0$ imply
+\begin{equation}\label{coherent}
+ h^2\Pair(t_\sigma,t_\tau)=
+ \frac{\pi}{N_\sigma N_\tau}
+   \int|\mathcal P_\parallel(\rho\nabla f)|^2\dd x+o(1).
+\end{equation}
+The projection is nonzero, as is seen by pairing with $\nabla f$.
+The factor $4\pi$ here applies to the full bilinear form $\Pair$.
+
+\section{The relative sign}
+
+Return to both spins, write $\Pi=\Pi_\uparrow\oplus\Pi_\downarrow$
+and use the natural identification with the product of the two
+spin sectors. In the following calculation use any fixed
+$0<\theta<\pi/2$, and put $\lambda=\sin^2\theta$:
+\[
+ \Psi_\pm=\cos\theta\,\Omega_\uparrow\otimes\Omega_\downarrow
+       \ \pm\ \sin\theta\,U_\uparrow\otimes U_\downarrow .
+\]
+One-body operators have zero matrix element between the two
+branches, since they cannot replace orbitals in both spin sectors
+at once. The common matrix is $\gamma_\Pi=\Pi+\lambda D$,
+where $D=D_\uparrow\oplus D_\downarrow$.
+It has excess $O(h)$ and differs from $\Pi$ by $4\lambda$
+in trace norm.
+
+For clarity consider the part of the pair operator involving
+one spin, normal ordered at the determinant. Contraction between
+single excitations $a\leftarrow i$ and $b\leftarrow j$ gives
+the antisymmetrized matrix element
+$\langle a j|\,|\cdot|^{-1}| i b\rangle
+-\langle a j|\,|\cdot|^{-1}| b i\rangle$.
+The first term summed against the two amplitudes is
+$\Pair(t_\sigma,t_\sigma)$ and the second term is the Hardy
+integral of $B$. The opposite-spin normal ordered diagonal
+is $\Pair(n_{D_\uparrow},n_{D_\downarrow})$. The two branches
+are connected only by the opposite-spin term, with matrix
+element $\Pair(t_\uparrow,t_\downarrow)$.
+Normal ordering removes the constant $J(n_\Pi)-X(\Pi)$ and
+the linearization of this same expression at $\Pi$. To pass
+to the definition of $\Cpair$ one must also add
+$\lambda^2h^2[X(D)-J(n_D)]$, negligible by \eqref{kbound}.
+Thus, writing $w_{\sigma\tau}=h^2\Pair(t_\sigma,t_\tau)$,
+\begin{equation}\label{branch}
+ \Cpair(|\Psi_\pm\rangle\langle\Psi_\pm|)
+  =\lambda(w_{\uparrow\uparrow}+w_{\downarrow\downarrow})
+     \ \pm\ 2\sqrt{\lambda(1-\lambda)}\,w_{\uparrow\downarrow}
+     +o(1).
+\end{equation}
+Even before estimating $N_\uparrow-N_\downarrow$, the two signs
+differ by a quantity bounded above and strictly away from zero.
+The same difference survives every common convex mixture,
+since the two matrices agree before mixing.
+
+We detail the inputs used for the coefficients in \eqref{split}.
+The thin-window estimate of \cite{sh} gives
+$\|C\one_{A=0}\|_{\hs}=o(1)$ on account of the two powers of
+$h$ in the squared local commutator and the $o(h^{-2})$
+bound on the local diagonal with one scaled gradient on each
+side. Consequently either $N_\sigma$ in \eqref{coherent} can
+be replaced by $N_-=\|(1-P)[A,f]P\|_{\hs}$ on a single spin,
+independently of rounding. Set
+\[
+ w_h=\frac{\pi}{N_-^2}\int|\mathcal P_\parallel(\rho\nabla f)|^2\dd x .
+\]
+Taking $\theta=\pi/8$ in \eqref{branch} gives
+$2\lambda=1-1/\sqrt2$ and $2\sqrt{\lambda(1-\lambda)}=1/\sqrt2$,
+which accounts for the constants in \eqref{split}.
+
+\paragraph{Rounding and averaging.}
+Choose a random real projection $\Pi$ of trace $Z$ by rounding
+the zero-level occupations of $F$ with nonpositive pairwise
+covariances, keeping each mean occupation fixed as in \cite{hr}.
+Use a spin-diagonal basis throughout the rounding.
+Average the two ensembles over these choices, space and spin
+rotations and complex conjugation. The common matrix $\gamma$
+satisfies \eqref{bounds} since the mean reference is $F$,
+$A$ is invariant and $4\lambda=2-\sqrt2$.
+
+A quadratic expression at the mean may differ from its mean.
+For the direct energy the variance of the reference density
+satisfies
+\[
+ \mathbb E J(n_\Pi-n_F)\le
+  \mathbb E\sum_{i\ {\rm added}}J(|\phi_i|^2)
+             \le\mathbb E X(\Pi-P).
+\]
+The first step uses the sign of the off-diagonal covariances.
+The second uses positivity of the exchange integral for each
+pair of orbitals. The last expression is $o(h^{-2})$ by
+the one-body comparison (Proposition 2 in \cite{tr}) at $G_\Pi=0$.
+The exchange variance is bounded by the same quantity by
+subtracting $P$ before taking the mean. Space and spin averaging
+do not increase either bound since $P,F$ are invariant.
+Adding $\lambda D$ still gives $o(h^{-2})$ by the triangle
+inequality in each Coulomb norm and \eqref{kbound}. Also
+$h^2 J(n_\gamma-n_F)=o(1)$ by convexity applied to the mean
+density perturbation alone. Thus the
+averages preserve \eqref{split}.
+
+\paragraph{The coefficient.}
+For $N_-^2$ restrict first to gaps at most $Mh$. The omitted
+terms are bounded by $S_3/(Mh)=O(1/M)$ for the strictly negative
+sea. In the two-energy trace formula of \cite{sh} use one spin
+and the factor $(s'-s)^2$ with scaled energies $s<0\le s'$.
+For a sharp cutoff at $M$ the spectral measure could charge an
+endpoint. Instead use a smooth cutoff $\eta((s'-s)/M)$ equal
+to one through $1$ and zero beyond $2$. The interval of
+$s$ with $s<0\le s+\nu$ has length $\nu$ when $\nu>0$.
+The limiting integral is therefore
+$\langle f,D_+^3\eta(D/M)f\rangle$. Momentum reversal interchanges
+the signs of $D$ and fixes $f$. Sending $M$ to infinity proves
+\eqref{limit}. The moment exists since $D^2 f$ is square
+integrable on this compact annulus.
+
+\input{phase_rough}
+\input{phase_bohr}
+\section{Implication for the atomic comparison}
+The phase effect in \eqref{branch} is carried by two
+opposite-spin transition densities. Every eigenvalue of
+$\gamma-F$ is small. Even complete knowledge of $\gamma$,
+including its eigenvectors and fractional occupations, would
+leave this choice of phase open. In particular a lower bound
+on the pair energy accurate to $o(Z)$ needs an input specific
+to the constrained state. In \cite{tr} this input is local
+stationarity of a kinetic minimizer, which confines its
+fractional orbitals. The present construction uses two
+distinct energies in each spin sector. Its transition density
+is exactly the matrix element that such a confinement must
+exclude.
+
+\begin{thebibliography}{9}
+\bibitem{bhl} K. Broderix, D. Hundertmark and H. Leschke,
+\emph{Continuity properties of Schr\"odinger semigroups with magnetic fields},
+\href{https://arxiv.org/abs/math-ph/9808004}{math-ph/9808004}.
+\bibitem{hyd} O. M. Deryuzhkova, S. B. Levin and S. L. Yakovlev,
+\emph{Closed form representation for a projection onto infinitely
+dimensional subspace spanned by Coulomb bound states},
+\href{https://arxiv.org/abs/physics/0608245}{physics/0608245}.
+\bibitem{hr} Z. Wen, \emph{Neutral Hartree atoms},
+companion draft \texttt{hartree.pdf}.
+\bibitem{sh} Z. Wen, \emph{The thin spectral layer of a neutral atom},
+companion draft \texttt{shell.pdf}.
+\bibitem{tr} Z. Wen, \emph{Exchange to order $Z$ at the interacting
+neutral atomic density}, companion draft \texttt{transfer.pdf}.
+\end{thebibliography}
+\end{document}
+

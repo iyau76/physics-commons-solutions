@@ -1,0 +1,281 @@
+\section{A finite family of collective variables}\label{s:soft}
+Set $a_0=(\splt L^c)^{-1}$ and
+\[
+ \aq=\{a_0\le a\le L^b,\ |y|\le L^b\}.
+\]
+We allow $b$ to increase for the spatial tails and $c$ for the
+small lengths before choosing $\rho$. Define
+$P_\ell=P\one_{e\le\tau}$, $Q_\ell=Q\one_{e\le\tau}$ and
+\[
+ H_\ell(g)=\|P_\ell g Q_\ell\|_{\HS}^2,\qquad
+ \scrM(g)=h Q_\ell g P_\ell .
+\]
+The factor $h$ keeps one collective matrix element finite.
+The norm of this family in $L^2(\aq,\dd\mu;\ctr_2)$ is at most
+polynomial. Indeed on $r\le C L^b$ the integrated diagonal of
+the two bands is at most $h^{-2}L^C$, by the annular estimates
+of Section~\ref{s:hard}, and $\int g^2\dd\nu_a\le C$.
+
+We use a finite-dimensional real space with diagonal positive
+matrix $\omega=\diag(\omega_j)$ and a real matrix $M$ of rows
+$M_j\in L^2(\aq,\dd\mu)$. For canonical bosons $b_j$ put
+\begin{align}
+ \scrH(s)&=\sum_j\omega_j b_j^*b_j+
+ \frac{s}2\int_{\aq}
+ \left[\left(\sum_j M_j(g)(b_j+b_j^*)\right)^2
+                       -\sum_j M_j(g)^2\right]\dd\mu,\label{osc}\\
+ \cB(s)&=\tfrac12\Tr\left[
+  \sqrt{\omega^2+2s\sqrt\omega M M^*\sqrt\omega}
+             -\omega-s M M^*\right]. \label{benergy}
+\end{align}
+For $s\ge0$ the ground energy is $\cB(s)$, by scaling the momenta
+to unit kinetic coefficients and using the positive oscillator
+frequencies. The equivalent determinant formula is
+\begin{equation}\label{determinant}
+ \cB(s)=\frac1{2\pi}\int_0^\infty\Tr \Fred\left(
+ s M^*\frac{2\omega}{\omega^2+t^2} M\right)\dd t,\qquad
+ \Fred(x)=\log(1+x)-x.
+\end{equation}
+Indeed the determinant ratio reduces to the ratio of oscillator
+polynomials, and
+$\int_0^\infty\log[(t^2+a^2)/(t^2+b^2)]\dd t=\pi(a-b)$
+for $a,b>0$.
+
+\begin{lemma}\label{wavepack}
+There are two choices of real orthonormal matrices
+$F_j:P_\ell\cH\to Q_\ell\cH$ in the Hilbert--Schmidt inner
+product. Their number is polynomial,
+$\|F_j\|_{\rm op}\le h L^C$ and $M_j(g)=h\Tr F_j^* g$.
+Each occupies one energy rectangle of the two legs and has
+both angular momenta above $L^{-k}$ for a sufficiently large
+fixed $k$. Use the Cartesian product of two partitions, one per leg.
+Both include a cut at $\sigma$ and have arbitrarily small
+inverse-polynomial relative widths. Two rectangles sharing
+a free-leg index therefore have the same whole interval
+on that leg. The diagonal $\omega_j$ is the sum of the
+two lower endpoints in units $h$ for the lower construction,
+and of the two upper endpoints for the upper construction.
+In both constructions
+\begin{equation}\label{bmatch}
+ \cB(1)=\soft(\splt)+o(1),\qquad |\cB(2)|=O(1+\log \splt).
+\end{equation}
+For the lower bound take the leg intervals inside
+$[hL^{-d},\tau]$, with $d$ sufficiently large, so that
+\begin{equation}\label{massall}
+ \int_{\aq} h^2 H_\ell(g)\dd\mu-\Tr M M^*=o(1).
+\end{equation}
+For the upper bound both legs are inside $[h/L,\tau]$.
+In that case \eqref{massall} will not be needed.
+\end{lemma}
+
+\begin{proof}
+We first construct the modes, for each of the two lower endpoints.
+Start with the family already restricted to the specified
+bands of the two legs, divided into small energy rectangles.
+All approximations of that restricted family can be made to
+any prescribed inverse-polynomial accuracy.
+After the leg restriction we may remove an arbitrarily small
+angular sector and the spatial part of each probe at
+$r<L^{-k'}$. Their losses in squared norm can be made smaller
+than the given accuracy. For the inner ball, sum
+$C h^{-3}(r^{5/2}\tau+hr)$ over its annuli and add the bounded
+Scott mass. For the angular sector on the remaining support use
+the local angular estimate in \cite{sh} for a band of width
+$h\splt$. On the remaining annulus $r p_{\TF}(r)$ is bounded
+below by $L^{-C(b,k')}$. The directions with
+$r p_{\TF}(r)|\sin\theta|\le C L^{-k}$ lie in two caps of
+total area $O(L^{C(b,k')-2k})$. The same angular cutoff can
+be used in the smooth comparison and in the original estimate:
+both operators commute with it and their localized smooth
+band factors differ by a positive power of $h$ in normalized
+Hilbert--Schmidt norm. Choose $k'$ and then $k$ large.
+With the lower endpoint $hL^{-d}$ the band from zero to that
+endpoint can also be removed to any prescribed initial accuracy
+by the thin-window result of \cite{sh}, choosing $d$ after the
+spatial cutoff. This gives the required small cost for
+\eqref{massall}. Accuracy for subsequent approximations on the
+retained bands can be set independently.
+
+Project the probe variable onto step functions on cells of
+sufficiently small inverse-polynomial diameter in $(y,a)$.
+The error is arbitrarily small in the family norm: the same
+diagonal estimate applies to the first probe derivatives,
+with polynomial losses. In each rectangle keep the left
+singular vectors of the resulting finite family with singular
+values above a sufficiently small inverse power. The discarded
+squared sum is bounded by the rank times the squared threshold.
+One may use the uncut spatial probes for this construction
+after the angular restriction. The singular vectors have
+operator norm at most $h L^C$, by the inverse threshold,
+Cauchy--Schwarz in the centers and the polynomial measure of
+$\aq$. Restore the exact coefficient functions $M_j$ by
+orthogonal projection. This can only improve the approximation
+to the chosen family. The number of cells and rectangles
+can depend on the desired error. This proves \eqref{massall}
+for the first construction.
+
+To justify the limiting determinant, note first that
+$\Tr\Fred$ is Lipschitz in trace norm on positive matrices
+with constant one. The same holds for trace class by finite
+rank approximation. Consequently replacing a column family
+by one close in the integrated squared norm changes
+\eqref{determinant} by at most a constant times its norm
+error times the sum of the two norms, using
+$\int_0^\infty 2u/(u^2+t^2)\dd t=\pi$ for $u>0$.
+Replacing the pair energy within a rectangle by the appropriate endpoint
+sum costs at most $C$ times the maximal relative width
+times the squared norm. Indeed for
+$K_\omega(t)=2\omega/(\omega^2+t^2)$ one has
+$|\partial_{\log\omega}K_\omega(t)|\le K_\omega(t)$.
+Integrate first in $t$, then in $\log\omega$ between the
+chosen frequencies. This bounds the integrated trace norm
+of the Gram change also for the continuous spectral integral
+in each rectangle. The bare squared mass grows at most
+polynomially, so the relative mesh can absorb it independently
+of the number of singular vectors.
+
+
+\paragraph{Classical limit of the finite problem.}
+In each rectangle the Gram form for two probes before compression
+is
+\[
+ h^2\Tr E_-(A) g E_+(A) g',
+\]
+where $E_\pm$ are its two interval projections. We may restore
+the small angular sector and insert a smooth cutoff away from
+the nucleus in both probes, to arbitrary inverse-polynomial
+accuracy in the integrated form estimates just given. The
+two-energy theorem of \cite{sh} replaces this Gram form by
+\[
+ \int_{\mathbb R}
+   \langle g,E_-(h u)E_+(h(u+D))g'\rangle_\Sigma\dd u,
+\]
+where $\dd\Sigma=2(2\pi)^{-3}\delta(|v|^2/2+V_{\TF}(x))
+\dd x\dd v$ and $D$ generates pullback along its classical flow
+as in \cite{match}. The estimate is uniform for the polynomial
+family of probes. One can use step approximations on both sides
+here: after averaging over cells the error in each entry is
+$O(\lgp)$ and the trace norm is bounded by a polynomial times
+the maximal error. The classical lost inner spatial cutoff also
+has arbitrarily small cost by its shell mass. For the steps
+on the classical side use the same derivative estimate, with
+the $u$-length bounded by $\splt$ and $\int|g|^2\dd\Sigma$
+polynomial. This proves the trace comparison even when the
+numerical rank is smaller than the number of probe cells.
+For the frequency integral keep all the Gram matrices on the
+common space of probe cells. The weight of each rectangle
+of frequency $\omega>0$ is $2\omega/(\omega^2+t^2)$, of integral
+$\pi$ on $0<t<\infty$. Thus the integrated trace norm error
+is at most $\pi$ times the sum of the single-rectangle trace
+norm errors. This also controls the integrated trace of the
+subtracted logarithm, whose scalar derivative has magnitude
+at most one on the positive axis.
+
+Write $\eta$ for $L^{-d}$ or $1/L$. Summing the segments
+$u\in[-\splt,-\eta]$, $u+\nu\in[\eta,\splt]$ yields the length
+$q_\eta(\nu)$ for $\nu\ge0$. For real spatial probes the
+spectral measure of $D$ between the probes is even by velocity
+reversal. The factor two in \eqref{determinant} is therefore
+absorbed by the extension from positive to both signs. The
+classical determinant in probe coordinates has the same
+nonzero spectrum as
+\[
+ s f_\eta(D)^{1/2} V_{\aq} f_\eta(D)^{1/2},\qquad
+ f_\eta(\nu)=\frac{|\nu| q_\eta(|\nu|)}{t^2+\nu^2},
+ \quad V_{\aq}(z,z')=\int_{\aq}g(x)g(x')\dd\mu .
+\]
+Real symmetry also follows by combining time reversal with
+complex conjugation. At $\eta=0$ the multiplier is exactly
+$f_{t,\splt}$ of \cite{match}.
+
+\paragraph{Restoring the Coulomb probes.}
+We give the rate here because the separate linear term of
+the logarithmic determinant need not have a finite limit.
+Write $V(z,z')=|x-x'|^{-1}$ on the shell, $p=p_{\TF}$ and let
+$T_t=V^{1/2} f_{t,\infty}(D)V^{1/2}$. We use from \cite{match}
+\begin{equation}\label{hsclass}
+ \Tr T_t^2\le C\min(t^{-1},t^{-1/2}).
+\end{equation}
+For the finite cutoff the integral of the squared Hilbert--Schmidt
+norm is thus $O(1+\log\splt)$, using
+$f_{t,\splt}\le C(\splt/t)^2 f_{\splt,\infty}$ for $t>\splt$.
+This gives \eqref{bmatch} for $s=2$ by order and
+$|\Fred(x)|\le x^2/2$. For convergence at $s=1$ use
+\[
+ |\Tr(\Fred(X)-\Fred(Y))|\le
+        (\|X\|_{\HS}+\|Y\|_{\HS})\|X-Y\|_{\HS}
+\]
+for positive Hilbert--Schmidt operators, by differentiation in
+finite rank and passage to the limit.
+
+The omitted kernel with $a<a_0$ is bounded by
+$|x-x'|^{-1}\one_{|x-x'|<2a_0}$. Its squared Hilbert--Schmidt
+norm on the shell is at most $C a_0\int p^2$ by translation
+and Cauchy--Schwarz. Filtering on both sides and integrating
+in $t$ therefore costs $O(\splt a_0)$ in squared norm.
+For the other omissions put $R=L^b$. Their kernel $W$ and its
+first derivative are bounded by $C|x-x'|^{-1}$ and
+$C|x-x'|^{-2}$, respectively, by integrating the smooth
+probes. When $|x|\le R/2$, any such contributing probe has
+$a\ge R/2$, so the derivative bound improves to
+$C(R+|x-x'|)^{-2}$. In the following displacement estimates
+one may start with these kernels restricted to bounded sets
+of probe centers and lengths and pass by monotone form limits.
+For a classical displacement $x\mapsto x_s$ we have
+\begin{equation}\label{taildisp}
+ \iint |W(x_s,y)-W(x,y)|^2\dd\Sigma(z)\dd\Sigma(z')
+       \le C(R^{-\delta_0}|s|+R^{-3}s^2)
+\end{equation}
+for some $\delta_0>0$. Indeed the single-difference estimate
+of \cite{match} applies with absolute bound
+$C|x|^{-1/2}|x_s-x|$ after the $y$ integral, since it uses
+only the two kernel bounds. On either endpoint outside $R/2$
+use that estimate with the outer endpoint as base, invariance
+and H\"older as in that paper. With both endpoints inside,
+integrate the derivative along the straight chord, using
+$\sup_u\int p(y)(R+|u-y|)^{-4}\dd y\le C R^{-3}$ from
+$p(y)\le C|y|^{-2}$. Also
+$\int|x_s-x|^2\dd\Sigma\le C s^2\int p^3$.
+
+For $L^{-b/2}\le t\le\splt$ dominate the multiplier by
+$f_{t,\infty}$ and use its exponential time representation
+in \cite{match}. A double difference costs at most four times
+the squared single difference after integration by invariance.
+Thus \eqref{taildisp} gives integrated squared norm
+$O(R^{-\delta_0}\log(\splt R)+R^{-5/2})$ in this range.
+Above it use the bound at $\splt$ and the fourth power tail.
+Below it use \eqref{hsclass}. All these errors remain small
+after taking square roots and multiplying by
+$O(\sqrt{1+\log\splt})$.
+
+Finally $0\le q_0(\nu)-q_\eta(\nu)\le\min(\nu,2\eta)$.
+For $t\ge\eta$ the missing multiplier is bounded by
+\[
+ C\sum_{j\ge0} 2^{-2j}
+    \min(1,2^j\eta/t) f_{2^{-j}t,\infty} .
+\]
+This follows by choosing the dyadic frequency of $|\nu|/t$
+when it is less than one. For $|\nu|\ge t$ the relative
+loss $(q_0-q_\eta)(|\nu|)/|\nu|$ is at most $2\eta/t$,
+which gives the first term.
+In the representation with $V^{1/2}$ on both sides,
+\eqref{hsclass} bounds the resulting norm by
+$C(\eta/t)^{1/2}\min(t^{-1/2},t^{-1/4})$.
+The integral of its square above $\eta$ is $O(\sqrt\eta)$;
+below $\eta$ use \eqref{hsclass} directly. We compare
+first with $V$ at unchanged $\eta$ and then with $\eta=0$.
+The spectra at the intermediate stage agree in the two
+factorizations by the equality of the nonzero spectra of
+$T^*T$ and $TT^*$. For the sum of the two integrated squared
+errors we have obtained the bound
+\[
+ \mathcal E\le C\left[
+   \splt a_0+R^{-\delta_0}\log(\splt R)+R^{-5/2}
+                         +R^{-1/4}+\sqrt\eta\right].
+\]
+Here $R^{-1/4}$ comes from integrating $t^{-1/2}$ up to
+$R^{-1/2}$. Since $\splt a_0=L^{-c}$, Cauchy--Schwarz in
+$t$ gives an error $O(\sqrt{(1+\log\splt)\mathcal E})=o(1)$
+in the subtracted determinant. This proves the lemma.
+\end{proof}
+
